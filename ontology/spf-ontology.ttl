@@ -1,0 +1,313 @@
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-framework/ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+#################################################################
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.2.0
+#
+#  This is the SCHEMA ONLY: the Data Type classes and the curated
+#  relationship vocabulary. The instance data (the 1,187 records
+#  and their links) stays in the data/ files and references this
+#  schema by namespace — this file is intentionally small.
+#
+#  Modeling rules (agreed with the maintainer):
+#   1. Every relationship is asserted ONCE, in ONE direction;
+#      its reverse is declared with owl:inverseOf and derived by
+#      the reasoner. Bidirectionality is free — one owner per fact.
+#   2. Where the matrix repeats a relationship across many kinds
+#      (X requires a skill; X produces a deliverable; X precedes X),
+#      it becomes a SHARED super-property with one inverse, and the
+#      per-kind links are sub-properties that keep the source
+#      sentence as their definition.
+#   3. Definitions are taken from the data-types matrix prose.
+#   4. Where the source is silent or genuinely ambiguous, the cell
+#      is FLAGGED (# PENDING), never invented.
+#
+#  Coverage of this draft: all 18 classes; the Skills relationships
+#  in full; and the structural (work-spine, composition, ordering,
+#  tool-use, stakeholder-facing, role) relationships across all 15
+#  participating kinds. The soft "varies-by-context" cells
+#  (company type / industry) are scaffolded as PENDING at the end.
+#################################################################
+
+<https://techfleetworks.github.io/skills-and-practices-framework/ns>
+    a owl:Ontology ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-framework/ns/0.2.0> ;
+    dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
+    rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
+
+#################################################################
+#  1. CLASSES — the 18 Data Type kinds
+#################################################################
+
+spf:Skill a owl:Class ; rdfs:label "Skill"@en ;
+    skos:definition "A competency in an area of expertise."@en .
+spf:JobFunction a owl:Class ; rdfs:label "Job Function"@en ;
+    skos:definition "The label used to describe responsibilities at a company."@en .
+spf:JobSpecialization a owl:Class ; rdfs:label "Job Specialization"@en ;
+    skos:definition "A subject matter area of expertise."@en .
+spf:Practice a owl:Class ; rdfs:label "Practice"@en ;
+    skos:definition "A set of beliefs and behaviors that drive successful teamwork."@en .
+spf:Duty a owl:Class ; rdfs:label "Duty"@en ;
+    skos:definition "A set of expected duties."@en .
+spf:Stakeholder a owl:Class ; rdfs:label "Stakeholder"@en ;
+    skos:definition "A person who drives the needs of work."@en .
+spf:Milestone a owl:Class ; rdfs:label "Milestone"@en ;
+    skos:definition "A measured outcome of work progress."@en .
+spf:Tool a owl:Class ; rdfs:label "Tool"@en ;
+    skos:definition "An object (physical or digital) that is used to complete work."@en .
+spf:Activity a owl:Class ; rdfs:label "Activity"@en ;
+    skos:definition "A routine that people do together."@en .
+spf:Deliverable a owl:Class ; rdfs:label "Deliverable"@en ;
+    skos:definition "Something provided as a result of a process."@en .
+spf:Project a owl:Class ; rdfs:label "Project"@en ;
+    skos:definition "A work outcome that meets agreed-to goals."@en .
+spf:CompanyType a owl:Class ; rdfs:label "Company Type"@en ;
+    skos:definition "The formation type for a company that dictates how work gets delivered."@en .
+spf:Methodology a owl:Class ; rdfs:label "Methodology"@en ;
+    skos:definition "A step-by-step process to carry out work."@en .
+spf:JobIndustry a owl:Class ; rdfs:label "Job Industry"@en ;
+    skos:definition "A category for companies that perform a certain type of work."@en .
+spf:Workshop a owl:Class ; rdfs:label "Workshop"@en ;
+    skos:definition "A facilitated group activity that accomplishes a shared goal."@en .
+
+# 3 kinds have NO description in the source — surfaced, not guessed.
+spf:WorkshopStep a owl:Class ; rdfs:label "Workshop Step"@en .
+    # PENDING description.
+spf:WorkshopTemplateSection a owl:Class ; rdfs:label "Workshop Template Section"@en .
+    # PENDING description.
+spf:ProjectType a owl:Class ; rdfs:label "Project Type"@en .
+    # PENDING description.
+
+#################################################################
+#  2. RELATIONSHIP VOCABULARY
+#  Each family: a super-property + its inverse, then per-kind
+#  sub-properties carrying the matrix sentence.
+#################################################################
+
+### Family: requires a skill ---------------------------------------------
+spf:requiresSkill a owl:ObjectProperty ; rdfs:label "requires skill"@en ;
+    skos:definition "The subject calls for a person to have the skill to be taken on, carried out, or fulfilled."@en ;
+    rdfs:range spf:Skill ; owl:inverseOf spf:skillRequiredBy .
+spf:skillRequiredBy a owl:ObjectProperty ; rdfs:label "skill required by"@en ; rdfs:domain spf:Skill .
+
+spf:dutyRequiresSkill          rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Duty ;
+    skos:definition "A duty defines which skills a person is expected to bring and keep growing."@en .
+spf:milestoneRequiresSkill     rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Milestone ;
+    skos:definition "Each milestone calls for a particular set of skills before a team can complete it."@en .
+spf:deliverableRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Deliverable ;
+    skos:definition "Each deliverable calls for specific skills to make it well."@en .
+spf:jobFunctionRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:JobFunction ;
+    skos:definition "A job function points to the skills a person is expected to have."@en .
+spf:methodologyRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Methodology ;
+    skos:definition "A methodology calls for certain skills, like facilitation or planning, to run it well."@en .
+spf:toolRequiresSkill          rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Tool ;
+    skos:definition "Tools usually take skill to operate well."@en .
+spf:specializationBuiltOnSkill rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:JobSpecialization ;
+    skos:definition "A specialization is built on a focused set of skills a person grows deep in."@en .
+
+### Family: skill applied in a context -----------------------------------
+spf:skillAppliedIn a owl:ObjectProperty ; rdfs:label "skill applied in"@en ;
+    skos:definition "A person applies the skill to carry out the subject."@en ;
+    rdfs:domain spf:Skill ; owl:inverseOf spf:appliesSkill .
+spf:appliesSkill a owl:ObjectProperty ; rdfs:label "applies skill"@en ; rdfs:range spf:Skill .
+
+spf:skillAppliedInActivity    rdfs:subPropertyOf spf:skillAppliedIn ; rdfs:range spf:Activity ;
+    skos:definition "People apply their skills to carry out the day-to-day activities of the work."@en .
+spf:skillAppliedInProject     rdfs:subPropertyOf spf:skillAppliedIn ; rdfs:range spf:Project ;
+    skos:definition "People use their skills to move a project forward and get the work done."@en .
+spf:skillAppliedInWorkshop    rdfs:subPropertyOf spf:skillAppliedIn ; rdfs:range spf:Workshop ;
+    skos:definition "People bring and use their skills to take part in workshops."@en .
+spf:skillAppliedInMethodology rdfs:subPropertyOf spf:skillAppliedIn ; rdfs:range spf:Methodology ;
+    skos:definition "People apply their skills within a methodology to guide how the work flows."@en .
+
+### Family: doing X builds a skill ---------------------------------------
+spf:buildsSkill a owl:ObjectProperty ; rdfs:label "builds skill"@en ;
+    skos:definition "Doing the subject over and over is how a person builds and sharpens the skill."@en ;
+    rdfs:range spf:Skill ; owl:inverseOf spf:skillBuiltThrough .
+spf:skillBuiltThrough a owl:ObjectProperty ; rdfs:label "skill built through"@en ; rdfs:domain spf:Skill .
+
+spf:activityBuildsSkill rdfs:subPropertyOf spf:buildsSkill ; rdfs:domain spf:Activity ;
+    skos:definition "Doing activities over and over is how people build and sharpen their skills."@en .
+spf:workshopBuildsSkill rdfs:subPropertyOf spf:buildsSkill ; rdfs:domain spf:Workshop ;
+    skos:definition "Workshops are a hands-on way for people to build and practice skills together."@en .
+
+### Family: produces a deliverable ---------------------------------------
+spf:produces a owl:ObjectProperty ; rdfs:label "produces"@en ;
+    skos:definition "The subject creates the deliverable as an output of its work."@en ;
+    rdfs:range spf:Deliverable ; owl:inverseOf spf:producedBy .
+spf:producedBy a owl:ObjectProperty ; rdfs:label "produced by"@en ; rdfs:domain spf:Deliverable .
+
+spf:activityProducesDeliverable       rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Activity ;
+    skos:definition "Activities are the steps that produce a deliverable."@en .
+spf:projectProducesDeliverable        rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Project ;
+    skos:definition "Projects produce deliverables as the concrete results of the work."@en .
+spf:workshopProducesDeliverable       rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Workshop ;
+    skos:definition "Many workshops are designed to produce a specific deliverable."@en .
+spf:jobFunctionProducesDeliverable    rdfs:subPropertyOf spf:produces ; rdfs:domain spf:JobFunction ;
+    skos:definition "Each job function is known for the deliverables it produces."@en .
+spf:specializationProducesDeliverable rdfs:subPropertyOf spf:produces ; rdfs:domain spf:JobSpecialization ;
+    skos:definition "Each specialization tends to produce its own kinds of deliverables."@en .
+
+### Family: composition (made up of) — transitive ------------------------
+spf:comprises a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "comprises"@en ;
+    skos:definition "The subject is made up of the object as one of its parts."@en ;
+    owl:inverseOf spf:partOf .
+spf:partOf a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "part of"@en .
+
+spf:dutyComprisesActivity        rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Duty ;        rdfs:range spf:Activity ;
+    skos:definition "A duty is made up of the activities a person is responsible for."@en .
+spf:jobFunctionComprisesDuty     rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:JobFunction ; rdfs:range spf:Duty ;
+    skos:definition "A job function is made up of the duties a person is expected to own."@en .
+spf:projectComprisesActivity     rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Project ;     rdfs:range spf:Activity ;
+    skos:definition "Projects are made up of many activities the team carries out over time."@en .
+spf:projectComprisesMilestone    rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Project ;     rdfs:range spf:Milestone ;
+    skos:definition "Projects are broken into milestones that mark progress along the way."@en .
+spf:specializationComprisesDuty  rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:JobSpecialization ; rdfs:range spf:Duty ;
+    skos:definition "A specialization is a focused combination of the duties a person chooses to take on."@en .
+
+# Job function deepens into a specialization (a narrower focus within it).
+spf:deepensInto a owl:ObjectProperty ; rdfs:label "deepens into"@en ;
+    skos:definition "A job function can deepen into one or more specializations."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:JobSpecialization ; owl:inverseOf spf:specializationWithin .
+spf:specializationWithin a owl:ObjectProperty ; rdfs:label "specialization within"@en .
+
+### Family: ordering (precedes) — transitive -----------------------------
+spf:precedes a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "precedes"@en ;
+    skos:definition "The subject comes before the object and sets up the work that follows."@en ;
+    owl:inverseOf spf:follows .
+spf:follows a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "follows"@en .
+
+spf:milestonePrecedesMilestone   rdfs:subPropertyOf spf:precedes ; rdfs:domain spf:Milestone ;   rdfs:range spf:Milestone ;
+    skos:definition "Milestones build on each other, so one usually must be reached before the next."@en .
+spf:activityPrecedesActivity     rdfs:subPropertyOf spf:precedes ; rdfs:domain spf:Activity ;    rdfs:range spf:Activity ;
+    skos:definition "Activities build on one another, with one often setting up the next."@en .
+spf:deliverablePrecedesDeliverable rdfs:subPropertyOf spf:precedes ; rdfs:domain spf:Deliverable ; rdfs:range spf:Deliverable ;
+    skos:definition "Deliverables build on one another, with one often feeding into the next."@en .
+spf:projectPrecedesProject       rdfs:subPropertyOf spf:precedes ; rdfs:domain spf:Project ;     rdfs:range spf:Project ;
+    skos:definition "A project can build on the lessons and outputs of earlier projects."@en .
+spf:workshopPrecedesWorkshop     rdfs:subPropertyOf spf:precedes ; rdfs:domain spf:Workshop ;    rdfs:range spf:Workshop ;
+    skos:definition "The output of one workshop often becomes the input for the next."@en .
+
+### Family: reaching / marking a milestone -------------------------------
+spf:activityReachesMilestone a owl:ObjectProperty ; rdfs:label "reaches milestone"@en ;
+    skos:definition "Completing the right activities is how a team reaches a milestone."@en ;
+    rdfs:domain spf:Activity ; rdfs:range spf:Milestone ; owl:inverseOf spf:milestoneReachedThrough .
+spf:milestoneReachedThrough a owl:ObjectProperty ; rdfs:label "milestone reached through"@en .
+
+spf:deliverableMarksMilestone a owl:ObjectProperty ; rdfs:label "marks milestone"@en ;
+    skos:definition "Deliverables mark when a milestone has been reached."@en ;
+    rdfs:domain spf:Deliverable ; rdfs:range spf:Milestone ; owl:inverseOf spf:milestoneMarkedBy .
+spf:milestoneMarkedBy a owl:ObjectProperty ; rdfs:label "milestone marked by"@en .
+
+### Family: uses a tool --------------------------------------------------
+spf:usesTool a owl:ObjectProperty ; rdfs:label "uses tool"@en ;
+    skos:definition "The subject is carried out with the help of the tool."@en ;
+    rdfs:range spf:Tool ; owl:inverseOf spf:toolUsedBy .
+spf:toolUsedBy a owl:ObjectProperty ; rdfs:label "tool used by"@en ; rdfs:domain spf:Tool .
+
+spf:activityUsesTool      rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:Activity ;
+    skos:definition "Activities are carried out using the team's tools."@en .
+spf:projectUsesTool       rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:Project ;
+    skos:definition "Projects rely on a set of tools to get the work done and stay organized."@en .
+spf:jobFunctionUsesTool   rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:JobFunction ;
+    skos:definition "Each job function tends to rely on its own set of tools."@en .
+spf:dutyUsesTool          rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:Duty ;
+    skos:definition "Each duty comes with the tools a person is expected to use."@en .
+spf:specializationUsesTool rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:JobSpecialization ;
+    skos:definition "Each specialization leans on its own set of tools to do the work."@en .
+spf:milestoneUsesTool     rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:Milestone ;
+    skos:definition "Milestones often require specific tools to reach and to show progress."@en .
+spf:workshopUsesTool      rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:Workshop ;
+    skos:definition "Workshops make use of shared tools like boards and templates."@en .
+spf:deliverableUsesTool   rdfs:subPropertyOf spf:usesTool ; rdfs:domain spf:Deliverable ;
+    skos:definition "Deliverables are created and refined using the team's tools."@en .
+
+### Family: serves a stakeholder -----------------------------------------
+spf:serves a owl:ObjectProperty ; rdfs:label "serves"@en ;
+    skos:definition "The subject delivers value to, or is accountable to, the stakeholder."@en ;
+    rdfs:range spf:Stakeholder ; owl:inverseOf spf:servedBy .
+spf:servedBy a owl:ObjectProperty ; rdfs:label "served by"@en ; rdfs:domain spf:Stakeholder .
+
+spf:deliverableServesStakeholder rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Deliverable ;
+    skos:definition "Deliverables are handed to stakeholders as the value of the work."@en .
+spf:projectServesStakeholder     rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Project ;
+    skos:definition "Projects exist to deliver value to their stakeholders."@en .
+spf:dutyServesStakeholder        rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Duty ;
+    skos:definition "Duties include being accountable to the stakeholders the work serves."@en .
+
+### Family: role leadership / participation ------------------------------
+spf:leadsAtMilestone a owl:ObjectProperty ; rdfs:label "leads at milestone"@en ;
+    skos:definition "Different job functions lead at different milestones."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:Milestone ; owl:inverseOf spf:milestoneLedBy .
+spf:milestoneLedBy a owl:ObjectProperty ; rdfs:label "milestone led by"@en .
+
+spf:participatesInWorkshop a owl:ObjectProperty ; rdfs:label "participates in workshop"@en ;
+    skos:definition "Different job functions lead or take part in different workshops."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopInvolves .
+spf:workshopInvolves a owl:ObjectProperty ; rdfs:label "workshop involves"@en .
+
+### Distinct Skill relationships (one-offs) ------------------------------
+spf:toolExtendsSkill a owl:ObjectProperty ; rdfs:label "tool extends skill"@en ;
+    skos:definition "Tools extend a person's skills."@en ;
+    rdfs:domain spf:Tool ; rdfs:range spf:Skill ; owl:inverseOf spf:skillExtendedByTool .
+spf:skillExtendedByTool a owl:ObjectProperty ; rdfs:label "skill extended by tool"@en .
+
+spf:skillPrerequisiteFor a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "skill prerequisite for"@en ;
+    skos:definition "Some skills are prerequisites that people build before they can pick up more advanced skills."@en ;
+    rdfs:domain spf:Skill ; rdfs:range spf:Skill ; owl:inverseOf spf:hasPrerequisiteSkill .
+spf:hasPrerequisiteSkill a owl:ObjectProperty ; rdfs:label "has prerequisite skill"@en .
+
+spf:skillStrengthens a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "skill strengthens"@en ;
+    skos:definition "Growing one skill often strengthens the related skills a person already has."@en ;
+    rdfs:domain spf:Skill ; rdfs:range spf:Skill .
+    # PENDING: symmetric assumed (is strengthening mutual?).
+
+spf:practiceShapesSkillUse a owl:ObjectProperty ; rdfs:label "practice shapes skill use"@en ;
+    skos:definition "Practices shape how a person applies a skill, and people need practices to use their skills well on a team."@en ;
+    rdfs:domain spf:Practice ; rdfs:range spf:Skill ; owl:inverseOf spf:skillUseShapedByPractice .
+spf:skillUseShapedByPractice a owl:ObjectProperty ; rdfs:label "skill use shaped by practice"@en .
+    # PENDING: modeled as ONE relationship (both matrix sentences point Practice -> Skill).
+
+### Family: peer relationships (symmetric self-links) --------------------
+spf:worksAlongside a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "works alongside"@en ;
+    skos:definition "Job functions work alongside each other and often overlap on a team."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:JobFunction .
+spf:practiceReinforces a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "practice reinforces"@en ;
+    skos:definition "Practices reinforce one another, so growing one practice often lifts the others."@en ;
+    rdfs:domain spf:Practice ; rdfs:range spf:Practice .
+spf:toolUsedWith a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "tool used with"@en ;
+    skos:definition "Tools are often used together, with one tool feeding into another."@en ;
+    rdfs:domain spf:Tool ; rdfs:range spf:Tool .
+spf:specializationAdjacentTo a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "specialization adjacent to"@en ;
+    skos:definition "Specializations sit near each other, and people often blend two into their own focus."@en ;
+    rdfs:domain spf:JobSpecialization ; rdfs:range spf:JobSpecialization .
+spf:stakeholderBalancedAgainst a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "balanced against"@en ;
+    skos:definition "Different stakeholders often have needs that must be balanced against each other."@en ;
+    rdfs:domain spf:Stakeholder ; rdfs:range spf:Stakeholder .
+spf:methodologyBlendsWith a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "methodology blends with"@en ;
+    skos:definition "Methodologies borrow from one another, and teams often blend them."@en ;
+    rdfs:domain spf:Methodology ; rdfs:range spf:Methodology .
+
+spf:dutyDependsOnDuty a owl:ObjectProperty ; rdfs:label "duty depends on duty"@en ;
+    skos:definition "Duties overlap, so one person's duty often depends on another's."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Duty .
+    # Directional (a dependency), not symmetric.
+
+#################################################################
+#  3. PENDING — soft "varies by context" cells, not yet wired.
+#     The prose is weak/one-directional; these need the maintainer's
+#     read before they become properties (names shown as proposals).
+#################################################################
+# CompanyType -> (Skill, Duty, Activity, Milestone, Tool, Methodology, Workshop, Deliverable):
+#   "company types lean on / shape which X matters"  -> spf:companyTypeShapes* (CompanyType -> X)   [weak]
+# JobIndustry -> (Skill, Duty, Milestone, Deliverable, Tool, Activity, Stakeholder, JobFunction):
+#   "the industry shapes / gives a starting set of X" -> spf:industryShapes* (JobIndustry -> X)      [weak]
+# Skill "transferable across industries" / Practice "transferable across industries":
+#   reads as a TRAIT (a boolean/annotation on the skill), not an edge. Decide: datatype property?
+# Methodology -> (Activity sequence, Milestone organize, Deliverable, Duty, Tool, JobFunction roles):
+#   partially covered; the "methodology organizes/sequences" family can be expanded next pass.
+# Stakeholder -> Skill ("stakeholders drive demand for skills"): spf:stakeholderDrivesDemandForSkill [proposed]
