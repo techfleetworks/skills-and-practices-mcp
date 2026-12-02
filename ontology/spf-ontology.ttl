@@ -1,4 +1,4 @@
-@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-framework/ns#> .
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -33,9 +33,9 @@
 #  (company type / industry) are scaffolded as PENDING at the end.
 #################################################################
 
-<https://techfleetworks.github.io/skills-and-practices-framework/ns>
+<https://techfleetworks.github.io/skills-and-practices-ontology/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-framework/ns/0.2.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.2.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 

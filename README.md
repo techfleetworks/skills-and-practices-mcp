@@ -49,30 +49,27 @@ PY
 
 ## Namespace
 
-The ontology currently uses the IRI:
-
 ```
-https://techfleetworks.github.io/skills-and-practices-framework/ns#
+https://techfleetworks.github.io/skills-and-practices-ontology/ns#
 ```
 
-That names the **framework** repo's domain. Now that the ontology lives in its own
-repo, whether to keep that stable IRI or re-point it to this repo's domain
-(`…/skills-and-practices-ontology/ns#`) is an open decision — see below.
+The ontology — and the framework's published JSON-LD data — share this namespace. The
+framework repo's build (`tools/build-jsonld.mjs` + `schema/context.jsonld`) points its
+`spf:` prefix here, so every record is typed by this ontology's classes. (Making the IRI
+actually resolve to the ontology still needs GitHub Pages enabled on this repo — see
+Roadmap.)
 
 ## Open decisions
 
 Flagged, not yet resolved — deliberate `# PENDING` markers, not oversights:
 
-1. **Namespace IRI** — keep `…/skills-and-practices-framework/ns#` (stable; may
-   already be referenced elsewhere) or re-point it to this repo's domain. Needs a
-   check of what, if anything, already dereferences it.
-2. **`skillStrengthens`** — modeled as symmetric. Is strengthening mutual?
-3. **`practiceShapesSkillUse`** — one relationship, or two?
-4. **The soft "varies-by-context" cells** (company type / industry) — scaffolded
+1. **`skillStrengthens`** — modeled as symmetric. Is strengthening mutual?
+2. **`practiceShapesSkillUse`** — one relationship, or two?
+3. **The soft "varies-by-context" cells** (company type / industry) — scaffolded
    as comments, not wired, because the source prose is weak / one-directional.
-5. **3 classes** (Workshop Step, Workshop Template Section, Project Type) need
+4. **3 classes** (Workshop Step, Workshop Template Section, Project Type) need
    descriptions.
-6. **"Transferable skills across industries"** — reads as a *trait* of a skill,
+5. **"Transferable skills across industries"** — reads as a *trait* of a skill,
    not an edge.
 
 ## Roadmap
