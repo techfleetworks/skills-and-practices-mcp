@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.4.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.5.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the 1,187 records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-ontology/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.4.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.5.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -45,13 +45,15 @@
 #################################################################
 
 spf:Skill a owl:Class ; rdfs:label "Skill"@en ;
-    skos:definition "A competency in an area of expertise."@en .
+    skos:definition "A competency in an area of expertise."@en ;
+    rdfs:seeAlso spf:practice-skill-distinction .
 spf:JobFunction a owl:Class ; rdfs:label "Job Function"@en ;
     skos:definition "The label used to describe responsibilities at a company."@en .
 spf:JobSpecialization a owl:Class ; rdfs:label "Job Specialization"@en ;
     skos:definition "A subject matter area of expertise."@en .
 spf:Practice a owl:Class ; rdfs:label "Practice"@en ;
-    skos:definition "A set of beliefs and behaviors that drive successful teamwork."@en .
+    skos:definition "A set of beliefs and behaviors that drive successful teamwork."@en ;
+    rdfs:seeAlso spf:practice-skill-distinction .
 spf:Duty a owl:Class ; rdfs:label "Duty"@en ;
     skos:definition "A set of expected duties."@en .
 spf:Stakeholder a owl:Class ; rdfs:label "Stakeholder"@en ;
@@ -342,7 +344,7 @@ spf:componentComprisesSelfCheck rdfs:subPropertyOf spf:comprises ; rdfs:domain s
 # to each one. Domain is left open across the three atom classes, the same
 # way spf:levelDescriptor leaves its range open.
 spf:statementText a owl:DatatypeProperty ; rdfs:label "statement text"@en ;
-    skos:definition "The exact wording of a single belief, behavior, or self-check."@en .
+    skos:definition "The exact wording of a single atomic statement: a belief, behavior, self-check, or practice-vs-skill trait point."@en .
 
 ### Mindset and habits: DERIVED, never stored --------------------------
 # A practice's mindset is the beliefs of its components; its habits are
@@ -385,16 +387,34 @@ spf:level3 a spf:MaturityLevel ; rdfs:label "Level 3"@en ; spf:levelNumber 3 ;
                         "You are so practiced in it that you are a role model to others in the practice."@en ,
                         "You can and do advocate for the practice when working with others."@en .
 
+### Practice vs Skill distinction -------------------------------------
+# One shared explainer of how a team practice differs from a skill, and
+# where the two are alike. Written ONCE as atomic typed points; both the
+# Practice and the Skill class point to it with rdfs:seeAlso, so it is
+# never copied per practice. Reuses the composition family for its parts.
+spf:Distinction a owl:Class ; rdfs:label "Distinction"@en ;
+    skos:definition "A shared explainer that sets two kinds of thing apart, made of atomic typed points."@en .
+spf:TraitPoint a owl:Class ; rdfs:label "Trait Point"@en ;
+    skos:definition "A single point about how a team practice and a skill compare."@en .
+spf:PracticeTrait a owl:Class ; rdfs:subClassOf spf:TraitPoint ; rdfs:label "Practice Trait"@en ;
+    skos:definition "A point that is true of a practice."@en .
+spf:SkillTrait a owl:Class ; rdfs:subClassOf spf:TraitPoint ; rdfs:label "Skill Trait"@en ;
+    skos:definition "A point that is true of a skill."@en .
+spf:SharedTrait a owl:Class ; rdfs:subClassOf spf:TraitPoint ; rdfs:label "Shared Trait"@en ;
+    skos:definition "A point that is true of both a practice and a skill."@en .
+spf:distinctionComprisesPoint rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Distinction ; rdfs:range spf:TraitPoint ;
+    skos:definition "A distinction is made up of its atomic typed points."@en .
+
 ### Still open here (flagged, not invented) ----------------------------
 # PENDING (measurement, LATER release): scoring a person on each belief,
 #   behavior, and self-check, and placing a person at a MaturityLevel for a
 #   given practice. Needs a subject/person node and a rating scale.
 # PENDING: if a level's descriptors must be scored one by one, promote each
 #   from a literal to its own node, the same way beliefs are nodes.
-# PENDING (Practice vs Skill distinction): the shared explainer that both
-#   spf:Practice and spf:Skill point to, as atomic typed points
-#   (practice-trait / skill-trait / shared-trait). Added once the
-#   instance-data home is settled.
+# DONE in 0.5.0 (Practice vs Skill distinction): the shared explainer that
+#   both spf:Practice and spf:Skill point to, as atomic typed points
+#   (spf:PracticeTrait / spf:SkillTrait / spf:SharedTrait). Instances live
+#   in data/practice-skill-distinction.ttl.
 # PENDING ("all inclusive"): a component requires ALL of its beliefs,
 #   behaviors, and self-checks. This release asserts the full set per
 #   component; a membership axiom is an assessment-time concern.
