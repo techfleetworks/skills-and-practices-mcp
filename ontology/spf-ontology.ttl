@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.6.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.7.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the 1,187 records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-ontology/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.6.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.7.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -275,6 +275,14 @@ spf:practiceShapesSkillUse a owl:ObjectProperty ; rdfs:label "practice shapes sk
 spf:skillUseShapedByPractice a owl:ObjectProperty ; rdfs:label "skill use shaped by practice"@en .
     # PENDING: modeled as ONE relationship (both matrix sentences point Practice -> Skill).
 
+# "Practices Needed to Improve In This Skill": the practices a person leans on to
+# GROW a skill. Kept distinct from practiceShapesSkillUse above (which is about
+# how a skill is APPLIED). Asserted once from the skill side; the reverse is free.
+spf:skillImprovedByPractice a owl:ObjectProperty ; rdfs:label "skill improved by practice"@en ;
+    skos:definition "A practice a person leans on to get better at this skill."@en ;
+    rdfs:domain spf:Skill ; rdfs:range spf:Practice ; owl:inverseOf spf:practiceImprovesSkill .
+spf:practiceImprovesSkill a owl:ObjectProperty ; rdfs:label "practice improves skill"@en .
+
 ### Directed self-link: a practice depends on other practices ------------
 # "Other Practices Required": to grow one practice you also lean on others.
 # Directed, so NOT symmetric (the data has one-way pairs); some pairs are
@@ -430,6 +438,35 @@ spf:distinctionComprisesPoint rdfs:subPropertyOf spf:comprises ; rdfs:domain spf
 # PENDING ("all inclusive"): a component requires ALL of its beliefs,
 #   behaviors, and self-checks. This release asserts the full set per
 #   component; a membership axiom is an assessment-time concern.
+
+#################################################################
+#  SKILL ATTRIBUTES                                   (added 0.7.0)
+#
+#  A skill carries three plain-language prose fields from the source
+#  (an everyday example, how it is used daily, why it matters) and a
+#  type. The three texts are separate datatype properties so each can
+#  be read on its own. Type is a property to a controlled value, so
+#  the list can grow without touching the class tree. Instances live
+#  in data/skills.ttl.
+#################################################################
+spf:SkillType a owl:Class ; rdfs:label "Skill Type"@en ;
+    skos:definition "A kind that a skill belongs to."@en .
+spf:skill-type-technical a spf:SkillType ; rdfs:label "Technical"@en .
+spf:skill-type-interpersonal a spf:SkillType ; rdfs:label "Interpersonal"@en .
+
+spf:skillType a owl:ObjectProperty ; rdfs:label "skill type"@en ;
+    skos:definition "The kind a skill belongs to."@en ;
+    rdfs:domain spf:Skill ; rdfs:range spf:SkillType .
+
+spf:skillExample a owl:DatatypeProperty ; rdfs:label "skill example"@en ;
+    skos:definition "A short everyday comparison that shows what the skill is like."@en ;
+    rdfs:domain spf:Skill .
+spf:skillDailyUse a owl:DatatypeProperty ; rdfs:label "skill daily use"@en ;
+    skos:definition "How a person uses the skill in the daily work of a job."@en ;
+    rdfs:domain spf:Skill .
+spf:skillImportance a owl:DatatypeProperty ; rdfs:label "skill importance"@en ;
+    skos:definition "Why the skill matters to the work and the team."@en ;
+    rdfs:domain spf:Skill .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.

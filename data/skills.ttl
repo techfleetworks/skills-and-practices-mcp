@@ -1,0 +1,1069 @@
+# Skills and Practices Framework — Skill-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_skill_instances.py
+# Source: skills.csv (framework data). References the 0.7.0 schema.
+#
+# Single source: skill -> practice ('improves') and skill -> skill
+# (prerequisite) links are written once here; the inverses are free via
+# owl:inverseOf. Cross-class links (skill -> activity / duty / job function /
+# milestone / industry) are DEFERRED and will be wired from those classes.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Learn-more sources — each labelled once; everything points here
+#################################################################
+<https://developer.mozilla.org/en-US/docs/Learn> rdfs:label "MDN Web Docs, a trusted resource for building software"@en .
+<https://owasp.org/> rdfs:label "OWASP, the open community for software security"@en .
+<https://www.atlassian.com/agile> rdfs:label "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban"@en .
+<https://www.atlassian.com/agile/product-management> rdfs:label "Atlassian's guide to product management"@en .
+<https://www.nngroup.com/> rdfs:label "Nielsen Norman Group, a trusted source for UX research and design"@en .
+<https://www.w3.org/WAI/> rdfs:label "W3C Web Accessibility Initiative (WAI), the standard for digital accessibility"@en .
+
+#################################################################
+#  Skills (115)
+#################################################################
+spf:skill-interviewing a spf:Skill ;
+    rdfs:label "Interviewing"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine interviewing is like being a detective who asks people about their day to figure out what makes them happy or frustrated, just like Sherlock Holmes asking questions to solve a mystery."@en ;
+    spf:skillDailyUse "In a UX Research job, interviewing is done by talking to real users, either in person or online, and asking them about how they use an app or website. The researcher listens carefully, takes notes, and tries to understand what users like, what confuses them, and what problems they face. This involves making users feel comfortable (psychological safety), making decisions about what to ask (decision-making), taking responsibility for the process (ownership), and working with others to make sure everyone’s ideas are heard (service leadership, self-organization, empowerment)."@en ;
+    spf:skillImportance "Interviewing is important in UX Research because it helps teams learn what users really need and want. This information is used to make products easier and more enjoyable to use, which means happier customers and better results for the company."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-survey-design a spf:Skill ;
+    rdfs:label "Survey Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine survey design is like making a treasure map for your friends. You have to ask the right questions and give clear directions so they can find the treasure (the answers you need)."@en ;
+    spf:skillDailyUse "In a UX Research job, survey design is used every day to figure out what users like or don’t like about a website or app. UX researchers decide what questions to ask, how to ask them, and who should answer them. They use decision-making to pick the best questions, take ownership to make sure the survey is clear, use service leadership to help the team understand users, create psychological safety so people feel comfortable answering honestly, organize themselves to keep the survey on track, and empower others to share their opinions."@en ;
+    spf:skillImportance "This skill is important because good survey design helps UX researchers get accurate and helpful feedback from users. This feedback helps the team make better decisions about how to improve the website or app, making it easier and more enjoyable for everyone to use."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-usability-testing a spf:Skill ;
+    rdfs:label "Usability Testing"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you just built a new board game. Usability testing is like asking your friends to play it while you watch. If they get confused or stuck, you know what to fix. It’s like being a detective, looking for clues about what makes the game fun or frustrating."@en ;
+    spf:skillDailyUse "In a UX Research job, people do usability testing by inviting users to try out a website or app. They watch how users move around, ask questions, and take notes on where users get confused or make mistakes. They use decision-making to choose what to test, take ownership of the process, lead the sessions, make sure everyone feels safe to share honest feedback, organize the tests, and help the team use the results to make things better."@en ;
+    spf:skillImportance "Usability testing is important because it helps UX Researchers find out what real users need and what problems they face. This means the final product is easier and more enjoyable to use, which makes customers happier and helps the company succeed."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-research-facilitation a spf:Skill ;
+    rdfs:label "Research Facilitation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re the captain of a team on a treasure hunt. Your job isn’t to find the treasure alone, but to make sure everyone on your team works together, shares clues, and feels safe to speak up if they have an idea—even if it sounds silly."@en ;
+    spf:skillDailyUse "In a UX research job, this skill is used every day by planning and leading meetings, asking good questions, making sure everyone’s voice is heard, and helping the team decide what to do next based on what they learn. It also means making sure people feel safe to share their honest thoughts, and encouraging everyone to take responsibility for their part of the work."@en ;
+    spf:skillImportance "This skill is important because it helps the team learn more about users, make better decisions, and create products that people actually want to use. If the team doesn’t work well together or people are afraid to speak up, important ideas might be missed, and the final product won’t be as good."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-experiment-design a spf:Skill ;
+    rdfs:label "Experiment Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you want to know which type of paper airplane flies the farthest. You make a plan: you’ll fold three different designs, throw each one five times, and measure how far they go. That plan is your experiment design—like making a recipe before you start cooking."@en ;
+    spf:skillDailyUse "In a UX Research job, people use experiment design to figure out the best way to test if a website or app is easy to use. Every day, they decide what questions to ask users, how to set up tests, and how to make sure the results are fair and useful. They work with others, take responsibility for their tests, make sure everyone feels safe sharing ideas, and organize themselves to get the work done."@en ;
+    spf:skillImportance "Experiment design is important in UX Research because it helps teams learn what users really need and what works best. Good experiment design leads to better products, happier users, and smarter decisions. Without it, teams might guess instead of knowing what to improve."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-research-analysis a spf:Skill ;
+    rdfs:label "Research Analysis"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Research analysis is like being a detective who looks at clues to solve a mystery. Imagine you’re trying to figure out which ice cream flavor is the most popular at school. You ask your friends, write down their answers, and then look for which flavor comes up the most. That’s research analysis!"@en ;
+    spf:skillDailyUse "In a UX (User Experience) Research job, people do research analysis every day by talking to users, watching how they use apps or websites, and collecting their feedback. They organize all this information, look for common problems or things people like, and then share what they find with the team. They use decision-making to choose what to focus on, take ownership of their work, lead by helping others understand users’ needs, make sure everyone feels safe to share ideas (psychological safety), organize their own tasks, and feel empowered to make suggestions."@en ;
+    spf:skillImportance "Research analysis is important in UX research because it helps the team understand what real users need and want. This means the team can make better decisions about how to design apps or websites, making them easier and more enjoyable for everyone to use. Without good research analysis, the team might guess what users want and end up making things that don’t really help people."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-affinity-mapping a spf:Skill ;
+    rdfs:label "Affinity Mapping"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you have a big pile of different colored socks, and you want to sort them. Affinity mapping is like putting all the red socks in one pile, all the blue socks in another, and so on, so it’s easier to find what you need."@en ;
+    spf:skillDailyUse "In a UX Research job, people use affinity mapping by writing down user feedback or research findings on sticky notes, then grouping similar notes together on a wall or board. They look for patterns or common themes, which helps them understand what users need or what problems they have. This process involves decision-making, working together, making sure everyone feels safe to share ideas, and organizing the work as a team."@en ;
+    spf:skillImportance "Affinity mapping is important in UX Research because it helps teams make sense of lots of information, find the most important problems to solve, and make better choices about how to improve products for users. It makes sure everyone’s ideas are heard and helps the team work together more effectively."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-problem-statements a spf:Skill ;
+    rdfs:label "Problem Statements"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re on a soccer team and your coach says, “We keep losing because we don’t talk to each other on the field.” That’s like a problem statement—it’s pointing out exactly what’s wrong, like shining a flashlight on the problem so everyone can see it."@en ;
+    spf:skillDailyUse "In product management and user experience jobs, people write problem statements every day to help their teams know what to focus on. They talk to customers, look at data, and ask questions to find out what’s not working. Then, they write down the problem in simple words so everyone on the team can work together to solve it. This means they need to make decisions, take responsibility, listen to others, and make sure everyone feels safe to share ideas."@en ;
+    spf:skillImportance "Problem statements are important because they help business analysts and product owners make sure the team is solving the right problem. If the team doesn’t know what the real problem is, they might waste time building things nobody needs. Clear problem statements help everyone work together, make better decisions, and create products that actually help people."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-vision-formation a spf:Skill ;
+    rdfs:label "Vision Formation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re planning a big school play. Vision Formation is like drawing a map of what the play will look like, so everyone knows what they’re working toward—like deciding the story, the costumes, and how the stage will look."@en ;
+    spf:skillDailyUse "In product management jobs, people use Vision Formation by talking with their teams, listening to customers, and thinking about what will make the product better. They write down goals, share ideas, and make sure everyone understands the plan. They use decision-making, keep improving things step by step (iterative value), take responsibility (ownership), help others (service leadership), make sure everyone feels safe to share ideas (psychological safety), organize themselves (self-organization), and encourage others to make choices (empowerment)."@en ;
+    spf:skillImportance "Vision Formation is important because it gives everyone a clear goal to work toward. In product management, it helps teams stay focused, make better decisions, and build products that people want and need. Without a vision, the team might get lost or build something that doesn’t help anyone."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-backlog-management a spf:Skill ;
+    rdfs:label "Backlog Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you have a big to-do list for cleaning your room, like picking up clothes, making your bed, and taking out the trash. Backlog management is like being the boss of that list, choosing what to do first so your room gets clean in the best way."@en ;
+    spf:skillDailyUse "In a product ownership job in operations, backlog management is done every day by looking at the list of things the team could work on, talking with others to understand what’s most important, and making decisions about what should be done now and what can wait. This means using decision-making, taking responsibility, helping the team, making sure everyone feels safe to share ideas, organizing the work, and letting people help decide what to do."@en ;
+    spf:skillImportance "This skill is important because it helps the team work on the right things at the right time, so the product gets better and customers are happy. Without good backlog management, the team might waste time or miss important tasks, which can hurt the product and the company."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    spf:hasPrerequisiteSkill spf:skill-kanban-board-management ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-kanban-board-management a spf:Skill ;
+    rdfs:label "Kanban Board Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine Kanban Board Management like a pizza shop’s order board. Each pizza order is a sticky note. As the pizza moves from “ordered” to “being made” to “ready,” the note moves across the board. This way, everyone knows what’s happening and nothing gets forgotten."@en ;
+    spf:skillDailyUse "In daily work, people in operations, like Product Owners or Scrum Masters, use Kanban boards to keep track of all the team’s tasks. They update the board, move tasks as they get done, and make sure everyone knows what to work on next. They also help the team decide what’s most important, encourage everyone to take responsibility for their tasks, and make sure the team feels safe to share ideas or problems."@en ;
+    spf:skillImportance "This skill is important because it helps teams stay organized, make better decisions, and work together smoothly. For Product Owners and Scrum Masters, managing the Kanban board means the team can see their progress, avoid confusion, and deliver work faster and with fewer mistakes. It also helps everyone feel empowered and part of the process."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    spf:hasPrerequisiteSkill spf:skill-agile-coaching ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-requirements-management a spf:Skill ;
+    rdfs:label "Requirements Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you and your friends want to build a treehouse. Requirements Management is like making a list of what your treehouse must have—like a ladder, windows, and a roof—so everyone knows what to build and nothing important gets forgotten."@en ;
+    spf:skillDailyUse "In a Product Management job, especially for Business Analysts, this skill is used every day by talking to customers and team members to find out what they need, writing down those needs, and checking in to make sure the team is building the right things. They use practices like listening carefully (agility), making choices (decision-making), taking responsibility (ownership), helping others (service leadership), making sure everyone feels safe to share ideas (psychological safety), organizing their own work (self-organization), and letting people make decisions (empowerment)."@en ;
+    spf:skillImportance "This skill is important because if you don’t know exactly what people want or need, you might build the wrong thing. In Business Analysis, good Requirements Management helps make sure the team builds products that solve real problems, keeps everyone on the same page, and avoids wasting time and money."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-user-stories a spf:Skill ;
+    rdfs:label "User Stories"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re writing a wish list for your birthday, but instead of just saying “video game,” you write, “As a kid who loves adventures, I want a video game where I can explore new worlds, so I can have fun and discover cool things.” User stories are like wish lists that help everyone know exactly what you want and why."@en ;
+    spf:skillDailyUse "In product management and business analysis, people use user stories every day to talk about what needs to be built. They write these stories, discuss them with the team, and break them into smaller tasks. They use decision-making to choose which stories are most important, work together to improve them (iterative value), and make sure everyone feels safe to share ideas (psychological safety). They also take responsibility for their work (ownership), help each other (service leadership), organize themselves (self-organization), and feel empowered to make decisions."@en ;
+    spf:skillImportance "User story statements are important because they make sure everyone on the team understands what the users want. This helps the team build the right features, making the product more useful and successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-branding a spf:Skill ;
+    rdfs:label "Branding"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Branding is like picking your favorite superhero costume. Just like how Spider-Man’s suit makes him stand out and everyone knows who he is, branding helps a company stand out so people remember it."@en ;
+    spf:skillDailyUse "In a UX Writing job, branding is used every day by choosing words and messages that match the company’s personality. For example, if a brand is friendly and fun, the UX writer uses cheerful and simple language in app buttons, error messages, and instructions. They work with designers and other team members to make sure everything users read feels like it comes from the same “voice.”"@en ;
+    spf:skillImportance "Branding is important in UX Writing because it helps users trust and remember the product. When the words and messages feel consistent and match the brand’s style, users feel more comfortable and connected, which makes them more likely to use and enjoy the product."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-interaction-design a spf:Skill ;
+    rdfs:label "Interaction Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine interaction design like setting up a board game for your friends. You decide where the pieces go, write the rules, and make sure everyone knows how to play and have fun. If the game is confusing, no one will want to play."@en ;
+    spf:skillDailyUse "In a UX Design job, people use interaction design every day by sketching out screens, making clickable models, and testing how users move from one part of an app to another. They make decisions about what buttons to use, where to put menus, and how to guide users so they don’t get lost. They work with others, take responsibility for their ideas, listen to feedback, and make changes to help everyone feel comfortable sharing thoughts."@en ;
+    spf:skillImportance "This skill is important because it helps make digital products that are easy and fun to use. Good interaction design means users don’t get frustrated or confused, so they keep using the app or website. For a UX Designer, this means their work helps people enjoy technology and makes the company’s products more successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-information-architecture a spf:Skill ;
+    rdfs:label "Information Architecture"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine information architecture like organizing a big library. If all the books were just piled up, it would be hard to find what you want. But if you put them on shelves by topic, with clear signs, it’s much easier—like a map for your brain."@en ;
+    spf:skillDailyUse "In a UX job, people use information architecture every day by deciding how menus, pages, and content are arranged. They make choices about what goes where, what things are called, and how users move from one part to another. This involves making decisions, taking responsibility, leading others to good solutions, making sure everyone feels safe to share ideas, working together without being told exactly what to do, and helping others feel confident to make choices."@en ;
+    spf:skillImportance "This skill is important because it helps users find what they need quickly and easily, making websites and apps enjoyable to use. For UX designers and writers, good information architecture means people don’t get lost or frustrated, which makes the product more successful and keeps users happy."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-go-to-market-strategy a spf:Skill ;
+    rdfs:label "Go-to-Market Strategy"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’ve baked a big batch of cookies and want to sell them at school. A Go-to-Market Strategy is like making a plan for which friends to tell first, where to set up your cookie stand, and what to say to make people want to buy your cookies."@en ;
+    spf:skillDailyUse "In product management, people use this skill every day by deciding which customers to target, working with teams to create ads, setting prices, and making sure everyone knows their role. They use decision-making to pick the best ideas, take ownership to make sure things get done, lead teams to work together, create a safe space for sharing ideas, organize tasks, and empower others to help."@en ;
+    spf:skillImportance "This skill is important because it helps the product manager make sure the product reaches the right people and becomes successful. Without a good Go-to-Market Strategy, even the best product might not sell well, so it’s key for the job."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:skill-customer-experience-strategy a spf:Skill ;
+    rdfs:label "Customer Experience Strategy"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re planning a birthday party for your friend. You think about what games they like, what food they enjoy, and how to make sure everyone has fun. Customer Experience Strategy is like being the party planner, making sure every guest (customer) is happy from start to finish."@en ;
+    spf:skillDailyUse "In a UX Design job, this skill is used every day by talking to users, listening to their feedback, making choices about how things should look and work, and working with the team to fix problems quickly. UX designers take ownership of the user’s happiness, lead the team to focus on service, make sure everyone feels safe to share ideas, and organize themselves to get things done."@en ;
+    spf:skillImportance "This skill is important because it helps UX designers create products that people love to use. If the customer’s experience is good, they will keep using the product and tell others about it. It also helps the team work better together and solve problems faster, making the company more successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-motor-based-accessibility a spf:Skill ;
+    rdfs:label "Motor-Based Accessibility"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re playing a video game, but you can only use one finger or a special controller. Motor-based accessibility is like making sure the game has big buttons and easy controls so everyone can play, no matter how they move."@en ;
+    spf:skillDailyUse "In user experience jobs like UX design, writing, or research, this skill means thinking about people who might use a keyboard instead of a mouse, or who need bigger buttons and simple layouts. Designers test their websites and apps to make sure they work with different tools, like voice controls or special keyboards. Writers make sure instructions are clear and easy to follow. Researchers talk to people with different abilities to learn what works best for them."@en ;
+    spf:skillImportance "This skill is important because it helps everyone use technology, not just people with perfect movement. If a website or app is hard to use for someone with motor challenges, they might give up or feel left out. By focusing on motor-based accessibility, UX professionals make sure their products are fair, welcoming, and usable for all kinds of people."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.w3.org/WAI/> .
+
+spf:skill-gestalt-principles a spf:Skill ;
+    rdfs:label "Gestalt Principles"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re looking at a bunch of dots on a page. If some dots are close together, your brain thinks they belong together, like a group of friends standing in a crowd. Gestalt Principles are like the rules your brain uses to decide which dots are friends."@en ;
+    spf:skillDailyUse "In a UX Design job, people use Gestalt Principles every day to arrange buttons, pictures, and text on websites or apps so that users can easily find what they need. They make sure things that belong together look like they belong together, and important things stand out."@en ;
+    spf:skillImportance "This skill is important because it helps users understand and use websites or apps without getting confused. Good use of Gestalt Principles makes designs clearer, easier to use, and more enjoyable, which means people are happier and more likely to keep using the product."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-design-patterns a spf:Skill ;
+    rdfs:label "Design Patterns"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine design patterns like recipes in a cookbook. If you want to make a cake, you follow a recipe that lots of people have used before because it works well. In the same way, designers use design patterns to make sure their websites or apps are easy to use, just like following a recipe makes sure your cake tastes good."@en ;
+    spf:skillDailyUse "In a UX (User Experience) Design job, people use design patterns every day by choosing the best ways to organize buttons, menus, and information on a screen. They look at what has worked well before and use those ideas to make new designs. They also make decisions, take responsibility for their work, help others, make sure everyone feels safe to share ideas, organize themselves, and feel confident to make choices."@en ;
+    spf:skillImportance "This skill is important because it helps UX designers create websites and apps that are easy for everyone to use. By using design patterns, they save time, avoid mistakes, and make sure users have a good experience. This makes the product more successful and helps the company reach its goals."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-prototyping a spf:Skill ;
+    rdfs:label "Prototyping"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Prototyping is like making a paper airplane before building a real one. You test if it flies, fix what doesn’t work, and try again until it’s just right."@en ;
+    spf:skillDailyUse "In a UX Design job, people make quick, simple versions of apps or websites—like sketches or clickable screens. They show these to users and teammates, listen to feedback, and make changes. This helps them decide what works best, take responsibility for their ideas, work together, and make sure everyone feels safe sharing thoughts."@en ;
+    spf:skillImportance "Prototyping is important in UX Design because it helps designers find problems early, save time and money, and create products that are easy and fun for people to use. It lets the team make smart choices and build things that really help users."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-information-hierarchy a spf:Skill ;
+    rdfs:label "Information Hierarchy"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re packing your backpack for school. You put your homework and lunch on top because you need them first, and your extra pencils at the bottom because you don’t need them right away. Information hierarchy is like packing your backpack so you can grab what you need quickly."@en ;
+    spf:skillDailyUse "In a UX Design job, people use information hierarchy every day by deciding what goes on the top of a website or app screen, what buttons are biggest, and what information is shown first. They use things like headings, colors, and size to show what’s most important. They also make choices about what can be hidden or shown later, so users don’t get overwhelmed."@en ;
+    spf:skillImportance "This skill is important because it helps users find what they need quickly and easily. If information is organized well, people enjoy using the website or app and don’t get frustrated. For a UX Designer, good information hierarchy means happier users and a more successful product."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-typography a spf:Skill ;
+    rdfs:label "Typography"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine typography is like picking out clothes for words. Just like you choose outfits that look good and fit the occasion, designers pick the right fonts and styles so words look nice and are easy to understand."@en ;
+    spf:skillDailyUse "In a UX (User Experience) Design job, people use typography every day by choosing fonts, adjusting letter spacing, and deciding how big or small text should be on websites and apps. They make sure that the words are easy to read and help users find information quickly. They also test different styles to see which ones work best for the people using the product."@en ;
+    spf:skillImportance "Typography is important in UX Design because it helps users read and understand information easily. Good typography makes websites and apps look professional and friendly, which keeps users happy and helps them find what they need without getting frustrated."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-graphic-design a spf:Skill ;
+    rdfs:label "Graphic Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Graphic design is like decorating a cake so it looks delicious and makes people want to eat it. Just like you choose colors and shapes for the cake, a graphic designer picks colors, fonts, and pictures to make things look nice and clear."@en ;
+    spf:skillDailyUse "In a User Experience (UX) Design job, graphic design is a specialization used to make sure apps and websites look appealing. Designers choose colors, shapes, and layouts, create icons and images, and work with other team members to make sure everything fits together well. They use tools like Photoshop or Figma to create and adjust designs, and they test their work to see if users like it."@en ;
+    spf:skillImportance "Graphic design is important in UX Design because it helps users understand and enjoy using a product. Good design makes things easier to use, helps people find what they need quickly, and makes the product look professional and trustworthy. Without good graphic design, even the best ideas can be confusing or hard to use."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-contextual-inquiries a spf:Skill ;
+    rdfs:label "Contextual Inquiries"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re a detective trying to figure out how your friend builds a LEGO set. Instead of just asking them, you sit next to them and watch how they pick pieces, follow instructions, and solve problems, asking questions as they go. It’s like being a helpful sidekick, learning by watching and chatting."@en ;
+    spf:skillDailyUse "In a UX research job, this skill means visiting users at their homes or workplaces, watching how they use an app or website, and asking questions about what they’re doing and why. Researchers take notes, listen carefully, and try not to interrupt too much. They use decision-making to know when to ask questions, ownership to make sure the research is done well, and service leadership to help users feel comfortable. They also create a safe space so users aren’t afraid to share honest feedback, and they organize themselves to keep track of what they learn."@en ;
+    spf:skillImportance "This skill is important because it helps UX researchers truly understand what users need and what problems they face. By seeing things through the user’s eyes, researchers can help design products that are easier and more enjoyable to use, making a big impact on how successful a product is."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-behavior-driven-development-bdd-scenarios a spf:Skill ;
+    rdfs:label "Behavior Driven Development (BDD) Scenarios"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine BDD scenarios like writing a script for a play. If you want everyone to act out a scene the same way, you write down exactly what each person should do and say. It’s like saying, “If someone presses the start button, the game should begin.”"@en ;
+    spf:skillDailyUse "In a Product Management job, especially for QA (Quality Assurance) and Business Analysis, people use BDD scenarios every day by talking with team members to understand what the product should do, writing down clear examples, and checking if the product works as described. They use decision-making to choose the right scenarios, take ownership to make sure the scenarios are correct, and work together (service leadership, psychological safety, self-organization, empowerment) to make sure everyone’s ideas are heard and included."@en ;
+    spf:skillImportance "This skill is important because it helps everyone—developers, testers, and business people—understand exactly what needs to be built and tested. It reduces confusion, catches mistakes early, and makes sure the final product does what users need. For QA and Business Analysis, it means fewer surprises and better teamwork, leading to a higher quality product."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    spf:hasPrerequisiteSkill spf:skill-requirements-management ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-information-visualization a spf:Skill ;
+    rdfs:label "Information Visualization"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you have a huge box of LEGO bricks in all different colors. If you dump them out, it’s hard to see how many of each color you have. But if you sort them into piles by color and make a bar graph out of LEGO towers, it’s much easier to see which color you have the most of. Information visualization is like building those LEGO towers to make sense of a messy pile."@en ;
+    spf:skillDailyUse "In a UX (User Experience) Design job, people use information visualization every day by creating charts, graphs, maps, and other visuals to help users understand data quickly. They use tools like Figma or Sketch to design dashboards, infographics, or app screens that show information in a clear way. They need to make decisions about what data is most important, take ownership of their designs, work with others, and make sure everyone feels comfortable sharing ideas (psychological safety). They also organize their work and help empower others to use the information."@en ;
+    spf:skillImportance "This skill is important in UX Design because it helps users make better decisions, saves time, and makes complicated information easy to understand. Good information visualization can make an app or website much more helpful and enjoyable to use, which is the main goal of a UX Designer."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-mental-models a spf:Skill ;
+    rdfs:label "Mental Models"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine using a vending machine: you expect to put in money, press a button, and get a snack. That expectation is your mental model of how vending machines work—like having a map in your head that helps you know what to do."@en ;
+    spf:skillDailyUse "In UX jobs like design, research, and writing, people use mental models every day by trying to understand what users expect when they use a website or app. They ask questions, watch how people use things, and write instructions or design buttons in ways that match what users already believe or expect."@en ;
+    spf:skillImportance "This skill is important because if a website or app matches what users expect, it feels easy and comfortable to use. If it doesn’t, people get confused or frustrated. By understanding mental models, UX professionals make sure their designs are clear, helpful, and enjoyable, which makes users happy and more likely to use the product."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-visual-signifiers a spf:Skill ;
+    rdfs:label "Visual Signifiers"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re playing a video game, and there’s a big, shiny button that glows when you get close. It’s like the game is saying, “Hey, press me!” Visual signifiers are like those glowing buttons—they show you what to do next."@en ;
+    spf:skillDailyUse "In a UX Design or UX Writing job, people use visual signifiers every day by choosing the right icons, colors, and words to make sure users know where to click, tap, or read. They make decisions about what things should look like so users don’t get confused, and they work with others to make sure everything is clear and easy to use."@en ;
+    spf:skillImportance "This skill is important because it helps users feel confident and safe when using a website or app. If people can easily see what to do, they won’t get frustrated or lost. For UX Designers and Writers, using good visual signifiers means creating products that are friendly, helpful, and easy for everyone to use."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-storytelling a spf:Skill ;
+    rdfs:label "Storytelling"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine storytelling is like being a tour guide at a zoo. You don’t just point at the animals; you tell fun stories about them so everyone remembers and enjoys the visit."@en ;
+    spf:skillDailyUse "In jobs like Business Analysis, Product Management, UX Design, and Agile Coaching, storytelling happens every day. People use storytelling to explain new ideas, share user feedback, describe problems, or show how a product will help users. They might use pictures, slides, or simple stories to help everyone understand and get excited about the work."@en ;
+    spf:skillImportance "Storytelling is important in these jobs because it helps teams understand what needs to be done, why it matters, and how to work together. Good storytelling makes sure everyone is on the same page, helps people make better decisions, and inspires others to do their best work."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-epic-and-feature-management a spf:Skill ;
+    rdfs:label "Epic and Feature Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re building a giant LEGO castle. The epic is the whole castle, and the features are the towers, walls, and doors. You decide which part to build first, make sure everyone has the right LEGO pieces, and check that each part fits together as you go."@en ;
+    spf:skillDailyUse "In a product management job, especially as a Product Owner, you use this skill every day by talking with your team to decide what to build next, breaking big ideas into smaller tasks, and making sure everyone knows what to do. You use practices like teamwork, making decisions quickly, checking your progress often, taking responsibility, helping others, making sure everyone feels safe to share ideas, letting the team organize themselves, and giving people the power to make choices."@en ;
+    spf:skillImportance "This skill is important because it helps the team stay focused, work efficiently, and deliver products that customers actually want. Without good epic and feature management, the team might get lost, waste time, or build things that don’t fit together, just like a castle with missing towers or doors."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-release-management a spf:Skill ;
+    rdfs:label "Release Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine release management like being the conductor of a school band. You make sure everyone plays their part at the right time so the music sounds good, not messy."@en ;
+    spf:skillDailyUse "In product management, people use release management every day by organizing when new features will be ready, checking that everything works, and making sure the team is ready to help users if something goes wrong. They use skills like teamwork, making decisions quickly, improving things step by step, taking responsibility, helping others, making sure everyone feels safe to share ideas, letting the team organize themselves, and giving people the power to do their best work."@en ;
+    spf:skillImportance "Release management is important in product management because it helps make sure that new updates make customers happy, don’t break anything, and keep the product moving forward. It helps the team work together smoothly and keeps the product reliable and useful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:skill-agile-coaching a spf:Skill ;
+    rdfs:label "Agile Coaching"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re the captain of a soccer team, but instead of telling everyone exactly what to do, you help your teammates talk to each other, make their own decisions, and get better after every game. You cheer them on, help them learn from mistakes, and make sure everyone feels safe to share ideas."@en ;
+    spf:skillDailyUse "Day to day, an agile coach in operations helps teams plan their work, talk openly about what’s going well or not, and find ways to get better. They encourage everyone to take responsibility, make decisions together, and support each other. They also make sure the team feels comfortable sharing ideas and trying new things, even if they might fail."@en ;
+    spf:skillImportance "This skill is important because it helps teams in operations work faster, solve problems together, and keep improving. When teams feel safe and empowered, they do better work, make smarter decisions, and help the company succeed."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:hasPrerequisiteSkill spf:skill-kanban-board-management , spf:skill-agile-method-selection ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-velocity-measurement a spf:Skill ;
+    rdfs:label "Velocity Measurement"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you and your friends are building a LEGO castle. Velocity measurement is like counting how many LEGO pieces you add to the castle each hour. If you know how fast you’re building, you can guess when the castle will be finished."@en ;
+    spf:skillDailyUse "In product management, people use velocity measurement to see how fast their team is completing tasks or fixing problems. They look at what was finished in the last week, talk about what slowed them down, and plan how to work better next time. This helps them make decisions, take responsibility, lead the team, make everyone feel safe to share ideas, organize themselves, and feel empowered to do their best work."@en ;
+    spf:skillImportance "This skill is important for information security analysts because it helps them see if they are fixing security problems quickly enough to keep the company safe. It also helps them plan better, work together as a team, and make sure everyone knows what to do next. If they measure their speed, they can spot problems early and keep improving how they protect information."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-ethnography a spf:Skill ;
+    rdfs:label "Ethnography"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re a detective trying to figure out what snacks your friends like best. Instead of just asking them, you watch what they pick at lunch, notice what they talk about, and see what they leave behind. Ethnography is like being a snack detective for people’s lives."@en ;
+    spf:skillDailyUse "In a UX Research job, ethnography means spending time with users—watching how they use apps or websites, asking them questions, and taking notes about what they do and why. Researchers might visit people at home or work, or watch them use a product in real life. They use decision-making to choose what to focus on, take ownership of their research, lead by helping others understand users, create a safe space for honest feedback, organize their work, and empower users to share their stories."@en ;
+    spf:skillImportance "This skill is important because it helps UX researchers truly understand what users need and what problems they face. By seeing the world through users’ eyes, researchers can help design better products that are easier and more enjoyable to use, making a big impact on the success of the company’s products."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-public-speaking a spf:Skill ;
+    rdfs:label "Public Speaking"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine public speaking is like being the captain of a soccer team, explaining the game plan to your teammates before a big match. You need to speak up so everyone understands what to do."@en ;
+    spf:skillDailyUse "In jobs like Product Management, Project Management, UX Design, and Agile Coaching, public speaking happens every day. People use it to lead meetings, present new ideas, explain project updates, or teach others about new tools. They practice by preparing what to say, using clear language, and making sure everyone feels comfortable to ask questions."@en ;
+    spf:skillImportance "Public speaking is important in these jobs because it helps teams understand goals, solve problems together, and make good decisions. If you can speak well in front of others, you help everyone stay on the same page and work better as a team."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-prioritization a spf:Skill ;
+    rdfs:label "Prioritization"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you have a big plate of food with your favorite and least favorite things. Prioritization is like choosing to eat your favorite food first so you enjoy your meal the most."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, and Product Management, people use prioritization every day by making lists of tasks, talking with their teams about what’s most important, and choosing which problems to solve first. They use decision-making, take ownership of their work, help others feel safe to share ideas, organize themselves, and empower their teams to focus on the right things."@en ;
+    spf:skillImportance "Prioritization is important in these jobs because there’s always more work than time. By choosing the most important tasks, teams can deliver better products, solve the biggest problems, and make customers happier. It helps everyone stay focused and work smarter, not just harder."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-click-testing a spf:Skill ;
+    rdfs:label "Click Testing"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re playing a treasure hunt game, and you have to pick the first door to open to find the treasure. Click testing is like watching where everyone chooses to go first, to see if the clues are clear or if people get lost."@en ;
+    spf:skillDailyUse "In a UX research job, people use click testing by showing users a picture of a website or app and asking them to click where they would go to do something, like find a product or get help. Researchers then look at the results to see if most people clicked in the right place or if they got confused. They use decision-making to choose what to test, ownership to make sure the test is done well, service leadership to help the team improve the design, psychological safety to make users feel comfortable, self-organization to plan the tests, and empowerment to share results and ideas."@en ;
+    spf:skillImportance "Click testing is important in UX research because it helps teams understand if their website or app is easy to use. If people can’t find what they need quickly, they might leave and not come back. By using click testing, UX researchers help make websites and apps better for everyone."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-tree-testing a spf:Skill ;
+    rdfs:label "Tree Testing"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re looking for a book in a big library, but you can only see the signs on the shelves, not the books themselves. Tree testing is like asking, “Can you find the right shelf just by reading the signs?”"@en ;
+    spf:skillDailyUse "In a UX research job, people do tree testing by giving users a list of menu options (like a family tree) and asking them to find where certain information would be. They watch how users click through the options and see if they get lost or confused. This helps them figure out if the website’s structure makes sense."@en ;
+    spf:skillImportance "Tree testing is important because it helps UX researchers make websites easier to use. If people can’t find what they need, they get frustrated and might leave the site. By making sure the menu is clear, UX researchers help everyone have a better experience online."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-icon-design a spf:Skill ;
+    rdfs:label "Icon Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine icon design like making road signs for a video game. Just like a stop sign tells you to stop without using words, a trash can icon tells you where to delete things in an app."@en ;
+    spf:skillDailyUse "In a UX (User Experience) Design job, people use icon design every day by sketching, testing, and improving these tiny pictures so users can quickly find what they need. They decide which symbols make sense, make sure they look good with the rest of the design, and check that everyone understands them."@en ;
+    spf:skillImportance "Icon design is important in UX Design because it helps users navigate apps and websites without confusion. Good icons make things faster and easier to use, which keeps people happy and coming back."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-design-systems-management a spf:Skill ;
+    rdfs:label "Design Systems Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine a design system is like a big box of LEGO bricks, where every brick fits perfectly with the others. If everyone uses the same box, you can build lots of things that all look like they belong together."@en ;
+    spf:skillDailyUse "In a UX Design job, this skill means making decisions about which design pieces to use, taking responsibility for keeping the system organized, helping others use it, making sure everyone feels safe to share ideas, and letting the team manage their own work. Every day, UX designers check the design system, update it when needed, answer teammates’ questions, and make sure new designs follow the rules."@en ;
+    spf:skillImportance "This skill is important because it helps the whole team work faster and better together. It makes sure that apps and websites look and feel the same, which makes them easier for people to use. It also helps the team avoid confusion and saves time, so they can focus on solving bigger problems."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-heuristics a spf:Skill ;
+    rdfs:label "Heuristics"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine heuristics like using a map app on your phone to find the fastest way home instead of memorizing every street. It’s a shortcut that helps you get where you need to go faster."@en ;
+    spf:skillDailyUse "In User Experience (UX) Design and UX Research, people use heuristics every day to make choices about how a website or app should look and work. For example, they might follow the rule “keep things simple” when designing a menu, or “make buttons easy to find” so users don’t get lost. They use these shortcuts to quickly spot problems and come up with solutions without testing every single option."@en ;
+    spf:skillImportance "Heuristics are important in UX jobs because they help designers and researchers make smart decisions quickly, create better experiences for users, and solve problems efficiently. This means users can enjoy apps and websites that are easy to use, which makes the product more successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-ai-prompting a spf:Skill ;
+    rdfs:label "AI Prompting"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine AI prompting is like giving directions to a robot chef. If you just say, “Make food,” the robot might get confused. But if you say, “Make a peanut butter and jelly sandwich with two slices of bread,” the robot knows exactly what to do. The clearer your instructions, the better the robot’s sandwich!"@en ;
+    spf:skillDailyUse "In operations jobs like Agile Coaching, QA Analysis, Information Security Analysis, Scrum Master, Business Analysis, Product Management, Project Management, Solutions Architecture, UX Research, Development, UX Design, UX Writing, Product Ownership, Account Management, UX Strategy, Product Operations, and Graphic Design, people use AI prompting every day to help AI tools solve problems, check for errors, design products, or answer questions. They practice writing clear prompts, testing different ways to ask questions, and improving their instructions based on the AI’s answers."@en ;
+    spf:skillImportance "This skill is important because it helps people in these jobs get accurate, helpful, and creative results from AI tools. Good AI prompting saves time, reduces mistakes, and helps teams make better decisions, design better products, and solve problems faster. It’s like having a super helper who understands you perfectly—if you know how to ask!"@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-data-analysis a spf:Skill ;
+    rdfs:label "Data Analysis"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine data analysis is like being a detective with a big box of puzzle pieces. You look at all the pieces, sort them, and figure out how they fit together to see the whole picture."@en ;
+    spf:skillDailyUse "In jobs like User Experience (UX) Research, Product Management, Business Analysis, and QA Analysis, people use data analysis every day. They gather information from users, products, or systems, organize it, and look for trends or problems. They use decision-making to choose what to focus on, take ownership of their findings, lead teams by sharing insights, create a safe space for ideas (psychological safety), organize their work, and feel empowered to make changes based on what they learn."@en ;
+    spf:skillImportance "Data analysis is important in these jobs because it helps teams understand what users need, what’s working, and what needs fixing. It guides decisions, improves products, and makes sure the team is building things that really help people. Without good data analysis, teams might guess instead of knowing what to do next."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-negotiation a spf:Skill ;
+    rdfs:label "Negotiation"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine you and your friend both want the last slice of pizza. Negotiation is like saying, “Let’s split it in half,” or “You get the pizza, and I get to pick the next movie.” It’s like trading and making deals so everyone is happy."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, people use negotiation every day. For example, a Product Manager might talk with designers, engineers, and business leaders to decide which features to build first. A Scrum Master might help team members agree on how much work they can finish in a week. This skill uses decision-making, ownership, service leadership, psychological safety, self-organization, and empowerment because you need to listen, understand what others want, and help everyone feel safe to share their ideas."@en ;
+    spf:skillImportance "Negotiation is important in these jobs because teams often have different opinions and limited time or resources. Good negotiation helps everyone work together, solve problems, and make sure the best ideas move forward. It keeps projects on track and helps teams build better products and services."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-agile-method-selection a spf:Skill ;
+    rdfs:label "Agile Method Selection"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you and your friends are building a treehouse. Picking the right Agile method is like choosing the best set of building instructions—like using LEGO instructions for a LEGO house, or a YouTube video for a real treehouse. You want the instructions that help your team work together smoothly and finish the treehouse faster."@en ;
+    spf:skillDailyUse "A Scrum Master in Operations uses this skill every day by looking at the team’s work, understanding what challenges they face, and deciding which Agile method will help them work best. They guide the team, help them organize themselves, encourage everyone to share ideas, and make sure everyone feels safe to speak up. They also help the team keep improving how they work together."@en ;
+    spf:skillImportance "This skill is important for a Scrum Master because picking the right Agile method helps the team work better, solve problems faster, and deliver good results. It makes sure everyone knows what to do, feels included, and can do their best work, which helps the whole company run smoothly."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:hasPrerequisiteSkill spf:skill-kanban-board-management , spf:skill-agile-coaching ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-assumption-formation a spf:Skill ;
+    rdfs:label "Assumption Formation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re putting together a puzzle, but some pieces are missing. You look at the shape and colors of the pieces you have and guess what the missing pieces might look like. That’s like making an assumption."@en ;
+    spf:skillDailyUse "In jobs like UX research, product ownership, and business analysis, people use assumption formation every day. For example, if they don’t know exactly what users want, they make a guess based on past research or feedback. They write down these guesses, test them by asking users or looking at data, and then adjust their plans if needed. This helps them make decisions quickly, take responsibility for their choices, and work well with others."@en ;
+    spf:skillImportance "This skill is important because it helps teams move forward even when they don’t have all the answers. It lets them try new ideas, learn from mistakes, and create better products for users. Without making assumptions, teams might get stuck waiting for perfect information and miss out on good opportunities."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-project-management a spf:Skill ;
+    rdfs:label "Project Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine project management like being the captain of a soccer team. You make sure everyone knows their position, the game plan, and you help the team work together to win the match."@en ;
+    spf:skillDailyUse "In daily operations, project managers set goals, make schedules, assign tasks, solve problems, and check progress. They use skills like agility (adapting to changes), decision-making (choosing the best path), and ownership (taking responsibility). They encourage the team to keep learning, work together, and feel safe sharing ideas."@en ;
+    spf:skillImportance "This skill is important because it helps teams in operations stay organized, meet deadlines, and deliver good results. Without project management, projects can get messy, people get confused, and goals might not be reached. Project managers help everyone do their best work and make sure the project is a success."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-meeting-facilitation a spf:Skill ;
+    rdfs:label "Meeting Facilitation"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine meeting facilitation like being the referee in a soccer game. The referee makes sure everyone plays fair, follows the rules, and helps the game move smoothly so everyone has a chance to play and score."@en ;
+    spf:skillDailyUse "In jobs like Scrum Master, Product Owner, Product Manager, Business Analyst, Project Manager, UX Researcher, UX Designer, UX Writer, and Agile Coach, meeting facilitation happens every day. People in these roles set up meetings, create agendas, make sure everyone gets a turn to talk, keep the group focused, and help the team make decisions together. They use skills like decision-making, taking responsibility, leading by example, making everyone feel safe to speak up, helping the team organize themselves, and empowering others to contribute."@en ;
+    spf:skillImportance "This skill is important because it helps teams work together better, solve problems faster, and make sure everyone’s ideas are heard. Good meeting facilitation leads to better decisions, happier teams, and successful projects in tech jobs."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-object-oriented-programming-languages a spf:Skill ;
+    rdfs:label "Object-oriented Programming Languages"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re building a LEGO city. Each LEGO piece is like an object—it has its own shape and job, like a house, a car, or a tree. You can put them together in different ways to make your city work. If you want to change the color of all the cars, you just change the car pieces, not every single LEGO in the city."@en ;
+    spf:skillDailyUse "In a developer’s daily work, this skill means writing code by creating objects for different parts of a program, like making a “User” object for people using an app, or a “Message” object for sending texts. Developers decide what each object should do, how they talk to each other, and how to fix or improve them. They use decision-making to choose the best way to build these objects, take ownership of their code, and work with teammates to make sure everything fits together smoothly."@en ;
+    spf:skillImportance "This skill is important because it helps developers build big, complex programs in a way that’s organized and easy to understand. It makes fixing problems and adding new features much easier, which means the team can work faster and make better software. It also helps everyone on the team feel confident and safe to share ideas, because the code is clear and well-structured."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-algorithm-design a spf:Skill ;
+    rdfs:label "Algorithm Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine algorithm design is like writing a recipe for baking a cake. Just like you need to list each step in order—mix flour and sugar, add eggs, bake for 30 minutes—algorithm design is about giving a computer clear steps to follow to get the right answer."@en ;
+    spf:skillDailyUse "In a software engineering job, developers use algorithm design every day when they write code to solve problems, like sorting a list of names or finding the fastest route on a map. They need to make decisions about which steps to use, take responsibility for their solutions, work well with others, and make sure everyone feels safe to share ideas. They also organize their work and help each other improve."@en ;
+    spf:skillImportance "Algorithm design is important for developers because it helps them create programs that work quickly and correctly. Good algorithms make software faster, easier to use, and more reliable, which means happier users and better results for the company."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-command-line-scripting-languages a spf:Skill ;
+    rdfs:label "Command Line Scripting Languages"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine command line scripting is like writing a recipe for a robot chef. Instead of telling the robot each step one by one, you write down all the steps in a list, and the robot follows them exactly. This way, you can make the robot cook your favorite meal any time, just by giving it your recipe."@en ;
+    spf:skillDailyUse "In an engineering job, especially for developers, people use command line scripting every day to make their work faster and easier. For example, they might write a script to automatically check if code has errors, move files around, or set up a new project. The practices needed include making decisions about what tasks to automate, taking ownership of their scripts, helping teammates by sharing useful scripts, making sure everyone feels comfortable asking questions (psychological safety), organizing their own work, and feeling empowered to solve problems."@en ;
+    spf:skillImportance "This skill is important because it saves time, reduces mistakes, and helps teams work better together. Developers who can write scripts can focus on bigger problems, help their team be more efficient, and make sure the computer does boring or repetitive tasks for them."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-product-market-fit a spf:Skill ;
+    rdfs:label "Product-Market Fit"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re baking cookies for your friends. Product-market fit is like finding the perfect cookie recipe that everyone loves and keeps asking for more. If you make cookies that nobody likes, you don’t have product-market fit. But if everyone wants your cookies, you’ve found the right recipe!"@en ;
+    spf:skillDailyUse "In product management, people work on product-market fit by talking to customers, testing new ideas, and changing the product based on feedback. They make decisions, try things out, take responsibility for results, help their team, make sure everyone feels safe to share ideas, organize themselves, and encourage others to do their best. This means they’re always checking if the product is solving real problems for real people."@en ;
+    spf:skillImportance "Product-market fit is important because if a product doesn’t fit what people want, it won’t sell, and the company won’t succeed. Product managers need to make sure the product is valuable to customers, so the business can grow and help more people."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:skill-network-architecture a spf:Skill ;
+    rdfs:label "Network Architecture"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine network architecture like building a city’s road system. You have to decide where the roads go, how big they are, and where the traffic lights should be so cars (data) can travel safely and quickly from one place to another without getting lost or stuck."@en ;
+    spf:skillDailyUse "In the job of Information Security Analysis, people use network architecture every day by planning, setting up, and checking the company’s computer networks. They make decisions about which devices connect together, how to protect information, and how to fix problems if something goes wrong. They need to take ownership of their work, lead others to follow safe practices, make sure everyone feels comfortable sharing ideas (psychological safety), organize their tasks, and feel empowered to make important choices."@en ;
+    spf:skillImportance "This skill is important because, in information security, a well-designed network keeps hackers out and protects important data. If the network is not planned well, it’s like having roads with no signs or broken bridges—bad people can sneak in, and information can get lost or stolen. Good network architecture helps the company stay safe and run smoothly."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-information-security a spf:Skill ;
+    rdfs:label "Information Security"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine your school locker. You keep your books and lunch inside, and you lock it so only you can get in. Information security is like putting a strong lock on your locker so no one else can steal your stuff or mess with it."@en ;
+    spf:skillDailyUse "In a typical day, someone working in information security checks for weak spots in computer systems, sets up passwords and firewalls, teaches others how to stay safe online, and responds quickly if there’s a problem, like a hacker trying to break in. They use decision-making to choose the best ways to protect data, take ownership by making sure everything is secure, lead others in safe practices, create a safe space for team members to share concerns, organize their work to cover all risks, and empower others to follow security rules."@en ;
+    spf:skillImportance "This skill is important because information security analysts are the guardians of a company’s digital information. If they don’t do their job well, private data could be stolen or destroyed, which can hurt the company and its customers. Their work keeps everything running safely and smoothly."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://owasp.org/> .
+
+spf:skill-ux-research-method-selection a spf:Skill ;
+    rdfs:label "UX Research Method Selection"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re trying to find out what kind of pizza your friends like. You could ask them directly, watch what they order, or give them a list to pick from. Choosing the best way to ask is like picking the right tool from a toolbox—just like a builder picks a hammer for nails and a screwdriver for screws."@en ;
+    spf:skillDailyUse "In a UX Research job, people use this skill every day by deciding which research methods will give them the clearest answers. They think about the problem, talk with their team, and take responsibility for making good choices. They make sure everyone feels safe to share ideas, organize their work, and feel confident to make decisions. For example, if they need quick feedback, they might choose a survey. If they want deep insights, they might do interviews."@en ;
+    spf:skillImportance "This skill is important because picking the right research method helps the team understand users better and make better products. If the wrong method is chosen, the team might miss important information, which can lead to products that people don’t like or can’t use easily. Good method selection leads to happier users and more successful products."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-database-architecture a spf:Skill ;
+    rdfs:label "Database Architecture"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine building a giant library where every book has its own special shelf, label, and spot, so anyone can find any book quickly—database architecture is like being the librarian who decides where every book goes and how the library is organized."@en ;
+    spf:skillDailyUse "In a Solutions Architecture engineering job, people use this skill every day by planning how information will be stored for apps or websites, choosing the right tools, making sure data is safe, and helping teams understand how to use the data. They make decisions, take responsibility for their designs, lead others in best practices, create a safe space for sharing ideas, organize their own work, and help others feel confident to do their jobs."@en ;
+    spf:skillImportance "This skill is important because it helps the company’s technology run smoothly, keeps information safe, and makes sure everyone can get the data they need quickly. Good database architecture means fewer problems, faster apps, and happier users, which is key for a Solutions Architect’s success."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-service-design a spf:Skill ;
+    rdfs:label "Service Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine service design is like planning a birthday party. You have to think about the invitations, the games, the food, and how everyone will have fun from the moment they arrive until they leave. If one part goes wrong, like the cake is missing, the whole party feels off."@en ;
+    spf:skillDailyUse "In a UX (User Experience) Design job, service design is used every day by making decisions about how a website or app should work, taking responsibility for the user’s experience, leading teams to solve problems, making sure everyone feels safe to share ideas, organizing tasks themselves, and helping others do their best work. This means talking to users, sketching out ideas, testing designs, and working with other team members to make sure everything fits together smoothly."@en ;
+    spf:skillImportance "Service design is important in UX Design because it helps create products and services that people actually enjoy using. It makes sure nothing is forgotten and that the whole experience feels smooth and helpful, which keeps users happy and coming back."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-database-management a spf:Skill ;
+    rdfs:label "Database Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine a giant digital library where every book is a piece of information. Database management is like being the librarian who knows exactly where every book is, keeps them in order, and makes sure nothing gets lost or mixed up."@en ;
+    spf:skillDailyUse "In engineering jobs like solutions architecture and development, people use database management every day by designing how information is stored, making sure it’s safe, fixing problems, and helping others find what they need quickly. They use special computer programs to do this, and they have to make decisions, take responsibility, help their team, and make sure everyone feels comfortable sharing ideas."@en ;
+    spf:skillImportance "This skill is important because it helps teams build apps and systems that work smoothly and safely. If the information isn’t managed well, things can get lost or broken, and the whole project can slow down or fail. Good database management keeps everything running and helps everyone do their job better."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-user-interface-design a spf:Skill ;
+    rdfs:label "User Interface Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine User Interface Design is like setting up a video game controller. If the buttons are in the right place and easy to press, you can play the game without thinking too hard. But if the buttons are confusing or hard to reach, it’s frustrating and you might quit."@en ;
+    spf:skillDailyUse "In a UX Design job, people use User Interface Design every day by sketching out ideas, making digital mockups, and testing how real people use their designs. They decide where to put things like search bars and icons, choose colors and fonts, and make sure everything works smoothly. They also listen to feedback and make changes to improve the experience."@en ;
+    spf:skillImportance "This skill is important because it helps users enjoy using websites and apps without getting lost or annoyed. Good User Interface Design makes products more popular and useful, which helps the company succeed and keeps users happy."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-api-s a spf:Skill ;
+    rdfs:label "API's"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine APIs like a restaurant menu. When you go to a restaurant, you don’t go into the kitchen to make your food. Instead, you tell the waiter what you want from the menu, and the kitchen makes it for you. The menu is like the API—it tells you what you can ask for, and the kitchen (the program) gives you what you need."@en ;
+    spf:skillDailyUse "In engineering jobs like Development and Solutions Architecture, people use APIs every day to connect different software systems. For example, a developer might use an API to let a website show weather updates from another company, or a solutions architect might design how different apps in a business talk to each other using APIs. They need to understand how to read API documentation, send and receive data, and make sure everything works smoothly and securely."@en ;
+    spf:skillImportance "APIs are important in these jobs because they help different programs work together without needing to know how each one is built inside. This makes building new features faster, helps teams work together, and lets companies use the best tools for each job. Without APIs, software would be much harder to build and connect, slowing down progress and making things more complicated."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    spf:hasPrerequisiteSkill spf:skill-data-analysis , spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-command-line-scripting-languages , spf:skill-network-architecture , spf:skill-database-architecture , spf:skill-database-management ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-agile-ux a spf:Skill ;
+    rdfs:label "Agile UX"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine building a treehouse with your friends. Instead of making the whole thing at once, you build a little, ask your friends if they like it, and fix things as you go. If someone has a new idea, you try it out. You all work together, share ideas, and help each other, so the treehouse turns out awesome for everyone."@en ;
+    spf:skillDailyUse "In jobs like UX Design, UX Research, and Product Operations, Agile UX means working closely with your team, talking to users, testing ideas quickly, and making changes based on what you learn. You have to be open to new ideas, make decisions together, and help everyone feel safe to share their thoughts. You also take responsibility for your part and help the team grow."@en ;
+    spf:skillImportance "This skill is important because it helps teams create products that people actually enjoy using. By working together, listening, and improving all the time, the team can solve problems faster and make better choices. This leads to happier users and more successful products."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-perceptual-based-accessibility a spf:Skill ;
+    rdfs:label "Perceptual-Based Accessibility"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re building a playground, and you want every kid to be able to play, even if some kids can’t see well or hear well. Perceptual-based accessibility is like making sure there are ramps, bright colors, and clear signs so everyone can join in the fun."@en ;
+    spf:skillDailyUse "In a UX job, like design, writing, or research, this skill means thinking about how people with different abilities will use your product every day. Designers choose colors with good contrast, writers use simple and clear language, and researchers test products with people who have different needs. They make decisions, take responsibility, lead by helping others, create a safe space for ideas, organize their work, and help everyone feel included."@en ;
+    spf:skillImportance "This skill is important because it makes sure that digital products are fair and usable for everyone, not just some people. In UX roles, it helps create better experiences, reaches more users, and shows that the company cares about all people."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.w3.org/WAI/> .
+
+spf:skill-cognitive-based-accessibility a spf:Skill ;
+    rdfs:label "Cognitive-Based Accessibility"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re building a playground. Cognitive-based accessibility is like making sure every kid, no matter how they think or learn, can play and have fun. It’s like adding clear signs, simple instructions, and easy-to-use equipment so no one feels left out or confused."@en ;
+    spf:skillDailyUse "In a UX job, this skill is used every day by making sure buttons are easy to find, instructions are clear, and information isn’t overwhelming. UX designers, writers, and researchers test their work with real people, ask for feedback, and change things to make them simpler and friendlier. They use decision-making to choose the best ways to help users, take ownership of making things better, lead by caring about everyone’s needs, create a safe space for ideas, organize their work, and empower others to think about accessibility too."@en ;
+    spf:skillImportance "This skill is important because it helps everyone use technology, not just people who learn or think in typical ways. In UX roles, making things accessible means more people can enjoy and benefit from digital products, which makes the product better for everyone and shows that the company cares about all its users."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.w3.org/WAI/> .
+
+spf:skill-blockchain-programming-languages a spf:Skill ;
+    rdfs:label "Blockchain Programming Languages"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine building a super-safe digital Lego castle where every brick (block) is locked in place, and everyone can see how it was built. Blockchain programming languages are like the special instructions you use to make sure the castle is built correctly and no one can cheat or steal bricks."@en ;
+    spf:skillDailyUse "In engineering and development jobs, people use blockchain programming languages every day to write and test smart contracts (self-running computer programs) and apps that run on blockchains. They need to make decisions about how to solve problems, take responsibility for their code, help others on their team, make sure everyone feels safe to share ideas, organize their own work, and feel confident to make changes."@en ;
+    spf:skillImportance "This skill is important because it helps developers create secure, trustworthy, and reliable blockchain applications. Without knowing these languages, engineers can’t build the tools and systems that make blockchain technology work, which means the whole project could fail or be unsafe."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-server-side-scripting-languages a spf:Skill ;
+    rdfs:label "Server-Side Scripting Languages"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine a server-side scripting language is like a chef in a restaurant kitchen. When you order food (click a button on a website), the chef (the server) prepares your meal (the information you want) and brings it out to you, instead of you cooking it yourself."@en ;
+    spf:skillDailyUse "Every day, engineers use server-side scripting languages to build and update websites and apps. They write code that decides what happens when someone visits a site, fills out a form, or wants to see their account info. They use decision-making to choose the best way to solve problems, take ownership of their code, work together to serve users, make sure everyone feels safe to share ideas, organize their own work, and help each other get better."@en ;
+    spf:skillImportance "This skill is important because it makes websites and apps work smoothly and safely. Without it, users wouldn’t be able to log in, save their progress, or get personalized information. For developers, being good at server-side scripting means they can build better, faster, and more reliable technology that helps people every day."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-database-queries a spf:Skill ;
+    rdfs:label "Database Queries"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine a giant library where all the books are mixed up. A database query is like asking the librarian, “Can you find all the books about dinosaurs written after 2010?” The librarian quickly finds just what you need, instead of you searching every shelf."@en ;
+    spf:skillDailyUse "In engineering jobs like software development, people use database queries every day to get the right information for apps and websites. For example, when you log in to a game, a query checks if your username and password match. Developers write and test these queries, make sure they are fast, and fix them if something goes wrong. They also decide what information is needed and how to organize it, using skills like decision-making, ownership, and self-organization."@en ;
+    spf:skillImportance "This skill is important because it helps developers build apps and websites that work smoothly and give users the right information quickly. If queries are slow or wrong, the whole app can feel broken or confusing. Good database queries make sure everything runs well, which keeps users happy and the business successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-web-scripting-languages a spf:Skill ;
+    rdfs:label "Web Scripting Languages"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine web scripting languages are like magic wands in a video game. If you wave the wand (write a script), you can make things happen on the screen, like opening a treasure chest or making a character jump when you press a button."@en ;
+    spf:skillDailyUse "In an engineering job as a developer, people use web scripting languages every day to build and improve websites. They write scripts to make buttons work, show messages, or update information without reloading the whole page. They also use these languages to connect websites to databases and make sure everything runs smoothly. To do this well, they need to make good decisions, take responsibility for their code, help others, make sure everyone feels safe to share ideas, organize their own work, and feel confident to make changes."@en ;
+    spf:skillImportance "This skill is important because it lets developers create websites that are fun, easy to use, and helpful for people. Without web scripting languages, websites would be boring and not do much. Being good at this skill helps developers solve problems, work well with their team, and make websites that people enjoy using."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-statistics a spf:Skill ;
+    rdfs:label "Statistics"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine statistics like being a detective with a giant box of LEGO bricks. You look at all the pieces (data), sort them by color and size (analyze), and figure out what kind of building you can make (find patterns and make decisions)."@en ;
+    spf:skillDailyUse "In UX Design, people use statistics every day by looking at how users interact with websites or apps. They might count how many people click a button, how long they stay on a page, or which features are most popular. They use this information to decide what to improve or change, and they often share these findings with their team to help everyone make better choices."@en ;
+    spf:skillImportance "Statistics is important in UX Design because it helps designers understand what users really want and need. By using data instead of just guessing, designers can create products that are easier and more enjoyable to use, which makes users happier and helps the company succeed."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-ui-specifications-for-development a spf:Skill ;
+    rdfs:label "UI Specifications for Development"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re giving your friend a recipe to bake a cake. You write down every step, what ingredients to use, and how it should look when it’s done. UI specifications are like that recipe, but for building apps and websites."@en ;
+    spf:skillDailyUse "In a UX Design job, this skill is used every day by making detailed guides, drawings, and notes that explain how each part of the app or website should look and behave. UX designers work with developers, answer their questions, and make decisions to keep the project on track. They take ownership of their designs, help the team feel safe to share ideas, and organize their work so everyone knows what to do."@en ;
+    spf:skillImportance "This skill is important because it helps developers build exactly what the designer imagined, making sure the final product is easy to use and looks good. Without clear UI specifications, developers might guess or make mistakes, which can lead to confusion, wasted time, and a product that doesn’t work well for users."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-acceptance-criteria-creation a spf:Skill ;
+    rdfs:label "Acceptance Criteria Creation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re baking cookies for a school bake sale. Acceptance criteria are like the checklist you make: “Cookies must be round, have chocolate chips, and not be burnt.” If your cookies match the list, you know you did it right."@en ;
+    spf:skillDailyUse "In a product management or business analysis job, people use acceptance criteria every day by talking with team members, writing down what the product should do, and checking if the finished work matches the list. They use decision-making to choose what’s important, work in small steps (iterative value), take responsibility (ownership), help others (service leadership), make sure everyone feels safe to share ideas (psychological safety), organize their own work (self-organization), and let team members make choices (empowerment)."@en ;
+    spf:skillImportance "This skill is important because it helps everyone on the team understand exactly what needs to be built, reduces confusion, and makes sure the final product is what customers want. It helps the team work better together and deliver the right results."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-use-case-scenarios a spf:Skill ;
+    rdfs:label "Use Case Scenarios"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine use case scenarios like writing a comic strip about how someone uses a new phone app—each panel shows what the person does next, like opening the app, clicking a button, and getting a result."@en ;
+    spf:skillDailyUse "In product management and business analysis, people use this skill by talking to customers, understanding their needs, and then creating these stories to show how the product should work. They use decision-making to choose the best scenarios, work in teams (self-organization), and make changes as they learn more (iterative value). They also make sure everyone feels safe to share ideas (psychological safety) and take responsibility for their part (ownership and empowerment)."@en ;
+    spf:skillImportance "This skill is important because it helps everyone on the team understand what the customer really wants and how the product should help them. It makes sure the team builds something useful and easy to use, which leads to happier customers and a better product."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-executive-summaries a spf:Skill ;
+    rdfs:label "Executive Summaries"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you read a long book and your friend asks what it’s about. You tell them the main story in just a few sentences, like giving them the “movie trailer” version. That’s what an executive summary does for a big report."@en ;
+    spf:skillDailyUse "In operations and product management, especially for project managers, people use executive summaries to quickly share updates, plans, or results with their team or bosses. They read through lots of information, pick out the most important parts, and write them down in a short, easy-to-read way. This helps everyone make decisions faster and stay on the same page."@en ;
+    spf:skillImportance "Executive summaries are important because they save time and help leaders and teams understand what’s happening without getting lost in details. This means projects can move forward smoothly, and everyone knows what’s most important to focus on."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-accessibility a spf:Skill ;
+    rdfs:label "Accessibility"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re building a playground. Accessibility is like making sure there are ramps and smooth paths so everyone, even kids in wheelchairs, can play and have fun with their friends."@en ;
+    spf:skillDailyUse "In a UX Design job, you use accessibility every day by choosing colors that are easy to see, adding text descriptions to images, making sure buttons are big enough to click, and testing your designs with different tools that people with disabilities might use. You follow rules and guidelines to make sure your designs work for everyone."@en ;
+    spf:skillImportance "Accessibility is important in UX Design because it helps everyone use technology, not just people without disabilities. When you make things accessible, you include more people, make your product better for everyone, and sometimes even follow the law. It shows you care about all users and helps your company reach more people."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.w3.org/WAI/> .
+
+spf:skill-signifiers a spf:Skill ;
+    rdfs:label "Signifiers"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Signifiers are like traffic signs for websites and apps. Imagine you’re playing a video game, and the glowing door tells you where to go next—that’s a signifier showing you what to do."@en ;
+    spf:skillDailyUse "In UX Design, designers use signifiers every day by making sure buttons look like buttons, links look clickable, and important actions stand out. They test designs to see if people can easily figure out what to do, and they change things if users get confused."@en ;
+    spf:skillImportance "Signifiers are important in UX Design because they help users know how to use a website or app without getting lost or frustrated. Good signifiers make things easier and faster for people, which means they enjoy using the product and are more likely to come back."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-design-thinking a spf:Skill ;
+    rdfs:label "Design Thinking"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re building a treehouse with your friends. Design Thinking is like first asking everyone what kind of treehouse they want, drawing a bunch of fun designs, picking the best one together, and then building a small model to see if it works before making the real thing."@en ;
+    spf:skillDailyUse "In a UX Design job, people use Design Thinking every day by talking to users to learn about their problems, brainstorming lots of possible solutions, making quick sketches or prototypes, and testing them with real users. They work together, make decisions quickly, take responsibility for their ideas, help each other, and make sure everyone feels safe to share their thoughts."@en ;
+    spf:skillImportance "Design Thinking is important in UX Design because it helps teams create products that people actually like and find easy to use. It makes sure the team is flexible, works well together, and always focuses on what’s best for the user. This leads to better products and happier customers."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-making-wireframes a spf:Skill ;
+    rdfs:label "Making Wireframes"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine making a treasure map before building a treehouse. The map shows where everything goes—like the ladder, the door, and the windows—so you know what to build and where to put things."@en ;
+    spf:skillDailyUse "In a UX Design job, people make wireframes every day by sketching or using computer tools to plan out where buttons, pictures, and text will go on a website or app. They talk with teammates, get feedback, and change the wireframes until everyone agrees on the best design. This involves making decisions, taking responsibility for their work, leading discussions, making sure everyone feels safe to share ideas, organizing their tasks, and feeling confident to make choices."@en ;
+    spf:skillImportance "Wireframing is important because it helps the team see and agree on the plan before building the real thing. It saves time and money by catching problems early, and it makes sure the website or app is easy and fun for people to use."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-presentation a spf:Skill ;
+    rdfs:label "Presentation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine presentation is like showing your friends how to play a new video game. You explain the rules, show them the controls, and maybe draw a map so they don’t get lost. You make it fun and easy to follow, so everyone gets it."@en ;
+    spf:skillDailyUse "In jobs like UX Design, Product Management, or Project Management, people use presentation skills every day to explain their ideas, show their work, or share updates with their team. They might create slides, lead meetings, or use charts and pictures to help others understand complex topics. Good presentation also means listening to questions and making sure everyone feels comfortable to speak up (psychological safety), taking responsibility for what you share (ownership), and helping the team make decisions together (decision-making)."@en ;
+    spf:skillImportance "Presentation is important in these jobs because it helps everyone stay on the same page, make better decisions, and work together smoothly. If you can explain things clearly, your team can build better products, solve problems faster, and make sure everyone’s ideas are heard and valued."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-a-b-prototype-testing a spf:Skill ;
+    rdfs:label "A/B Prototype Testing"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re baking cookies and want to know if people like chocolate chip or peanut butter better. You give half your friends chocolate chip and the other half peanut butter, then see which group is happier. That’s like A/B testing for cookies!"@en ;
+    spf:skillDailyUse "In a UX Design job, people use A/B Prototype Testing by creating two versions of a website or app screen. They show each version to different users and watch which one is easier to use or makes people happier. They use decision-making to pick what to test, take ownership of the results, work together (service leadership), make sure everyone feels safe sharing ideas (psychological safety), organize their own work (self-organization), and feel empowered to make changes."@en ;
+    spf:skillImportance "This skill is important because it helps UX Designers make smart choices based on real evidence, not just guesses. It means the final design will be more helpful and enjoyable for users, which makes the product more successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-concept-testing a spf:Skill ;
+    rdfs:label "Concept Testing"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re baking a new kind of cookie and you let your friends taste the dough before baking the whole batch. If they like it, you keep going. If not, you change the recipe. Concept testing is like giving people a taste test before making a lot of cookies."@en ;
+    spf:skillDailyUse "In a UX Design job, concept testing happens by creating simple models or drawings of a website or app and asking real users to try them out. UX designers watch how people use these early versions, listen to their feedback, and make changes to improve the design. This involves making decisions, taking responsibility for the design, working well with others, making sure everyone feels safe to share ideas, organizing the work, and feeling empowered to make changes."@en ;
+    spf:skillImportance "This skill is important because it helps UX designers make sure they are building something people actually want and can use easily. It saves time and money by catching problems early, and it leads to happier users and better products."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-responsive-design a spf:Skill ;
+    rdfs:label "Responsive Design"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine responsive design like a stretchy t-shirt. No matter if a small kid or a big adult wears it, the shirt stretches or shrinks to fit perfectly. In the same way, a responsive website changes its shape to fit any screen."@en ;
+    spf:skillDailyUse "In a UX (User Experience) Design job, people use responsive design every day by planning and testing how websites and apps look on different devices. They use special tools to see how things change when the screen gets bigger or smaller, and they make decisions about what should move, shrink, or disappear to keep everything easy to use."@en ;
+    spf:skillImportance "Responsive design is important for UX Designers because it makes sure everyone can use a website or app, no matter what device they have. This helps more people enjoy the product, keeps them happy, and makes the company look good."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-workshop-facilitation a spf:Skill ;
+    rdfs:label "Workshop Facilitation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine workshop facilitation like being the referee in a soccer game. You don’t play for any team, but you make sure everyone follows the rules, gets a turn with the ball, and works together to have a good game."@en ;
+    spf:skillDailyUse "Day to day, people like Scrum Masters, Agile Coaches, UX Designers, Business Analysts, Product Owners, and Product Managers use workshop facilitation to run meetings where teams brainstorm ideas, plan projects, solve problems, or decide what to build next. They set up the meeting, make sure everyone feels safe to speak up, keep the group focused, and help the team make decisions together."@en ;
+    spf:skillImportance "This skill is important because it helps teams work better together, make good decisions, and feel included. In these jobs, being a good facilitator means you help everyone do their best work, which leads to better products and happier teams."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-process-management a spf:Skill ;
+    rdfs:label "Process Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine process management like being the conductor of an orchestra. Just like a conductor makes sure every musician plays their part at the right time so the music sounds good, process management makes sure everyone in a team does their job in the right order so the project works well."@en ;
+    spf:skillDailyUse "In jobs like product ownership, product management, and product operations, process management is used every day by setting up clear steps for how work should be done, making decisions quickly, taking responsibility for results, helping team members feel safe to share ideas, and making sure everyone knows what to do without being told all the time. People in these roles use agility to adapt to changes, make decisions when things are unclear, and empower others to take action."@en ;
+    spf:skillImportance "This skill is important because it helps teams work together smoothly, avoid confusion, and deliver products on time. Good process management means fewer mistakes, happier teams, and better products for customers. It helps product owners and managers lead their teams to success by making sure everyone knows what to do and feels confident doing it."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-qa-test-plan-creation a spf:Skill ;
+    rdfs:label "QA Test Plan Creation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re planning a big scavenger hunt for your friends. You make a list of all the things they need to find, the rules for the game, and how you’ll know if they found the right stuff. Creating a QA test plan is like making that list and those rules, but for testing software."@en ;
+    spf:skillDailyUse "In a QA Analysis job, people create these test plans every day. They decide what parts of the software need checking, write down the steps for testing, and make sure everyone on the team knows what to do. They use decision-making to pick what’s most important to test, take ownership by making sure the plan is clear, and help the team feel safe to share ideas and mistakes. They organize themselves and others to follow the plan and feel empowered to improve it."@en ;
+    spf:skillImportance "This skill is important because it helps catch problems before customers use the software. A good test plan makes sure the team doesn’t miss anything, so the final product works well and people are happy using it. Without a clear test plan, mistakes can slip through, causing bugs and unhappy users."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:skill-scrum-management a spf:Skill ;
+    rdfs:label "Scrum Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you and your friends are building a big LEGO castle. Scrum Management is like being the friend who helps everyone decide what to build next, makes sure everyone has the right pieces, and checks in to see if anyone needs help or has a new idea."@en ;
+    spf:skillDailyUse "Every day, a Scrum Master in Operations helps the team talk about what they did yesterday, what they’ll do today, and what’s getting in their way. They encourage everyone to share ideas, make decisions together, and feel safe to speak up. They help the team organize themselves, solve problems, and make sure everyone feels included and empowered."@en ;
+    spf:skillImportance "This skill is important because it helps the team work better and faster, solve problems quickly, and make sure everyone is happy and doing their best work. Without good Scrum Management, teams can get confused, miss deadlines, or feel left out."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-working-agreements a spf:Skill ;
+    rdfs:label "Working Agreements"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine working agreements like the rules you and your friends make when you play a game together—like “no shouting,” “take turns,” or “help each other if someone gets stuck.” These rules help everyone have fun and avoid arguments."@en ;
+    spf:skillDailyUse "In Product Operations, people use working agreements every day by talking with their team about how they want to communicate, make decisions, solve problems, and support each other. For example, they might agree to always share updates in a group chat, listen to everyone’s ideas before making choices, and help each other if someone is busy or stuck."@en ;
+    spf:skillImportance "This skill is important because it helps everyone in Product Operations work together without confusion or conflict. When everyone knows the rules and feels safe to share ideas, the team can solve problems faster, make better decisions, and create better products for customers."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-advocacy a spf:Skill ;
+    rdfs:label "Advocacy"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine advocacy like being the team captain in a school game. If one of your teammates isn’t being listened to, you make sure their ideas are shared with everyone, so the whole team can play better together."@en ;
+    spf:skillDailyUse "In jobs like product management, UX design, or business analysis, advocacy happens every day when you listen to users, customers, or team members and make sure their needs are included in decisions. This could mean sharing feedback from users with the team, standing up for a feature that helps customers, or making sure everyone feels safe to share their ideas. Practices like decision-making, ownership, and service leadership help you do this by making you responsible for looking out for others and helping everyone work together."@en ;
+    spf:skillImportance "Advocacy is important in these jobs because it helps create better products and services. When you speak up for users or team members, you make sure their needs are met, which leads to happier customers and a stronger team. It also helps everyone feel valued and included, which makes the workplace better for everyone."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-building-influence a spf:Skill ;
+    rdfs:label "Building Influence"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine building influence is like being the kid on the playground who gets everyone excited to play a new game. You explain the rules clearly, listen to everyone’s ideas, and make sure everyone feels included. Because you’re fair and friendly, people want to join in and follow your lead."@en ;
+    spf:skillDailyUse "In jobs like Operations, Product Management, and User Experience, building influence happens every day when you share your ideas in meetings, help solve problems, or encourage your team to try something new. You practice continuous growth by learning new things, make good decisions, take responsibility for your work, help others succeed, make sure everyone feels safe to share ideas, organize your own tasks, and empower others to do their best."@en ;
+    spf:skillImportance "This skill is important because, in these jobs, you often need to get people with different opinions to work together. If you can build influence, you help your team move in the same direction, solve problems faster, and create better products or services. It helps everyone feel valued and makes the whole team stronger."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-business-acumen a spf:Skill ;
+    rdfs:label "Business Acumen"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine business acumen like being the captain of a soccer team. You need to know the rules, understand your teammates’ strengths, and make quick decisions to help your team win the game."@en ;
+    spf:skillDailyUse "In jobs like product management, account management, project management, and UX roles, people use business acumen every day by making decisions that balance what customers want, what the company can do, and what will help the business grow. They take ownership of their projects, lead teams, make sure everyone feels safe to share ideas, organize their own work, and help others do their best."@en ;
+    spf:skillImportance "This skill is important because it helps people in these jobs make choices that lead to better products, happier customers, and a stronger business. Without business acumen, it’s easy to make decisions that waste time, lose money, or miss what customers really need."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:skill-buy-in-generation a spf:Skill ;
+    rdfs:label "Buy-in Generation"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you and your friends want to build a treehouse, but you need everyone to help. Buy-in generation is like convincing your friends that building the treehouse is a great idea, showing them how fun it will be, and making sure everyone wants to join in and help."@en ;
+    spf:skillDailyUse "In jobs like product management, operations, and user experience, buy-in generation happens every day. People talk to team members, explain why a project matters, listen to their ideas, and make sure everyone feels safe to share their thoughts. They help everyone feel like they own a piece of the project, so the whole team works together and feels responsible for the results."@en ;
+    spf:skillImportance "This skill is important because, without buy-in, people might not care about the project or do their best work. When everyone is on board, the team works better together, solves problems faster, and creates better products or services. It helps make sure projects succeed and everyone feels good about their work."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-attention-to-detail a spf:Skill ;
+    rdfs:label "Attention to Detail"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine building a LEGO set. If you don’t pay attention to the instructions and miss a tiny piece, the whole thing might fall apart or not look right. Attention to detail is like double-checking every LEGO piece so your creation is strong and perfect."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, people use attention to detail every day by reviewing documents, checking code for errors, making sure designs look right, and following steps exactly. They practice this skill by proofreading, testing, and carefully following checklists."@en ;
+    spf:skillImportance "This skill is important because even small mistakes can cause big problems—like a bug in software, a confusing design, or a security risk. Being careful and thorough helps teams deliver high-quality work, keep customers happy, and avoid costly errors."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-delivering-feedback a spf:Skill ;
+    rdfs:label "Delivering Feedback"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine delivering feedback is like being a coach on a soccer team. If your friend kicks the ball the wrong way, you don’t just yell at them. Instead, you say, “Hey, try kicking it with the side of your foot next time!” It’s like giving tips so your team can win together."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, and Engineering, people deliver feedback every day by talking to teammates about what’s working and what needs fixing. For example, a designer might show their work to a team, and others will say what they like and what could be better. This happens in meetings, emails, or quick chats. Good feedback uses clear words, is respectful, and focuses on the work, not the person."@en ;
+    spf:skillImportance "Delivering feedback is important because it helps everyone get better at their jobs. It builds trust, helps teams solve problems faster, and makes sure everyone is moving in the right direction. In roles like Account Management, Agile Coaching, Development, and UX Design, giving and receiving feedback helps create better products, happier customers, and stronger teams."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-coaching a spf:Skill ;
+    rdfs:label "Coaching"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine coaching like being a soccer coach: you don’t play the game for your team, but you cheer them on, give advice, and help them practice so they can win the game themselves."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, an Agile Coach uses coaching every day by asking team members questions to help them think through problems, encouraging them to make decisions, and making sure everyone feels safe to share ideas. They help teams organize themselves, take responsibility, and support each other, instead of just following orders."@en ;
+    spf:skillImportance "Coaching is important in these jobs because it helps teams work better together, solve problems faster, and feel more confident. When people are coached well, they become more creative, take ownership of their work, and the whole team gets stronger and more successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:skill-collaboration a spf:Skill ;
+    rdfs:label "Collaboration"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine collaboration like a group of friends building a big sandcastle at the beach. Each friend brings their own bucket and shovel, and everyone helps shape the castle. If someone has a new idea, like adding a moat, the group listens and decides together. The castle turns out better because everyone worked as a team."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, collaboration happens every day. People talk in meetings, share their thoughts, listen to others, and make group decisions. They take responsibility for their part (ownership), help each other (service leadership), make sure everyone feels safe to share ideas (psychological safety), organize their own work (self-organization), and feel trusted to make choices (empowerment)."@en ;
+    spf:skillImportance "Collaboration is important in these jobs because no one can do everything alone. When people work well together, they solve problems faster, create better products, and make sure everyone’s ideas are heard. This leads to happier teams and better results for customers and the company."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-conflict-resolution a spf:Skill ;
+    rdfs:label "Conflict Resolution"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine conflict resolution like being a referee in a soccer game. When two players argue about who touched the ball last, the referee listens to both sides and helps them agree so the game can keep going smoothly."@en ;
+    spf:skillDailyUse "In jobs like operations, user experience, product management, engineering, and IT, people work together in teams and sometimes disagree about ideas, plans, or how to solve problems. Day to day, conflict resolution means listening to everyone’s point of view, staying calm, helping people talk things out, and finding a solution that works for the team. This might involve making decisions, taking responsibility, leading by example, making sure everyone feels safe to share their thoughts, organizing the team, and helping others feel confident to speak up."@en ;
+    spf:skillImportance "Conflict resolution is important in these jobs because teams need to work well together to build great products, solve problems, and help customers. If conflicts aren’t solved, work can slow down, people can get upset, and the team might not do their best. Good conflict resolution helps everyone stay focused, happy, and productive."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-creativity a spf:Skill ;
+    rdfs:label "Creativity"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Creativity is like building with LEGO blocks—you can follow the instructions, but you can also make your own cool designs by putting the pieces together in new ways."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and Information Technology, people use creativity every day to solve problems, design better products, improve how things work, and make user experiences more enjoyable. For example, a UX Designer might think of a new way to make an app easier to use, while a Product Manager might brainstorm features that customers will love. Practices like decision-making, ownership, and self-organization help people use their creativity to make choices, take responsibility, and organize their ideas."@en ;
+    spf:skillImportance "Creativity is important in these jobs because it helps teams find better solutions, stand out from competitors, and make products or services that people enjoy using. Without creativity, products and processes would stay the same and might not meet the changing needs of users or the business."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-critical-thinking a spf:Skill ;
+    rdfs:label "Critical Thinking"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine your brain is like a detective’s magnifying glass. Critical thinking is using that magnifying glass to look closely at clues before deciding who took the last cookie. You don’t just guess—you look at crumbs, ask questions, and think about what makes sense."@en ;
+    spf:skillDailyUse "In jobs like operations, user experience, product management, engineering, and IT, people use critical thinking every day. They look at data, listen to feedback, and think through problems before making choices. For example, a product manager might compare different ideas for a new app feature, or an engineer might figure out why a program isn’t working by testing different solutions. Practices like decision-making, taking ownership, leading teams, making sure everyone feels safe to share ideas, organizing their own work, and helping others all use critical thinking."@en ;
+    spf:skillImportance "Critical thinking is important in these jobs because it helps people make smart choices, avoid mistakes, and solve problems quickly. It means they don’t just follow instructions—they think for themselves, which leads to better products, happier users, and smoother teamwork."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-receiving-feedback a spf:Skill ;
+    rdfs:label "Receiving Feedback"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine you’re playing a video game and your friend tells you, “If you jump here, you’ll get more points.” Receiving feedback is like listening to your friend’s tip so you can play better and score higher."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, and Engineering, people receive feedback every day from teammates, customers, or managers. They listen to suggestions, read comments, and talk about what went well or what could be better. They use this information to make decisions, fix problems, and improve their work. This means being open-minded, asking questions, and not getting upset if someone points out a mistake."@en ;
+    spf:skillImportance "This skill is important because it helps people learn faster, avoid repeating mistakes, and create better products or services. In roles like Account Management, Agile Coaching, Development, or UX Design, being good at receiving feedback means you can work well with others, make smarter choices, and help your team succeed."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-initiative a spf:Skill ;
+    rdfs:label "Initiative"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine you’re on a soccer team and you see the ball rolling away. Instead of waiting for your coach to tell you, you run and get it so the game can keep going. That’s what having initiative is like—it’s seeing what needs to be done and doing it."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, and Engineering, people use initiative every day by making decisions, taking responsibility for their work, helping others, making sure everyone feels safe to share ideas, organizing their own tasks, and feeling confident to act. For example, a Product Manager might notice a problem with a new app feature and start fixing it before customers complain. A QA Analyst might spot a bug and report it right away, even if it’s not their main job."@en ;
+    spf:skillImportance "Initiative is important in these jobs because it helps teams move faster, solve problems before they get big, and create better products and services. People who show initiative help their teams succeed because they don’t wait for instructions—they make things happen and help everyone do their best work."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-logical-thinking a spf:Skill ;
+    rdfs:label "Logical Thinking"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Logical thinking is like being a detective with a magnifying glass, looking for clues and putting them together to solve a mystery. You don’t just guess—you follow the evidence, step by step, to figure out what happened."@en ;
+    spf:skillDailyUse "In jobs like Product Management, User Experience, Engineering, IT, and Operations, logical thinking is used every day. For example, a Product Manager might use logical thinking to decide which features to build next by looking at data and customer feedback. An Engineer uses it to debug code by checking each part of the program to find where something went wrong. Practices like decision-making, ownership, and self-organization all rely on logical thinking to break big problems into smaller steps, weigh options, and choose the best path forward."@en ;
+    spf:skillImportance "Logical thinking is important in these jobs because it helps people make smart choices, solve problems faster, and avoid mistakes. It means you can explain your decisions to others, work well in a team, and build products or solutions that really work. Without logical thinking, projects can get off track, and teams might waste time or resources."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-stakeholder-management a spf:Skill ;
+    rdfs:label "Stakeholder Management"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re the captain of a soccer team. Stakeholder management is like making sure your teammates, coach, and fans all know what’s happening, feel included, and get what they need to play well and enjoy the game."@en ;
+    spf:skillDailyUse "In jobs like product management, project management, UX design, and account management, people use stakeholder management every day by talking to different groups, listening to their ideas or concerns, making decisions that balance everyone’s needs, and keeping everyone updated. This means having meetings, sending updates, asking for feedback, and solving problems when people disagree."@en ;
+    spf:skillImportance "This skill is important because it helps teams work smoothly, keeps projects on track, and makes sure the final product or service is something everyone is happy with. Without good stakeholder management, people might get confused, feel left out, or disagree, which can slow down or even stop a project."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-written-communication a spf:Skill ;
+    rdfs:label "Written Communication"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine written communication is like writing a recipe for someone else to bake a cake. If your instructions are clear, they’ll make a tasty cake. If your instructions are confusing, the cake might turn out wrong."@en ;
+    spf:skillDailyUse "In jobs like Operations, IT, Engineering, Product Management, and User Experience, people use written communication every day. They write emails to teammates, create reports for managers, document how things work, and explain ideas or problems. They need to make sure their writing is clear, organized, and easy to follow, so everyone understands what to do."@en ;
+    spf:skillImportance "This skill is important because it helps teams work together smoothly. If instructions or ideas are unclear, mistakes can happen, projects can slow down, and people can get frustrated. Good written communication makes sure everyone is on the same page, which helps projects succeed and keeps work running well."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-organization a spf:Skill ;
+    rdfs:label "Organization"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine your brain is like a big backpack. If you just throw everything in, it’s hard to find your homework or your lunch. But if you use pockets and folders, you can grab what you need fast. Organization is like using those pockets and folders for your work."@en ;
+    spf:skillDailyUse "In jobs like Operations, Product Management, Engineering, and User Experience, people use organization every day by making to-do lists, setting priorities, keeping files tidy, and planning out projects step by step. They use tools like calendars, checklists, and digital boards to keep track of what needs to be done and who’s doing it."@en ;
+    spf:skillImportance "Organization is important in these jobs because it helps teams work smoothly, meet deadlines, and avoid mistakes. When everyone is organized, projects move forward faster, people feel less stressed, and customers get better results. It’s like making sure every player on a soccer team knows their position—everyone works together and wins the game."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-perserverence a spf:Skill ;
+    rdfs:label "Perserverence"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Perseverance is like riding your bike up a big hill. Even when your legs get tired and you want to stop, you keep pedaling until you reach the top."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, people use perseverance every day. For example, they might face problems with a project, a computer bug that’s hard to fix, or a design that isn’t working. They keep trying different solutions, ask for help, and don’t give up until the problem is solved. This means making decisions, taking responsibility, helping others, feeling safe to share ideas, organizing their own work, and encouraging teammates."@en ;
+    spf:skillImportance "Perseverance is important in these jobs because projects often don’t go as planned. If people give up easily, problems won’t get solved and products won’t improve. By sticking with challenges, teams can create better products, fix issues, and help customers, which makes the company more successful."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-problem-solving a spf:Skill ;
+    rdfs:label "Problem-Solving"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re trying to build a LEGO castle, but some pieces don’t fit. Problem-solving is like figuring out which pieces to use instead, or how to change your design so the castle still stands tall."@en ;
+    spf:skillDailyUse "In jobs like Product Management, User Experience, Engineering, and IT, people use problem-solving every day. For example, a Product Manager might notice customers are unhappy with an app feature. They talk to the team, brainstorm ideas, test solutions, and pick the best fix. Engineers might debug code that isn’t working, while UX Designers find ways to make websites easier to use. Practices like decision-making, taking ownership, working together, and making sure everyone feels safe to share ideas all help with problem-solving."@en ;
+    spf:skillImportance "Problem-solving is important in these jobs because it helps teams overcome challenges, improve products, and keep customers happy. Without good problem-solving, projects can get stuck, and products might not work well for users. It’s a key skill for making sure things run smoothly and goals are met."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-relationship-building a spf:Skill ;
+    rdfs:label "Relationship Building"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine relationship building is like planting and caring for a garden. You have to water the plants, give them sunlight, and check on them often. If you take care of your garden, the plants grow strong and healthy. If you ignore them, they wilt. In the same way, you need to pay attention to people, listen to them, and help them so your relationships grow strong."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, and Engineering, people use relationship building every day by talking with teammates, listening to feedback, solving problems together, and making sure everyone feels included and respected. For example, an Account Manager checks in with clients to see how they’re doing, a Scrum Master helps team members work well together, and a UX Designer talks to users to understand their needs."@en ;
+    spf:skillImportance "This skill is important because strong relationships help teams trust each other, share ideas, and solve problems faster. When people feel connected and safe, they do better work, make better decisions, and create better products or services. Without good relationships, teams can get stuck, misunderstand each other, or miss important details."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-strategic-thinking a spf:Skill ;
+    rdfs:label "Strategic Thinking"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Imagine you’re playing chess. Strategic thinking is like looking at the whole board, not just your next move, but thinking about how every move helps you win the game."@en ;
+    spf:skillDailyUse "In jobs like product management and user experience, people use strategic thinking every day by deciding which features to build, how to solve problems, and how to make products better for users. They practice decision-making, take responsibility for their choices (ownership), help their teams feel safe to share ideas (psychological safety), organize their own work, and encourage others to do their best (empowerment)."@en ;
+    spf:skillImportance "This skill is important because it helps teams make smart choices, avoid wasting time and money, and create products that people love. Without strategic thinking, teams might get stuck on small problems and miss out on bigger opportunities."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-systems-thinking a spf:Skill ;
+    rdfs:label "Systems Thinking"@en ;
+    spf:skillType spf:skill-type-technical ;
+    spf:skillExample "Systems thinking is like looking at a whole soccer team, not just one player. If one player moves, it changes how the whole team plays. You have to think about how everyone works together, not just one person."@en ;
+    spf:skillDailyUse "In jobs like product management, engineering, user experience, and IT, people use systems thinking every day by looking at how their decisions affect the whole product or service. For example, if a product manager wants to add a new feature, they think about how it will affect the design, the code, the users, and even the support team. They use practices like decision-making, taking ownership, leading teams, making sure everyone feels safe to share ideas, organizing themselves, and helping others feel confident to do their work."@en ;
+    spf:skillImportance "Systems thinking is important in these jobs because it helps people make better decisions that don’t cause problems somewhere else. It helps teams work together smoothly, avoid mistakes, and create products that work well for everyone. Without systems thinking, it’s easy to fix one problem but accidentally cause another, which can slow down the whole team or make customers unhappy."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-time-management a spf:Skill ;
+    rdfs:label "Time Management"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine your day is like a pizza, and you have to slice it up so everyone gets a piece. Time management is making sure each activity gets the right-sized slice so nothing is left out and you don’t run out of pizza before everyone is fed."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, people use time management every day by making schedules, setting priorities, and deciding what to work on first. They might use calendars, to-do lists, or special apps to keep track of meetings, deadlines, and tasks. They also have to make quick decisions, take responsibility for their work, help others, create a safe and supportive environment, organize themselves, and feel confident to make choices."@en ;
+    spf:skillImportance "Time management is important in these jobs because there are often many tasks and projects happening at once. If you can manage your time well, you can finish your work on time, avoid stress, help your team succeed, and make sure customers or users are happy. It helps everyone stay on track and reach their goals together."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-verbal-communication a spf:Skill ;
+    rdfs:label "Verbal Communication"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine verbal communication is like playing catch with words. You throw your ideas to someone, and they catch them, then throw their ideas back to you. If you throw too hard or don’t aim well, the other person might not catch what you mean."@en ;
+    spf:skillDailyUse "In jobs like operations, user experience, product management, engineering, and IT, people use verbal communication every day. They talk in meetings, explain problems, share updates, ask questions, and listen to teammates or customers. They need to make decisions together, take responsibility, help others, make everyone feel safe to speak up, organize themselves, and encourage each other."@en ;
+    spf:skillImportance "Verbal communication is important in these jobs because it helps teams work together smoothly, solve problems faster, avoid misunderstandings, and make sure everyone knows what to do. Good communication leads to better products, happier customers, and a more successful team."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-teamwork a spf:Skill ;
+    rdfs:label "Teamwork"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine teamwork like being on a soccer team: everyone has a different job, like goalie or striker, but you all have to pass the ball, talk to each other, and help out so your team can win the game."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, teamwork happens every day when people share ideas, make decisions together, take responsibility for their parts, help each other, and make sure everyone feels safe to speak up. For example, a developer might work with a designer to build a new app feature, or a project manager might organize meetings so everyone knows what to do."@en ;
+    spf:skillImportance "Teamwork is important in these jobs because no one can do everything alone. When people work well together, they solve problems faster, create better products, and make sure customers are happy. Good teamwork means everyone feels included, trusted, and motivated, which helps the whole team succeed."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-expectation-setting a spf:Skill ;
+    rdfs:label "Expectation Setting"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine you and your friends are building a treehouse. Expectation setting is like making a list together: “You bring the wood, I’ll bring the nails, and we’ll finish by Saturday.” It’s making sure everyone knows what to do and when, so no one is confused."@en ;
+    spf:skillDailyUse "In jobs like operations, user experience, product management, and engineering, people set expectations by having clear meetings, writing down plans, and checking in with teammates. They talk about what needs to be done, who will do it, and when it should be finished. They also make sure everyone feels safe to ask questions or say if something isn’t clear."@en ;
+    spf:skillImportance "This skill is important because it helps teams work smoothly, avoid misunderstandings, and deliver good results. When everyone knows what’s expected, people feel more confident, trust each other, and can solve problems faster. This leads to better products, happier customers, and less stress for everyone on the team."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-commitment a spf:Skill ;
+    rdfs:label "Commitment"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine commitment like being the captain of a soccer team: even if your team is losing, you keep playing your best and encourage everyone to keep trying until the final whistle."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, commitment shows up every day when people make decisions, take ownership of their work, help others, create safe spaces for ideas, organize themselves, and empower teammates. For example, a project manager sticks to deadlines, a developer keeps working on a tricky bug, and a UX designer keeps improving a design until users are happy."@en ;
+    spf:skillImportance "Commitment is important in these jobs because it helps teams trust each other, finish projects on time, and deliver high-quality results. When everyone is committed, the whole team works better together, and customers get better products and services."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:skill-decision-making a spf:Skill ;
+    rdfs:label "Decision-Making"@en ;
+    spf:skillType spf:skill-type-interpersonal ;
+    spf:skillExample "Imagine you’re at an ice cream shop with lots of flavors. Decision-making is like picking which ice cream you want. You think about what you like, maybe ask your friends, and then choose the one that sounds best."@en ;
+    spf:skillDailyUse "In jobs like Operations, User Experience, Product Management, Engineering, and IT, people use decision-making every day. For example, a Product Manager decides which features to add to an app, a Developer chooses the best way to fix a bug, and a UX Designer picks the layout that will be easiest for users. They gather information, talk to teammates, look at data, and then make a choice."@en ;
+    spf:skillImportance "This skill is important because it helps teams move forward, solve problems, and create better products. Good decision-making means less confusion, faster progress, and happier customers. Without it, projects can get stuck or go in the wrong direction."@en ;
+    spf:skillImprovedByPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
