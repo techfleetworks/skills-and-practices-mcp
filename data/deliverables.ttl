@@ -1,0 +1,897 @@
+# Skills and Practices Framework — Deliverable-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_deliverable_instances.py
+# Source: deliverables.csv (framework data). References the schema by namespace.
+#
+# Single source: the one OWNED link is deliverable -> activity
+# (spf:deliverableRequiresActivity), written once here; the reverse is free
+# via owl:inverseOf. A deliverable's required SKILLS and involved PRACTICES
+# are NOT stored: they are derived by property chain in the schema from the
+# activities the deliverable requires, so there is no second copy to drift.
+# (The build fails closed unless the source 'Required Skills'/'Required
+# Practices' columns equal exactly that derived union.)
+# Cross-class links (milestone, workshop, owning duty, company/project type,
+# hand-off story arc) are DEFERRED and will be wired from those classes.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Learn-more sources — each labelled once; everything points here
+#################################################################
+<https://developer.mozilla.org/en-US/docs/Learn> rdfs:label "MDN Web Docs, a trusted resource for building software"@en .
+<https://techfleet.org> rdfs:label "Tech Fleet, a nonprofit building empowered team spaces"@en .
+<https://www.atlassian.com/agile> rdfs:label "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban"@en .
+<https://www.atlassian.com/agile/product-management> rdfs:label "Atlassian's guide to product management"@en .
+<https://www.atlassian.com/team-playbook> rdfs:label "Atlassian Team Playbook, practical plays for healthy teamwork"@en .
+<https://www.nngroup.com/> rdfs:label "Nielsen Norman Group, a trusted source for UX research and design"@en .
+
+#################################################################
+#  Deliverables (108)
+#################################################################
+spf:deliverable-vision-boards a spf:Deliverable ;
+    rdfs:label "Vision Boards"@en ;
+    rdfs:comment "A vision board is a simple, visual snapshot of where a product is headed and the future it is trying to create. Teams use it to capture the big idea in a form everyone can see and rally around before diving into the details."@en ;
+    spf:deliverableImportance "It gives the team a shared thing to aim at, so day-to-day choices line up with the larger goal instead of drifting apart."@en ;
+    spf:deliverableRelationToDeliverables "It takes shape during the Vision milestone and sets the direction that later work like the roadmap, epics, and scope grows out of. Teams often revisit it as they learn more."@en ;
+    spf:deliverableRequiresActivity spf:activity-release-vision-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-problem-statements a spf:Deliverable ;
+    rdfs:label "Problem Statements"@en ;
+    rdfs:comment "A problem statement is a short, clear description of the problem a team is solving, written from the user's point of view. It keeps everyone focused on the real issue instead of jumping straight to a solution."@en ;
+    spf:deliverableImportance "Teams that skip this often build something polished that solves the wrong problem. A sharp problem statement keeps the effort aimed at something that genuinely matters."@en ;
+    spf:deliverableRelationToDeliverables "It emerges in Discovery and Requirements and feeds almost everything after it, from how-might-we statements to user stories and scope, and it gets sharper as the team learns."@en ;
+    spf:deliverableRequiresActivity spf:activity-generating-problem-statements , spf:activity-requirements-gathering ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-problem-checklists a spf:Deliverable ;
+    rdfs:label "Problem Checklists"@en ;
+    rdfs:comment "A problem checklist is a running list of the specific problems and needs a team has spotted and wants to address. It turns a vague sense that things are broken into concrete items the team can track."@en ;
+    spf:deliverableImportance "It keeps real user problems from getting lost as the work speeds up, so the team can prioritize honestly instead of chasing whatever is loudest."@en ;
+    spf:deliverableRelationToDeliverables "It grows in Discovery and Requirements alongside problem statements and helps shape what makes it into scope. The list keeps changing as new problems surface."@en ;
+    spf:deliverableRequiresActivity spf:activity-generating-problem-statements , spf:activity-requirements-gathering ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-epics-and-features a spf:Deliverable ;
+    rdfs:label "Epics and Features"@en ;
+    rdfs:comment "Epics and features are the mid-sized chunks a big idea gets broken into. An epic is a large body of work, and features are the smaller, usable pieces inside it that a team can actually build and ship."@en ;
+    spf:deliverableImportance "Breaking work this way lets an agile team deliver value in pieces instead of waiting to finish one giant thing, and it makes progress easy to see."@en ;
+    spf:deliverableRelationToDeliverables "They come out of the Requirements and Scope milestones and sit between the high-level roadmap and the detailed user stories the team builds from."@en ;
+    spf:deliverableRequiresActivity spf:activity-release-scope-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-release-level-scope a spf:Deliverable ;
+    rdfs:label "Release-level Scope"@en ;
+    rdfs:comment "Release-level scope is the decision about what will and will not be included in a particular release. It draws a clear line around a chunk of work so the team knows what they are committing to next."@en ;
+    spf:deliverableImportance "Without it, a release can balloon and never ship. Defining scope keeps a release focused and sets honest expectations with everyone involved."@en ;
+    spf:deliverableRelationToDeliverables "It is set during the Scope milestone, sits below the roadmap, and shapes the epics, features, and backlog the team pulls from. Teams re-scope as priorities shift."@en ;
+    spf:deliverableRequiresActivity spf:activity-release-scope-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-acceptance-criteria a spf:Deliverable ;
+    rdfs:label "Acceptance Criteria"@en ;
+    rdfs:comment "Acceptance criteria are the plain, agreed conditions that tell everyone when a piece of work is truly done. They spell out what has to be true for a feature or story to be accepted."@en ;
+    spf:deliverableImportance "They stop the endless debate about whether something is finished, so designers, developers, and clients all share the same finish line."@en ;
+    spf:deliverableRelationToDeliverables "They attach to user stories in the Requirements milestone and guide the QA test plans and acceptance testing that check the work later on."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-feature-scope-definition , spf:activity-feature-vision-definition , spf:activity-requirements-gathering , spf:activity-requirements-refinement , spf:activity-writing-requirements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-user-story-statements a spf:Deliverable ;
+    rdfs:label "User Story Statements"@en ;
+    rdfs:comment "A user story is a short description of a need from the user's point of view, usually in the form of who wants what and why. It keeps the focus on the person using the product, not just the feature."@en ;
+    spf:deliverableImportance "Stories turn big requirements into small, buildable pieces the team can pick up one at a time, which is the heartbeat of agile delivery."@en ;
+    spf:deliverableRelationToDeliverables "They come from the Requirements milestone, carry acceptance criteria, and fill the backlog the team works through sprint by sprint."@en ;
+    spf:deliverableRequiresActivity spf:activity-requirements-gathering , spf:activity-requirements-refinement , spf:activity-user-story-generation , spf:activity-writing-requirements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-behavior-driven-development-scenarios a spf:Deliverable ;
+    rdfs:label "Behavior-Driven Development Scenarios"@en ;
+    rdfs:comment "BDD scenarios describe how a feature should behave in plain, structured language, usually as given-when-then steps. They turn a requirement into a concrete example of what should happen."@en ;
+    spf:deliverableImportance "They give developers and testers one shared, unambiguous description to build and check against, which cuts down on misread requirements."@en ;
+    spf:deliverableRelationToDeliverables "They grow out of requirements and acceptance criteria and feed directly into QA test cases and acceptance testing near launch."@en ;
+    spf:deliverableRequiresActivity spf:activity-writing-requirements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-qa-test-plan a spf:Deliverable ;
+    rdfs:label "QA Test Plan"@en ;
+    rdfs:comment "A QA test plan lays out how a team will check that a product works before it ships: what will be tested, how, and what counts as passing. It is the roadmap for quality checking."@en ;
+    spf:deliverableImportance "A clear plan means testing is thorough and repeatable instead of a scramble at the end, which protects users from broken releases."@en ;
+    spf:deliverableRelationToDeliverables "It builds on requirements and acceptance criteria, spins off into detailed test cases, and drives the acceptance testing milestone."@en ;
+    spf:deliverableRequiresActivity spf:activity-qa-testing ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-system-architecture-diagram a spf:Deliverable ;
+    rdfs:label "System Architecture Diagram"@en ;
+    rdfs:comment "A system architecture diagram is a picture of how the major parts of a product fit and talk to each other, like the front end, back end, and databases. It gives everyone a shared map of the technical structure."@en ;
+    spf:deliverableImportance "It helps the team spot problems and plan how things will scale before a single line of code is locked in, saving painful rework later."@en ;
+    spf:deliverableRelationToDeliverables "It is created in Requirements, guides the more detailed architecture specs and diagrams, and shapes how developers build in the Implement milestone."@en ;
+    spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-task-flows a spf:Deliverable ;
+    rdfs:label "Task Flows"@en ;
+    rdfs:comment "A task flow maps the steps a user takes to complete a single task, from start to finish. It shows the path through a product one goal at a time."@en ;
+    spf:deliverableImportance "Laying out the steps reveals confusing detours and missing pieces early, so the team can smooth the path before building it."@en ;
+    spf:deliverableRelationToDeliverables "Task flows come together in Requirements, lean on user stories and acceptance criteria, and guide the wireframes and prototypes designers create."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-writing-requirements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-use-case-scenarios a spf:Deliverable ;
+    rdfs:label "Use Case Scenarios"@en ;
+    rdfs:comment "A use case scenario walks through how someone uses a product to reach a goal, including the twists and turns along the way. It tells the story of the product in action."@en ;
+    spf:deliverableImportance "It helps the team think through real situations, including the ones that are easy to forget, so fewer surprises show up during building."@en ;
+    spf:deliverableRelationToDeliverables "Written in Requirements, use case scenarios build on user stories and inform use case diagrams, task flows, and acceptance criteria."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-writing-requirements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-use-case-diagrams a spf:Deliverable ;
+    rdfs:label "Use Case Diagrams"@en ;
+    rdfs:comment "A use case diagram is a simple picture showing who uses a product and the main things they can do with it. It gives a quick, big-picture view of the product's functions."@en ;
+    spf:deliverableImportance "It helps everyone see the full set of interactions at a glance, which makes gaps and overlaps easy to catch early."@en ;
+    spf:deliverableRelationToDeliverables "It comes from the Requirements milestone and summarizes the use case scenarios and user stories into one clear overview."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-competitive-analysis a spf:Deliverable ;
+    rdfs:label "Competitive Analysis"@en ;
+    rdfs:comment "A competitive analysis is a study of what similar products do well and poorly. It gives the team an honest read on the landscape they are entering."@en ;
+    spf:deliverableImportance "Knowing the competition helps a team find gaps to fill and avoid repeating others' mistakes, so their product can stand out."@en ;
+    spf:deliverableRelationToDeliverables "It is done during Discovery and feeds strategy work like positioning statements, the market research analysis, and the product vision."@en ;
+    spf:deliverableRequiresActivity spf:activity-investigating-competitors ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-market-research-analysis a spf:Deliverable ;
+    rdfs:label "Market Research Analysis"@en ;
+    rdfs:comment "A market research analysis pulls together what a team learns about its market, customers, and trends. It turns scattered facts into a clear read on the opportunity."@en ;
+    spf:deliverableImportance "It grounds big decisions in evidence rather than hunches, so a team invests where there is real demand."@en ;
+    spf:deliverableRelationToDeliverables "Created in Discovery, it informs the business plan, go-to-market plan, and positioning work, and it pairs with the competitive analysis."@en ;
+    spf:deliverableRequiresActivity spf:activity-market-research ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-editorial-style-guide a spf:Deliverable ;
+    rdfs:label "Editorial Style Guide"@en ;
+    rdfs:comment "An editorial style guide is the rulebook for how a product's words sound, covering tone, wording, and formatting. It keeps the writing consistent no matter who is writing it."@en ;
+    spf:deliverableImportance "Consistent, clear language makes a product feel trustworthy and easy to use, and it saves writers from reinventing the rules each time."@en ;
+    spf:deliverableRelationToDeliverables "It is built in the Implement milestone alongside brand identity, and it guides the copywriting, microcopy, and content the team produces."@en ;
+    spf:deliverableRequiresActivity spf:activity-brand-identity-formation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-brand-identity a spf:Deliverable ;
+    rdfs:label "Brand Identity"@en ;
+    rdfs:comment "Brand identity is the personality of a product made visible and audible: its look, voice, and feel. It is what makes a product recognizable and distinct."@en ;
+    spf:deliverableImportance "A strong, consistent identity builds trust and makes a product memorable, tying the whole experience together."@en ;
+    spf:deliverableRelationToDeliverables "It comes together in Implement and shapes the logo and brand assets, editorial style guide, and archetypes that flow from it."@en ;
+    spf:deliverableRequiresActivity spf:activity-brand-identity-formation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-user-journey-map a spf:Deliverable ;
+    rdfs:label "User Journey Map"@en ;
+    rdfs:comment "A user journey map traces a person's whole experience with a product over time, including what they do, think, and feel at each step. It shows the experience as a story, not a single screen."@en ;
+    spf:deliverableImportance "It reveals the high and low points of an experience, so the team knows where to focus to make things better."@en ;
+    spf:deliverableRelationToDeliverables "Built during Discovery from research, it connects to personas and empathy maps and guides design decisions across many milestones."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-experience-mapping , spf:activity-customer-segmentation , spf:activity-primary-research , spf:activity-secondary-research ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-user-personas a spf:Deliverable ;
+    rdfs:label "User Personas"@en ;
+    rdfs:comment "A user persona is a short, realistic profile of a typical user, based on research: their goals, needs, and frustrations. It puts a human face on the audience."@en ;
+    spf:deliverableImportance "Personas keep the team designing for real people instead of a vague 'user,' which leads to choices that actually fit someone's life."@en ;
+    spf:deliverableRelationToDeliverables "Made in Discovery from research, they pair with journey maps and empathy maps and steer design and product decisions throughout the project."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-proto-personas a spf:Deliverable ;
+    rdfs:label "Proto Personas"@en ;
+    rdfs:comment "A proto persona is a quick, best-guess profile of a user made before deep research, based on what the team already believes. It is a starting point, not a final answer."@en ;
+    spf:deliverableImportance "It gives a team something concrete to align around early, as long as everyone remembers it is a hypothesis to test."@en ;
+    spf:deliverableRelationToDeliverables "Created early in Discovery, proto personas are the rough draft that real research later turns into full user personas."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-buyer-personas a spf:Deliverable ;
+    rdfs:label "Buyer Personas"@en ;
+    rdfs:comment "A buyer persona is a profile of the person who decides to purchase a product, which is not always the person who uses it. It captures what drives a buying decision."@en ;
+    spf:deliverableImportance "It helps the team and business speak to the people who actually pay, shaping pricing, messaging, and sales."@en ;
+    spf:deliverableRelationToDeliverables "Built in Discovery, it complements user personas and feeds the marketing plan, positioning, and go-to-market work."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-business-plan a spf:Deliverable ;
+    rdfs:label "Business Plan"@en ;
+    rdfs:comment "A business plan lays out how a product will create and sustain value: the market, the model, the costs, and the goals. It is the big-picture case for why the product should exist."@en ;
+    spf:deliverableImportance "It forces a team to think past the idea to whether it can actually work and last, which protects everyone from building something unsustainable."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in Discovery, it draws on market research and strategy and sets the frame for the marketing, release, and go-to-market plans."@en ;
+    spf:deliverableRequiresActivity spf:activity-market-research , spf:activity-price-testing , spf:activity-strategy-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-marketing-plan a spf:Deliverable ;
+    rdfs:label "Marketing Plan"@en ;
+    rdfs:comment "A marketing plan describes how a product will reach and win over its audience. It maps the channels, messages, and timing for getting the word out."@en ;
+    spf:deliverableImportance "Even a great product needs people to find it. A clear plan makes sure the work actually reaches the audience it was built for."@en ;
+    spf:deliverableRelationToDeliverables "It runs across the whole project, builds on positioning and personas, and works hand in hand with the go-to-market and release plans."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-release-plan a spf:Deliverable ;
+    rdfs:label "Release Plan"@en ;
+    rdfs:comment "A release plan lays out what will ship, when, and in what order across upcoming releases. It turns a roadmap into a concrete schedule of value going out the door."@en ;
+    spf:deliverableImportance "It keeps the team and stakeholders aligned on what is coming next, and it supports shipping in steady pieces rather than one risky drop."@en ;
+    spf:deliverableRelationToDeliverables "It connects the roadmap and scope to the go-to-market plan, and in agile work it is expected to shift as the team learns."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning , spf:activity-release-scope-definition , spf:activity-release-vision-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-go-to-market-plan a spf:Deliverable ;
+    rdfs:label "Go-To-Market Plan"@en ;
+    rdfs:comment "A go-to-market plan is the strategy for launching a product to the world: who it is for, how it will be positioned, and how it will reach people. It ties product, marketing, and sales into one launch approach."@en ;
+    spf:deliverableImportance "A strong product can still flop with a weak launch. This plan gives the release the best shot at landing with its audience."@en ;
+    spf:deliverableRelationToDeliverables "Built in Discovery and refined toward launch, it pulls together positioning, personas, pricing, and the release and marketing plans."@en ;
+    spf:deliverableRequiresActivity spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-price-testing , spf:activity-strategy-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-project-hand-off a spf:Deliverable ;
+    rdfs:label "Project Hand-off"@en ;
+    rdfs:comment "A project hand-off is the package of work, notes, and context passed on when a project or phase ends. It makes sure the next team or the client can pick things up cleanly."@en ;
+    spf:deliverableImportance "Good hand-offs prevent knowledge from walking out the door, so momentum and understanding are not lost at the finish line."@en ;
+    spf:deliverableRelationToDeliverables "Delivered around Launch, it gathers up the artifacts made across the whole project into one clear, usable summary."@en ;
+    spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-statement-of-work a spf:Deliverable ;
+    rdfs:label "Statement of Work"@en ;
+    rdfs:comment "A statement of work is the agreement that spells out what a project will deliver, on what timeline, and under what terms. It sets the shared expectations at the very start."@en ;
+    spf:deliverableImportance "It prevents misunderstandings later by getting everyone to agree, in writing, on what success looks like before the work begins."@en ;
+    spf:deliverableRelationToDeliverables "Created during Intake, it anchors the project plan, goals, and KPIs, and it is the reference point the team returns to when scope questions arise."@en ;
+    spf:deliverableRequiresActivity spf:activity-kickoff-intake , spf:activity-maintaining-the-client-relationship ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-prioritized-backlog-tasks a spf:Deliverable ;
+    rdfs:label "Prioritized Backlog Tasks"@en ;
+    rdfs:comment "Prioritized backlog tasks are the to-do items for a product, sorted so the most valuable work sits on top. The backlog is the team's ordered pile of everything worth doing."@en ;
+    spf:deliverableImportance "A clear order means the team always knows what to pull next, so effort goes to what matters most instead of what is nearest."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in Requirements from user stories and priorities, the backlog feeds sprint planning and gets re-ordered constantly as things change."@en ;
+    spf:deliverableRequiresActivity spf:activity-identifying-priorities ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-how-might-we-hmw-statements a spf:Deliverable ;
+    rdfs:label "How Might We (HMW) Statements"@en ;
+    rdfs:comment "A how-might-we statement reframes a problem as an open question that invites solutions, like 'how might we make sign-up feel effortless?' It turns a pain point into a springboard for ideas."@en ;
+    spf:deliverableImportance "Framing problems this way opens up creative thinking instead of locking the team into the first fix that comes to mind."@en ;
+    spf:deliverableRelationToDeliverables "They come out of Discovery from problem statements and research, and they kick off ideation that leads toward scope and design."@en ;
+    spf:deliverableRequiresActivity spf:activity-generating-problem-statements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-key-performance-indicators-kpi-s a spf:Deliverable ;
+    rdfs:label "Key Performance Indicators (KPI's)"@en ;
+    rdfs:comment "KPIs are the handful of numbers a team watches to know whether a product is succeeding, like sign-ups or retention. They are the scoreboard for the goals that matter."@en ;
+    spf:deliverableImportance "Clear KPIs keep a team honest about progress and help everyone agree on what winning actually looks like."@en ;
+    spf:deliverableRelationToDeliverables "Set during Intake alongside goals and OKRs, they guide decisions across the whole project and show up again in analytics and testing."@en ;
+    spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-objectives-and-key-results-okr-s a spf:Deliverable ;
+    rdfs:label "Objectives and Key Results (OKR's)"@en ;
+    rdfs:comment "OKRs pair a clear objective with a few measurable results that show you are getting there. They connect a big goal to concrete signs of progress."@en ;
+    spf:deliverableImportance "They keep a team aligned on what matters and make it obvious whether the work is moving the needle or just staying busy."@en ;
+    spf:deliverableRelationToDeliverables "Defined in Intake next to KPIs and project goals, they frame priorities that ripple into the roadmap and backlog."@en ;
+    spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-gantt-chart a spf:Deliverable ;
+    rdfs:label "Gantt Chart"@en ;
+    rdfs:comment "A Gantt chart is a timeline view of a project's tasks, showing what happens when and what overlaps. It gives a bird's-eye view of the schedule."@en ;
+    spf:deliverableImportance "It helps a team see how work fits together over time and spot crunches early, though in agile work it stays a living guide, not a fixed promise."@en ;
+    spf:deliverableRelationToDeliverables "Created around Intake, it works with the project plan and roadmap and gets updated as milestones progress and plans shift."@en ;
+    spf:deliverableRequiresActivity spf:activity-kickoff-intake , spf:activity-tracking-milestone-progress ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-burn-down-chart a spf:Deliverable ;
+    rdfs:label "Burn Down Chart"@en ;
+    rdfs:comment "A burn down chart shows how much work is left in a sprint as the days tick by. The line ideally drops toward zero by the sprint's end."@en ;
+    spf:deliverableImportance "It gives the team a quick, honest read on whether they are on pace, so they can adjust before the sprint runs out."@en ;
+    spf:deliverableRelationToDeliverables "Used across all milestones during sprints, it draws on the sprint plan and goals and feeds retrospective conversations."@en ;
+    spf:deliverableRequiresActivity spf:activity-tracking-sprint-progress ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-roadmap a spf:Deliverable ;
+    rdfs:label "Roadmap"@en ;
+    rdfs:comment "A roadmap is a high-level view of where a product is going and roughly when. It shows the major themes and milestones without locking in every detail."@en ;
+    spf:deliverableImportance "It keeps everyone pointed the same way and helps stakeholders see the plan, while leaving room to adjust as the team learns."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in the Vision milestone, it sits above scope, epics, and the release plan and gets revisited as priorities evolve."@en ;
+    spf:deliverableRequiresActivity spf:activity-product-roadmap-maintenance , spf:activity-tracking-epic-progress , spf:activity-tracking-milestone-progress ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-refined-backlog a spf:Deliverable ;
+    rdfs:label "Refined Backlog"@en ;
+    rdfs:comment "A refined backlog is a backlog that has been cleaned up and clarified, with items sized, detailed, and re-ordered. Refinement keeps the to-do list ready to work from."@en ;
+    spf:deliverableImportance "A tidy backlog means sprint planning goes smoothly and the team is never left guessing what an item really means."@en ;
+    spf:deliverableRelationToDeliverables "It evolves through Discovery and Requirements, building on the prioritized backlog and feeding the sprint plan every cycle."@en ;
+    spf:deliverableRequiresActivity spf:activity-identifying-priorities , spf:activity-level-of-effort-estimation , spf:activity-product-backlog-maintenance , spf:activity-requirements-refinement , spf:activity-tracking-sprint-progress ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-sprint-plan a spf:Deliverable ;
+    rdfs:label "Sprint Plan"@en ;
+    rdfs:comment "A sprint plan is the team's agreement on what they will tackle in the next short work cycle. It picks a focused slice of the backlog to complete."@en ;
+    spf:deliverableImportance "It gives the team a clear, achievable target for the sprint, which keeps agile work steady and predictable."@en ;
+    spf:deliverableRelationToDeliverables "Made from the refined backlog and sprint goals, it drives the burn down chart and the demo and retro that close the sprint."@en ;
+    spf:deliverableRequiresActivity spf:activity-sprint-planning , spf:activity-tracking-sprint-progress , spf:activity-velocity-calculation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-wireframes a spf:Deliverable ;
+    rdfs:label "Wireframes"@en ;
+    rdfs:comment "Wireframes are simple, low-detail sketches of a screen's layout, showing where things go without color or polish. They focus on structure, not looks."@en ;
+    spf:deliverableImportance "Starting rough lets a team test and change ideas cheaply, before anyone invests in a finished-looking design."@en ;
+    spf:deliverableRelationToDeliverables "Created in the Implement milestone from task flows and requirements, they are the first step toward low- and high-fidelity prototypes."@en ;
+    spf:deliverableRequiresActivity spf:activity-a-b-prototype-test-creation , spf:activity-clickable-prototype-creation , spf:activity-prototype-creation , spf:activity-wireframing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-low-fidelity-prototypes a spf:Deliverable ;
+    rdfs:label "Low-Fidelity Prototypes"@en ;
+    rdfs:comment "A low-fidelity prototype is a rough, clickable version of a product used to test ideas quickly. It is more interactive than a wireframe but far from finished."@en ;
+    spf:deliverableImportance "It lets a team put a rough experience in front of people early and learn from real reactions before building the real thing."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement from wireframes, it feeds usability testing and grows into high-fidelity prototypes as ideas hold up."@en ;
+    spf:deliverableRequiresActivity spf:activity-a-b-prototype-test-creation , spf:activity-clickable-prototype-creation , spf:activity-developing-information-architecture , spf:activity-prototype-creation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-high-fidelity-prototypes a spf:Deliverable ;
+    rdfs:label "High-Fidelity Prototypes"@en ;
+    rdfs:comment "A high-fidelity prototype looks and behaves close to the finished product, with real design and interactions. It is the most realistic preview before development."@en ;
+    spf:deliverableImportance "It gives testers and stakeholders a true feel for the product, catching issues while they are still easy and cheap to fix."@en ;
+    spf:deliverableRelationToDeliverables "It builds on low-fidelity prototypes in Implement and hands developers a clear target, backed by UI specs and the design system."@en ;
+    spf:deliverableRequiresActivity spf:activity-a-b-prototype-test-creation , spf:activity-clickable-prototype-creation , spf:activity-developing-information-architecture , spf:activity-prototype-creation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-ui-development-specifications a spf:Deliverable ;
+    rdfs:label "UI Development Specifications"@en ;
+    rdfs:comment "UI development specifications are the detailed notes that tell developers exactly how a design should be built: sizes, spacing, colors, and behavior. They translate a design into build-ready instructions."@en ;
+    spf:deliverableImportance "Clear specs prevent guesswork and mismatches between what was designed and what gets built, saving rounds of back-and-forth."@en ;
+    spf:deliverableRelationToDeliverables "Created in Implement from high-fidelity prototypes, they pair with design annotations and the design system to guide developers."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-annotations ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-design-annotation a spf:Deliverable ;
+    rdfs:label "Design Annotation"@en ;
+    rdfs:comment "Design annotations are notes added directly onto a design to explain how it should work and why. They fill in the details a picture alone cannot show."@en ;
+    spf:deliverableImportance "They make sure the intent behind a design survives the handoff to developers, so nothing important gets lost in translation."@en ;
+    spf:deliverableRelationToDeliverables "Added in Implement to prototypes and UI specs, they support the developers building the design into working software."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-annotations ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-ux-audit-report a spf:Deliverable ;
+    rdfs:label "UX Audit Report"@en ;
+    rdfs:comment "A UX audit report is a review of an existing product against usability best practices, flagging what works and what gets in users' way. It is a health check for the experience."@en ;
+    spf:deliverableImportance "It gives a team an evidence-based list of problems to fix, so improvements target real issues rather than guesses."@en ;
+    spf:deliverableRelationToDeliverables "Produced in Requirements or Implement from heuristics analysis and analytics, it points toward design changes and research follow-ups."@en ;
+    spf:deliverableRequiresActivity spf:activity-collecting-analytics , spf:activity-ux-heuristics-analysis ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-empathy-map a spf:Deliverable ;
+    rdfs:label "Empathy Map"@en ;
+    rdfs:comment "An empathy map captures what a user says, thinks, does, and feels about a situation. It is a simple way to step into the user's shoes."@en ;
+    spf:deliverableImportance "It helps a team build real understanding of users, which leads to designs that fit how people actually experience things."@en ;
+    spf:deliverableRelationToDeliverables "Made in Discovery from research, it works alongside personas and journey maps to shape design decisions."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-primary-research , spf:activity-secondary-research ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-storyboard a spf:Deliverable ;
+    rdfs:label "Storyboard"@en ;
+    rdfs:comment "A storyboard tells the story of how someone experiences a product through a series of simple frames, like a comic strip. It shows the experience in context, moment by moment."@en ;
+    spf:deliverableImportance "It helps a team imagine the real-world situation around a product, not just the screens, which sparks more human design ideas."@en ;
+    spf:deliverableRelationToDeliverables "Created in Discovery, it builds on journey maps and personas and feeds early design and ideation work."@en ;
+    spf:deliverableRequiresActivity spf:activity-storyboarding ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-sketches a spf:Deliverable ;
+    rdfs:label "Sketches"@en ;
+    rdfs:comment "Sketches are quick, hand-drawn ideas for a design, made fast and cheap to explore lots of directions. They are thinking on paper."@en ;
+    spf:deliverableImportance "Sketching lets a team generate and compare many ideas before committing, which keeps early design open and creative."@en ;
+    spf:deliverableRelationToDeliverables "Done in Implement during rapid ideation, they are the loose starting point that firms up into wireframes and prototypes."@en ;
+    spf:deliverableRequiresActivity spf:activity-rapid-ideation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-task-analysis a spf:Deliverable ;
+    rdfs:label "Task Analysis"@en ;
+    rdfs:comment "A task analysis breaks down exactly how a user accomplishes a task, step by step. It examines the how of a task in fine detail."@en ;
+    spf:deliverableImportance "Understanding each step reveals where users struggle, so the team can simplify the hardest parts."@en ;
+    spf:deliverableRelationToDeliverables "Created in Discovery from research planning, it informs task flows, journey maps, and the designs that follow."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-research-plans ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-research-report a spf:Deliverable ;
+    rdfs:label "Research Report"@en ;
+    rdfs:comment "A research report gathers what a study found and what it means into one clear document. It turns raw research into shareable insight."@en ;
+    spf:deliverableImportance "It makes research usable by the whole team, so hard-won learning drives decisions instead of sitting in someone's notes."@en ;
+    spf:deliverableRelationToDeliverables "Produced in Discovery from many research activities, it feeds personas, journey maps, and the priorities the team sets next."@en ;
+    spf:deliverableRequiresActivity spf:activity-analyzing-research-findings , spf:activity-contextual-inquiries , spf:activity-diary-studies , spf:activity-interviewing , spf:activity-moderating-ux-research , spf:activity-observing-ethnography , spf:activity-presenting-research-results , spf:activity-primary-research , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-site-map-testing , spf:activity-surveys , spf:activity-usability-testing , spf:activity-user-acceptance-testing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-rainbow-table a spf:Deliverable ;
+    rdfs:label "Rainbow Table"@en ;
+    rdfs:comment "A rainbow table (in research) is a color-coded grid that tracks which participants said or did what across a study. It makes patterns across people easy to see."@en ;
+    spf:deliverableImportance "It helps a team spot which findings are common and which are one-offs, so they weigh evidence fairly."@en ;
+    spf:deliverableRelationToDeliverables "Built in Discovery while analyzing findings, it supports the research report and the affinity mapping that surfaces themes."@en ;
+    spf:deliverableRequiresActivity spf:activity-analyzing-research-findings ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-affinity-map a spf:Deliverable ;
+    rdfs:label "Affinity Map"@en ;
+    rdfs:comment "An affinity map groups many individual notes or findings into clusters of related ideas. It is how a team makes sense of a pile of messy input."@en ;
+    spf:deliverableImportance "Clustering turns scattered observations into clear themes, which is what makes a mountain of research actually useful."@en ;
+    spf:deliverableRelationToDeliverables "Created in Discovery from research, it feeds the research report and helps shape priorities and problem statements."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-research-plans , spf:activity-primary-research , spf:activity-secondary-research ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-customer-experience-diagram a spf:Deliverable ;
+    rdfs:label "Customer Experience Diagram"@en ;
+    rdfs:comment "A customer experience diagram maps the full relationship a customer has with a product or company, across every touchpoint. It zooms out beyond a single journey to the whole picture."@en ;
+    spf:deliverableImportance "It helps a team see the experience as a connected whole, so improvements in one place do not create problems in another."@en ;
+    spf:deliverableRelationToDeliverables "Made in Discovery or Implement, it builds on journey maps and personas and guides strategy across many milestones."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-experience-mapping ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-research-plan a spf:Deliverable ;
+    rdfs:label "Research Plan"@en ;
+    rdfs:comment "A research plan lays out what a team wants to learn, how they will study it, and who they will talk to. It is the blueprint for a piece of research."@en ;
+    spf:deliverableImportance "Planning first keeps research focused and trustworthy, so the team gets clear answers instead of a muddle."@en ;
+    spf:deliverableRelationToDeliverables "Created early in Discovery, it sets up the research activities that lead to reports, personas, and other findings."@en ;
+    spf:deliverableRequiresActivity spf:activity-card-sorting , spf:activity-choosing-research-methods , spf:activity-creating-research-plans , spf:activity-experiment-design , spf:activity-observing-ethnography , spf:activity-primary-research , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-surveys , spf:activity-usability-testing , spf:activity-user-acceptance-testing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-sprint-demo-presentation a spf:Deliverable ;
+    rdfs:label "Sprint Demo Presentation"@en ;
+    rdfs:comment "A sprint demo presentation is how a team shows the work they completed during a sprint. It is a chance to share progress and get feedback."@en ;
+    spf:deliverableImportance "Demos make progress visible and invite input early, which keeps the team and stakeholders aligned and builds trust."@en ;
+    spf:deliverableRelationToDeliverables "Given across all milestones at each sprint's end, it draws on the sprint plan and goals and feeds the next round of priorities."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-presentations , spf:activity-sprint-demo-facilitation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-design-system a spf:Deliverable ;
+    rdfs:label "Design System"@en ;
+    rdfs:comment "A design system is a shared library of reusable design pieces, patterns, and rules for a product. It is the toolkit that keeps a product consistent."@en ;
+    spf:deliverableImportance "It lets designers and developers build faster and more consistently, since they reuse trusted parts instead of remaking them."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement from UI kit work, it underpins the component library, wireframes, and prototypes across the product."@en ;
+    spf:deliverableRequiresActivity spf:activity-ui-kit-creation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-sitemap a spf:Deliverable ;
+    rdfs:label "Sitemap"@en ;
+    rdfs:comment "A sitemap is a diagram of all the pages or screens in a product and how they connect. It shows the product's structure at a glance."@en ;
+    spf:deliverableImportance "A clear structure helps users find their way, and it helps the team see the whole product before building the pieces."@en ;
+    spf:deliverableRelationToDeliverables "Created in Implement while developing information architecture, it guides navigation, taxonomy, and the designs that follow."@en ;
+    spf:deliverableRequiresActivity spf:activity-developing-information-architecture , spf:activity-site-map-testing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-copywriting-document a spf:Deliverable ;
+    rdfs:label "Copywriting Document"@en ;
+    rdfs:comment "A copywriting document holds the written words that go into a product or its marketing, drafted and organized in one place. It is where the product's language lives before it ships."@en ;
+    spf:deliverableImportance "Good copy guides and persuades users, and keeping it in one document keeps the voice consistent and easy to review."@en ;
+    spf:deliverableRelationToDeliverables "Produced in Implement from the editorial style guide, it feeds the microcopy and content that appear throughout the product."@en ;
+    spf:deliverableRequiresActivity spf:activity-copywriting ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-analytics-audit a spf:Deliverable ;
+    rdfs:label "Analytics Audit"@en ;
+    rdfs:comment "An analytics audit reviews the data a product collects to check that it is accurate and actually useful. It makes sure the team is measuring the right things well."@en ;
+    spf:deliverableImportance "Trustworthy data is the basis for good decisions, so an audit keeps the team from acting on numbers that quietly mislead."@en ;
+    spf:deliverableRelationToDeliverables "Done in Discovery or Acceptance Testing, it supports the research analysis and the KPIs the team tracks."@en ;
+    spf:deliverableRequiresActivity spf:activity-calculating-statistics , spf:activity-collecting-analytics ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-taxonomy a spf:Deliverable ;
+    rdfs:label "Taxonomy"@en ;
+    rdfs:comment "A taxonomy is the system of labels and categories a product uses to organize its content. It is the naming and grouping scheme behind the scenes."@en ;
+    spf:deliverableImportance "Consistent, sensible categories help users and the product itself find and connect the right things."@en ;
+    spf:deliverableRelationToDeliverables "Created in Implement alongside the sitemap while shaping information architecture, it supports search, navigation, and content."@en ;
+    spf:deliverableRequiresActivity spf:activity-developing-information-architecture ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-positioning-statement a spf:Deliverable ;
+    rdfs:label "Positioning Statement"@en ;
+    rdfs:comment "A positioning statement sums up what a product is, who it is for, and why it is different, in a sentence or two. It is the north star for how a product presents itself."@en ;
+    spf:deliverableImportance "A clear position helps everyone tell a consistent story and helps customers instantly grasp why the product is for them."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in Discovery from research and competitive analysis, it feeds the unique value proposition, marketing, and go-to-market work."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-unique-value-proposition a spf:Deliverable ;
+    rdfs:label "Unique Value Proposition"@en ;
+    rdfs:comment "A unique value proposition is a short, sharp statement of the main benefit a product offers that others do not. It answers 'why choose this?'"@en ;
+    spf:deliverableImportance "It focuses the whole team and message on the one thing that matters most to customers, cutting through the noise."@en ;
+    spf:deliverableRelationToDeliverables "Built in Discovery from positioning and market research, it anchors the marketing plan and go-to-market strategy."@en ;
+    spf:deliverableRequiresActivity spf:activity-market-research , spf:activity-product-positioning ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-microcopy a spf:Deliverable ;
+    rdfs:label "Microcopy"@en ;
+    rdfs:comment "Microcopy is the tiny bits of text scattered through a product: button labels, error messages, hints, and tips. Small as it is, it guides people at every step."@en ;
+    spf:deliverableImportance "The right microcopy can make a confusing moment feel simple, while the wrong words leave people stuck. It quietly shapes the whole experience."@en ;
+    spf:deliverableRelationToDeliverables "Written in Implement from the copywriting document and style guide, it works alongside the designs and content it lives inside."@en ;
+    spf:deliverableRequiresActivity spf:activity-copywriting ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-usability-test-report a spf:Deliverable ;
+    rdfs:label "Usability Test Report"@en ;
+    rdfs:comment "A usability test report captures what happened when real people tried to use a design, and what it means. It documents where users succeeded and where they struggled."@en ;
+    spf:deliverableImportance "It gives the team hard evidence about what works, so design changes fix real problems instead of imagined ones."@en ;
+    spf:deliverableRelationToDeliverables "Produced in Discovery from usability testing, it feeds design revisions and joins the broader research analysis."@en ;
+    spf:deliverableRequiresActivity spf:activity-analyzing-research-findings , spf:activity-creating-research-plans , spf:activity-presenting-research-results , spf:activity-usability-testing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-microservices-architecture a spf:Deliverable ;
+    rdfs:label "Microservices Architecture"@en ;
+    rdfs:comment "A microservices architecture builds a product out of small, independent services that each do one job and talk to each other. It is an alternative to one big, tightly linked system."@en ;
+    spf:deliverableImportance "Splitting a system this way lets teams build, update, and scale parts independently, which suits fast, parallel agile work."@en ;
+    spf:deliverableRelationToDeliverables "Designed in Implement, it is a form of the system and technical architecture and shapes how developers build and deploy."@en ;
+    spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-network-architecture a spf:Deliverable ;
+    rdfs:label "Network Architecture"@en ;
+    rdfs:comment "Network architecture is the design of how a system's servers, connections, and security fit together. It is the plumbing and walls behind a running product."@en ;
+    spf:deliverableImportance "A sound network design keeps a product fast, reliable, and secure, and it is where many security decisions are made."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement by architecture and security work, it connects to the system architecture and security-related deliverables."@en ;
+    spf:deliverableRequiresActivity spf:activity-firewall-configuration , spf:activity-information-security-audit , spf:activity-penetration-testing , spf:activity-security-protocol-definition , spf:activity-technical-architecture-creation , spf:activity-threat-modeling ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-qa-test-cases a spf:Deliverable ;
+    rdfs:label "QA Test Cases"@en ;
+    rdfs:comment "QA test cases are the specific checks a tester runs to confirm a feature works, each with steps and an expected result. They are the detailed to-do list of testing."@en ;
+    spf:deliverableImportance "Written-out cases make testing thorough and repeatable, so the same checks catch problems every release."@en ;
+    spf:deliverableRelationToDeliverables "Created near Launch from the QA test plan and acceptance criteria, they drive the acceptance testing milestone."@en ;
+    spf:deliverableRequiresActivity spf:activity-autotest-creation , spf:activity-qa-testing ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-component-library a spf:Deliverable ;
+    rdfs:label "Component Library"@en ;
+    rdfs:comment "A component library is a collection of ready-made, reusable interface pieces like buttons and cards. It is the shelf of parts designers and developers build from."@en ;
+    spf:deliverableImportance "Reusing tested components speeds up building and keeps a product looking and behaving consistently."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement from design component work, it is a core part of the design system and feeds every screen the team makes."@en ;
+    spf:deliverableRequiresActivity spf:activity-design-component-creation , spf:activity-ui-kit-creation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-research-analysis a spf:Deliverable ;
+    rdfs:label "Research Analysis"@en ;
+    rdfs:comment "Research analysis is the work of making sense of research data to find what it really means. It is where raw input becomes insight."@en ;
+    spf:deliverableImportance "Careful analysis keeps a team from jumping to conclusions, so decisions rest on what the data actually shows."@en ;
+    spf:deliverableRelationToDeliverables "Done in Discovery and Acceptance Testing across many activities, it feeds research reports, personas, and the team's priorities."@en ;
+    spf:deliverableRequiresActivity spf:activity-analyzing-research-findings , spf:activity-calculating-statistics , spf:activity-card-sorting , spf:activity-identifying-research-patterns , spf:activity-moderating-ux-research , spf:activity-observing-ethnography , spf:activity-primary-research , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-site-map-testing , spf:activity-surveys , spf:activity-usability-testing , spf:activity-user-acceptance-testing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-working-agreements a spf:Deliverable ;
+    rdfs:label "Working Agreements"@en ;
+    rdfs:comment "Working agreements are the ground rules a team sets for how they will work together, from meeting norms to how they handle disagreement. The team writes their own social contract."@en ;
+    spf:deliverableImportance "Agreed norms head off friction and confusion, so the team spends energy on the work instead of on avoidable conflict."@en ;
+    spf:deliverableRelationToDeliverables "Created during Intake, they pair with the team charter and RACI chart to set up healthy collaboration from the start."@en ;
+    spf:deliverableRequiresActivity spf:activity-defining-team-working-agreements ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-raci-charts a spf:Deliverable ;
+    rdfs:label "RACI Charts"@en ;
+    rdfs:comment "A RACI chart spells out who is Responsible, Accountable, Consulted, and Informed for each piece of work. It makes ownership crystal clear."@en ;
+    spf:deliverableImportance "It prevents the twin problems of everyone assuming someone else has it and two people redoing the same work."@en ;
+    spf:deliverableRelationToDeliverables "Built in Intake, it works with working agreements and the team process map to clarify roles across the project."@en ;
+    spf:deliverableRequiresActivity spf:activity-leading-agile-transformation , spf:activity-team-role-and-responsibility-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-product-market-fit-analysis a spf:Deliverable ;
+    rdfs:label "Product-Market Fit Analysis"@en ;
+    rdfs:comment "A product-market fit analysis checks how well a product satisfies a real market need. It gauges whether the product truly resonates with its audience."@en ;
+    spf:deliverableImportance "Finding fit is often the difference between a product that grows and one that stalls, so this analysis guides big strategic calls."@en ;
+    spf:deliverableRelationToDeliverables "Done in Discovery from positioning and market research, it informs the business, marketing, and go-to-market plans."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-technical-architecture-specifications a spf:Deliverable ;
+    rdfs:label "Technical Architecture Specifications"@en ;
+    rdfs:comment "Technical architecture specifications are the detailed rules for how a system will be built: the technologies, structures, and standards. They turn an architecture diagram into build-ready detail."@en ;
+    spf:deliverableImportance "Clear specs keep developers building consistently and prevent shaky technical foundations that cause trouble later."@en ;
+    spf:deliverableRelationToDeliverables "Created in Requirements from the system architecture diagram, they guide the Implement milestone and the diagrams that support it."@en ;
+    spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-architecture-diagrams a spf:Deliverable ;
+    rdfs:label "Architecture Diagrams"@en ;
+    rdfs:comment "Architecture diagrams are pictures of how the technical parts of a system connect and interact. They make a complex structure easy to talk about."@en ;
+    spf:deliverableImportance "Shared diagrams help the whole team understand and improve the technical design without getting lost in words."@en ;
+    spf:deliverableRelationToDeliverables "Made in Implement, they extend the system architecture diagram and specs and guide how developers build."@en ;
+    spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-sprint-retro-action-items a spf:Deliverable ;
+    rdfs:label "Sprint Retro Action Items"@en ;
+    rdfs:comment "Sprint retro action items are the concrete changes a team commits to after reflecting on a sprint. They turn 'we should do better' into specific next steps."@en ;
+    spf:deliverableImportance "They are how continuous improvement actually happens, so a team gets a little better each cycle instead of repeating mistakes."@en ;
+    spf:deliverableRelationToDeliverables "Captured across all milestones during retrospectives, they build on the sprint's demo and shape how the next sprint runs."@en ;
+    spf:deliverableRequiresActivity spf:activity-sprint-retrospective-facilitation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-brand-archetypes a spf:Deliverable ;
+    rdfs:label "Brand Archetypes"@en ;
+    rdfs:comment "Brand archetypes are familiar personality types, like the hero or the caregiver, used to give a brand a clear character. They are a shortcut to a consistent brand personality."@en ;
+    spf:deliverableImportance "Choosing an archetype helps a team make the brand feel human and coherent across everything it says and shows."@en ;
+    spf:deliverableRelationToDeliverables "Defined in Implement as part of brand identity, they guide the voice, copy, and visuals the team creates."@en ;
+    spf:deliverableRequiresActivity spf:activity-brand-identity-formation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-task-level-scope a spf:Deliverable ;
+    rdfs:label "Task-Level Scope"@en ;
+    rdfs:comment "Task-level scope defines exactly what is included in a single task or story. It draws the boundary around one small piece of work."@en ;
+    spf:deliverableImportance "Clear boundaries at the task level keep work from creeping and help the team estimate and finish reliably."@en ;
+    spf:deliverableRelationToDeliverables "Set in Requirements from writing requirements and acceptance criteria, it rolls up into the larger release-level scope."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-writing-requirements ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-project-plan a spf:Deliverable ;
+    rdfs:label "Project Plan"@en ;
+    rdfs:comment "A project plan lays out how a project will run: the phases, milestones, timeline, and who does what. It is the overall game plan."@en ;
+    spf:deliverableImportance "It gives everyone a shared understanding of how the work will unfold, while staying flexible as agile teams learn."@en ;
+    spf:deliverableRelationToDeliverables "Created in Intake, it works with the statement of work, Gantt chart, and risk analysis to steer the whole project."@en ;
+    spf:deliverableRequiresActivity spf:activity-analyzing-project-risk , spf:activity-kickoff-intake ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-sprint-goals a spf:Deliverable ;
+    rdfs:label "Sprint Goals"@en ;
+    rdfs:comment "A sprint goal is the single most important outcome a team aims for in a sprint. It is the one-sentence point of the cycle."@en ;
+    spf:deliverableImportance "A clear goal keeps a sprint focused, so the team can make smart trade-offs and know whether the sprint succeeded."@en ;
+    spf:deliverableRelationToDeliverables "Set across all milestones during sprint planning, it shapes the sprint plan and is checked at the demo and retro."@en ;
+    spf:deliverableRequiresActivity spf:activity-level-of-effort-estimation , spf:activity-sprint-planning , spf:activity-velocity-calculation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-code a spf:Deliverable ;
+    rdfs:label "Code"@en ;
+    rdfs:comment "Code is the written instructions that make a product actually run. It is the raw material developers build software from."@en ;
+    spf:deliverableImportance "It is where designs and plans finally become a working product, so its quality shows up directly in how well things function."@en ;
+    spf:deliverableRelationToDeliverables "Written in Implement, it is guided by requirements, prototypes, and specs, and it is supported by coding documentation and tests."@en ;
+    spf:deliverableRequiresActivity spf:activity-blockchain-coding , spf:activity-creating-rest-apis , spf:activity-deploying-code , spf:activity-documenting-code , spf:activity-front-end-coding , spf:activity-server-side-coding ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-entity-relationship-diagrams a spf:Deliverable ;
+    rdfs:label "Entity Relationship Diagrams"@en ;
+    rdfs:comment "An entity relationship diagram maps out the data a product stores and how the pieces relate, like users and their orders. It is a blueprint for a database."@en ;
+    spf:deliverableImportance "Getting the data structure right early prevents tangled, error-prone databases that are painful to fix later."@en ;
+    spf:deliverableRelationToDeliverables "Created in Requirements, it guides the database architecture and the developers who build the data layer."@en ;
+    spf:deliverableRequiresActivity spf:activity-database-creation , spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-hosting-infrastructure a spf:Deliverable ;
+    rdfs:label "Hosting Infrastructure"@en ;
+    rdfs:comment "Hosting infrastructure is the servers and services that run a product and make it available to users. It is where the product actually lives once it is built."@en ;
+    spf:deliverableImportance "Reliable infrastructure keeps a product fast and available, and planning it well controls cost and headaches at scale."@en ;
+    spf:deliverableRelationToDeliverables "Set up in Implement from the architecture work, it supports the code and databases the team deploys."@en ;
+    spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-stakeholder-feedback a spf:Deliverable ;
+    rdfs:label "Stakeholder Feedback"@en ;
+    rdfs:comment "Stakeholder feedback is the input gathered from the people invested in a product, like clients, users, and leaders. It captures what the people who matter think."@en ;
+    spf:deliverableImportance "Listening to stakeholders keeps the work aligned with real needs and expectations, and it builds the trust a project runs on."@en ;
+    spf:deliverableRelationToDeliverables "Collected across Discovery, Implement, Launch, and Acceptance Testing, it shapes priorities and feeds research and design decisions."@en ;
+    spf:deliverableRequiresActivity spf:activity-user-acceptance-testing ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-content-inventory a spf:Deliverable ;
+    rdfs:label "Content Inventory"@en ;
+    rdfs:comment "A content inventory is a full list of the content a product has or needs, like pages, articles, and labels. It is a stocktake of everything written."@en ;
+    spf:deliverableImportance "Knowing what content exists helps a team spot gaps and duplicates, so nothing important is missing or repeated."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement, it pairs with the content outline and guides the copy and content the team produces."@en ;
+    spf:deliverableRequiresActivity spf:activity-inventorying-content ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-personal-growth-roadmap a spf:Deliverable ;
+    rdfs:label "Personal Growth Roadmap"@en ;
+    rdfs:comment "A personal growth roadmap is a plan for how an individual will build their skills over time. It is a map for one person's development."@en ;
+    spf:deliverableImportance "It helps people grow with intention, which strengthens both the person and the team they work on."@en ;
+    spf:deliverableRelationToDeliverables "Created in Intake through coaching, it supports the agile coaching work and the team's broader development."@en ;
+    spf:deliverableRequiresActivity spf:activity-coaching-team-mates ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-qa-analysis a spf:Deliverable ;
+    rdfs:label "QA Analysis"@en ;
+    rdfs:comment "QA analysis is the review of testing results to judge whether a product is ready and where it still falls short. It weighs the evidence testing produced."@en ;
+    spf:deliverableImportance "It gives the team a clear, honest verdict on quality, so they launch with confidence instead of crossed fingers."@en ;
+    spf:deliverableRelationToDeliverables "Done in Launch and Acceptance Testing from QA testing, it builds on test plans and cases and informs the go or no-go call."@en ;
+    spf:deliverableRequiresActivity spf:activity-qa-testing ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-project-goals-definition a spf:Deliverable ;
+    rdfs:label "Project Goals Definition"@en ;
+    rdfs:comment "A project goals definition states what a project is trying to achieve in clear terms. It is the shared answer to 'what does success look like?'"@en ;
+    spf:deliverableImportance "Agreed goals keep everyone rowing the same way and give the team a way to judge whether they are on track."@en ;
+    spf:deliverableRelationToDeliverables "Set in Intake, it anchors the statement of work, KPIs, and OKRs and guides decisions across the whole project."@en ;
+    spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-coding-documentation a spf:Deliverable ;
+    rdfs:label "Coding Documentation"@en ;
+    rdfs:comment "Coding documentation explains how a product's code works and how to use it. It is the manual that helps developers understand the system."@en ;
+    spf:deliverableImportance "Good documentation lets new developers get up to speed and keeps knowledge from vanishing when someone leaves."@en ;
+    spf:deliverableRelationToDeliverables "Written in Implement alongside the code, it supports the API library and everyone who builds on the codebase."@en ;
+    spf:deliverableRequiresActivity spf:activity-documenting-code , spf:activity-front-end-coding ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-database-architecture a spf:Deliverable ;
+    rdfs:label "Database Architecture"@en ;
+    rdfs:comment "Database architecture is the design of how a product stores, organizes, and connects its data. It is the structure behind everything the product remembers."@en ;
+    spf:deliverableImportance "A well-designed database keeps a product fast and reliable and prevents messy data problems that are costly to untangle."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement from entity relationship diagrams, it underpins the code and the wider system architecture."@en ;
+    spf:deliverableRequiresActivity spf:activity-database-creation , spf:activity-entity-relationship-creation , spf:activity-technical-architecture-creation ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-content-outline a spf:Deliverable ;
+    rdfs:label "Content Outline"@en ;
+    rdfs:comment "A content outline is a structured plan for what content will go where, before the writing begins. It is the skeleton a piece of content is built on."@en ;
+    spf:deliverableImportance "Outlining first keeps content organized and complete, so writers are not staring at a blank page or missing key points."@en ;
+    spf:deliverableRelationToDeliverables "Created in Implement from the content inventory, it guides the copywriting and microcopy that follow."@en ;
+    spf:deliverableRequiresActivity spf:activity-inventorying-content ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-pitch-deck a spf:Deliverable ;
+    rdfs:label "Pitch Deck"@en ;
+    rdfs:comment "A pitch deck is a short slide presentation that sells an idea or product to an audience like investors or clients. It makes the case in a compelling, visual way."@en ;
+    spf:deliverableImportance "A strong pitch can win the support, funding, or buy-in a product needs to move forward."@en ;
+    spf:deliverableRelationToDeliverables "Built in the Vision milestone from positioning and market work, it draws on the vision, personas, and value proposition."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning , spf:activity-release-vision-definition ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-kanban-board-statuses a spf:Deliverable ;
+    rdfs:label "Kanban Board Statuses"@en ;
+    rdfs:comment "Kanban board statuses are the columns work moves through on a board, like To Do, Doing, and Done. They show the state of every piece of work at a glance."@en ;
+    spf:deliverableImportance "Clear statuses make a team's flow visible, so bottlenecks are easy to spot and nothing quietly stalls."@en ;
+    spf:deliverableRelationToDeliverables "Defined in Intake while setting up the team's process, they support how the team tracks work across every sprint."@en ;
+    spf:deliverableRequiresActivity spf:activity-defining-team-process ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-api-library a spf:Deliverable ;
+    rdfs:label "API LIbrary"@en ;
+    rdfs:comment "An API library is a set of ready-made ways for different pieces of software to talk to each other. It is a toolkit of connections developers can reuse."@en ;
+    spf:deliverableImportance "Reusable APIs speed up building and keep how systems communicate consistent and reliable."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement through coding, it is part of the codebase and supported by the coding documentation."@en ;
+    spf:deliverableRequiresActivity spf:activity-front-end-coding , spf:activity-server-side-coding ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-customer-segmentation a spf:Deliverable ;
+    rdfs:label "Customer Segmentation"@en ;
+    rdfs:comment "Customer segmentation splits a broad audience into smaller groups that share needs or traits. It helps a team see the distinct kinds of people they serve."@en ;
+    spf:deliverableImportance "Knowing the segments lets a team tailor a product and its message instead of trying to please everyone at once."@en ;
+    spf:deliverableRelationToDeliverables "Done in Discovery, it feeds personas, positioning, and the marketing and go-to-market plans."@en ;
+    spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:deliverable-ai-prompt a spf:Deliverable ;
+    rdfs:label "AI Prompt"@en ;
+    rdfs:comment "An AI prompt is the instruction a person gives an AI tool to get a useful result. Writing a good prompt is a skill everyone on a modern team can use."@en ;
+    spf:deliverableImportance "A clear prompt is the difference between an AI that helps and one that wastes time, so this is a shared, practical skill."@en ;
+    spf:deliverableRelationToDeliverables "Used across all milestones by anyone on the team, it supports many activities rather than belonging to one role."@en ;
+    spf:deliverableRequiresActivity spf:activity-creating-ai-prompts ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-logo-and-brand-assets a spf:Deliverable ;
+    rdfs:label "Logo and Brand Assets"@en ;
+    rdfs:comment "Logos and brand assets are the visual pieces that represent a brand: the logo, icons, colors, and imagery. They are the face of the brand."@en ;
+    spf:deliverableImportance "Strong, consistent visuals make a brand recognizable and trustworthy wherever it shows up."@en ;
+    spf:deliverableRelationToDeliverables "Created in Implement from brand identity work, they extend the brand identity and support marketing and the product's look."@en ;
+    spf:deliverableRequiresActivity spf:activity-brand-identity-formation , spf:activity-creating-illustrations , spf:activity-icon-and-logo-creation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-accessibility-analysis a spf:Deliverable ;
+    rdfs:label "Accessibility Analysis"@en ;
+    rdfs:comment "An accessibility analysis checks whether a product can be used by people with a range of abilities, including those using assistive tools. It measures how inclusive a design really is."@en ;
+    spf:deliverableImportance "Building for everyone is both the right thing to do and often required, and catching issues early is far easier than retrofitting."@en ;
+    spf:deliverableRelationToDeliverables "Done across Implement, Launch, and Acceptance Testing, it guides design fixes and feeds the quality checks before release."@en ;
+    spf:deliverableRequiresActivity spf:activity-measuring-accessibility ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-smart-contracts a spf:Deliverable ;
+    rdfs:label "Smart Contracts"@en ;
+    rdfs:comment "Smart contracts are programs that automatically carry out an agreement when set conditions are met, often on a blockchain. They are self-running rules with no middleman."@en ;
+    spf:deliverableImportance "They can make certain transactions faster and more trustworthy, since the code enforces the deal directly."@en ;
+    spf:deliverableRelationToDeliverables "Written in Implement through blockchain coding, they are a specialized part of the product's code."@en ;
+    spf:deliverableRequiresActivity spf:activity-blockchain-coding ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:deliverable-risk-analysis a spf:Deliverable ;
+    rdfs:label "Risk Analysis"@en ;
+    rdfs:comment "A risk analysis identifies what could go wrong on a project and how the team will handle it. It is looking for trouble on purpose, early."@en ;
+    spf:deliverableImportance "Spotting risks ahead of time lets a team prevent or soften problems instead of scrambling when they hit."@en ;
+    spf:deliverableRelationToDeliverables "Done across all milestones, it feeds the project plan and helps the team steer around obstacles as they arise."@en ;
+    spf:deliverableRequiresActivity spf:activity-analyzing-project-risk ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-agile-maturity-measurements a spf:Deliverable ;
+    rdfs:label "Agile Maturity Measurements"@en ;
+    rdfs:comment "Agile maturity measurements gauge how well a team is actually working in an agile way. They give an honest read on the team's habits and growth."@en ;
+    spf:deliverableImportance "Knowing where a team stands helps it improve deliberately rather than assuming things are fine."@en ;
+    spf:deliverableRelationToDeliverables "Taken across all milestones during retrospectives, they support the team's continuous improvement work."@en ;
+    spf:deliverableRequiresActivity spf:activity-sprint-retrospective-facilitation ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-team-process-map a spf:Deliverable ;
+    rdfs:label "Team Process Map"@en ;
+    rdfs:comment "A team process map lays out how a team gets work done, step by step. It makes the team's way of working visible."@en ;
+    spf:deliverableImportance "Seeing the process helps a team find and remove friction, so work flows more smoothly."@en ;
+    spf:deliverableRelationToDeliverables "Created in Intake, it pairs with working agreements and the RACI chart to set up how the team operates."@en ;
+    spf:deliverableRequiresActivity spf:activity-defining-research-operations , spf:activity-defining-team-process , spf:activity-defining-ux-design-operations , spf:activity-leading-agile-transformation ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-psychological-safety-plan a spf:Deliverable ;
+    rdfs:label "Psychological Safety Plan"@en ;
+    rdfs:comment "A psychological safety plan is a deliberate approach to building an environment where people feel safe to speak up, take risks, and make mistakes. It puts intention behind a healthy team culture."@en ;
+    spf:deliverableImportance "Research ties psychological safety to how well teams perform, so planning for it directly strengthens the whole team."@en ;
+    spf:deliverableRelationToDeliverables "Created in Intake alongside working agreements, it supports the trust and openness the rest of the team's work depends on."@en ;
+    spf:deliverableRequiresActivity spf:activity-defining-team-working-agreements ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-seo-strategy a spf:Deliverable ;
+    rdfs:label "SEO Strategy"@en ;
+    rdfs:comment "An SEO strategy is a plan for helping a product or site show up when people search for it online. It is about being findable, not just good."@en ;
+    spf:deliverableImportance "Even great content helps no one if it cannot be found, so this strategy connects the product to the people looking for it."@en ;
+    spf:deliverableRelationToDeliverables "Built in Implement through SEO design and optimization, it works with content, taxonomy, and the marketing plan."@en ;
+    spf:deliverableRequiresActivity spf:activity-optimizing-seo , spf:activity-search-engine-optimization-seo-design ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-meeting-agendas a spf:Deliverable ;
+    rdfs:label "Meeting Agendas"@en ;
+    rdfs:comment "A meeting agenda is a short plan for what a meeting will cover and aim to decide. It sets the purpose before people gather."@en ;
+    spf:deliverableImportance "Agendas keep meetings focused and respectful of people's time, so gatherings actually accomplish something."@en ;
+    spf:deliverableRelationToDeliverables "Used across all milestones when scheduling meetings, they support the project management work that keeps things moving."@en ;
+    spf:deliverableRequiresActivity spf:activity-scheduling-meetings ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:deliverable-agile-method a spf:Deliverable ;
+    rdfs:label "Agile Method"@en ;
+    rdfs:comment "An agile method is the specific approach a team chooses for working in an agile way, such as Scrum or Kanban. It is the framework the team's rhythm follows."@en ;
+    spf:deliverableImportance "Picking a method that fits the team gives everyone a shared, proven way to plan, build, and improve together."@en ;
+    spf:deliverableRelationToDeliverables "Chosen in Intake, it shapes the team's process, ceremonies, and many of the other deliverables the team produces."@en ;
+    spf:deliverableRequiresActivity spf:activity-choosing-an-agile-method , spf:activity-leading-agile-transformation ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-team-charter a spf:Deliverable ;
+    rdfs:label "Team Charter"@en ;
+    rdfs:comment "A team charter is a short document that captures a team's purpose, values, and how they will work together. It is the team's founding statement."@en ;
+    spf:deliverableImportance "It aligns a new team on why they exist and how they will operate, giving them a shared foundation from day one."@en ;
+    spf:deliverableRelationToDeliverables "Created in Intake, it sits alongside working agreements and the process map to launch the team well."@en ;
+    spf:deliverableRequiresActivity spf:activity-leading-agile-transformation ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:deliverable-strategy-definition a spf:Deliverable ;
+    rdfs:label "Strategy Definition"@en ;
+    rdfs:comment "Strategy definition is the work of deciding how a product or team will reach its goals. It sets the approach before the doing begins."@en ;
+    spf:deliverableImportance "A clear strategy focuses effort on what will actually move things forward, instead of scattering energy."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in the Vision milestone through ideation, it guides the roadmap, scope, and many decisions that follow."@en ;
+    spf:deliverableRequiresActivity spf:activity-rapid-ideation ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:deliverable-mission-statement a spf:Deliverable ;
+    rdfs:label "Mission Statement"@en ;
+    rdfs:comment "A one-sentence statement of why a nonprofit exists and the impact it wants to make in the world. It is the organization's reason for being, separate from the services it offers."@en ;
+    spf:deliverableImportance "A clear mission is the central reason a nonprofit deserves to exist as more than any other business, and it anchors every later decision."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
+    spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    rdfs:seeAlso <https://techfleet.org> .
+
+spf:deliverable-vision-statement a spf:Deliverable ;
+    rdfs:label "Vision Statement"@en ;
+    rdfs:comment "A one-sentence description of the world as it would be once the nonprofit's mission is fully achieved. It is action-based, not theoretical, so it can be broken down into plans."@en ;
+    spf:deliverableImportance "The vision gives the organization something concrete to move toward, so month-to-month and year-to-year plans line up behind one future."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
+    spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    rdfs:seeAlso <https://techfleet.org> .
+
+spf:deliverable-organizational-values a spf:Deliverable ;
+    rdfs:label "Organizational Values"@en ;
+    rdfs:comment "The shared values a nonprofit and its members commit to uphold, each explained in the organization's own words, used to guide behavior and decisions."@en ;
+    spf:deliverableImportance "Agreed values keep a growing organization and its members pointed the same way when choices get hard."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
+    spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    rdfs:seeAlso <https://techfleet.org> .
+
+spf:deliverable-commitment-statement a spf:Deliverable ;
+    rdfs:label "Commitment Statement"@en ;
+    rdfs:comment "A long-horizon, ten-year statement of what a nonprofit commits to achieve and how, worked backward from its vision to anchor multi-year planning."@en ;
+    spf:deliverableImportance "A ten-year commitment turns the vision into a promise the organization can plan the next one, two, and five years against."@en ;
+    spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
+    spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    rdfs:seeAlso <https://techfleet.org> .
+
