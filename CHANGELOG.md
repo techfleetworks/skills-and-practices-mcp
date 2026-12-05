@@ -28,10 +28,10 @@ Namespace migrated to match the renamed repository (`skills-and-practices-mcp`).
   schema resolve each term to the same IRI); all 592 improves and 14 prerequisite
   links resolve; `owl:versionIRI` reads `.../ns/0.8.0`; `skills.ttl` has zero
   replacement characters.
-- The framework repo's JSON-LD `spf:` prefix (`schema/context.jsonld`,
-  `tools/build-jsonld.mjs`) must be re-pointed to this namespace in lockstep, in
-  a coordinated change in that repo, so the framework's JSON-LD output stays on
-  the same namespace.
+- Scope: this is the ontology repo only. The framework repo keeps its own
+  namespace (`.../skills-and-practices-framework/ns#`) for its auto-generated
+  JSON-LD vocabulary and is unaffected by this rename. Whether to unify the two
+  namespaces is a separate open question, not settled here.
 
 ## [0.7.0] — DRAFT (unreleased)
 
