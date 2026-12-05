@@ -2,6 +2,33 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.4.0] — DRAFT (unreleased)
+
+Practice-class instance data (A-Box) added, in `data/practices.ttl`.
+
+- The 7 practices, the 44 components, and each component's atomic beliefs,
+  behaviors, and self-checks (187 atoms: 53 beliefs, 76 behaviors, 58
+  self-checks), as named individuals that reference the practice structure.
+- One schema addition: `spf:statementText`, the exact wording of a single
+  belief, behavior, or self-check. The atoms are nodes, not strings, so
+  measurement can later attach to each one.
+- Single source held by construction: a practice's components are written
+  once (the reverse is free via `owl:inverseOf`); mindset and habits are not
+  stored, a reasoner derives them from the component links through the
+  property chains; learn-more is labelled once per URL. A shared component
+  (Trust is in five practices) is one node every practice points to.
+- Generated from the framework CSVs plus the curated atom split
+  (`tools/practice-atoms.json`) by `tools/build_practice_instances.py`, which
+  fails closed on two checks: every atom's words come from its source cell,
+  and the two membership columns agree (87 pairs).
+- Deferred to a later pass: practice to skill, activity, duty, milestone, and
+  workshop links (they need those classes' instances, and the repeated skills
+  column vetted), the practice-to-practice "requires" links, the
+  Practice-vs-Skill distinction resource, and all measurement.
+- Verified with rdflib: schema 445 triples; schema plus instances 1,302
+  triples; the mindset and habits chains resolve (Shared Ownership: 17
+  components give 24 beliefs and 35 behaviors).
+
 ## [0.3.0] — DRAFT (unreleased)
 
 Practice internal structure added. The Practice class is deepened to its parts.

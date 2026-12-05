@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.3.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.4.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the 1,187 records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-ontology/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.3.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.4.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -335,6 +335,14 @@ spf:componentComprisesBehavior  rdfs:subPropertyOf spf:comprises ; rdfs:domain s
     skos:definition "A component is made up of one or more behaviors."@en .
 spf:componentComprisesSelfCheck rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Component ; rdfs:range spf:SelfCheck ;
     skos:definition "A component is made up of one or more self-checks a person can rate themselves on."@en .
+
+### Atom text ----------------------------------------------------------
+# The exact wording of a single belief, behavior, or self-check. The atoms
+# are nodes (not strings on the component) so measurement can later attach
+# to each one. Domain is left open across the three atom classes, the same
+# way spf:levelDescriptor leaves its range open.
+spf:statementText a owl:DatatypeProperty ; rdfs:label "statement text"@en ;
+    skos:definition "The exact wording of a single belief, behavior, or self-check."@en .
 
 ### Mindset and habits: DERIVED, never stored --------------------------
 # A practice's mindset is the beliefs of its components; its habits are
