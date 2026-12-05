@@ -308,18 +308,33 @@ def main():
     w("#################################################################")
     w("#  Practices (7)")
     w("#################################################################")
+    req_count = 0
     for p in practices:
         pn = ws(p["Practice Name"])
         piri = f"spf:practice-{slug(pn)}"
         comps = [f"spf:component-{slug(ws(cn))}" for cn in split_list(p.get("Practice Components"))]
         label, url = parse_learn_more(p.get("Where Can I Learn More?"))
         desc = ws(p.get("Practice Description"))
+        # practice -> practice "requires" ("Other Practices Required")
+        requires = [ws(r) for r in split_list(p.get("Other Practices Required"))]
+        for rn in requires:
+            if rn not in prac_names:
+                die(f"practice '{pn}' requires unknown practice '{rn}'")
+            if rn == pn:
+                die(f"practice '{pn}' requires itself (not allowed; the property is irreflexive)")
+        mirror = [ws(r) for r in split_list(p.get("From field: Other Practices Required", ""))]
+        if mirror and set(mirror) != set(requires):
+            die(f"practice '{pn}': 'Other Practices Required' and its mirror column disagree")
+        req_iris = [f"spf:practice-{slug(r)}" for r in requires]
+        req_count += len(req_iris)
         w(f"{piri} a spf:Practice ;")
         w(f'    rdfs:label "{ttl_str(pn)}"@en ;')
         if desc:
             w(f'    rdfs:comment "{ttl_str(desc)}"@en ;')
         if url:
             w(f"    rdfs:seeAlso <{url}> ;")
+        if req_iris:
+            w(f"    spf:practiceRequiresPractice {' , '.join(req_iris)} ;")
         joined = " ,\n        ".join(comps)
         w(f"    spf:practiceComprisesComponent\n        {joined} .")
         w("")
@@ -373,6 +388,7 @@ def main():
     print(f"  atoms total:        {total_atoms}")
     print(f"  learn-more sources: {len(url_label)}")
     print(f"  membership pairs:   {len(pairs_from_practice)} (both columns agree)")
+    print(f"  requires links:     {req_count} (practice -> practice, no self-reference)")
     print(f"  faithfulness:       passed ({sum(1 for _ in comp_names)} components checked)")
     print("OK — wrote " + str(args.out_distinction))
     print(f"  practice-traits:    {dist_counts['practice']}")

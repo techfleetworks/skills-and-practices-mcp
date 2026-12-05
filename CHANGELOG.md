@@ -2,6 +2,25 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.6.0] — DRAFT (unreleased)
+
+Practice-to-practice "requires" links added.
+
+- New property `spf:practiceRequiresPractice` (with inverse
+  `spf:practiceRequiredBy`, declared once): a directed dependency between
+  two practices. Not symmetric (the data has one-way pairs), not transitive
+  (the links are near-fully-connected, so a closure says nothing), and
+  irreflexive (no practice requires itself).
+- 31 links written into `data/practices.ttl` from the "Other Practices
+  Required" column (for example, Shared Ownership requires Empowerment,
+  Psychological Safety, Collective Decision Making, and Continuous
+  Improvement). 11 pairs are mutual, which is why the property is left
+  neither symmetric nor asymmetric.
+- The generator fails closed if a required practice is unknown, if a practice
+  requires itself, or if the column and its mirror field disagree.
+- Verified with rdflib: schema 478 triples; schema plus both instance files
+  1,432; all 31 endpoints are practices, no self-references.
+
 ## [0.5.0] — DRAFT (unreleased)
 
 Practice-vs-Skill distinction added: one shared explainer that both the

@@ -31,6 +31,7 @@ spf:practice-shared-ownership a spf:Practice ;
     rdfs:label "Shared Ownership"@en ;
     rdfs:comment "Shared Ownership is the idea that the work belongs to everyone on the team, not just whoever was handed a task. When a team practices it, people step up for problems even when they are not officially theirs, and they trust each other to carry real responsibility. It is built from smaller habits like humility, delegation, and a growth mindset, and it deepens over time until sharing the load feels natural. On a healthy team, no one says 'that is not my job.'"@en ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceRequiresPractice spf:practice-empowerment , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:practiceComprisesComponent
         spf:component-humility ,
         spf:component-honesty-in-self ,
@@ -54,6 +55,7 @@ spf:practice-empowerment a spf:Practice ;
     rdfs:label "Empowerment"@en ;
     rdfs:comment "Empowerment is about helping the people around you do their best work by trusting them, not managing them. A team that practices it gives people real room to make decisions and figure things out, and treats everyone as capable regardless of title or experience. It grows from habits like letting go of control, listening well, and celebrating effort. The goal is a team where people feel capable and believed in."@en ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceRequiresPractice spf:practice-shared-ownership , spf:practice-shared-leadership , spf:practice-psychological-safety ;
     spf:practiceComprisesComponent
         spf:component-acknowledgement ,
         spf:component-letting-go-of-control ,
@@ -73,6 +75,7 @@ spf:practice-shared-leadership a spf:Practice ;
     rdfs:label "Shared Leadership"@en ;
     rdfs:comment "Shared Leadership means leadership is something the whole team takes turns holding, not a title one person owns. On a team that practices it, whoever is best suited to guide a given moment steps up, and everyone works to serve the team's success rather than their own status. It is built from qualities like humility, honesty, empathy, and care. The result is a team that can lead itself."@en ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceRequiresPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-psychological-safety , spf:practice-agility , spf:practice-continuous-improvement ;
     spf:practiceComprisesComponent
         spf:component-humility ,
         spf:component-honesty-in-self ,
@@ -102,6 +105,7 @@ spf:practice-psychological-safety a spf:Practice ;
     rdfs:label "Psychological Safety"@en ;
     rdfs:comment "Psychological Safety is the shared sense that it is safe to speak up, ask questions, admit mistakes, and challenge ideas without being embarrassed or punished. Research on strong teams, from Amy Edmondson to Google's own studies, points to it as the single biggest factor in how well a team performs. It grows in stages: feeling included, then safe to learn, then safe to contribute, then safe to challenge. When it is present, people bring their whole selves and their best thinking to the work."@en ;
     rdfs:seeAlso <https://amycedmondson.com/psychological-safety/> ;
+    spf:practiceRequiresPractice spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-collective-decision-making ;
     spf:practiceComprisesComponent
         spf:component-inclusive-safety ,
         spf:component-learner-safety ,
@@ -119,6 +123,7 @@ spf:practice-agility a spf:Practice ;
     rdfs:label "Agility"@en ;
     rdfs:comment "Agility is a way of working that favors learning and adjusting over sticking rigidly to a plan. Rather than trying to answer every question up front, an agile team puts small results in front of real people, learns from the response, and changes course quickly. The idea traces back to the Agile Manifesto and its values, like favoring working results and close collaboration with customers. In short, you make progress by doing, not just by planning."@en ;
     rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:practiceRequiresPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:practiceComprisesComponent
         spf:component-adaptability ,
         spf:component-interactions-with-individuals ,
@@ -130,6 +135,7 @@ spf:practice-collective-decision-making a spf:Practice ;
     rdfs:label "Collective Decision Making"@en ;
     rdfs:comment "Collective Decision Making is how a team makes choices together so people actually support them, instead of one person deciding for everyone. A team that practices it draws on the knowledge already in the room and gives people time to weigh in before committing. It relies on habits like building consensus, checking assumptions, and staying flexible as situations change. Decisions made this way tend to stick, because the people carrying them out helped shape them."@en ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceRequiresPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-psychological-safety , spf:practice-agility , spf:practice-continuous-improvement ;
     spf:practiceComprisesComponent
         spf:component-adaptability ,
         spf:component-consensus ,
@@ -145,6 +151,7 @@ spf:practice-continuous-improvement a spf:Practice ;
     rdfs:label "Continuous Improvement"@en ;
     rdfs:comment "Continuous Improvement is the habit of a team getting a little better all the time by reflecting honestly and acting on what it learns. Instead of repeating the same mistakes, the team treats every sprint and every setback as a chance to adjust how it works. It grows from habits like reflection, self-awareness, seeking feedback, and failing fast. Over time, small improvements add up to a team that keeps getting stronger."@en ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceRequiresPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility ;
     spf:practiceComprisesComponent
         spf:component-adaptability ,
         spf:component-esteem ,
