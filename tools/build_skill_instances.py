@@ -6,7 +6,7 @@ source CSV (upstream: techfleetworks/skills-and-practices-framework):
                 skill -> practice ("Practices Needed to Improve") and sparse
                 skill -> skill ("Other Skills Required") links.
 
-References the 0.7.0 schema (ontology/spf-ontology.ttl) by namespace.
+References the schema (ontology/spf-ontology.ttl) by namespace.
 
 Single-source discipline is enforced here, not trusted:
   * skill -> practice ("improves") and skill -> skill (prerequisite) links are
@@ -37,9 +37,11 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_SKILLS = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework/skills.csv")
 DEFAULT_PRACTICES_TTL = REPO_ROOT / "data" / "practices.ttl"
+DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 DEFAULT_OUT = REPO_ROOT / "data" / "skills.ttl"
 
-NS = "https://techfleetworks.github.io/skills-and-practices-ontology/ns#"
+# The namespace has ONE owner: the schema's '@prefix spf:' line (read_namespace).
+# It is never hardcoded here, so a rename touches only the schema.
 MIN_WORD_LEN = 5
 
 SKILL_TYPES = {
@@ -58,6 +60,14 @@ PROSE = [
 def die(msg):
     print(f"ERROR: {msg}", file=sys.stderr)
     sys.exit(1)
+
+
+def read_namespace(schema_path):
+    """Single owner of the namespace: the schema's '@prefix spf:' line. Derive it, never hardcode."""
+    m = re.search(r"@prefix\s+spf:\s+<([^>]+)>", schema_path.read_text(encoding="utf-8"))
+    if not m:
+        die(f"no '@prefix spf:' line found in schema {schema_path}")
+    return m.group(1)
 
 
 def slug(name):
@@ -122,12 +132,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skills-csv", type=Path, default=DEFAULT_SKILLS)
     ap.add_argument("--practices-ttl", type=Path, default=DEFAULT_PRACTICES_TTL)
+    ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
-    for p in (args.skills_csv, args.practices_ttl):
+    for p in (args.skills_csv, args.practices_ttl, args.schema):
         if not p.exists():
             die(f"input not found: {p}")
+
+    ns = read_namespace(args.schema)
 
     skills, enc = read_csv_rows(args.skills_csv)
     if not skills:
@@ -195,14 +208,14 @@ def main():
     w("#")
     w("# GENERATED FILE. Do not edit by hand. Rebuild with:")
     w("#   python tools/build_skill_instances.py")
-    w("# Source: skills.csv (framework data). References the 0.7.0 schema.")
+    w("# Source: skills.csv (framework data). References the schema by namespace.")
     w("#")
     w("# Single source: skill -> practice ('improves') and skill -> skill")
     w("# (prerequisite) links are written once here; the inverses are free via")
     w("# owl:inverseOf. Cross-class links (skill -> activity / duty / job function /")
     w("# milestone / industry) are DEFERRED and will be wired from those classes.")
     w("")
-    w(f"@prefix spf:  <{NS}> .")
+    w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
     w("@prefix owl:  <http://www.w3.org/2002/07/owl#> .")
     w("")

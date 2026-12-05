@@ -3,7 +3,7 @@
 # GENERATED FILE. Do not edit by hand. Rebuild with:
 #   python tools/build_practice_instances.py
 # Source: the framework CSVs (practices.csv, practices_components.csv) plus the
-# curated atom split in tools/practice-atoms.json. References the 0.4.0 schema.
+# curated atom split in tools/practice-atoms.json. References the schema by namespace.
 #
 # Single source: practice -> component links are written once (the inverse is free
 # via owl:inverseOf). A practice's mindset and habits are NOT stored here; a reasoner
@@ -11,7 +11,7 @@
 # Cross-class links (practice -> skill / activity / duty / milestone / workshop) and
 # the practice-to-practice 'requires' links are deferred to a later pass.
 
-@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 

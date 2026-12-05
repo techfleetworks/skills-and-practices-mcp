@@ -2,6 +2,37 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.8.0] — DRAFT (unreleased)
+
+Namespace migrated to match the renamed repository (`skills-and-practices-mcp`).
+
+- The namespace IRI moved from
+  `https://techfleetworks.github.io/skills-and-practices-ontology/ns#` to
+  `https://techfleetworks.github.io/skills-and-practices-mcp/ns#`, so the ontology
+  resolves under the repository's own GitHub Pages path once Pages is enabled.
+  This renames every term (`spf:Skill` is now
+  `.../skills-and-practices-mcp/ns#Skill`): a breaking change to every IRI, taken
+  now while the ontology is a pre-1.0 draft with no external consumers and no
+  resolving IRIs yet.
+- The ontology IRI, its `owl:versionIRI` (now `.../ns/0.8.0`), and the
+  `@prefix spf:` of the schema and all three data files move together, so schema
+  and data still share one namespace.
+- Single source for the namespace: the two generators no longer hard-code it.
+  They read the `@prefix spf:` line from the schema (`read_namespace`), so the
+  namespace has exactly one owner — the schema — and a future rename touches only
+  that one line. The generators fail closed if the schema has no `@prefix spf:`.
+- No content changed: the schema is still 510 triples and schema-plus-instances
+  still 2,881; only the namespace string differs.
+- Verified with rdflib on the new namespace: all 115 skills, 7 practices, and 44
+  components are typed by the schema's classes (which holds only if data and
+  schema resolve each term to the same IRI); all 592 improves and 14 prerequisite
+  links resolve; `owl:versionIRI` reads `.../ns/0.8.0`; `skills.ttl` has zero
+  replacement characters.
+- The framework repo's JSON-LD `spf:` prefix (`schema/context.jsonld`,
+  `tools/build-jsonld.mjs`) must be re-pointed to this namespace in lockstep, in
+  a coordinated change in that repo, so the framework's JSON-LD output stays on
+  the same namespace.
+
 ## [0.7.0] — DRAFT (unreleased)
 
 Skill-class instance data (A-Box) added, in `data/skills.ttl`.

@@ -6,7 +6,7 @@
 # identical across all 7 practice rows (checked). One shared resource; the Practice
 # and Skill classes point to it with rdfs:seeAlso in the schema, never copied per practice.
 
-@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 spf:practice-skill-distinction a spf:Distinction ;
