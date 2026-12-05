@@ -2,14 +2,14 @@
 #
 # GENERATED FILE. Do not edit by hand. Rebuild with:
 #   python tools/build_skill_instances.py
-# Source: skills.csv (framework data). References the 0.7.0 schema.
+# Source: skills.csv (framework data). References the schema by namespace.
 #
 # Single source: skill -> practice ('improves') and skill -> skill
 # (prerequisite) links are written once here; the inverses are free via
 # owl:inverseOf. Cross-class links (skill -> activity / duty / job function /
 # milestone / industry) are DEFERRED and will be wired from those classes.
 
-@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 

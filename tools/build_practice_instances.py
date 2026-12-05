@@ -6,7 +6,7 @@ Generate data/practices.ttl (the Practice-class instance data, A-Box) from:
       practices.csv             -> 7 practices, their descriptions, learn-more, component membership
   - tools/practice-atoms.json   -> the curated atomization (belief/behavior/self-check text)
 
-The generated file references the 0.4.0 schema (ontology/spf-ontology.ttl) by namespace.
+The generated file references the schema (ontology/spf-ontology.ttl) by namespace.
 Single-source discipline is enforced here, not trusted:
   * The practice -> component links are written ONCE, from the practice side only.
     The inverse (a component is part of its practices) is left to owl:inverseOf.
@@ -36,8 +36,10 @@ DEFAULT_PRACTICES = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practice
 DEFAULT_ATOMS = SCRIPT_DIR / "practice-atoms.json"
 DEFAULT_OUT = REPO_ROOT / "data" / "practices.ttl"
 DEFAULT_OUT_DISTINCTION = REPO_ROOT / "data" / "practice-skill-distinction.ttl"
+DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 
-NS = "https://techfleetworks.github.io/skills-and-practices-ontology/ns#"
+# The namespace has ONE owner: the schema's '@prefix spf:' line (read_namespace).
+# It is never hardcoded here, so a rename touches only the schema.
 MIN_WORD_LEN = 5  # only words this long are checked for fabrication (short function words are allowed to be added)
 
 ATOM_KINDS = [
@@ -51,6 +53,14 @@ ATOM_KINDS = [
 def die(msg):
     print(f"ERROR: {msg}", file=sys.stderr)
     sys.exit(1)
+
+
+def read_namespace(schema_path):
+    """Single owner of the namespace: the schema's '@prefix spf:' line. Derive it, never hardcode."""
+    m = re.search(r"@prefix\s+spf:\s+<([^>]+)>", schema_path.read_text(encoding="utf-8"))
+    if not m:
+        die(f"no '@prefix spf:' line found in schema {schema_path}")
+    return m.group(1)
 
 
 def slug(name):
@@ -136,7 +146,7 @@ def parse_difference(cell):
     return out
 
 
-def build_distinction(practices, out_path):
+def build_distinction(practices, out_path, ns):
     col = "Difference between Practices and Skills"
     cells = [(ws(p.get("Practice Name")), p.get(col, "")) for p in practices]
     # all rows must carry the SAME text -> this is one shared resource, not per-practice
@@ -180,7 +190,7 @@ def build_distinction(practices, out_path):
     w("# identical across all 7 practice rows (checked). One shared resource; the Practice")
     w("# and Skill classes point to it with rdfs:seeAlso in the schema, never copied per practice.")
     w("")
-    w(f"@prefix spf:  <{NS}> .")
+    w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
     w("")
     w("spf:practice-skill-distinction a spf:Distinction ;")
@@ -200,13 +210,16 @@ def main():
     ap.add_argument("--components-csv", type=Path, default=DEFAULT_COMPONENTS)
     ap.add_argument("--practices-csv", type=Path, default=DEFAULT_PRACTICES)
     ap.add_argument("--atoms", type=Path, default=DEFAULT_ATOMS)
+    ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--out-distinction", type=Path, default=DEFAULT_OUT_DISTINCTION)
     args = ap.parse_args()
 
-    for p in (args.components_csv, args.practices_csv, args.atoms):
+    for p in (args.components_csv, args.practices_csv, args.atoms, args.schema):
         if not p.exists():
             die(f"input not found: {p}")
+
+    ns = read_namespace(args.schema)
 
     with open(args.components_csv, encoding="utf-8-sig", newline="") as f:
         components = [r for r in csv.DictReader(f) if (r.get("Component Name") or "").strip()]
@@ -283,7 +296,7 @@ def main():
     w("# GENERATED FILE. Do not edit by hand. Rebuild with:")
     w("#   python tools/build_practice_instances.py")
     w("# Source: the framework CSVs (practices.csv, practices_components.csv) plus the")
-    w("# curated atom split in tools/practice-atoms.json. References the 0.4.0 schema.")
+    w("# curated atom split in tools/practice-atoms.json. References the schema by namespace.")
     w("#")
     w("# Single source: practice -> component links are written once (the inverse is free")
     w("# via owl:inverseOf). A practice's mindset and habits are NOT stored here; a reasoner")
@@ -291,7 +304,7 @@ def main():
     w("# Cross-class links (practice -> skill / activity / duty / milestone / workshop) and")
     w("# the practice-to-practice 'requires' links are deferred to a later pass.")
     w("")
-    w(f"@prefix spf:  <{NS}> .")
+    w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
     w("@prefix owl:  <http://www.w3.org/2002/07/owl#> .")
     w("")
@@ -376,7 +389,7 @@ def main():
     args.out.write_text("\n".join(out) + "\n", encoding="utf-8")
 
     # practice-vs-skill distinction (one shared resource, from the identical boilerplate column)
-    dist_counts = build_distinction(practices, args.out_distinction)
+    dist_counts = build_distinction(practices, args.out_distinction, ns)
 
     total_atoms = sum(counts.values())
     print("OK — wrote " + str(args.out))
