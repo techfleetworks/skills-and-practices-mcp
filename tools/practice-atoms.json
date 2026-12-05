@@ -1,0 +1,544 @@
+{
+  "_comment": "Curated atomization of each component's beliefs, behaviors, and self-checks. SOURCE of the atom text only. Beliefs come from the component's 'Associated Mindsets of the Component' cell, behaviors from 'Associated Habits of the Component', self-checks from 'Assessment Question'. Each atom keeps the source's own words, cut at the natural joins, with only light touch-ups to make it stand alone (dropping joining words, fixing capitalization, spreading the subject across a list). No rephrasing, no new ideas. Keyed by exact component name. Consumed by build_practice_instances.py, which checks every atom's long words against the source cell.",
+  "components": {
+    "Humility": {
+      "belief": [
+        "You believe your way is not the only right way.",
+        "Every person, no matter how new, has something to teach you.",
+        "Being wrong is not a threat; it is a chance to learn."
+      ],
+      "behavior": [
+        "You hold back quick judgment.",
+        "You own your mistakes out loud.",
+        "You give credit to others instead of taking it for yourself."
+      ],
+      "selfcheck": [
+        "I do not judge myself or others.",
+        "I operate without dominance or arrogance."
+      ]
+    },
+    "Honesty In Self": {
+      "belief": [
+        "You believe self-deception is a normal human habit worth catching.",
+        "Facing your blind spots honestly is what makes you better over time."
+      ],
+      "behavior": [
+        "You question your own assumptions.",
+        "You check your real motives.",
+        "You reflect honestly on where you fell short instead of explaining it away."
+      ],
+      "selfcheck": [
+        "I seek to discover ways I am lying to myself."
+      ]
+    },
+    "Honesty Towards Others": {
+      "belief": [
+        "You believe people deserve the truth.",
+        "Hiding the truth, even to be nice, does more harm than good in the long run."
+      ],
+      "behavior": [
+        "You say what you really think.",
+        "You give feedback that is direct but kind.",
+        "You do not withhold information the team needs."
+      ],
+      "selfcheck": [
+        "I operate without deception or hiding."
+      ]
+    },
+    "Acknowledgement": {
+      "belief": [
+        "You believe there is usually something valid in another person's view, even when it is incomplete."
+      ],
+      "behavior": [
+        "You name what is right in someone's point before you respond, rather than jumping straight to disagreement."
+      ],
+      "selfcheck": [
+        "I acknowledge the truth in others' words often, even when I think they could be wrong or have a different perspective."
+      ]
+    },
+    "Adaptability": {
+      "belief": [
+        "You believe plans are really just guesses that should change as you learn, not promises set in stone."
+      ],
+      "behavior": [
+        "You adjust your approach as soon as new information arrives.",
+        "You help teammates let go of plans that no longer fit."
+      ],
+      "selfcheck": [
+        "When events don't turn out how I expected, I am quick to adjust the path I am taking.",
+        "I encourage others to adjust too."
+      ]
+    },
+    "Interactions with Individuals": {
+      "belief": [
+        "You believe the best decisions come from working things out with people, not from planning in isolation."
+      ],
+      "behavior": [
+        "You bring questions to your teammates early and decide together instead of finishing a plan first and handing it over."
+      ],
+      "selfcheck": [
+        "I prioritize figuring out decisions with my teammates instead of developing perfect plans before I act."
+      ]
+    },
+    "Delivering Working Results": {
+      "belief": [
+        "You believe honest feedback on something real beats endless planning every time."
+      ],
+      "behavior": [
+        "You get small, working results in front of users quickly and use what you learn to steer the next step."
+      ],
+      "selfcheck": [
+        "I prioritize getting the results into the hands of users and customers so that I can get feedback before I adjust."
+      ]
+    },
+    "Customer Collaboration": {
+      "belief": [
+        "You believe the customer is a partner in figuring out what to build, not just someone you deliver to at the end."
+      ],
+      "behavior": [
+        "You talk with customers regularly and let what you hear steer the work as it unfolds."
+      ],
+      "selfcheck": [
+        "I work with and talk to customers in order to determine the direction, rather than try to answer all questions up front."
+      ]
+    },
+    "Inclusive Safety": {
+      "belief": [
+        "You believe every person on the team, whatever their role or experience, belongs and has real value."
+      ],
+      "behavior": [
+        "You include everyone in the group.",
+        "You welcome newcomers warmly.",
+        "You make room for every voice."
+      ],
+      "selfcheck": [
+        "I believe that everyone on the team, even the interns, have valuable perspective and decision-making abilities."
+      ]
+    },
+    "Learner Safety": {
+      "belief": [
+        "You believe mistakes are part of learning, not something to be punished."
+      ],
+      "behavior": [
+        "You ask questions openly.",
+        "You admit what you do not know.",
+        "You treat failures as lessons rather than embarrassments."
+      ],
+      "selfcheck": [
+        "I believe that everyone should learn by doing and failing."
+      ]
+    },
+    "Contributor Safety": {
+      "belief": [
+        "You believe people do their best work when they are trusted to contribute, no matter their experience level."
+      ],
+      "behavior": [
+        "You hand people real work and real autonomy.",
+        "You actively invite their contributions."
+      ],
+      "selfcheck": [
+        "I believe that everyone has something valuable to contribute on teams, even if they have little to no experience."
+      ]
+    },
+    "Challenger Safety": {
+      "belief": [
+        "You believe respectfully challenging ideas makes the work better.",
+        "Healthy dissent is a sign of a strong team."
+      ],
+      "behavior": [
+        "You speak up with different views.",
+        "You invite pushback on your own ideas.",
+        "You never punish someone for disagreeing."
+      ],
+      "selfcheck": [
+        "I believe in the power of people challenging the current ways that things work, or challenging current decisions, for the benefit of finding new ways to move forward."
+      ]
+    },
+    "Consensus": {
+      "belief": [
+        "You believe the team's combined judgment is usually better than any single person's."
+      ],
+      "behavior": [
+        "You gather input from the group and steer toward a decision people can genuinely get behind."
+      ],
+      "selfcheck": [
+        "I rely on the voice of the team to build a consensus based on knowledge they have at the moment."
+      ]
+    },
+    "Delegation": {
+      "belief": [
+        "You believe letting others carry meaningful work builds a stronger team than doing it all yourself."
+      ],
+      "behavior": [
+        "You hand off real work.",
+        "You set clear expectations.",
+        "You let people run with it."
+      ],
+      "selfcheck": [
+        "I ask others and let others take lead on things that I could own."
+      ]
+    },
+    "Growth Mindset": {
+      "belief": [
+        "You believe skills are built, not fixed, so 'I can't do this' becomes 'I can't do this yet.'"
+      ],
+      "behavior": [
+        "You take on challenges.",
+        "You learn from what goes wrong.",
+        "You encourage others to keep growing too."
+      ],
+      "selfcheck": [
+        "I focus myself and others on progressively learning lessons after failure and actions.",
+        "I recognize the 'power of yet', trusting that there's always opportunities to improve."
+      ]
+    },
+    "Willingness": {
+      "belief": [
+        "You believe the team gets stronger the more people truly own the work."
+      ],
+      "behavior": [
+        "You look for openings to step back and let someone else take the lead."
+      ],
+      "selfcheck": [
+        "I purposefully want to provide space for others to own things."
+      ]
+    },
+    "Letting Go of Control": {
+      "belief": [
+        "You believe you do not need to control everything for things to turn out well."
+      ],
+      "behavior": [
+        "You step back.",
+        "You avoid micromanaging.",
+        "You let people and situations play out."
+      ],
+      "selfcheck": [
+        "I prioritize letting events play out over trying to take control over outcomes."
+      ]
+    },
+    "Expectation Setting": {
+      "belief": [
+        "You believe people can only own work well when the goal is clear and genuinely shared."
+      ],
+      "behavior": [
+        "You align on what 'done' looks like early.",
+        "You keep checking that everyone still shares the same picture."
+      ],
+      "selfcheck": [
+        "I work to build a shared understanding of outcomes so that people can own work."
+      ]
+    },
+    "Esteem": {
+      "belief": [
+        "You believe everyone brings value, including yourself, no matter their skill level."
+      ],
+      "behavior": [
+        "You affirm people's contributions and help them see their own worth on the team."
+      ],
+      "selfcheck": [
+        "I encourage myself and others to see my abilities as a meaningful contribution to the team.",
+        "I believe people bring value no matter what their skill level is, including myself."
+      ]
+    },
+    "Commitment": {
+      "belief": [
+        "You believe your word is a promise, so you only agree to what you can genuinely deliver."
+      ],
+      "behavior": [
+        "You follow through on what you commit to.",
+        "You raise a new agreement early the moment something changes."
+      ],
+      "selfcheck": [
+        "I do what I said I would do by the time agreed upon.",
+        "If something will prevent me from doing what I said, I make a new agreement.",
+        "I only agree to things when I can commit to doing them."
+      ]
+    },
+    "Active Listening": {
+      "belief": [
+        "You believe understanding someone comes before being understood."
+      ],
+      "behavior": [
+        "You paraphrase what people said and acknowledge their view before adding your own."
+      ],
+      "selfcheck": [
+        "I repeat back what people have shared and acknowledge their views before responding."
+      ]
+    },
+    "Care": {
+      "belief": [
+        "You believe part of your job is to help your teammates do their best work."
+      ],
+      "behavior": [
+        "You ask about others' needs and take real action to support them."
+      ],
+      "selfcheck": [
+        "I seek to understand and meet the needs of others."
+      ]
+    },
+    "Empathy": {
+      "belief": [
+        "You believe everyone has reasons behind their actions that are worth understanding."
+      ],
+      "behavior": [
+        "You put yourself in others' shoes and ask about their perspective before you react."
+      ],
+      "selfcheck": [
+        "I consistently seek to understand other perspectives before judging or concluding in interactions with others."
+      ]
+    },
+    "Kindness": {
+      "belief": [
+        "You believe kindness is a real strength that makes teams work better, not a nice-to-have."
+      ],
+      "behavior": [
+        "You notice and appreciate people often.",
+        "You offer encouragement freely."
+      ],
+      "selfcheck": [
+        "I get satisfaction from regularly offering attention, appreciation, and encouragement."
+      ]
+    },
+    "Removing Ego": {
+      "belief": [
+        "You believe you do not have all the answers.",
+        "Others are fully capable of producing great things."
+      ],
+      "behavior": [
+        "You let go of being right.",
+        "You invite better ideas.",
+        "You share the credit."
+      ],
+      "selfcheck": [
+        "I prioritize the mindset that I do not have all of the right answers in teamwork.",
+        "I tell myself that others can produce great things, even when they don't have experience."
+      ]
+    },
+    "Encouragement": {
+      "belief": [
+        "You believe effort deserves recognition even when the result is not there yet."
+      ],
+      "behavior": [
+        "You cheer people on, especially after a setback.",
+        "You point out what they did well."
+      ],
+      "selfcheck": [
+        "I provide positive reinforcement to others, even when they have tried and failed."
+      ]
+    },
+    "Participation": {
+      "belief": [
+        "You believe your input matters.",
+        "Going silent to avoid friction quietly hurts the team."
+      ],
+      "behavior": [
+        "You speak up in discussions and share your real view rather than just going along."
+      ],
+      "selfcheck": [
+        "I participate in discussions and decisions.",
+        "I don't go along with things just to avoid conflict.",
+        "I am a valuable contributor to the team."
+      ]
+    },
+    "Patience": {
+      "belief": [
+        "You believe good outcomes are worth waiting for.",
+        "Rushing usually backfires."
+      ],
+      "behavior": [
+        "You slow down.",
+        "You wait for others to align.",
+        "You manage your own impulses."
+      ],
+      "selfcheck": [
+        "I have the ability to pause, wait for alignment, exercise self-control."
+      ]
+    },
+    "Responding": {
+      "belief": [
+        "You believe every person deserves the space to be heard fully."
+      ],
+      "behavior": [
+        "You wait for people to finish.",
+        "You respond to their actual point instead of dismissing it."
+      ],
+      "selfcheck": [
+        "I do not interrupt or dismiss others when they share their views."
+      ]
+    },
+    "Respect": {
+      "belief": [
+        "You believe others hold wisdom worth honoring, even when you see things differently."
+      ],
+      "behavior": [
+        "You acknowledge where others are right and treat them well straight through a disagreement."
+      ],
+      "selfcheck": [
+        "I recognize the wisdom of others.",
+        "I acknowledge the ways other people are right even when there's disagreement."
+      ]
+    },
+    "Consistency": {
+      "belief": [
+        "You believe being real and steady matters more than looking impressive."
+      ],
+      "behavior": [
+        "You act the same across settings and never put on a front to seem more skilled than you are."
+      ],
+      "selfcheck": [
+        "I consistently show up as myself.",
+        "I am not different on my team as I am with other people.",
+        "I can accept who I am and not try to seem more competent, knowledgeable, or skilled than I actually am."
+      ]
+    },
+    "Celebration": {
+      "belief": [
+        "You believe recognizing effort openly builds a stronger, more motivated team."
+      ],
+      "behavior": [
+        "You call out and celebrate good efforts publicly, including honest attempts that came up short."
+      ],
+      "selfcheck": [
+        "I recognize efforts in others on the team out loud and in public, even when they didn't do something perfectly, or failed in something."
+      ]
+    },
+    "Autonomy": {
+      "belief": [
+        "You believe people grow and do their best work when they are trusted with real independence."
+      ],
+      "behavior": [
+        "You give people space to solve problems on their own and you tell them you trust them to."
+      ],
+      "selfcheck": [
+        "I want people to figure things out on their own.",
+        "I believe in their capabilities to do so without my intervention, and tell them so."
+      ]
+    },
+    "Judgment Formation": {
+      "belief": [
+        "You believe good judgment means adapting a decision to the moment, not being rigid for its own sake."
+      ],
+      "behavior": [
+        "You revisit and update decisions as new information and situations come to light."
+      ],
+      "selfcheck": [
+        "I am able to change my decisions in the context of situations that change.",
+        "I operate with flexibility in the decisions I make based on judgment calls."
+      ]
+    },
+    "Buy-In": {
+      "belief": [
+        "You believe decisions only stick when people have had a genuine say in them."
+      ],
+      "behavior": [
+        "You test your assumptions and build in time for others to weigh in before anything is locked."
+      ],
+      "selfcheck": [
+        "I check my assumptions when in the process of making decisions to give people time to reflect and respond whenever possible."
+      ]
+    },
+    "Failing Fast": {
+      "belief": [
+        "You believe a fast failure is a lesson, not a defeat."
+      ],
+      "behavior": [
+        "You try things quickly.",
+        "You learn from what does not work.",
+        "You adjust without dwelling on it."
+      ],
+      "selfcheck": [
+        "I rely on failing as the opportunity to learn what I can do differently in the future."
+      ]
+    },
+    "Self-Awareness": {
+      "belief": [
+        "You believe your impact on others is worth watching and worth improving."
+      ],
+      "behavior": [
+        "You notice the effect you have on people and reflect on how to adjust your own behavior."
+      ],
+      "selfcheck": [
+        "I actively pay attention to how my behaviors affect others so that I can reflect on how to work on changing my own behaviors."
+      ]
+    },
+    "Feedback": {
+      "belief": [
+        "You believe feedback is a gift that shows you exactly where to grow."
+      ],
+      "behavior": [
+        "You seek out feedback often and act on it instead of getting defensive."
+      ],
+      "selfcheck": [
+        "I rely on user-centered and team-centered feedback on a continuous basis to learn how I need to improve."
+      ]
+    },
+    "Reflection": {
+      "belief": [
+        "You believe growth comes from honestly reviewing how you did, not just moving on."
+      ],
+      "behavior": [
+        "You take time to reflect on your emotions and actions and write down what to change next time."
+      ],
+      "selfcheck": [
+        "I constantly look inwards and evaluate my emotions and how I showed up, making a note about where / how I could improve."
+      ]
+    },
+    "Transferring Power": {
+      "belief": [
+        "You believe decision-making should be shared, not hoarded by one person."
+      ],
+      "behavior": [
+        "You hand real decisions to others and encourage them to decide rather than deciding for them."
+      ],
+      "selfcheck": [
+        "I believe that everyone has the ability to make decisions and want them to decide rather than make the decisions myself."
+      ]
+    },
+    "Pause": {
+      "belief": [
+        "You believe the quietest voices often hold the input most worth waiting for."
+      ],
+      "behavior": [
+        "You pause in discussions and directly invite people who have not spoken to share."
+      ],
+      "selfcheck": [
+        "I actively prioritize pausing in conversations to ensure that people in the room are able to provide input and voice."
+      ]
+    },
+    "Vulnerability": {
+      "belief": [
+        "You believe showing your real self, struggles included, makes the whole team stronger."
+      ],
+      "behavior": [
+        "You admit mistakes and share your worries openly, which makes it safe for others to do the same."
+      ],
+      "selfcheck": [
+        "I prioritize sharing my true feelings and my mistakes, fears, and struggles to others for the benefit of building teammate confidence."
+      ]
+    },
+    "Approach": {
+      "belief": [
+        "You believe support works best when it fits the other person, not you."
+      ],
+      "behavior": [
+        "You ask how someone wants to be helped before you jump in."
+      ],
+      "selfcheck": [
+        "I ask others how they want to be served and supported instead of supporting them in the way I want to be supported."
+      ]
+    },
+    "Trust": {
+      "belief": [
+        "You believe people are capable and will follow through.",
+        "You are willing to extend trust first."
+      ],
+      "behavior": [
+        "You rely on others to do their part without hovering.",
+        "You prove trustworthy yourself."
+      ],
+      "selfcheck": [
+        "I value trust in myself and trust in others to carry out work."
+      ]
+    }
+  }
+}

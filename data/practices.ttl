@@ -1,0 +1,700 @@
+# Skills and Practices Framework — Practice-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_practice_instances.py
+# Source: the framework CSVs (practices.csv, practices_components.csv) plus the
+# curated atom split in tools/practice-atoms.json. References the 0.4.0 schema.
+#
+# Single source: practice -> component links are written once (the inverse is free
+# via owl:inverseOf). A practice's mindset and habits are NOT stored here; a reasoner
+# derives them from the component links through the schema's property chains.
+# Cross-class links (practice -> skill / activity / duty / milestone / workshop) and
+# the practice-to-practice 'requires' links are deferred to a later pass.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Learn-more sources — each labelled once; everything points here
+#################################################################
+<https://agilemanifesto.org/> rdfs:label "The Agile Manifesto, the founding values of agile work"@en .
+<https://amycedmondson.com/psychological-safety/> rdfs:label "Amy Edmondson on psychological safety (Harvard, author of The Fearless Organization)"@en .
+<https://ctl.stanford.edu/students/growth-mindset> rdfs:label "Carol Dweck's growth mindset (Stanford Center for Teaching and Learning)"@en .
+<https://www.atlassian.com/team-playbook> rdfs:label "Atlassian Team Playbook, practical plays for healthy teamwork"@en .
+<https://www.leaderfactor.com/learn/psychological-safety-timothy-clark/> rdfs:label "Timothy Clark's 4 Stages of Psychological Safety (LeaderFactor)"@en .
+
+#################################################################
+#  Practices (7)
+#################################################################
+spf:practice-shared-ownership a spf:Practice ;
+    rdfs:label "Shared Ownership"@en ;
+    rdfs:comment "Shared Ownership is the idea that the work belongs to everyone on the team, not just whoever was handed a task. When a team practices it, people step up for problems even when they are not officially theirs, and they trust each other to carry real responsibility. It is built from smaller habits like humility, delegation, and a growth mindset, and it deepens over time until sharing the load feels natural. On a healthy team, no one says 'that is not my job.'"@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceComprisesComponent
+        spf:component-humility ,
+        spf:component-honesty-in-self ,
+        spf:component-acknowledgement ,
+        spf:component-delegation ,
+        spf:component-growth-mindset ,
+        spf:component-willingness ,
+        spf:component-letting-go-of-control ,
+        spf:component-expectation-setting ,
+        spf:component-esteem ,
+        spf:component-commitment ,
+        spf:component-removing-ego ,
+        spf:component-encouragement ,
+        spf:component-participation ,
+        spf:component-patience ,
+        spf:component-respect ,
+        spf:component-transferring-power ,
+        spf:component-trust .
+
+spf:practice-empowerment a spf:Practice ;
+    rdfs:label "Empowerment"@en ;
+    rdfs:comment "Empowerment is about helping the people around you do their best work by trusting them, not managing them. A team that practices it gives people real room to make decisions and figure things out, and treats everyone as capable regardless of title or experience. It grows from habits like letting go of control, listening well, and celebrating effort. The goal is a team where people feel capable and believed in."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceComprisesComponent
+        spf:component-acknowledgement ,
+        spf:component-letting-go-of-control ,
+        spf:component-esteem ,
+        spf:component-active-listening ,
+        spf:component-removing-ego ,
+        spf:component-encouragement ,
+        spf:component-patience ,
+        spf:component-respect ,
+        spf:component-celebration ,
+        spf:component-autonomy ,
+        spf:component-pause ,
+        spf:component-approach ,
+        spf:component-trust .
+
+spf:practice-shared-leadership a spf:Practice ;
+    rdfs:label "Shared Leadership"@en ;
+    rdfs:comment "Shared Leadership means leadership is something the whole team takes turns holding, not a title one person owns. On a team that practices it, whoever is best suited to guide a given moment steps up, and everyone works to serve the team's success rather than their own status. It is built from qualities like humility, honesty, empathy, and care. The result is a team that can lead itself."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceComprisesComponent
+        spf:component-humility ,
+        spf:component-honesty-in-self ,
+        spf:component-honesty-towards-others ,
+        spf:component-acknowledgement ,
+        spf:component-growth-mindset ,
+        spf:component-commitment ,
+        spf:component-active-listening ,
+        spf:component-care ,
+        spf:component-empathy ,
+        spf:component-kindness ,
+        spf:component-removing-ego ,
+        spf:component-participation ,
+        spf:component-patience ,
+        spf:component-responding ,
+        spf:component-respect ,
+        spf:component-consistency ,
+        spf:component-self-awareness ,
+        spf:component-feedback ,
+        spf:component-transferring-power ,
+        spf:component-pause ,
+        spf:component-vulnerability ,
+        spf:component-approach ,
+        spf:component-trust .
+
+spf:practice-psychological-safety a spf:Practice ;
+    rdfs:label "Psychological Safety"@en ;
+    rdfs:comment "Psychological Safety is the shared sense that it is safe to speak up, ask questions, admit mistakes, and challenge ideas without being embarrassed or punished. Research on strong teams, from Amy Edmondson to Google's own studies, points to it as the single biggest factor in how well a team performs. It grows in stages: feeling included, then safe to learn, then safe to contribute, then safe to challenge. When it is present, people bring their whole selves and their best thinking to the work."@en ;
+    rdfs:seeAlso <https://amycedmondson.com/psychological-safety/> ;
+    spf:practiceComprisesComponent
+        spf:component-inclusive-safety ,
+        spf:component-learner-safety ,
+        spf:component-contributor-safety ,
+        spf:component-challenger-safety ,
+        spf:component-active-listening ,
+        spf:component-removing-ego ,
+        spf:component-transferring-power ,
+        spf:component-pause ,
+        spf:component-vulnerability ,
+        spf:component-approach ,
+        spf:component-trust .
+
+spf:practice-agility a spf:Practice ;
+    rdfs:label "Agility"@en ;
+    rdfs:comment "Agility is a way of working that favors learning and adjusting over sticking rigidly to a plan. Rather than trying to answer every question up front, an agile team puts small results in front of real people, learns from the response, and changes course quickly. The idea traces back to the Agile Manifesto and its values, like favoring working results and close collaboration with customers. In short, you make progress by doing, not just by planning."@en ;
+    rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:practiceComprisesComponent
+        spf:component-adaptability ,
+        spf:component-interactions-with-individuals ,
+        spf:component-delivering-working-results ,
+        spf:component-customer-collaboration ,
+        spf:component-failing-fast .
+
+spf:practice-collective-decision-making a spf:Practice ;
+    rdfs:label "Collective Decision Making"@en ;
+    rdfs:comment "Collective Decision Making is how a team makes choices together so people actually support them, instead of one person deciding for everyone. A team that practices it draws on the knowledge already in the room and gives people time to weigh in before committing. It relies on habits like building consensus, checking assumptions, and staying flexible as situations change. Decisions made this way tend to stick, because the people carrying them out helped shape them."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceComprisesComponent
+        spf:component-adaptability ,
+        spf:component-consensus ,
+        spf:component-expectation-setting ,
+        spf:component-commitment ,
+        spf:component-active-listening ,
+        spf:component-judgment-formation ,
+        spf:component-buy-in ,
+        spf:component-feedback ,
+        spf:component-pause .
+
+spf:practice-continuous-improvement a spf:Practice ;
+    rdfs:label "Continuous Improvement"@en ;
+    rdfs:comment "Continuous Improvement is the habit of a team getting a little better all the time by reflecting honestly and acting on what it learns. Instead of repeating the same mistakes, the team treats every sprint and every setback as a chance to adjust how it works. It grows from habits like reflection, self-awareness, seeking feedback, and failing fast. Over time, small improvements add up to a team that keeps getting stronger."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:practiceComprisesComponent
+        spf:component-adaptability ,
+        spf:component-esteem ,
+        spf:component-active-listening ,
+        spf:component-patience ,
+        spf:component-failing-fast ,
+        spf:component-self-awareness ,
+        spf:component-feedback ,
+        spf:component-reflection ,
+        spf:component-trust .
+
+#################################################################
+#  Components (44), each with its atomic beliefs, behaviors, self-checks
+#################################################################
+spf:component-humility a spf:Component ;
+    rdfs:label "Humility"@en ;
+    rdfs:comment "Humility means treating yourself and everyone around you as equals, with no need to dominate or prove you are the smartest in the room. On a team it frees you to admit you do not have all the answers and to stay open to being wrong, which is exactly what lets a group share ownership and take turns leading. It is quiet, but it is the ground that Shared Ownership and Shared Leadership grow in."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-humility-1 , spf:belief-humility-2 , spf:belief-humility-3 ;
+    spf:componentComprisesBehavior spf:behavior-humility-1 , spf:behavior-humility-2 , spf:behavior-humility-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-humility-1 , spf:selfcheck-humility-2 .
+spf:belief-humility-1 a spf:Belief ; spf:statementText "You believe your way is not the only right way."@en .
+spf:belief-humility-2 a spf:Belief ; spf:statementText "Every person, no matter how new, has something to teach you."@en .
+spf:belief-humility-3 a spf:Belief ; spf:statementText "Being wrong is not a threat; it is a chance to learn."@en .
+spf:behavior-humility-1 a spf:Behavior ; spf:statementText "You hold back quick judgment."@en .
+spf:behavior-humility-2 a spf:Behavior ; spf:statementText "You own your mistakes out loud."@en .
+spf:behavior-humility-3 a spf:Behavior ; spf:statementText "You give credit to others instead of taking it for yourself."@en .
+spf:selfcheck-humility-1 a spf:SelfCheck ; spf:statementText "I do not judge myself or others."@en .
+spf:selfcheck-humility-2 a spf:SelfCheck ; spf:statementText "I operate without dominance or arrogance."@en .
+
+spf:component-honesty-in-self a spf:Component ;
+    rdfs:label "Honesty In Self"@en ;
+    rdfs:comment "Honesty in self is the inner work of catching the small ways we all fool ourselves, the hidden biases and the convenient excuses. It is not comfortable, but it keeps you self-aware and growing, and it is what makes you trustworthy enough to share ownership and help lead a team."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-honesty-in-self-1 , spf:belief-honesty-in-self-2 ;
+    spf:componentComprisesBehavior spf:behavior-honesty-in-self-1 , spf:behavior-honesty-in-self-2 , spf:behavior-honesty-in-self-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-honesty-in-self-1 .
+spf:belief-honesty-in-self-1 a spf:Belief ; spf:statementText "You believe self-deception is a normal human habit worth catching."@en .
+spf:belief-honesty-in-self-2 a spf:Belief ; spf:statementText "Facing your blind spots honestly is what makes you better over time."@en .
+spf:behavior-honesty-in-self-1 a spf:Behavior ; spf:statementText "You question your own assumptions."@en .
+spf:behavior-honesty-in-self-2 a spf:Behavior ; spf:statementText "You check your real motives."@en .
+spf:behavior-honesty-in-self-3 a spf:Behavior ; spf:statementText "You reflect honestly on where you fell short instead of explaining it away."@en .
+spf:selfcheck-honesty-in-self-1 a spf:SelfCheck ; spf:statementText "I seek to discover ways I am lying to myself."@en .
+
+spf:component-honesty-towards-others a spf:Component ;
+    rdfs:label "Honesty Towards Others"@en ;
+    rdfs:comment "Honesty toward others means being straight with your teammates, without spin and without quietly sitting on the truth. It can feel risky in the moment, but it is what builds the trust a team leans on to make good decisions and share leadership."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-honesty-towards-others-1 , spf:belief-honesty-towards-others-2 ;
+    spf:componentComprisesBehavior spf:behavior-honesty-towards-others-1 , spf:behavior-honesty-towards-others-2 , spf:behavior-honesty-towards-others-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-honesty-towards-others-1 .
+spf:belief-honesty-towards-others-1 a spf:Belief ; spf:statementText "You believe people deserve the truth."@en .
+spf:belief-honesty-towards-others-2 a spf:Belief ; spf:statementText "Hiding the truth, even to be nice, does more harm than good in the long run."@en .
+spf:behavior-honesty-towards-others-1 a spf:Behavior ; spf:statementText "You say what you really think."@en .
+spf:behavior-honesty-towards-others-2 a spf:Behavior ; spf:statementText "You give feedback that is direct but kind."@en .
+spf:behavior-honesty-towards-others-3 a spf:Behavior ; spf:statementText "You do not withhold information the team needs."@en .
+spf:selfcheck-honesty-towards-others-1 a spf:SelfCheck ; spf:statementText "I operate without deception or hiding."@en .
+
+spf:component-acknowledgement a spf:Component ;
+    rdfs:label "Acknowledgement"@en ;
+    rdfs:comment "Acknowledgement is recognizing the truth in what someone says, even when you do not fully agree. It shows people they were actually heard, which keeps conversations open and helps a team share ownership, empower each other, and lead together instead of talking past one another."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-acknowledgement-1 ;
+    spf:componentComprisesBehavior spf:behavior-acknowledgement-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-acknowledgement-1 .
+spf:belief-acknowledgement-1 a spf:Belief ; spf:statementText "You believe there is usually something valid in another person's view, even when it is incomplete."@en .
+spf:behavior-acknowledgement-1 a spf:Behavior ; spf:statementText "You name what is right in someone's point before you respond, rather than jumping straight to disagreement."@en .
+spf:selfcheck-acknowledgement-1 a spf:SelfCheck ; spf:statementText "I acknowledge the truth in others' words often, even when I think they could be wrong or have a different perspective."@en .
+
+spf:component-adaptability a spf:Component ;
+    rdfs:label "Adaptability"@en ;
+    rdfs:comment "Adaptability is changing course quickly when the situation shifts, and helping your teammates do the same. It is at the core of working in an agile way, where plans are expected to change as the team learns, and it feeds the practices of Agility, Collective Decision Making, and Continuous Improvement."@en ;
+    rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:componentComprisesBelief spf:belief-adaptability-1 ;
+    spf:componentComprisesBehavior spf:behavior-adaptability-1 , spf:behavior-adaptability-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-adaptability-1 , spf:selfcheck-adaptability-2 .
+spf:belief-adaptability-1 a spf:Belief ; spf:statementText "You believe plans are really just guesses that should change as you learn, not promises set in stone."@en .
+spf:behavior-adaptability-1 a spf:Behavior ; spf:statementText "You adjust your approach as soon as new information arrives."@en .
+spf:behavior-adaptability-2 a spf:Behavior ; spf:statementText "You help teammates let go of plans that no longer fit."@en .
+spf:selfcheck-adaptability-1 a spf:SelfCheck ; spf:statementText "When events don't turn out how I expected, I am quick to adjust the path I am taking."@en .
+spf:selfcheck-adaptability-2 a spf:SelfCheck ; spf:statementText "I encourage others to adjust too."@en .
+
+spf:component-interactions-with-individuals a spf:Component ;
+    rdfs:label "Interactions with Individuals"@en ;
+    rdfs:comment "This is the agile habit of solving problems together with people rather than perfecting a plan alone up front. It comes straight from the Agile Manifesto value of individuals and interactions over processes and tools, and it is a building block of the Agility practice."@en ;
+    rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:componentComprisesBelief spf:belief-interactions-with-individuals-1 ;
+    spf:componentComprisesBehavior spf:behavior-interactions-with-individuals-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-interactions-with-individuals-1 .
+spf:belief-interactions-with-individuals-1 a spf:Belief ; spf:statementText "You believe the best decisions come from working things out with people, not from planning in isolation."@en .
+spf:behavior-interactions-with-individuals-1 a spf:Behavior ; spf:statementText "You bring questions to your teammates early and decide together instead of finishing a plan first and handing it over."@en .
+spf:selfcheck-interactions-with-individuals-1 a spf:SelfCheck ; spf:statementText "I prioritize figuring out decisions with my teammates instead of developing perfect plans before I act."@en .
+
+spf:component-delivering-working-results a spf:Component ;
+    rdfs:label "Delivering Working Results"@en ;
+    rdfs:comment "This is the agile focus on shipping something real and usable so you can learn from real feedback, rather than waiting for everything to be perfect. It reflects the Agile value of working software over comprehensive documentation, and it is one of the habits that make the Agility practice real."@en ;
+    rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:componentComprisesBelief spf:belief-delivering-working-results-1 ;
+    spf:componentComprisesBehavior spf:behavior-delivering-working-results-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-delivering-working-results-1 .
+spf:belief-delivering-working-results-1 a spf:Belief ; spf:statementText "You believe honest feedback on something real beats endless planning every time."@en .
+spf:behavior-delivering-working-results-1 a spf:Behavior ; spf:statementText "You get small, working results in front of users quickly and use what you learn to steer the next step."@en .
+spf:selfcheck-delivering-working-results-1 a spf:SelfCheck ; spf:statementText "I prioritize getting the results into the hands of users and customers so that I can get feedback before I adjust."@en .
+
+spf:component-customer-collaboration a spf:Component ;
+    rdfs:label "Customer Collaboration"@en ;
+    rdfs:comment "Customer collaboration means working shoulder to shoulder with customers to shape the direction, instead of trying to lock down every answer at the start. It comes from the Agile value of customer collaboration over contract negotiation, and it keeps the Agility practice pointed at what people really need."@en ;
+    rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:componentComprisesBelief spf:belief-customer-collaboration-1 ;
+    spf:componentComprisesBehavior spf:behavior-customer-collaboration-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-customer-collaboration-1 .
+spf:belief-customer-collaboration-1 a spf:Belief ; spf:statementText "You believe the customer is a partner in figuring out what to build, not just someone you deliver to at the end."@en .
+spf:behavior-customer-collaboration-1 a spf:Behavior ; spf:statementText "You talk with customers regularly and let what you hear steer the work as it unfolds."@en .
+spf:selfcheck-customer-collaboration-1 a spf:SelfCheck ; spf:statementText "I work with and talk to customers in order to determine the direction, rather than try to answer all questions up front."@en .
+
+spf:component-inclusive-safety a spf:Component ;
+    rdfs:label "Inclusive Safety"@en ;
+    rdfs:comment "Inclusive safety is the first stage of psychological safety in Timothy Clark's model: everyone is accepted and belongs, so they can bring their whole self to work. It is the base layer the whole Psychological Safety practice is built on, and research from Amy Edmondson and Google's Project Aristotle ties it directly to how well teams perform."@en ;
+    rdfs:seeAlso <https://www.leaderfactor.com/learn/psychological-safety-timothy-clark/> ;
+    spf:componentComprisesBelief spf:belief-inclusive-safety-1 ;
+    spf:componentComprisesBehavior spf:behavior-inclusive-safety-1 , spf:behavior-inclusive-safety-2 , spf:behavior-inclusive-safety-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-inclusive-safety-1 .
+spf:belief-inclusive-safety-1 a spf:Belief ; spf:statementText "You believe every person on the team, whatever their role or experience, belongs and has real value."@en .
+spf:behavior-inclusive-safety-1 a spf:Behavior ; spf:statementText "You include everyone in the group."@en .
+spf:behavior-inclusive-safety-2 a spf:Behavior ; spf:statementText "You welcome newcomers warmly."@en .
+spf:behavior-inclusive-safety-3 a spf:Behavior ; spf:statementText "You make room for every voice."@en .
+spf:selfcheck-inclusive-safety-1 a spf:SelfCheck ; spf:statementText "I believe that everyone on the team, even the interns, have valuable perspective and decision-making abilities."@en .
+
+spf:component-learner-safety a spf:Component ;
+    rdfs:label "Learner Safety"@en ;
+    rdfs:comment "Learner safety is Clark's second stage of psychological safety: people feel safe to ask questions, try things, and make mistakes while they learn. It is what turns a team into a place where people grow instead of hiding what they do not know, and it strengthens the Psychological Safety practice."@en ;
+    rdfs:seeAlso <https://www.leaderfactor.com/learn/psychological-safety-timothy-clark/> ;
+    spf:componentComprisesBelief spf:belief-learner-safety-1 ;
+    spf:componentComprisesBehavior spf:behavior-learner-safety-1 , spf:behavior-learner-safety-2 , spf:behavior-learner-safety-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-learner-safety-1 .
+spf:belief-learner-safety-1 a spf:Belief ; spf:statementText "You believe mistakes are part of learning, not something to be punished."@en .
+spf:behavior-learner-safety-1 a spf:Behavior ; spf:statementText "You ask questions openly."@en .
+spf:behavior-learner-safety-2 a spf:Behavior ; spf:statementText "You admit what you do not know."@en .
+spf:behavior-learner-safety-3 a spf:Behavior ; spf:statementText "You treat failures as lessons rather than embarrassments."@en .
+spf:selfcheck-learner-safety-1 a spf:SelfCheck ; spf:statementText "I believe that everyone should learn by doing and failing."@en .
+
+spf:component-contributor-safety a spf:Component ;
+    rdfs:label "Contributor Safety"@en ;
+    rdfs:comment "Contributor safety is Clark's third stage: people feel safe to take part as full members and use their skills to make a real difference. It moves someone from watching to genuinely contributing, and it is a key part of building Psychological Safety on a team."@en ;
+    rdfs:seeAlso <https://www.leaderfactor.com/learn/psychological-safety-timothy-clark/> ;
+    spf:componentComprisesBelief spf:belief-contributor-safety-1 ;
+    spf:componentComprisesBehavior spf:behavior-contributor-safety-1 , spf:behavior-contributor-safety-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-contributor-safety-1 .
+spf:belief-contributor-safety-1 a spf:Belief ; spf:statementText "You believe people do their best work when they are trusted to contribute, no matter their experience level."@en .
+spf:behavior-contributor-safety-1 a spf:Behavior ; spf:statementText "You hand people real work and real autonomy."@en .
+spf:behavior-contributor-safety-2 a spf:Behavior ; spf:statementText "You actively invite their contributions."@en .
+spf:selfcheck-contributor-safety-1 a spf:SelfCheck ; spf:statementText "I believe that everyone has something valuable to contribute on teams, even if they have little to no experience."@en .
+
+spf:component-challenger-safety a spf:Component ;
+    rdfs:label "Challenger Safety"@en ;
+    rdfs:comment "Challenger safety is Clark's fourth and hardest stage: people feel safe to question the status quo and float new ideas without fear of being punished. It is the precondition for innovation and risk-taking, and it is the top layer of the Psychological Safety practice."@en ;
+    rdfs:seeAlso <https://www.leaderfactor.com/learn/psychological-safety-timothy-clark/> ;
+    spf:componentComprisesBelief spf:belief-challenger-safety-1 , spf:belief-challenger-safety-2 ;
+    spf:componentComprisesBehavior spf:behavior-challenger-safety-1 , spf:behavior-challenger-safety-2 , spf:behavior-challenger-safety-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-challenger-safety-1 .
+spf:belief-challenger-safety-1 a spf:Belief ; spf:statementText "You believe respectfully challenging ideas makes the work better."@en .
+spf:belief-challenger-safety-2 a spf:Belief ; spf:statementText "Healthy dissent is a sign of a strong team."@en .
+spf:behavior-challenger-safety-1 a spf:Behavior ; spf:statementText "You speak up with different views."@en .
+spf:behavior-challenger-safety-2 a spf:Behavior ; spf:statementText "You invite pushback on your own ideas."@en .
+spf:behavior-challenger-safety-3 a spf:Behavior ; spf:statementText "You never punish someone for disagreeing."@en .
+spf:selfcheck-challenger-safety-1 a spf:SelfCheck ; spf:statementText "I believe in the power of people challenging the current ways that things work, or challenging current decisions, for the benefit of finding new ways to move forward."@en .
+
+spf:component-consensus a spf:Component ;
+    rdfs:label "Consensus"@en ;
+    rdfs:comment "Consensus is building a decision from the shared knowledge of the whole team, so people actually support the outcome. It sits at the heart of the Collective Decision Making practice, where a choice the group shaped together tends to stick far better than one handed down."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-consensus-1 ;
+    spf:componentComprisesBehavior spf:behavior-consensus-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-consensus-1 .
+spf:belief-consensus-1 a spf:Belief ; spf:statementText "You believe the team's combined judgment is usually better than any single person's."@en .
+spf:behavior-consensus-1 a spf:Behavior ; spf:statementText "You gather input from the group and steer toward a decision people can genuinely get behind."@en .
+spf:selfcheck-consensus-1 a spf:SelfCheck ; spf:statementText "I rely on the voice of the team to build a consensus based on knowledge they have at the moment."@en .
+
+spf:component-delegation a spf:Component ;
+    rdfs:label "Delegation"@en ;
+    rdfs:comment "Delegation is handing real ownership to someone else, even for work you could do well yourself. It spreads responsibility and gives people room to grow, which is exactly how the Shared Ownership practice takes hold on a team."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-delegation-1 ;
+    spf:componentComprisesBehavior spf:behavior-delegation-1 , spf:behavior-delegation-2 , spf:behavior-delegation-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-delegation-1 .
+spf:belief-delegation-1 a spf:Belief ; spf:statementText "You believe letting others carry meaningful work builds a stronger team than doing it all yourself."@en .
+spf:behavior-delegation-1 a spf:Behavior ; spf:statementText "You hand off real work."@en .
+spf:behavior-delegation-2 a spf:Behavior ; spf:statementText "You set clear expectations."@en .
+spf:behavior-delegation-3 a spf:Behavior ; spf:statementText "You let people run with it."@en .
+spf:selfcheck-delegation-1 a spf:SelfCheck ; spf:statementText "I ask others and let others take lead on things that I could own."@en .
+
+spf:component-growth-mindset a spf:Component ;
+    rdfs:label "Growth Mindset"@en ;
+    rdfs:comment "A growth mindset, a term from psychologist Carol Dweck, is the belief that abilities grow with effort and practice, captured in the little word 'yet.' It turns setbacks into fuel instead of verdicts, and it underpins both Shared Ownership and Shared Leadership by keeping people willing to stretch."@en ;
+    rdfs:seeAlso <https://ctl.stanford.edu/students/growth-mindset> ;
+    spf:componentComprisesBelief spf:belief-growth-mindset-1 ;
+    spf:componentComprisesBehavior spf:behavior-growth-mindset-1 , spf:behavior-growth-mindset-2 , spf:behavior-growth-mindset-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-growth-mindset-1 , spf:selfcheck-growth-mindset-2 .
+spf:belief-growth-mindset-1 a spf:Belief ; spf:statementText "You believe skills are built, not fixed, so 'I can't do this' becomes 'I can't do this yet.'"@en .
+spf:behavior-growth-mindset-1 a spf:Behavior ; spf:statementText "You take on challenges."@en .
+spf:behavior-growth-mindset-2 a spf:Behavior ; spf:statementText "You learn from what goes wrong."@en .
+spf:behavior-growth-mindset-3 a spf:Behavior ; spf:statementText "You encourage others to keep growing too."@en .
+spf:selfcheck-growth-mindset-1 a spf:SelfCheck ; spf:statementText "I focus myself and others on progressively learning lessons after failure and actions."@en .
+spf:selfcheck-growth-mindset-2 a spf:SelfCheck ; spf:statementText "I recognize the 'power of yet', trusting that there's always opportunities to improve."@en .
+
+spf:component-willingness a spf:Component ;
+    rdfs:label "Willingness"@en ;
+    rdfs:comment "Willingness is genuinely wanting to make room for others to take ownership, not just tolerating it. It is the open, generous spirit behind the Shared Ownership practice, and it shows up as looking for chances to step back rather than hold on."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-willingness-1 ;
+    spf:componentComprisesBehavior spf:behavior-willingness-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-willingness-1 .
+spf:belief-willingness-1 a spf:Belief ; spf:statementText "You believe the team gets stronger the more people truly own the work."@en .
+spf:behavior-willingness-1 a spf:Behavior ; spf:statementText "You look for openings to step back and let someone else take the lead."@en .
+spf:selfcheck-willingness-1 a spf:SelfCheck ; spf:statementText "I purposefully want to provide space for others to own things."@en .
+
+spf:component-letting-go-of-control a spf:Component ;
+    rdfs:label "Letting Go of Control"@en ;
+    rdfs:comment "Letting go of control means resisting the urge to manage every outcome and trusting both the process and the people. It can feel uncomfortable, but it is what empowers others and lets a team share ownership instead of funneling everything through one person."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-letting-go-of-control-1 ;
+    spf:componentComprisesBehavior spf:behavior-letting-go-of-control-1 , spf:behavior-letting-go-of-control-2 , spf:behavior-letting-go-of-control-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-letting-go-of-control-1 .
+spf:belief-letting-go-of-control-1 a spf:Belief ; spf:statementText "You believe you do not need to control everything for things to turn out well."@en .
+spf:behavior-letting-go-of-control-1 a spf:Behavior ; spf:statementText "You step back."@en .
+spf:behavior-letting-go-of-control-2 a spf:Behavior ; spf:statementText "You avoid micromanaging."@en .
+spf:behavior-letting-go-of-control-3 a spf:Behavior ; spf:statementText "You let people and situations play out."@en .
+spf:selfcheck-letting-go-of-control-1 a spf:SelfCheck ; spf:statementText "I prioritize letting events play out over trying to take control over outcomes."@en .
+
+spf:component-expectation-setting a spf:Component ;
+    rdfs:label "Expectation Setting"@en ;
+    rdfs:comment "Expectation setting is making the goal clear and shared, so everyone knows what success looks like and can own their part. In agile work the picture keeps sharpening as you go, so this is less a one-time briefing and more an ongoing habit that makes Shared Ownership and Collective Decision Making possible."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-expectation-setting-1 ;
+    spf:componentComprisesBehavior spf:behavior-expectation-setting-1 , spf:behavior-expectation-setting-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-expectation-setting-1 .
+spf:belief-expectation-setting-1 a spf:Belief ; spf:statementText "You believe people can only own work well when the goal is clear and genuinely shared."@en .
+spf:behavior-expectation-setting-1 a spf:Behavior ; spf:statementText "You align on what 'done' looks like early."@en .
+spf:behavior-expectation-setting-2 a spf:Behavior ; spf:statementText "You keep checking that everyone still shares the same picture."@en .
+spf:selfcheck-expectation-setting-1 a spf:SelfCheck ; spf:statementText "I work to build a shared understanding of outcomes so that people can own work."@en .
+
+spf:component-esteem a spf:Component ;
+    rdfs:label "Esteem"@en ;
+    rdfs:comment "Esteem is valuing your own contributions and everyone else's, whatever the experience level. It builds the confidence people need to speak up and take part, feeding the practices of Shared Ownership, Empowerment, and Continuous Improvement."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-esteem-1 ;
+    spf:componentComprisesBehavior spf:behavior-esteem-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-esteem-1 , spf:selfcheck-esteem-2 .
+spf:belief-esteem-1 a spf:Belief ; spf:statementText "You believe everyone brings value, including yourself, no matter their skill level."@en .
+spf:behavior-esteem-1 a spf:Behavior ; spf:statementText "You affirm people's contributions and help them see their own worth on the team."@en .
+spf:selfcheck-esteem-1 a spf:SelfCheck ; spf:statementText "I encourage myself and others to see my abilities as a meaningful contribution to the team."@en .
+spf:selfcheck-esteem-2 a spf:SelfCheck ; spf:statementText "I believe people bring value no matter what their skill level is, including myself."@en .
+
+spf:component-commitment a spf:Component ;
+    rdfs:label "Commitment"@en ;
+    rdfs:comment "Commitment is reliably doing what you said you would, and renegotiating openly and early when you truly can't. It is the backbone of trust, and it is what lets a team share ownership, share leadership, and make decisions together knowing people will follow through."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-commitment-1 ;
+    spf:componentComprisesBehavior spf:behavior-commitment-1 , spf:behavior-commitment-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-commitment-1 , spf:selfcheck-commitment-2 , spf:selfcheck-commitment-3 .
+spf:belief-commitment-1 a spf:Belief ; spf:statementText "You believe your word is a promise, so you only agree to what you can genuinely deliver."@en .
+spf:behavior-commitment-1 a spf:Behavior ; spf:statementText "You follow through on what you commit to."@en .
+spf:behavior-commitment-2 a spf:Behavior ; spf:statementText "You raise a new agreement early the moment something changes."@en .
+spf:selfcheck-commitment-1 a spf:SelfCheck ; spf:statementText "I do what I said I would do by the time agreed upon."@en .
+spf:selfcheck-commitment-2 a spf:SelfCheck ; spf:statementText "If something will prevent me from doing what I said, I make a new agreement."@en .
+spf:selfcheck-commitment-3 a spf:SelfCheck ; spf:statementText "I only agree to things when I can commit to doing them."@en .
+
+spf:component-active-listening a spf:Component ;
+    rdfs:label "Active Listening"@en ;
+    rdfs:comment "Active listening means fully taking in what someone says and reflecting it back before you respond. It makes people feel heard and heads off misunderstandings, which is why it shows up across so many practices, from Empowerment and Shared Leadership to Psychological Safety, Collective Decision Making, and Continuous Improvement."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-active-listening-1 ;
+    spf:componentComprisesBehavior spf:behavior-active-listening-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-active-listening-1 .
+spf:belief-active-listening-1 a spf:Belief ; spf:statementText "You believe understanding someone comes before being understood."@en .
+spf:behavior-active-listening-1 a spf:Behavior ; spf:statementText "You paraphrase what people said and acknowledge their view before adding your own."@en .
+spf:selfcheck-active-listening-1 a spf:SelfCheck ; spf:statementText "I repeat back what people have shared and acknowledge their views before responding."@en .
+
+spf:component-care a spf:Component ;
+    rdfs:label "Care"@en ;
+    rdfs:comment "Care is genuinely seeking to understand and meet the needs of the people you work with. It is the heart of service leadership and a core part of the Shared Leadership practice, where leading means helping others succeed."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-care-1 ;
+    spf:componentComprisesBehavior spf:behavior-care-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-care-1 .
+spf:belief-care-1 a spf:Belief ; spf:statementText "You believe part of your job is to help your teammates do their best work."@en .
+spf:behavior-care-1 a spf:Behavior ; spf:statementText "You ask about others' needs and take real action to support them."@en .
+spf:selfcheck-care-1 a spf:SelfCheck ; spf:statementText "I seek to understand and meet the needs of others."@en .
+
+spf:component-empathy a spf:Component ;
+    rdfs:label "Empathy"@en ;
+    rdfs:comment "Empathy is understanding another person's perspective before you judge or conclude. It builds real connection and leads to better decisions, and it is one of the qualities that makes Shared Leadership work."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-empathy-1 ;
+    spf:componentComprisesBehavior spf:behavior-empathy-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-empathy-1 .
+spf:belief-empathy-1 a spf:Belief ; spf:statementText "You believe everyone has reasons behind their actions that are worth understanding."@en .
+spf:behavior-empathy-1 a spf:Behavior ; spf:statementText "You put yourself in others' shoes and ask about their perspective before you react."@en .
+spf:selfcheck-empathy-1 a spf:SelfCheck ; spf:statementText "I consistently seek to understand other perspectives before judging or concluding in interactions with others."@en .
+
+spf:component-kindness a spf:Component ;
+    rdfs:label "Kindness"@en ;
+    rdfs:comment "Kindness is regularly offering attention, appreciation, and encouragement to the people around you. Small acts add up to a warmer, safer team, which is why kindness is woven through the Shared Leadership practice rather than treated as a soft extra."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-kindness-1 ;
+    spf:componentComprisesBehavior spf:behavior-kindness-1 , spf:behavior-kindness-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-kindness-1 .
+spf:belief-kindness-1 a spf:Belief ; spf:statementText "You believe kindness is a real strength that makes teams work better, not a nice-to-have."@en .
+spf:behavior-kindness-1 a spf:Behavior ; spf:statementText "You notice and appreciate people often."@en .
+spf:behavior-kindness-2 a spf:Behavior ; spf:statementText "You offer encouragement freely."@en .
+spf:selfcheck-kindness-1 a spf:SelfCheck ; spf:statementText "I get satisfaction from regularly offering attention, appreciation, and encouragement."@en .
+
+spf:component-removing-ego a spf:Component ;
+    rdfs:label "Removing Ego"@en ;
+    rdfs:comment "Removing ego is setting aside the need to be right or the smartest in the room, so the team's best ideas can win. It clears space for real collaboration and shows up across Shared Ownership, Empowerment, Shared Leadership, and Psychological Safety."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-removing-ego-1 , spf:belief-removing-ego-2 ;
+    spf:componentComprisesBehavior spf:behavior-removing-ego-1 , spf:behavior-removing-ego-2 , spf:behavior-removing-ego-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-removing-ego-1 , spf:selfcheck-removing-ego-2 .
+spf:belief-removing-ego-1 a spf:Belief ; spf:statementText "You believe you do not have all the answers."@en .
+spf:belief-removing-ego-2 a spf:Belief ; spf:statementText "Others are fully capable of producing great things."@en .
+spf:behavior-removing-ego-1 a spf:Behavior ; spf:statementText "You let go of being right."@en .
+spf:behavior-removing-ego-2 a spf:Behavior ; spf:statementText "You invite better ideas."@en .
+spf:behavior-removing-ego-3 a spf:Behavior ; spf:statementText "You share the credit."@en .
+spf:selfcheck-removing-ego-1 a spf:SelfCheck ; spf:statementText "I prioritize the mindset that I do not have all of the right answers in teamwork."@en .
+spf:selfcheck-removing-ego-2 a spf:SelfCheck ; spf:statementText "I tell myself that others can produce great things, even when they don't have experience."@en .
+
+spf:component-encouragement a spf:Component ;
+    rdfs:label "Encouragement"@en ;
+    rdfs:comment "Encouragement is giving people positive reinforcement, including, and especially, when they try and fall short. It keeps people motivated to keep learning and taking risks, which is how Shared Ownership and Empowerment take root."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-encouragement-1 ;
+    spf:componentComprisesBehavior spf:behavior-encouragement-1 , spf:behavior-encouragement-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-encouragement-1 .
+spf:belief-encouragement-1 a spf:Belief ; spf:statementText "You believe effort deserves recognition even when the result is not there yet."@en .
+spf:behavior-encouragement-1 a spf:Behavior ; spf:statementText "You cheer people on, especially after a setback."@en .
+spf:behavior-encouragement-2 a spf:Behavior ; spf:statementText "You point out what they did well."@en .
+spf:selfcheck-encouragement-1 a spf:SelfCheck ; spf:statementText "I provide positive reinforcement to others, even when they have tried and failed."@en .
+
+spf:component-participation a spf:Component ;
+    rdfs:label "Participation"@en ;
+    rdfs:comment "Participation means genuinely taking part in discussions and decisions instead of staying quiet to dodge conflict. Your voice is part of the team's strength, and speaking up is how Shared Ownership and Shared Leadership actually happen day to day."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-participation-1 , spf:belief-participation-2 ;
+    spf:componentComprisesBehavior spf:behavior-participation-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-participation-1 , spf:selfcheck-participation-2 , spf:selfcheck-participation-3 .
+spf:belief-participation-1 a spf:Belief ; spf:statementText "You believe your input matters."@en .
+spf:belief-participation-2 a spf:Belief ; spf:statementText "Going silent to avoid friction quietly hurts the team."@en .
+spf:behavior-participation-1 a spf:Behavior ; spf:statementText "You speak up in discussions and share your real view rather than just going along."@en .
+spf:selfcheck-participation-1 a spf:SelfCheck ; spf:statementText "I participate in discussions and decisions."@en .
+spf:selfcheck-participation-2 a spf:SelfCheck ; spf:statementText "I don't go along with things just to avoid conflict."@en .
+spf:selfcheck-participation-3 a spf:SelfCheck ; spf:statementText "I am a valuable contributor to the team."@en .
+
+spf:component-patience a spf:Component ;
+    rdfs:label "Patience"@en ;
+    rdfs:comment "Patience is the ability to pause, wait for alignment, and hold your own reactions in check. It gives the team space to catch up and contribute, and it steadies the practices of Shared Ownership, Empowerment, Shared Leadership, and Continuous Improvement."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-patience-1 , spf:belief-patience-2 ;
+    spf:componentComprisesBehavior spf:behavior-patience-1 , spf:behavior-patience-2 , spf:behavior-patience-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-patience-1 .
+spf:belief-patience-1 a spf:Belief ; spf:statementText "You believe good outcomes are worth waiting for."@en .
+spf:belief-patience-2 a spf:Belief ; spf:statementText "Rushing usually backfires."@en .
+spf:behavior-patience-1 a spf:Behavior ; spf:statementText "You slow down."@en .
+spf:behavior-patience-2 a spf:Behavior ; spf:statementText "You wait for others to align."@en .
+spf:behavior-patience-3 a spf:Behavior ; spf:statementText "You manage your own impulses."@en .
+spf:selfcheck-patience-1 a spf:SelfCheck ; spf:statementText "I have the ability to pause, wait for alignment, exercise self-control."@en .
+
+spf:component-responding a spf:Component ;
+    rdfs:label "Responding"@en ;
+    rdfs:comment "Responding well means letting people finish and taking their views seriously, instead of interrupting or brushing them off. It protects the open, safe conversation that Shared Leadership depends on."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-responding-1 ;
+    spf:componentComprisesBehavior spf:behavior-responding-1 , spf:behavior-responding-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-responding-1 .
+spf:belief-responding-1 a spf:Belief ; spf:statementText "You believe every person deserves the space to be heard fully."@en .
+spf:behavior-responding-1 a spf:Behavior ; spf:statementText "You wait for people to finish."@en .
+spf:behavior-responding-2 a spf:Behavior ; spf:statementText "You respond to their actual point instead of dismissing it."@en .
+spf:selfcheck-responding-1 a spf:SelfCheck ; spf:statementText "I do not interrupt or dismiss others when they share their views."@en .
+
+spf:component-respect a spf:Component ;
+    rdfs:label "Respect"@en ;
+    rdfs:comment "Respect is recognizing the wisdom in others and where they are right, even when you disagree. It keeps disagreement healthy rather than personal, and it runs through Shared Ownership, Empowerment, and Shared Leadership."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-respect-1 ;
+    spf:componentComprisesBehavior spf:behavior-respect-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-respect-1 , spf:selfcheck-respect-2 .
+spf:belief-respect-1 a spf:Belief ; spf:statementText "You believe others hold wisdom worth honoring, even when you see things differently."@en .
+spf:behavior-respect-1 a spf:Behavior ; spf:statementText "You acknowledge where others are right and treat them well straight through a disagreement."@en .
+spf:selfcheck-respect-1 a spf:SelfCheck ; spf:statementText "I recognize the wisdom of others."@en .
+spf:selfcheck-respect-2 a spf:SelfCheck ; spf:statementText "I acknowledge the ways other people are right even when there's disagreement."@en .
+
+spf:component-consistency a spf:Component ;
+    rdfs:label "Consistency"@en ;
+    rdfs:comment "Consistency is showing up as your genuine self, the same with your team as anywhere else, without pretending to be more than you are. That steadiness builds trust over time and is part of what makes Shared Leadership believable."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-consistency-1 ;
+    spf:componentComprisesBehavior spf:behavior-consistency-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-consistency-1 , spf:selfcheck-consistency-2 , spf:selfcheck-consistency-3 .
+spf:belief-consistency-1 a spf:Belief ; spf:statementText "You believe being real and steady matters more than looking impressive."@en .
+spf:behavior-consistency-1 a spf:Behavior ; spf:statementText "You act the same across settings and never put on a front to seem more skilled than you are."@en .
+spf:selfcheck-consistency-1 a spf:SelfCheck ; spf:statementText "I consistently show up as myself."@en .
+spf:selfcheck-consistency-2 a spf:SelfCheck ; spf:statementText "I am not different on my team as I am with other people."@en .
+spf:selfcheck-consistency-3 a spf:SelfCheck ; spf:statementText "I can accept who I am and not try to seem more competent, knowledgeable, or skilled than I actually am."@en .
+
+spf:component-celebration a spf:Component ;
+    rdfs:label "Celebration"@en ;
+    rdfs:comment "Celebration is recognizing people's efforts out loud and in the open, even when the work was not perfect. It reinforces the behaviors a team wants more of, and it is one of the ways the Empowerment practice comes alive."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-celebration-1 ;
+    spf:componentComprisesBehavior spf:behavior-celebration-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-celebration-1 .
+spf:belief-celebration-1 a spf:Belief ; spf:statementText "You believe recognizing effort openly builds a stronger, more motivated team."@en .
+spf:behavior-celebration-1 a spf:Behavior ; spf:statementText "You call out and celebrate good efforts publicly, including honest attempts that came up short."@en .
+spf:selfcheck-celebration-1 a spf:SelfCheck ; spf:statementText "I recognize efforts in others on the team out loud and in public, even when they didn't do something perfectly, or failed in something."@en .
+
+spf:component-autonomy a spf:Component ;
+    rdfs:label "Autonomy"@en ;
+    rdfs:comment "Autonomy is trusting people to figure things out for themselves, and telling them plainly that you believe in them. It is central to the Empowerment practice, where people grow fastest when they are given room to run."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-autonomy-1 ;
+    spf:componentComprisesBehavior spf:behavior-autonomy-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-autonomy-1 , spf:selfcheck-autonomy-2 .
+spf:belief-autonomy-1 a spf:Belief ; spf:statementText "You believe people grow and do their best work when they are trusted with real independence."@en .
+spf:behavior-autonomy-1 a spf:Behavior ; spf:statementText "You give people space to solve problems on their own and you tell them you trust them to."@en .
+spf:selfcheck-autonomy-1 a spf:SelfCheck ; spf:statementText "I want people to figure things out on their own."@en .
+spf:selfcheck-autonomy-2 a spf:SelfCheck ; spf:statementText "I believe in their capabilities to do so without my intervention, and tell them so."@en .
+
+spf:component-judgment-formation a spf:Component ;
+    rdfs:label "Judgment Formation"@en ;
+    rdfs:comment "Judgment formation is making decisions with flexibility, adjusting them as the situation changes instead of clinging to your first call. It keeps the Collective Decision Making practice grounded in reality rather than in yesterday's assumptions."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-judgment-formation-1 ;
+    spf:componentComprisesBehavior spf:behavior-judgment-formation-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-judgment-formation-1 , spf:selfcheck-judgment-formation-2 .
+spf:belief-judgment-formation-1 a spf:Belief ; spf:statementText "You believe good judgment means adapting a decision to the moment, not being rigid for its own sake."@en .
+spf:behavior-judgment-formation-1 a spf:Behavior ; spf:statementText "You revisit and update decisions as new information and situations come to light."@en .
+spf:selfcheck-judgment-formation-1 a spf:SelfCheck ; spf:statementText "I am able to change my decisions in the context of situations that change."@en .
+spf:selfcheck-judgment-formation-2 a spf:SelfCheck ; spf:statementText "I operate with flexibility in the decisions I make based on judgment calls."@en .
+
+spf:component-buy-in a spf:Component ;
+    rdfs:label "Buy-In"@en ;
+    rdfs:comment "Buy-in is checking your assumptions and giving people real time to reflect and respond, so a decision has genuine support behind it. It prevents the false agreement that quietly sinks projects, and it makes Collective Decision Making actually work."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-buy-in-1 ;
+    spf:componentComprisesBehavior spf:behavior-buy-in-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-buy-in-1 .
+spf:belief-buy-in-1 a spf:Belief ; spf:statementText "You believe decisions only stick when people have had a genuine say in them."@en .
+spf:behavior-buy-in-1 a spf:Behavior ; spf:statementText "You test your assumptions and build in time for others to weigh in before anything is locked."@en .
+spf:selfcheck-buy-in-1 a spf:SelfCheck ; spf:statementText "I check my assumptions when in the process of making decisions to give people time to reflect and respond whenever possible."@en .
+
+spf:component-failing-fast a spf:Component ;
+    rdfs:label "Failing Fast"@en ;
+    rdfs:comment "Failing fast is treating failure as a quick, cheap way to learn what to do differently, rather than a disaster to avoid. It is core to working in an agile way and drives both the Agility and Continuous Improvement practices."@en ;
+    rdfs:seeAlso <https://agilemanifesto.org/> ;
+    spf:componentComprisesBelief spf:belief-failing-fast-1 ;
+    spf:componentComprisesBehavior spf:behavior-failing-fast-1 , spf:behavior-failing-fast-2 , spf:behavior-failing-fast-3 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-failing-fast-1 .
+spf:belief-failing-fast-1 a spf:Belief ; spf:statementText "You believe a fast failure is a lesson, not a defeat."@en .
+spf:behavior-failing-fast-1 a spf:Behavior ; spf:statementText "You try things quickly."@en .
+spf:behavior-failing-fast-2 a spf:Behavior ; spf:statementText "You learn from what does not work."@en .
+spf:behavior-failing-fast-3 a spf:Behavior ; spf:statementText "You adjust without dwelling on it."@en .
+spf:selfcheck-failing-fast-1 a spf:SelfCheck ; spf:statementText "I rely on failing as the opportunity to learn what I can do differently in the future."@en .
+
+spf:component-self-awareness a spf:Component ;
+    rdfs:label "Self-Awareness"@en ;
+    rdfs:comment "Self-awareness is paying attention to how your behavior lands on others, so you can reflect on it and change. It is the starting point for personal growth and a key part of Shared Leadership and Continuous Improvement."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-self-awareness-1 ;
+    spf:componentComprisesBehavior spf:behavior-self-awareness-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-self-awareness-1 .
+spf:belief-self-awareness-1 a spf:Belief ; spf:statementText "You believe your impact on others is worth watching and worth improving."@en .
+spf:behavior-self-awareness-1 a spf:Behavior ; spf:statementText "You notice the effect you have on people and reflect on how to adjust your own behavior."@en .
+spf:selfcheck-self-awareness-1 a spf:SelfCheck ; spf:statementText "I actively pay attention to how my behaviors affect others so that I can reflect on how to work on changing my own behaviors."@en .
+
+spf:component-feedback a spf:Component ;
+    rdfs:label "Feedback"@en ;
+    rdfs:comment "Feedback is leaning on regular input from users and teammates to learn how to get better. It is the engine of Continuous Improvement, and it also feeds Shared Leadership and Collective Decision Making by keeping the team honest about how things are really going."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-feedback-1 ;
+    spf:componentComprisesBehavior spf:behavior-feedback-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-feedback-1 .
+spf:belief-feedback-1 a spf:Belief ; spf:statementText "You believe feedback is a gift that shows you exactly where to grow."@en .
+spf:behavior-feedback-1 a spf:Behavior ; spf:statementText "You seek out feedback often and act on it instead of getting defensive."@en .
+spf:selfcheck-feedback-1 a spf:SelfCheck ; spf:statementText "I rely on user-centered and team-centered feedback on a continuous basis to learn how I need to improve."@en .
+
+spf:component-reflection a spf:Component ;
+    rdfs:label "Reflection"@en ;
+    rdfs:comment "Reflection is regularly looking inward at how you felt and how you showed up, and noting where you want to improve. It turns raw experience into real growth, which is why it anchors the Continuous Improvement practice."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-reflection-1 ;
+    spf:componentComprisesBehavior spf:behavior-reflection-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-reflection-1 .
+spf:belief-reflection-1 a spf:Belief ; spf:statementText "You believe growth comes from honestly reviewing how you did, not just moving on."@en .
+spf:behavior-reflection-1 a spf:Behavior ; spf:statementText "You take time to reflect on your emotions and actions and write down what to change next time."@en .
+spf:selfcheck-reflection-1 a spf:SelfCheck ; spf:statementText "I constantly look inwards and evaluate my emotions and how I showed up, making a note about where / how I could improve."@en .
+
+spf:component-transferring-power a spf:Component ;
+    rdfs:label "Transferring Power"@en ;
+    rdfs:comment "Transferring power is believing everyone can make decisions and actively wanting them to, rather than keeping the calls to yourself. It spreads leadership across the team and supports Shared Ownership, Shared Leadership, and Psychological Safety."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-transferring-power-1 ;
+    spf:componentComprisesBehavior spf:behavior-transferring-power-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-transferring-power-1 .
+spf:belief-transferring-power-1 a spf:Belief ; spf:statementText "You believe decision-making should be shared, not hoarded by one person."@en .
+spf:behavior-transferring-power-1 a spf:Behavior ; spf:statementText "You hand real decisions to others and encourage them to decide rather than deciding for them."@en .
+spf:selfcheck-transferring-power-1 a spf:SelfCheck ; spf:statementText "I believe that everyone has the ability to make decisions and want them to decide rather than make the decisions myself."@en .
+
+spf:component-pause a spf:Component ;
+    rdfs:label "Pause"@en ;
+    rdfs:comment "Pause is deliberately stopping in a conversation so everyone in the room gets a chance to speak. It is a small habit with a big payoff, protecting the Psychological Safety that lets Empowerment, Shared Leadership, and Collective Decision Making thrive."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-pause-1 ;
+    spf:componentComprisesBehavior spf:behavior-pause-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-pause-1 .
+spf:belief-pause-1 a spf:Belief ; spf:statementText "You believe the quietest voices often hold the input most worth waiting for."@en .
+spf:behavior-pause-1 a spf:Behavior ; spf:statementText "You pause in discussions and directly invite people who have not spoken to share."@en .
+spf:selfcheck-pause-1 a spf:SelfCheck ; spf:statementText "I actively prioritize pausing in conversations to ensure that people in the room are able to provide input and voice."@en .
+
+spf:component-vulnerability a spf:Component ;
+    rdfs:label "Vulnerability"@en ;
+    rdfs:comment "Vulnerability is openly sharing your feelings, mistakes, and struggles to build trust and give others permission to do the same. Timothy Clark describes psychological safety as a culture of rewarded vulnerability, so this is a cornerstone of the Psychological Safety and Shared Leadership practices."@en ;
+    rdfs:seeAlso <https://www.leaderfactor.com/learn/psychological-safety-timothy-clark/> ;
+    spf:componentComprisesBelief spf:belief-vulnerability-1 ;
+    spf:componentComprisesBehavior spf:behavior-vulnerability-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-vulnerability-1 .
+spf:belief-vulnerability-1 a spf:Belief ; spf:statementText "You believe showing your real self, struggles included, makes the whole team stronger."@en .
+spf:behavior-vulnerability-1 a spf:Behavior ; spf:statementText "You admit mistakes and share your worries openly, which makes it safe for others to do the same."@en .
+spf:selfcheck-vulnerability-1 a spf:SelfCheck ; spf:statementText "I prioritize sharing my true feelings and my mistakes, fears, and struggles to others for the benefit of building teammate confidence."@en .
+
+spf:component-approach a spf:Component ;
+    rdfs:label "Approach"@en ;
+    rdfs:comment "Approach is asking people how they actually want to be supported, instead of helping them the way you would want to be helped. That small shift makes support genuinely useful and is part of Empowerment, Shared Leadership, and Psychological Safety."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-approach-1 ;
+    spf:componentComprisesBehavior spf:behavior-approach-1 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-approach-1 .
+spf:belief-approach-1 a spf:Belief ; spf:statementText "You believe support works best when it fits the other person, not you."@en .
+spf:behavior-approach-1 a spf:Behavior ; spf:statementText "You ask how someone wants to be helped before you jump in."@en .
+spf:selfcheck-approach-1 a spf:SelfCheck ; spf:statementText "I ask others how they want to be served and supported instead of supporting them in the way I want to be supported."@en .
+
+spf:component-trust a spf:Component ;
+    rdfs:label "Trust"@en ;
+    rdfs:comment "Trust is believing in yourself and others to carry the work, and then acting on that belief. It is the foundation that lets a team share ownership and take risks together, and researchers like Patrick Lencioni and Amy Edmondson put it at the root of nearly every strong team, which is why it touches so many practices here."@en ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> ;
+    spf:componentComprisesBelief spf:belief-trust-1 , spf:belief-trust-2 ;
+    spf:componentComprisesBehavior spf:behavior-trust-1 , spf:behavior-trust-2 ;
+    spf:componentComprisesSelfCheck spf:selfcheck-trust-1 .
+spf:belief-trust-1 a spf:Belief ; spf:statementText "You believe people are capable and will follow through."@en .
+spf:belief-trust-2 a spf:Belief ; spf:statementText "You are willing to extend trust first."@en .
+spf:behavior-trust-1 a spf:Behavior ; spf:statementText "You rely on others to do their part without hovering."@en .
+spf:behavior-trust-2 a spf:Behavior ; spf:statementText "You prove trustworthy yourself."@en .
+spf:selfcheck-trust-1 a spf:SelfCheck ; spf:statementText "I value trust in myself and trust in others to carry out work."@en .
+
