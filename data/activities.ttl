@@ -1,0 +1,1024 @@
+# Skills and Practices Framework — Activity-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_activity_instances.py
+# Source: activities.csv (framework data). References the schema by namespace.
+#
+# Single source: activity -> skill ('requires') and activity -> practice
+# ('involves') links are written once here; the inverses are free via
+# owl:inverseOf. Cross-class links (activity -> deliverable / milestone / tool /
+# duty / job specialization / methodology / workshop) are DEFERRED and will be
+# wired from those classes.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Learn-more sources — each labelled once; everything points here
+#################################################################
+<https://developer.mozilla.org/en-US/docs/Learn> rdfs:label "MDN Web Docs, a trusted resource for building software"@en .
+<https://owasp.org/> rdfs:label "OWASP, the open community for software security"@en .
+<https://www.atlassian.com/agile> rdfs:label "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban"@en .
+<https://www.atlassian.com/agile/product-management> rdfs:label "Atlassian's guide to product management"@en .
+<https://www.atlassian.com/team-playbook> rdfs:label "Atlassian Team Playbook, practical plays for healthy teamwork"@en .
+<https://www.nngroup.com/> rdfs:label "Nielsen Norman Group, a trusted source for UX research and design"@en .
+
+#################################################################
+#  Activities (100)
+#################################################################
+spf:activity-wireframing a spf:Activity ;
+    rdfs:label "Wireframing"@en ;
+    rdfs:comment "Wireframing is sketching the bare-bones layout of a screen, showing where things go without color or polish. It is about structure, not looks."@en ;
+    spf:activityImportance "Starting rough lets the team test and change ideas cheaply before anyone builds a finished-looking design."@en ;
+    spf:activityRelationToWork "It happens during the Implement work and produces wireframes that grow into prototypes. Teams often wireframe together in a workshop so everyone shapes the layout."@en ;
+    spf:activityHowTo "Start from the user's task and block out where each piece goes on the screen. Use a tool like Figma or FigJam to lay out simple boxes, then share it for quick feedback."@en ;
+    spf:activityRequiresSkill spf:skill-interaction-design , spf:skill-information-architecture , spf:skill-motor-based-accessibility , spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-prototyping , spf:skill-information-hierarchy , spf:skill-typography , spf:skill-information-visualization , spf:skill-mental-models , spf:skill-visual-signifiers , spf:skill-ai-prompting , spf:skill-user-interface-design , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-signifiers , spf:skill-making-wireframes , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-release-scope-definition a spf:Activity ;
+    rdfs:label "Release Scope Definition"@en ;
+    rdfs:comment "Release scope definition is deciding what will and will not go into an upcoming release. It draws a clear line around the next chunk of work."@en ;
+    spf:activityImportance "A focused release actually ships, and clear scope sets honest expectations with everyone involved."@en ;
+    spf:activityRelationToWork "It spans discovery through launch and produces epics, release-level scope, and the release plan. Teams often scope together so priorities are shared, and re-scope as they learn."@en ;
+    spf:activityHowTo "List the possible work, then sort it into what is in and what waits. In Notion or FigJam, agree on the cut with the team and write down what the release will include."@en ;
+    spf:activityRequiresSkill spf:skill-epic-and-feature-management , spf:skill-release-management , spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-requirements-gathering a spf:Activity ;
+    rdfs:label "Requirements Gathering"@en ;
+    rdfs:comment "Requirements gathering is collecting what a product needs to do by talking to stakeholders and users. It turns scattered wants into a clear list."@en ;
+    spf:activityImportance "Getting requirements right early is one of the biggest reasons projects succeed instead of drifting."@en ;
+    spf:activityRelationToWork "It runs through discovery and requirements and feeds problem statements, acceptance criteria, and user stories. It is often a workshop so the whole room agrees."@en ;
+    spf:activityHowTo "Ask lots of open questions and listen for the real need behind each request. Capture what you hear in Notion or Trello and play it back to confirm you got it right."@en ;
+    spf:activityRequiresSkill spf:skill-interviewing , spf:skill-requirements-management , spf:skill-negotiation , spf:skill-meeting-facilitation , spf:skill-acceptance-criteria-creation , spf:skill-use-case-scenarios , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-requirements-refinement a spf:Activity ;
+    rdfs:label "Requirements Refinement"@en ;
+    rdfs:comment "Requirements refinement is sharpening rough requirements into clear, buildable detail. It is the tidy-up that makes a to-do list ready to work from."@en ;
+    spf:activityImportance "Refined requirements mean the team stops guessing what an item really means, so building goes smoothly."@en ;
+    spf:activityRelationToWork "It happens across discovery and requirements and produces acceptance criteria, user stories, and a refined backlog. Teams often refine together in a quick working session."@en ;
+    spf:activityHowTo "Take each rough item and add detail, examples, and a clear definition of done. In Notion or Trello, resize and reword items with the team until they are clear."@en ;
+    spf:activityRequiresSkill spf:skill-requirements-management , spf:skill-user-stories , spf:skill-negotiation , spf:skill-meeting-facilitation , spf:skill-acceptance-criteria-creation , spf:skill-use-case-scenarios , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-design-component-creation a spf:Activity ;
+    rdfs:label "Design Component Creation"@en ;
+    rdfs:comment "Design component creation is building the reusable interface pieces, like buttons and cards, that a product is assembled from. It is making the parts once so they can be used everywhere."@en ;
+    spf:activityImportance "Reusable components speed up design and keep a product looking consistent instead of slightly different on every screen."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and builds the component library that feeds the design system. It supports every screen the team designs."@en ;
+    spf:activityHowTo "Identify the pieces used again and again, then build each one cleanly in Figma. Set them up as shared components so the whole team can reuse them."@en ;
+    spf:activityRequiresSkill spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-typography , spf:skill-visual-signifiers , spf:skill-design-systems-management , spf:skill-user-interface-design , spf:skill-signifiers , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-brand-identity-formation a spf:Activity ;
+    rdfs:label "Brand Identity Formation"@en ;
+    rdfs:comment "Brand identity formation is shaping how a product looks, sounds, and feels so it is recognizable and consistent. It gives the product a personality."@en ;
+    spf:activityImportance "A clear identity builds trust and makes a product memorable, tying the whole experience together."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the editorial style guide, brand identity, archetypes, and brand assets. It is often shaped in a collaborative workshop."@en ;
+    spf:activityHowTo "Explore words and visuals that capture the product's character, then agree on a direction. Use Figma and Notion to define the voice, colors, and rules others will follow."@en ;
+    spf:activityRequiresSkill spf:skill-branding , spf:skill-typography , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-writing-requirements a spf:Activity ;
+    rdfs:label "Writing Requirements"@en ;
+    rdfs:comment "Writing requirements is putting down clearly what needs to be built and how you will know it is done. It captures needs in a form the team can act on."@en ;
+    spf:activityImportance "Written, agreed requirements keep designers and developers building the same thing instead of different versions."@en ;
+    spf:activityRelationToWork "It spans requirements and launch and produces acceptance criteria, user stories, task flows, and scope. Teams often draft these together to align quickly."@en ;
+    spf:activityHowTo "Write each need as a short, testable statement with clear acceptance criteria. In Notion or Trello, review them with the team and adjust anything unclear."@en ;
+    spf:activityRequiresSkill spf:skill-requirements-management , spf:skill-user-stories , spf:skill-behavior-driven-development-bdd-scenarios , spf:skill-ai-prompting , spf:skill-acceptance-criteria-creation , spf:skill-use-case-scenarios , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-icon-and-logo-creation a spf:Activity ;
+    rdfs:label "Icon and Logo Creation"@en ;
+    rdfs:comment "Icon and logo creation is designing the small, recognizable marks that represent a brand or an action. These tiny visuals carry a lot of meaning."@en ;
+    spf:activityImportance "Clear, consistent icons and logos make a product easier to use and instantly recognizable."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces logo and brand assets. It builds on the brand identity the team has set."@en ;
+    spf:activityHowTo "Sketch several directions, then refine the strongest in Figma. Test them small to be sure they stay clear and simple at real size."@en ;
+    spf:activityRequiresSkill spf:skill-branding , spf:skill-graphic-design , spf:skill-icon-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-feature-vision-definition a spf:Activity ;
+    rdfs:label "Feature Vision Definition"@en ;
+    rdfs:comment "Feature vision definition is deciding what a specific feature should achieve and why it matters. It sets the point of a feature before the details."@en ;
+    spf:activityImportance "A clear feature vision keeps the team building toward a purpose instead of just adding functionality."@en ;
+    spf:activityRelationToWork "It happens in the Requirements work and shapes the acceptance criteria that define the feature. It is often set with the team so everyone shares the goal."@en ;
+    spf:activityHowTo "Describe the problem the feature solves and what success looks like. In Notion or FigJam, agree on the vision with the team before detailing it."@en ;
+    spf:activityRequiresSkill spf:skill-vision-formation , spf:skill-epic-and-feature-management , spf:skill-release-management , spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-feature-scope-definition a spf:Activity ;
+    rdfs:label "Feature Scope Definition"@en ;
+    rdfs:comment "Feature scope definition is deciding what is included in a single feature and what is left out. It draws the boundary around one piece of work."@en ;
+    spf:activityImportance "Clear boundaries keep a feature from ballooning and help the team estimate and finish it reliably."@en ;
+    spf:activityRelationToWork "It happens in the Requirements work and feeds the acceptance criteria for the feature. Teams often scope features together to keep priorities shared."@en ;
+    spf:activityHowTo "List everything the feature could do, then agree on the must-haves for now. Capture the decision in Notion or Trello so it is clear later."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-generating-problem-statements a spf:Activity ;
+    rdfs:label "Generating Problem Statements"@en ;
+    rdfs:comment "Generating problem statements is writing short, clear descriptions of the problems worth solving, from the user's point of view. It names the real issue plainly."@en ;
+    spf:activityImportance "Clear problems keep the team from building slick solutions to the wrong thing."@en ;
+    spf:activityRelationToWork "It runs through discovery and requirements and produces problem statements, checklists, and how-might-we questions. It is often done as a group so problems are shared."@en ;
+    spf:activityHowTo "Turn what you learned from users into simple 'who struggles with what and why' statements. In FigJam or Notion, refine them with the team until they ring true."@en ;
+    spf:activityRequiresSkill spf:skill-problem-statements , spf:skill-ai-prompting , spf:skill-assumption-formation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-analyzing-research-findings a spf:Activity ;
+    rdfs:label "Analyzing Research Findings"@en ;
+    rdfs:comment "Analyzing research findings is making sense of what a study turned up to find what it really means. It is where raw notes become insight."@en ;
+    spf:activityImportance "Careful analysis keeps the team from jumping to conclusions, so decisions rest on what the data actually shows."@en ;
+    spf:activityRelationToWork "It happens in discovery and acceptance testing and produces research reports, rainbow tables, and analysis. Teams often analyze together to catch more patterns."@en ;
+    spf:activityHowTo "Group your notes into themes and look for what repeats. Use FigJam, Dovetail, or a spreadsheet to cluster findings and write down the clear takeaways."@en ;
+    spf:activityRequiresSkill spf:skill-research-analysis , spf:skill-affinity-mapping , spf:skill-ethnography , spf:skill-ai-prompting , spf:skill-data-analysis , spf:skill-agile-ux , spf:skill-statistics , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-strategy-definition a spf:Activity ;
+    rdfs:label "Strategy Definition"@en ;
+    rdfs:comment "Strategy definition is deciding how a product or team will reach its goals. It sets the approach before the doing begins."@en ;
+    spf:activityImportance "A clear strategy focuses effort on what will actually move things forward instead of scattering energy."@en ;
+    spf:activityRelationToWork "It happens in discovery work and feeds the business plan and go-to-market plan. It is often shaped with the team in a working session."@en ;
+    spf:activityHowTo "Clarify the goal, then map a few realistic paths to it and pick one. In Notion or FigJam, write the approach down so the whole team can follow it."@en ;
+    spf:activityRequiresSkill spf:skill-vision-formation , spf:skill-negotiation , spf:skill-design-thinking , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-sprint-planning a spf:Activity ;
+    rdfs:label "Sprint Planning"@en ;
+    rdfs:comment "Sprint planning is the team agreeing on what they will complete in the next short work cycle. It picks a focused slice of the backlog."@en ;
+    spf:activityImportance "A clear, achievable target keeps agile work steady and lets the team make smart trade-offs."@en ;
+    spf:activityRelationToWork "It happens at intake and repeats every sprint, producing the sprint plan and goals. It is a team workshop by design."@en ;
+    spf:activityHowTo "Review the top of the backlog, estimate what fits, and agree on a goal. In Notion or Trello, commit to the sprint's work together."@en ;
+    spf:activityRequiresSkill spf:skill-prioritization , spf:skill-negotiation , spf:skill-project-management , spf:skill-meeting-facilitation , spf:skill-scrum-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-level-of-effort-estimation a spf:Activity ;
+    rdfs:label "Level of Effort Estimation"@en ;
+    rdfs:comment "Level of effort estimation is the team's best guess at how much work an item will take. It sizes the work so it can be planned."@en ;
+    spf:activityImportance "Estimates help the team plan realistically and avoid over-committing a sprint."@en ;
+    spf:activityRelationToWork "It runs across discovery, requirements, and every sprint, refining the backlog and sprint goals. Teams estimate together so many views are heard."@en ;
+    spf:activityHowTo "Compare each item to ones you have done before and agree on a rough size. Capture the estimates in Notion or Trello for planning."@en ;
+    spf:activityRequiresSkill spf:skill-velocity-measurement , spf:skill-scrum-management , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-velocity-calculation a spf:Activity ;
+    rdfs:label "Velocity Calculation"@en ;
+    rdfs:comment "Velocity calculation measures how much work a team actually completes per sprint. It turns past sprints into a planning guide."@en ;
+    spf:activityImportance "Knowing real velocity helps a team plan future sprints honestly instead of hopefully."@en ;
+    spf:activityRelationToWork "It happens at intake and across sprints, informing the sprint plan and goals. It supports the scrum master's planning."@en ;
+    spf:activityHowTo "Add up the work finished in recent sprints to find an average. Track it in Notion or a spreadsheet and use it to size the next sprint."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-identifying-priorities a spf:Activity ;
+    rdfs:label "Identifying Priorities"@en ;
+    rdfs:comment "Identifying priorities is deciding which work matters most right now. It sorts a big pile into a clear order."@en ;
+    spf:activityImportance "A clear order means effort goes to what matters most instead of what is nearest or loudest."@en ;
+    spf:activityRelationToWork "It runs through discovery and requirements and shapes the prioritized and refined backlog. Teams often prioritize together to align."@en ;
+    spf:activityHowTo "Weigh each item by value and effort, then rank them. In FigJam, agree on the order with the team and record it."@en ;
+    spf:activityRequiresSkill spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-presenting-research-results a spf:Activity ;
+    rdfs:label "Presenting Research Results"@en ;
+    rdfs:comment "Presenting research results is sharing what a study found with the team in a clear, usable way. It turns insight into shared understanding."@en ;
+    spf:activityImportance "Research only helps if the team acts on it, and a clear share makes that far more likely."@en ;
+    spf:activityRelationToWork "It happens in discovery and produces research reports and usability test reports. It is often a presentation or workshop for the team."@en ;
+    spf:activityHowTo "Lead with the key findings and what they mean for the work. Use Notion or presentation tools to tell a simple, honest story."@en ;
+    spf:activityRequiresSkill spf:skill-storytelling , spf:skill-public-speaking , spf:skill-meeting-facilitation , spf:skill-presentation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-kickoff-intake a spf:Activity ;
+    rdfs:label "Kickoff / Intake"@en ;
+    rdfs:comment "Kickoff, or intake, is the first working session where the team and client get aligned before the work begins. It sets the tone for everything after."@en ;
+    spf:activityImportance "Projects that start fuzzy tend to stay fuzzy, so a clear kickoff prevents confusion down the road."@en ;
+    spf:activityRelationToWork "It opens a project or phase and produces the statement of work, project plan, goals, and KPIs. It can recur when direction shifts, and it is a shared workshop."@en ;
+    spf:activityHowTo "Talk through goals, scope, roles, and how you will work together. Capture agreements in Notion so everyone can refer back to them."@en ;
+    spf:activityRequiresSkill spf:skill-interviewing , spf:skill-public-speaking , spf:skill-negotiation , spf:skill-project-management , spf:skill-meeting-facilitation , spf:skill-executive-summaries , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-defining-team-working-agreements a spf:Activity ;
+    rdfs:label "Defining Team Working Agreements"@en ;
+    rdfs:comment "Defining team working agreements is setting the ground rules for how a team will work together. The team writes its own social contract."@en ;
+    spf:activityImportance "Agreed norms head off friction, so the team spends energy on the work instead of avoidable conflict."@en ;
+    spf:activityRelationToWork "It happens at intake and produces working agreements and a psychological safety plan. It is a group workshop by nature."@en ;
+    spf:activityHowTo "Discuss how you want to communicate, meet, and handle disagreement, then agree on a few clear norms. Write them in Notion where everyone can see them."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:activity-team-role-and-responsibility-definition a spf:Activity ;
+    rdfs:label "Team Role and Responsibility Definition"@en ;
+    rdfs:comment "This is clarifying who owns what on a team. It makes sure every important job has a clear owner."@en ;
+    spf:activityImportance "It prevents both the 'someone else has it' gap and two people redoing the same work."@en ;
+    spf:activityRelationToWork "It happens at intake and produces the RACI chart. It is best done together so roles are truly agreed."@en ;
+    spf:activityHowTo "Map each key responsibility to who is responsible, accountable, consulted, and informed. Capture it in a RACI chart in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-working-agreements , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:activity-moderating-ux-research a spf:Activity ;
+    rdfs:label "Moderating UX Research"@en ;
+    rdfs:comment "Moderating UX research is guiding a research session live, like an interview or usability test, keeping it on track. The moderator draws out honest, useful input."@en ;
+    spf:activityImportance "A well-run session gets real insight instead of polite or leading answers."@en ;
+    spf:activityRelationToWork "It happens in discovery and acceptance testing and feeds research reports and analysis. It is often observed by teammates for shared learning."@en ;
+    spf:activityHowTo "Prepare a light guide, then ask open questions and listen more than you talk. Run remote sessions over Zoom and take careful notes."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-secondary-research a spf:Activity ;
+    rdfs:label "Secondary Research"@en ;
+    rdfs:comment "Secondary research is learning from what others have already published, rather than gathering new data yourself. It is standing on existing knowledge."@en ;
+    spf:activityImportance "It is a fast, cheap way to get grounded before investing in new studies."@en ;
+    spf:activityRelationToWork "It runs through discovery and acceptance testing and feeds journey maps, research reports, and analysis. It often kicks off a research effort."@en ;
+    spf:activityHowTo "Gather trustworthy sources and pull out what is relevant to your questions. Organize the findings in FigJam or a spreadsheet."@en ;
+    spf:activityRequiresSkill spf:skill-agile-ux , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-card-sorting a spf:Activity ;
+    rdfs:label "Card Sorting"@en ;
+    rdfs:comment "Card sorting asks people to group and label items the way that makes sense to them. It reveals how users naturally organize information."@en ;
+    spf:activityImportance "It helps a team structure a product to match how users think, not how the team happens to."@en ;
+    spf:activityRelationToWork "It feeds research plans and analysis and shapes information architecture like sitemaps. It can run as a group activity or a remote study."@en ;
+    spf:activityHowTo "Give participants items to sort into groups they name. Run it in Optimal Workshop or UXtweak, then look for common patterns."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-interviewing a spf:Activity ;
+    rdfs:label "Interviewing"@en ;
+    rdfs:comment "Interviewing is talking one-on-one with users to understand their needs, goals, and frustrations. It is the most direct way to learn from people."@en ;
+    spf:activityImportance "Nothing beats hearing directly from users for understanding what they actually need."@en ;
+    spf:activityRelationToWork "It happens in discovery and feeds the research report. Teammates often observe to build shared understanding."@en ;
+    spf:activityHowTo "Prepare open questions, then listen closely and follow curiosity. Run remote interviews on Zoom and record with permission."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-surveys a spf:Activity ;
+    rdfs:label "Surveys"@en ;
+    rdfs:comment "Surveys collect answers from many people through a set of questions. They trade depth for reach."@en ;
+    spf:activityImportance "Surveys show how common a need or opinion is across a larger group."@en ;
+    spf:activityRelationToWork "They run in discovery and acceptance testing and feed research reports, plans, and analysis. They pair well with interviews for depth plus breadth."@en ;
+    spf:activityHowTo "Write clear, unbiased questions and keep it short. Use a survey tool, then analyze the results in a spreadsheet."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-storyboarding a spf:Activity ;
+    rdfs:label "Storyboarding"@en ;
+    rdfs:comment "Storyboarding tells the story of a user's experience as a series of simple frames, like a comic strip. It shows the experience in real-life context."@en ;
+    spf:activityImportance "It helps a team imagine the situation around a product, not just the screens, sparking more human ideas."@en ;
+    spf:activityRelationToWork "It happens in discovery and produces the storyboard, building on personas and journey maps. It is often sketched together."@en ;
+    spf:activityHowTo "Draw the key moments of a user's story, frame by frame. Use Figma or FigJam and keep the sketches rough and quick."@en ;
+    spf:activityRequiresSkill spf:skill-storytelling , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-product-positioning a spf:Activity ;
+    rdfs:label "Product Positioning"@en ;
+    rdfs:comment "Product positioning is deciding how a product presents itself and stands out from alternatives. It shapes the story customers hear."@en ;
+    spf:activityImportance "A clear position helps everyone tell a consistent story and helps customers see why the product is for them."@en ;
+    spf:activityRelationToWork "It runs across discovery, vision, and launch and feeds positioning statements, the value proposition, and marketing. It is often shaped with the team."@en ;
+    spf:activityHowTo "Define who the product is for and why it is different, in a sentence or two. Refine it in Notion with the team until it is sharp."@en ;
+    spf:activityRequiresSkill spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-diary-studies a spf:Activity ;
+    rdfs:label "Diary Studies"@en ;
+    rdfs:comment "A diary study asks people to log their experiences over days or weeks. It captures real life as it unfolds, not just a snapshot."@en ;
+    spf:activityImportance "It reveals patterns and moments that a single session would miss."@en ;
+    spf:activityRelationToWork "It happens in discovery and feeds the research report. It complements interviews with over-time insight."@en ;
+    spf:activityHowTo "Ask participants to record entries at set moments, then review for patterns. Collect entries in FigJam or a spreadsheet."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-contextual-inquiries a spf:Activity ;
+    rdfs:label "Contextual Inquiries"@en ;
+    rdfs:comment "A contextual inquiry is observing and talking with users in their real environment while they work. It studies people where things actually happen."@en ;
+    spf:activityImportance "Seeing real context reveals needs and workarounds people would never think to mention."@en ;
+    spf:activityRelationToWork "It happens in discovery and feeds the research report. Teammates often observe to learn firsthand."@en ;
+    spf:activityHowTo "Watch users in their setting and ask about what they do as they do it. Take notes in Notion or FigJam, or record over Zoom."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-observing-ethnography a spf:Activity ;
+    rdfs:label "Observing (Ethnography)"@en ;
+    rdfs:comment "Ethnographic observation is watching how people behave in their natural setting, with minimal interference. You learn by seeing, not just asking."@en ;
+    spf:activityImportance "People often do things differently from how they describe them, and observation catches that gap."@en ;
+    spf:activityRelationToWork "It runs in discovery and acceptance testing and feeds research reports, plans, and analysis."@en ;
+    spf:activityHowTo "Spend time watching real behavior and note what surprises you. Capture observations in Notion or a spreadsheet."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-usability-testing a spf:Activity ;
+    rdfs:label "Usability Testing"@en ;
+    rdfs:comment "Usability testing watches real people try to use a design to see where they succeed and struggle. It puts the design to the test with actual users."@en ;
+    spf:activityImportance "It gives hard evidence about what works, so fixes target real problems, not guesses."@en ;
+    spf:activityRelationToWork "It runs in discovery and acceptance testing and feeds usability test reports, research reports, and analysis. It often loops right back into design."@en ;
+    spf:activityHowTo "Give people real tasks and watch without helping, then note where they get stuck. Run sessions on Zoom or Maze and summarize the findings."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-prototype-concept-testing a spf:Activity ;
+    rdfs:label "Prototype Concept Testing"@en ;
+    rdfs:comment "Prototype concept testing puts an early prototype in front of users to check whether an idea works before building it. It tests the concept, not the polish."@en ;
+    spf:activityImportance "Testing early saves the team from building something users do not actually want."@en ;
+    spf:activityRelationToWork "It feeds research reports, plans, and analysis and loops back into design. It is a core agile habit of learning before committing."@en ;
+    spf:activityHowTo "Show the prototype, give a task, and watch the reaction. Use Maze or Zoom, then feed what you learn back into the design."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-a-b-prototype-test-creation a spf:Activity ;
+    rdfs:label "A/B Prototype Test Creation"@en ;
+    rdfs:comment "A/B prototype test creation builds two versions of a design so you can compare which works better. It sets up a head-to-head test."@en ;
+    spf:activityImportance "Comparing real options with users settles debates with evidence instead of opinion."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the prototypes being tested. It supports usability and concept testing."@en ;
+    spf:activityHowTo "Make two clear variations that differ in one meaningful way. Build them in Figma and set them up for testing in Maze or Dovetail."@en ;
+    spf:activityRequiresSkill spf:skill-contextual-inquiries , spf:skill-ai-prompting , spf:skill-a-b-prototype-testing , spf:skill-concept-testing , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-ui-kit-creation a spf:Activity ;
+    rdfs:label "UI Kit Creation"@en ;
+    rdfs:comment "UI kit creation is building the shared set of interface styles and elements a product uses. It is the toolbox designers pull from."@en ;
+    spf:activityImportance "A shared kit keeps a product consistent and speeds up design work."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the design system and component library."@en ;
+    spf:activityHowTo "Define the core styles and elements, then build them cleanly as reusable pieces in Figma so the team can share them."@en ;
+    spf:activityRequiresSkill spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-typography , spf:skill-visual-signifiers , spf:skill-design-systems-management , spf:skill-user-interface-design , spf:skill-signifiers , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-developing-information-architecture a spf:Activity ;
+    rdfs:label "Developing Information Architecture"@en ;
+    rdfs:comment "Developing information architecture is organizing a product's content and structure so people can find things. It is the blueprint for how a product is arranged."@en ;
+    spf:activityImportance "Good structure is the difference between a product that feels obvious and one where people get lost."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces prototypes, sitemaps, and taxonomy."@en ;
+    spf:activityHowTo "Map the content into logical groups and a clear hierarchy. Sketch the structure in Figma or FigJam and test it with users."@en ;
+    spf:activityRequiresSkill spf:skill-information-architecture , spf:skill-motor-based-accessibility , spf:skill-information-hierarchy , spf:skill-network-architecture , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-making-wireframes , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-prototype-creation a spf:Activity ;
+    rdfs:label "Prototype Creation"@en ;
+    rdfs:comment "Prototype creation is building an interactive version of a design that people can click through. It makes an idea feel real before it is built."@en ;
+    spf:activityImportance "A prototype lets the team test a real experience early and cheaply."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces wireframes and prototypes at different levels of polish."@en ;
+    spf:activityHowTo "Turn your designs into clickable screens in Figma. Keep it just real enough to test the questions you care about."@en ;
+    spf:activityRequiresSkill spf:skill-interaction-design , spf:skill-information-architecture , spf:skill-motor-based-accessibility , spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-prototyping , spf:skill-information-hierarchy , spf:skill-typography , spf:skill-information-visualization , spf:skill-mental-models , spf:skill-visual-signifiers , spf:skill-ai-prompting , spf:skill-user-interface-design , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-signifiers , spf:skill-making-wireframes , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-tracking-milestone-progress a spf:Activity ;
+    rdfs:label "Tracking Milestone Progress"@en ;
+    rdfs:comment "Tracking milestone progress is keeping an eye on how the project is moving against its goals. It is the regular pulse-check on the work."@en ;
+    spf:activityImportance "It helps a team spot slippage early and adjust before small delays become big ones."@en ;
+    spf:activityRelationToWork "It happens across the project and feeds the Gantt chart and roadmap. It supports steady, visible agile delivery."@en ;
+    spf:activityHowTo "Check what is done against the plan and note what is at risk. Update the roadmap in Notion so everyone can see where things stand."@en ;
+    spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-project-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-tracking-epic-progress a spf:Activity ;
+    rdfs:label "Tracking Epic Progress"@en ;
+    rdfs:comment "Tracking epic progress is following how a large body of work is advancing toward completion. It keeps big efforts from stalling unseen."@en ;
+    spf:activityImportance "It gives the team and stakeholders a clear view of progress on the things that matter most."@en ;
+    spf:activityRelationToWork "It happens in the Vision work and feeds the roadmap. It supports product ownership."@en ;
+    spf:activityHowTo "Break the epic into visible pieces and mark progress as they finish. Track it in Notion or Trello."@en ;
+    spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-project-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-ux-heuristics-analysis a spf:Activity ;
+    rdfs:label "UX Heuristics Analysis"@en ;
+    rdfs:comment "A UX heuristics analysis reviews a design against well-known usability rules to catch obvious problems. It is an expert gut-check for the experience."@en ;
+    spf:activityImportance "It quickly surfaces common issues without needing a full study."@en ;
+    spf:activityRelationToWork "It happens in requirements and implement and feeds the UX audit report."@en ;
+    spf:activityHowTo "Walk through the product against a checklist of usability principles, noting each violation. Record findings in FigJam or a spreadsheet."@en ;
+    spf:activityRequiresSkill spf:skill-motor-based-accessibility , spf:skill-heuristics , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-accessibility , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-product-roadmap-maintenance a spf:Activity ;
+    rdfs:label "Product Roadmap Maintenance"@en ;
+    rdfs:comment "Product roadmap maintenance is keeping the roadmap current as plans and priorities change. A roadmap only helps if it stays honest."@en ;
+    spf:activityImportance "An up-to-date roadmap keeps everyone aligned and expectations realistic."@en ;
+    spf:activityRelationToWork "It happens in the Vision work and keeps the roadmap accurate. It is revisited often as the team learns."@en ;
+    spf:activityHowTo "Review the roadmap regularly, adjust for what changed, and communicate updates. Keep it in Notion or Trello."@en ;
+    spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-epic-and-feature-management , spf:skill-release-management , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-relationship-building , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-market-research a spf:Activity ;
+    rdfs:label "Market Research"@en ;
+    rdfs:comment "Market research is learning about the market, customers, and competitors a product operates in. It reads the landscape a product enters."@en ;
+    spf:activityImportance "It grounds big decisions in evidence about real demand rather than hunches."@en ;
+    spf:activityRelationToWork "It runs across discovery, vision, and launch and feeds the business plan, positioning, and go-to-market work."@en ;
+    spf:activityHowTo "Gather data on customers and competitors and pull out the patterns. Organize findings in Notion for the team."@en ;
+    spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-data-analysis , spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-scheduling-meetings a spf:Activity ;
+    rdfs:label "Scheduling Meetings"@en ;
+    rdfs:comment "Scheduling meetings is lining up the right people at the right time to move work forward. It sounds simple but keeps a team in sync."@en ;
+    spf:activityImportance "Well-run, well-timed meetings keep everyone aligned without wasting people's time."@en ;
+    spf:activityRelationToWork "It happens across the project and produces meeting agendas. It supports project management."@en ;
+    spf:activityHowTo "Find a time that works, set a clear agenda, and invite only who is needed. Use Notion and Zoom to organize and host."@en ;
+    spf:activityRequiresSkill spf:skill-meeting-facilitation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-qa-testing a spf:Activity ;
+    rdfs:label "QA Testing"@en ;
+    rdfs:comment "QA testing is checking that a product works as intended before it reaches users. It is the safety net that catches bugs."@en ;
+    spf:activityImportance "Shipping something broken costs far more than catching it early, in money and trust."@en ;
+    spf:activityRelationToWork "It happens in launch and acceptance testing and produces the QA test plan, cases, and analysis. In agile work it happens continuously, not just at the end."@en ;
+    spf:activityHowTo "Run through the test cases and log anything that fails. Track issues in Notion or a spreadsheet and confirm fixes."@en ;
+    spf:activityRequiresSkill spf:skill-behavior-driven-development-bdd-scenarios , spf:skill-use-case-scenarios , spf:skill-qa-test-plan-creation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-autotest-creation a spf:Activity ;
+    rdfs:label "Autotest Creation"@en ;
+    rdfs:comment "Autotest creation is writing tests that a computer runs automatically to check a product. It lets the same checks run over and over without manual effort."@en ;
+    spf:activityImportance "Automated tests catch problems fast every time code changes, which keeps quality steady."@en ;
+    spf:activityRelationToWork "It happens in launch and produces QA test cases. It supports ongoing quality as the product grows."@en ;
+    spf:activityHowTo "Identify the checks worth automating, then write tests that run them. Manage them in Notion and your code tools."@en ;
+    spf:activityRequiresSkill spf:skill-use-case-scenarios , spf:skill-qa-test-plan-creation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-tracking-sprint-progress a spf:Activity ;
+    rdfs:label "Tracking Sprint Progress"@en ;
+    rdfs:comment "Tracking sprint progress is watching how a sprint is going day to day. It keeps the current cycle honest."@en ;
+    spf:activityImportance "A daily read on progress lets the team adjust before the sprint runs out."@en ;
+    spf:activityRelationToWork "It runs across sprints and feeds the burn down chart, refined backlog, and sprint plan."@en ;
+    spf:activityHowTo "Check what is done and what is stuck each day. Update the board in Notion or Trello and raise blockers early."@en ;
+    spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-project-management , spf:skill-scrum-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-user-acceptance-testing a spf:Activity ;
+    rdfs:label "User Acceptance Testing"@en ;
+    rdfs:comment "User acceptance testing checks whether the finished work actually meets users' and stakeholders' needs. It is the final does-this-really-work check."@en ;
+    spf:activityImportance "It confirms the product does what people need before it goes live, protecting against costly misses."@en ;
+    spf:activityRelationToWork "It runs across discovery, implement, launch, and acceptance testing and feeds research reports and stakeholder feedback."@en ;
+    spf:activityHowTo "Have real users try the work against the agreed criteria and note gaps. Capture results in Notion or Trello."@en ;
+    spf:activityRequiresSkill spf:skill-behavior-driven-development-bdd-scenarios , spf:skill-use-case-scenarios , spf:skill-qa-test-plan-creation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-facilitating-agile-workshops a spf:Activity ;
+    rdfs:label "Facilitating Agile Workshops"@en ;
+    rdfs:comment "Facilitating agile workshops is guiding a group session so the team collaborates well and reaches a clear outcome. The facilitator holds the space, not the answers."@en ;
+    spf:activityImportance "Well-run workshops turn a room of individuals into shared thinking and real decisions."@en ;
+    spf:activityRelationToWork "It happens in discovery and implement and supports many deliverables. Workshops are where a lot of agile collaboration happens."@en ;
+    spf:activityHowTo "Plan a clear goal and a few activities, then guide the group and keep everyone involved. Run it in FigJam or over Zoom."@en ;
+    spf:activityRequiresSkill spf:skill-meeting-facilitation , spf:skill-design-thinking , spf:skill-workshop-facilitation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-clickable-prototype-creation a spf:Activity ;
+    rdfs:label "Clickable Prototype Creation"@en ;
+    rdfs:comment "Clickable prototype creation is making a design you can actually click through, so it behaves like a real product. It brings a static design to life."@en ;
+    spf:activityImportance "A clickable version lets people experience a flow and gives far better feedback than a picture."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces prototypes at different levels of polish."@en ;
+    spf:activityHowTo "Link your screens so taps lead somewhere in Figma. Add just enough interaction to test the flow."@en ;
+    spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-coaching-team-mates a spf:Activity ;
+    rdfs:label "Coaching Team Mates"@en ;
+    rdfs:comment "Coaching teammates is helping others grow by guiding rather than directing. A coach helps people find their own way forward."@en ;
+    spf:activityImportance "Growing people strengthens the whole team and builds independence over time."@en ;
+    spf:activityRelationToWork "It happens at intake and produces the personal growth roadmap. It supports agile coaching throughout a project."@en ;
+    spf:activityHowTo "Ask questions that help someone reflect, and support their next step. Use Notion to track goals and Zoom to meet."@en ;
+    spf:activityRequiresSkill spf:skill-agile-coaching , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-coaching , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-threat-modeling a spf:Activity ;
+    rdfs:label "Threat Modeling"@en ;
+    rdfs:comment "Threat modeling is thinking through how a system could be attacked so you can defend it. It is imagining trouble on purpose."@en ;
+    spf:activityImportance "Finding weaknesses before attackers do protects users and their data."@en ;
+    spf:activityRelationToWork "It feeds the network architecture and supports information security work."@en ;
+    spf:activityHowTo "Map the system, list how it could be attacked, and rank the risks. Capture the model in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-information-security , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://owasp.org/> .
+
+spf:activity-penetration-testing a spf:Activity ;
+    rdfs:label "Penetration Testing"@en ;
+    rdfs:comment "Penetration testing is safely trying to break into a system to find its weak spots. It is a controlled attack to expose gaps."@en ;
+    spf:activityImportance "Real-world testing reveals holes that reviews on paper miss."@en ;
+    spf:activityRelationToWork "It feeds the network architecture and supports security work."@en ;
+    spf:activityHowTo "With permission, probe the system for vulnerabilities and document each one. Record findings in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://owasp.org/> .
+
+spf:activity-firewall-configuration a spf:Activity ;
+    rdfs:label "Firewall Configuration"@en ;
+    rdfs:comment "Firewall configuration is setting the rules for what traffic a system allows or blocks. It is the gatekeeper for a network."@en ;
+    spf:activityImportance "A well-configured firewall keeps out unwanted access while letting the right traffic through."@en ;
+    spf:activityRelationToWork "It feeds the network architecture and supports security work."@en ;
+    spf:activityHowTo "Define which traffic is allowed and block the rest, then test the rules. Document the setup in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://owasp.org/> .
+
+spf:activity-security-protocol-definition a spf:Activity ;
+    rdfs:label "Security Protocol Definition"@en ;
+    rdfs:comment "Security protocol definition is setting the rules and procedures that keep a system safe. It is the security playbook."@en ;
+    spf:activityImportance "Clear protocols mean the team handles data and access safely and consistently."@en ;
+    spf:activityRelationToWork "It feeds the network architecture and supports security work."@en ;
+    spf:activityHowTo "Define the rules for access, data handling, and response, and write them clearly. Keep them in Notion for the team."@en ;
+    spf:activityRequiresSkill spf:skill-information-security , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://owasp.org/> .
+
+spf:activity-information-security-audit a spf:Activity ;
+    rdfs:label "Information Security Audit"@en ;
+    rdfs:comment "An information security audit reviews a system to check how well it is protected. It is a health check for security."@en ;
+    spf:activityImportance "Regular audits catch weaknesses before they become breaches."@en ;
+    spf:activityRelationToWork "It feeds the network architecture and supports security work."@en ;
+    spf:activityHowTo "Review the system against security standards and note gaps. Record findings in Notion or a spreadsheet."@en ;
+    spf:activityRequiresSkill spf:skill-information-security , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://owasp.org/> .
+
+spf:activity-sprint-retrospective-facilitation a spf:Activity ;
+    rdfs:label "Sprint Retrospective Facilitation"@en ;
+    rdfs:comment "Sprint retrospective facilitation is guiding the team's reflection at a sprint's end on what went well and what to improve. It is how a team learns from itself."@en ;
+    spf:activityImportance "Retrospectives are where continuous improvement actually happens, so the team gets better each cycle."@en ;
+    spf:activityRelationToWork "It happens across sprints and produces retro action items and maturity measurements. It is a team workshop."@en ;
+    spf:activityHowTo "Create a safe space, gather honest reflections, and agree on a few changes. Run it in FigJam or Trello."@en ;
+    spf:activityRequiresSkill spf:skill-public-speaking , spf:skill-meeting-facilitation , spf:skill-scrum-management , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-sprint-demo-facilitation a spf:Activity ;
+    rdfs:label "Sprint Demo Facilitation"@en ;
+    rdfs:comment "Sprint demo facilitation is running the session where the team shows the work they finished. It makes progress visible and invites feedback."@en ;
+    spf:activityImportance "Demos keep stakeholders aligned and build trust by showing real progress."@en ;
+    spf:activityRelationToWork "It happens across sprints and produces the sprint demo presentation."@en ;
+    spf:activityHowTo "Prepare a short walk-through of the completed work and invite feedback. Present it in Notion or with presentation tools."@en ;
+    spf:activityRequiresSkill spf:skill-public-speaking , spf:skill-meeting-facilitation , spf:skill-agile-ux , spf:skill-presentation , spf:skill-scrum-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-identifying-research-patterns a spf:Activity ;
+    rdfs:label "Identifying Research Patterns"@en ;
+    rdfs:comment "Identifying research patterns is spotting the themes that repeat across research. It is finding the signal in the noise."@en ;
+    spf:activityImportance "Patterns tell the team what is common and important, so they act on real trends."@en ;
+    spf:activityRelationToWork "It happens in discovery and acceptance testing and feeds research analysis."@en ;
+    spf:activityHowTo "Review your findings and group what repeats into clear themes. Cluster them in FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-experiment-design a spf:Activity ;
+    rdfs:label "Experiment Design"@en ;
+    rdfs:comment "Experiment design is planning a study so its results are fair and trustworthy. It sets up research to actually answer the question."@en ;
+    spf:activityImportance "A well-designed experiment gives answers you can trust instead of misleading results."@en ;
+    spf:activityRelationToWork "It happens in discovery and produces the research plan."@en ;
+    spf:activityHowTo "Define your question, what you will measure, and who you will study. Plan it in Notion or UXtweak."@en ;
+    spf:activityRequiresSkill spf:skill-tree-testing , spf:skill-meeting-facilitation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-technical-architecture-creation a spf:Activity ;
+    rdfs:label "Technical Architecture Creation"@en ;
+    rdfs:comment "Technical architecture creation is designing how a system will be built and fit together. It is the structural blueprint for the product."@en ;
+    spf:activityImportance "A sound architecture lets a product scale and stay stable, while a shaky one causes trouble later."@en ;
+    spf:activityRelationToWork "It happens in requirements and feeds the system architecture, diagrams, specs, and database design."@en ;
+    spf:activityHowTo "Map the major parts and how they connect, weighing trade-offs. Draw it in FigJam and document it in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-inventorying-content a spf:Activity ;
+    rdfs:label "Inventorying Content"@en ;
+    rdfs:comment "Inventorying content is making a full list of the content a product has or needs. It is a stocktake of everything written."@en ;
+    spf:activityImportance "Knowing what content exists reveals gaps and duplicates, so nothing important is missing."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the content inventory and outline."@en ;
+    spf:activityHowTo "List every piece of content and note its status. Track it in a spreadsheet or Notion."@en ;
+    spf:activityRequiresSkill spf:skill-information-architecture , spf:skill-information-hierarchy , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-developing-go-to-market-strategy a spf:Activity ;
+    rdfs:label "Developing Go-To-Market Strategy"@en ;
+    rdfs:comment "Developing a go-to-market strategy is planning how a product will launch and reach its audience. It ties product, marketing, and sales into one plan."@en ;
+    spf:activityImportance "A strong launch plan gives good work its best shot at landing with real users."@en ;
+    spf:activityRelationToWork "It runs across discovery, vision, and launch and feeds marketing, positioning, and the go-to-market plan."@en ;
+    spf:activityHowTo "Define the audience, message, channels, and timing for launch. Build the plan in Notion or FigJam with the team."@en ;
+    spf:activityRequiresSkill spf:skill-go-to-market-strategy , spf:skill-data-analysis , spf:skill-negotiation , spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-customer-segmentation a spf:Activity ;
+    rdfs:label "Customer Segmentation"@en ;
+    rdfs:comment "Customer segmentation is splitting a broad audience into smaller groups that share needs or traits. It reveals the distinct kinds of people you serve."@en ;
+    spf:activityImportance "Knowing the segments lets a team tailor a product and message instead of pleasing no one by aiming at everyone."@en ;
+    spf:activityRelationToWork "It runs across discovery, vision, and launch and feeds personas, positioning, and marketing."@en ;
+    spf:activityHowTo "Group your audience by shared needs or behavior and name each segment. Map them in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-price-testing a spf:Activity ;
+    rdfs:label "Price Testing"@en ;
+    rdfs:comment "Price testing is checking what customers are willing to pay for a product. It finds the price that works for buyers and the business."@en ;
+    spf:activityImportance "The right price can make or break whether a product succeeds financially."@en ;
+    spf:activityRelationToWork "It happens in discovery and feeds the business plan and go-to-market plan."@en ;
+    spf:activityHowTo "Try different price points with real or potential customers and watch the response. Track results in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-documenting-code a spf:Activity ;
+    rdfs:label "Documenting Code"@en ;
+    rdfs:comment "Documenting code is explaining how a product's code works so others can understand it. It is the manual for the software."@en ;
+    spf:activityImportance "Good documentation lets new developers get up to speed and keeps knowledge from vanishing."@en ;
+    spf:activityRelationToWork "It produces code and coding documentation and supports the whole codebase."@en ;
+    spf:activityHowTo "Write clear notes on what the code does and how to use it, right alongside it. Manage it in GitHub."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-deploying-code a spf:Activity ;
+    rdfs:label "Deploying Code"@en ;
+    rdfs:comment "Deploying code is releasing software so it runs live for users. It is the step that gets the work into the world."@en ;
+    spf:activityImportance "Smooth, reliable deployment is how finished work actually reaches people."@en ;
+    spf:activityRelationToWork "It produces code and supports launch. In agile work, teams deploy often in small pieces."@en ;
+    spf:activityHowTo "Package the code and release it through your pipeline, then confirm it runs. Manage releases in GitHub."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-defining-team-process a spf:Activity ;
+    rdfs:label "Defining Team Process"@en ;
+    rdfs:comment "Defining team process is deciding how a team will get work done, step by step. It makes the way of working clear."@en ;
+    spf:activityImportance "A clear process reduces confusion and friction, so work flows smoothly."@en ;
+    spf:activityRelationToWork "It happens at intake and produces Kanban board statuses and the team process map."@en ;
+    spf:activityHowTo "Map how work should move from idea to done and agree on it. Set it up in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-meeting-facilitation , spf:skill-process-management , spf:skill-scrum-management , spf:skill-working-agreements , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:activity-customer-experience-mapping a spf:Activity ;
+    rdfs:label "Customer Experience Mapping"@en ;
+    rdfs:comment "Customer experience mapping traces a customer's whole relationship with a product across every touchpoint. It zooms out to the full picture."@en ;
+    spf:activityImportance "Seeing the experience as a whole keeps improvements in one place from causing problems in another."@en ;
+    spf:activityRelationToWork "It happens in discovery and implement and produces journey maps and customer experience diagrams."@en ;
+    spf:activityHowTo "Chart each touchpoint and how it feels for the customer. Build the map in Figma or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-customer-experience-strategy , spf:skill-service-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-systems-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-creating-presentations a spf:Activity ;
+    rdfs:label "Creating Presentations"@en ;
+    rdfs:comment "Creating presentations is turning ideas or results into clear slides for sharing. It helps a team walk others through their thinking."@en ;
+    spf:activityImportance "A clear presentation gets an idea understood and remembered."@en ;
+    spf:activityRelationToWork "It happens across the project and produces the sprint demo presentation. It is a shared skill across roles."@en ;
+    spf:activityHowTo "Outline the key points, then build simple, focused slides. Use presentation tools and keep the story clear."@en ;
+    spf:activityRequiresSkill spf:skill-storytelling , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-entity-relationship-creation a spf:Activity ;
+    rdfs:label "Entity Relationship Creation"@en ;
+    rdfs:comment "Entity relationship creation is mapping the data a product stores and how the pieces connect. It is a blueprint for a database."@en ;
+    spf:activityImportance "Getting the data structure right early prevents tangled databases that are painful to fix."@en ;
+    spf:activityRelationToWork "It produces the database architecture and supports development."@en ;
+    spf:activityHowTo "Identify the data items and how they relate, then diagram them. Draw it in FigJam and document in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-creating-ai-prompts a spf:Activity ;
+    rdfs:label "Creating AI Prompts"@en ;
+    rdfs:comment "Creating AI prompts is writing clear instructions that get useful results from an AI tool. It is a practical skill everyone can use."@en ;
+    spf:activityImportance "A good prompt is the difference between AI that helps and one that wastes time."@en ;
+    spf:activityRelationToWork "It happens across the project and produces the AI prompt. It supports many activities rather than one role."@en ;
+    spf:activityHowTo "State clearly what you want, give context, and refine based on what you get back. Use your AI model of choice and iterate."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-creating-rest-apis a spf:Activity ;
+    rdfs:label "Creating REST APIs"@en ;
+    rdfs:comment "Creating REST APIs is building the connections that let different pieces of software talk to each other. It is how systems share data and features."@en ;
+    spf:activityImportance "Well-built APIs let parts of a product and outside services work together reliably."@en ;
+    spf:activityRelationToWork "It produces code and supports development."@en ;
+    spf:activityHowTo "Design clear endpoints, build them, and test each one. Develop and manage them in your IDE and GitHub."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-search-engine-optimization-seo-design a spf:Activity ;
+    rdfs:label "Search Engine Optimization (SEO) Design"@en ;
+    rdfs:comment "SEO design is shaping a product or site so it shows up when people search for it. It is about being findable, not just good."@en ;
+    spf:activityImportance "Even great content helps no one if people cannot find it."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the SEO strategy."@en ;
+    spf:activityHowTo "Research the terms people search, then structure content and pages around them. Plan it in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-creating-research-plans a spf:Activity ;
+    rdfs:label "Creating Research Plans"@en ;
+    rdfs:comment "Creating research plans is laying out what you want to learn, how, and from whom. It is the blueprint for a study."@en ;
+    spf:activityImportance "Planning first keeps research focused and trustworthy, so you get clear answers."@en ;
+    spf:activityRelationToWork "It happens in discovery and produces task analyses, affinity maps, and the research plan."@en ;
+    spf:activityHowTo "Define your questions, methods, and participants clearly. Write the plan in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-survey-design , spf:skill-usability-testing , spf:skill-experiment-design , spf:skill-contextual-inquiries , spf:skill-ethnography , spf:skill-click-testing , spf:skill-ai-prompting , spf:skill-assumption-formation , spf:skill-ux-research-method-selection , spf:skill-agile-ux , spf:skill-a-b-prototype-testing , spf:skill-concept-testing , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-rapid-ideation a spf:Activity ;
+    rdfs:label "Rapid Ideation"@en ;
+    rdfs:comment "Rapid ideation is quickly generating lots of ideas without judging them yet. It is about quantity first, quality later."@en ;
+    spf:activityImportance "Getting many ideas out fast helps a team escape the obvious first answer."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces sketches and strategy definitions. It is often a group workshop."@en ;
+    spf:activityHowTo "Set a short timer and get every idea down, then cluster and pick. Sketch quickly in Figma or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-meeting-facilitation , spf:skill-design-thinking , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-user-story-generation a spf:Activity ;
+    rdfs:label "User Story Generation"@en ;
+    rdfs:comment "User story generation is writing needs as short statements from the user's point of view. It keeps the focus on the person, not the feature."@en ;
+    spf:activityImportance "Stories break big requirements into small, buildable pieces the team can pick up one at a time."@en ;
+    spf:activityRelationToWork "It happens in requirements and produces user story statements."@en ;
+    spf:activityHowTo "Write each need as who wants what and why, with clear acceptance criteria. Capture them in Notion or Trello."@en ;
+    spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-calculating-statistics a spf:Activity ;
+    rdfs:label "Calculating Statistics"@en ;
+    rdfs:comment "Calculating statistics is crunching numbers to find patterns and check whether results are meaningful. It turns raw data into trustworthy findings."@en ;
+    spf:activityImportance "Statistics keep a team from reading too much into noise or too little into a real trend."@en ;
+    spf:activityRelationToWork "It happens in discovery and acceptance testing and feeds analytics audits and research analysis."@en ;
+    spf:activityHowTo "Choose the right measure for your question and run the numbers. Use statistics tools and sanity-check the results."@en ;
+    spf:activityRequiresSkill spf:skill-data-analysis , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-measuring-accessibility a spf:Activity ;
+    rdfs:label "Measuring Accessibility"@en ;
+    rdfs:comment "Measuring accessibility is checking whether a product works for people with a range of abilities. It tests how inclusive a design really is."@en ;
+    spf:activityImportance "Building for everyone is both right and often required, and catching issues early beats retrofitting."@en ;
+    spf:activityRelationToWork "It runs across implement, launch, and acceptance testing and produces the accessibility analysis."@en ;
+    spf:activityHowTo "Check the product against accessibility standards and assistive tools, noting gaps. Record findings in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-site-map-testing a spf:Activity ;
+    rdfs:label "Site Map Testing"@en ;
+    rdfs:comment "Site map testing checks whether a product's structure helps people find things. It tests the map, not the visuals."@en ;
+    spf:activityImportance "A structure that matches how users think prevents a lot of getting lost."@en ;
+    spf:activityRelationToWork "It runs across discovery, implement, and acceptance testing and feeds research reports and the sitemap."@en ;
+    spf:activityHowTo "Give users findability tasks and watch where they go. Run it in Notion or FigJam and refine the structure."@en ;
+    spf:activityRequiresSkill spf:skill-information-architecture , spf:skill-information-hierarchy , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-copywriting a spf:Activity ;
+    rdfs:label "Copywriting"@en ;
+    rdfs:comment "Copywriting is writing the words in a product and its marketing to guide and persuade people. Words do a lot of quiet work in a product."@en ;
+    spf:activityImportance "Clear, well-crafted words guide users and build trust, while confusing ones lose them."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the copywriting document and microcopy."@en ;
+    spf:activityHowTo "Write clearly for the reader, then trim anything extra. Draft in Figma or Notion, following the style guide."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-server-side-coding a spf:Activity ;
+    rdfs:label "Server-Side Coding"@en ;
+    rdfs:comment "Server-side coding builds the behind-the-scenes logic and data handling that powers a product. It is the engine users do not see."@en ;
+    spf:activityImportance "Solid server-side work makes a product fast, reliable, and secure."@en ;
+    spf:activityRelationToWork "It produces code and the API library and supports development."@en ;
+    spf:activityHowTo "Build the logic and data handling for each feature, then test it. Work in your IDE."@en ;
+    spf:activityRequiresSkill spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-command-line-scripting-languages , spf:skill-api-s , spf:skill-server-side-scripting-languages , spf:skill-database-queries , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-front-end-coding a spf:Activity ;
+    rdfs:label "Front-End Coding"@en ;
+    rdfs:comment "Front-end coding builds the part of a product that users see and interact with. It turns designs into working screens."@en ;
+    spf:activityImportance "It is where design becomes something people can actually use."@en ;
+    spf:activityRelationToWork "It produces code, documentation, and the API library and supports development."@en ;
+    spf:activityHowTo "Turn the designs and specs into working, responsive screens. Build and test in your IDE."@en ;
+    spf:activityRequiresSkill spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-api-s , spf:skill-web-scripting-languages , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-database-creation a spf:Activity ;
+    rdfs:label "Database Creation"@en ;
+    rdfs:comment "Database creation is building the structure that stores and organizes a product's data. It is where the product's memory lives."@en ;
+    spf:activityImportance "A well-built database keeps a product fast and reliable and prevents messy data problems."@en ;
+    spf:activityRelationToWork "It happens in requirements and produces entity relationship diagrams and the database architecture."@en ;
+    spf:activityHowTo "Set up the tables and relationships from the data model, then test them. Build it in your IDE."@en ;
+    spf:activityRequiresSkill spf:skill-data-analysis , spf:skill-database-architecture , spf:skill-database-management , spf:skill-database-queries , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-creating-illustrations a spf:Activity ;
+    rdfs:label "Creating Illustrations"@en ;
+    rdfs:comment "Creating illustrations is making custom visuals that bring a product or brand to life. They add personality words and photos cannot."@en ;
+    spf:activityImportance "Good illustrations make a product feel distinct, warm, and memorable."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces logo and brand assets."@en ;
+    spf:activityHowTo "Sketch concepts that fit the brand, then refine the best in Figma."@en ;
+    spf:activityRequiresSkill spf:skill-branding , spf:skill-graphic-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-blockchain-coding a spf:Activity ;
+    rdfs:label "Blockchain Coding"@en ;
+    rdfs:comment "Blockchain coding builds programs that run on a blockchain, like smart contracts. It is a specialized kind of development."@en ;
+    spf:activityImportance "It enables trusted, automatic transactions without a middleman, when a product needs that."@en ;
+    spf:activityRelationToWork "It produces code and smart contracts and supports development."@en ;
+    spf:activityHowTo "Write and carefully test the contract logic, since it is hard to change once live. Work in your IDE."@en ;
+    spf:activityRequiresSkill spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-command-line-scripting-languages , spf:skill-api-s , spf:skill-blockchain-programming-languages , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
+
+spf:activity-collecting-analytics a spf:Activity ;
+    rdfs:label "Collecting Analytics"@en ;
+    rdfs:comment "Collecting analytics is gathering data on how people actually use a product. It shows real behavior, not just opinions."@en ;
+    spf:activityImportance "Usage data reveals what people really do, which often differs from what they say."@en ;
+    spf:activityRelationToWork "It runs across discovery, requirements, implement, and acceptance testing and feeds the UX audit and analytics audit."@en ;
+    spf:activityHowTo "Set up tracking for the actions that matter and gather the data. Review it in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-motor-based-accessibility , spf:skill-data-analysis , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-statistics , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-analyzing-project-risk a spf:Activity ;
+    rdfs:label "Analyzing Project Risk"@en ;
+    rdfs:comment "Analyzing project risk is spotting what could go wrong and planning how to handle it. It is looking for trouble on purpose, early."@en ;
+    spf:activityImportance "Spotting risks ahead of time lets a team prevent or soften problems instead of scrambling."@en ;
+    spf:activityRelationToWork "It happens across the project and feeds the project plan and risk analysis."@en ;
+    spf:activityHowTo "List what could go wrong, rate each risk, and plan a response. Track it in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-project-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-primary-research a spf:Activity ;
+    rdfs:label "Primary Research"@en ;
+    rdfs:comment "Primary research is gathering new data directly from users yourself, through interviews, tests, and the like. It is first-hand learning."@en ;
+    spf:activityImportance "Direct research gives fresh, specific insight tailored to your exact questions."@en ;
+    spf:activityRelationToWork "It runs across discovery and acceptance testing and feeds journey maps, reports, and analysis."@en ;
+    spf:activityHowTo "Choose a method, gather data straight from users, and analyze it. Use tools like UXtweak and Figma."@en ;
+    spf:activityRequiresSkill spf:skill-interviewing , spf:skill-usability-testing , spf:skill-research-facilitation , spf:skill-mental-models , spf:skill-ethnography , spf:skill-tree-testing , spf:skill-agile-ux , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-choosing-research-methods a spf:Activity ;
+    rdfs:label "Choosing Research Methods"@en ;
+    rdfs:comment "Choosing research methods is picking the right way to study a question. Different questions call for different approaches."@en ;
+    spf:activityImportance "The right method gets a trustworthy answer efficiently, while the wrong one wastes effort."@en ;
+    spf:activityRelationToWork "It happens in discovery and produces the research plan."@en ;
+    spf:activityHowTo "Match your question to a fitting method and check it is feasible. Decide it in Figma or UXtweak while planning."@en ;
+    spf:activityRequiresSkill spf:skill-click-testing , spf:skill-agile-ux , spf:skill-a-b-prototype-testing , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-product-backlog-maintenance a spf:Activity ;
+    rdfs:label "Product Backlog Maintenance"@en ;
+    rdfs:comment "Product backlog maintenance is keeping the backlog current, clear, and well-ordered. A backlog only helps if it stays healthy."@en ;
+    spf:activityImportance "A tidy backlog means the team always knows what is worth doing next."@en ;
+    spf:activityRelationToWork "It runs through discovery and requirements and produces the refined backlog."@en ;
+    spf:activityHowTo "Regularly review, re-order, and clarify backlog items. Manage it in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-kanban-board-management , spf:skill-requirements-management , spf:skill-epic-and-feature-management , spf:skill-prioritization , spf:skill-scrum-management , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-release-vision-definition a spf:Activity ;
+    rdfs:label "Release Vision Definition"@en ;
+    rdfs:comment "Release vision definition is deciding what a specific release is really trying to achieve. It sets the point of the release."@en ;
+    spf:activityImportance "A clear release vision keeps the work focused on an outcome, not just a list of features."@en ;
+    spf:activityRelationToWork "It runs across discovery, vision, and launch and feeds vision boards, the release plan, and the pitch deck."@en ;
+    spf:activityHowTo "Describe what the release should accomplish and why it matters. Shape it in Figma with the team."@en ;
+    spf:activityRequiresSkill spf:skill-vision-formation , spf:skill-release-management , spf:skill-receiving-feedback , spf:skill-strategic-thinking ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-optimizing-seo a spf:Activity ;
+    rdfs:label "Optimizing SEO"@en ;
+    rdfs:comment "Optimizing SEO is improving an existing product or site so it ranks better in search. It is tuning what is already there to be found more."@en ;
+    spf:activityImportance "Better search visibility connects a product to the people already looking for it."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces the SEO strategy."@en ;
+    spf:activityHowTo "Review current performance, then improve content, structure, and keywords. Work in Notion and Figma."@en ;
+    spf:activityRequiresSkill spf:skill-storytelling , spf:skill-negotiation , spf:skill-executive-summaries , spf:skill-accessibility , spf:skill-responsive-design , spf:skill-advocacy , spf:skill-building-influence , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-logical-thinking , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-creating-annotations a spf:Activity ;
+    rdfs:label "Creating Annotations"@en ;
+    rdfs:comment "Creating annotations is adding notes to a design that explain how it should work. It fills in what a picture alone cannot show."@en ;
+    spf:activityImportance "Annotations make sure design intent survives the handoff to developers."@en ;
+    spf:activityRelationToWork "It happens in the Implement work and produces UI development specifications and design annotations."@en ;
+    spf:activityHowTo "Mark up the design with clear notes on behavior and detail. Add them right in Figma."@en ;
+    spf:activityRequiresSkill spf:skill-ui-specifications-for-development ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.nngroup.com/> .
+
+spf:activity-maintaining-the-client-relationship a spf:Activity ;
+    rdfs:label "Maintaining the Client Relationship"@en ;
+    rdfs:comment "Maintaining the client relationship is keeping communication clear and trust strong with the client throughout a project. It is the steady human connection behind the work."@en ;
+    spf:activityImportance "A healthy client relationship prevents misunderstandings and keeps a project on solid ground."@en ;
+    spf:activityRelationToWork "It runs across the project and produces the statement of work. It supports account and project management."@en ;
+    spf:activityHowTo "Check in regularly, set clear expectations, and follow through. Keep notes and agreements organized for reference."@en ;
+    spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-creating-acceptance-criteria a spf:Activity ;
+    rdfs:label "Creating Acceptance Criteria"@en ;
+    rdfs:comment "Creating acceptance criteria is writing the plain conditions that define when work is done. It sets a shared finish line."@en ;
+    spf:activityImportance "Agreed criteria end the debate about whether something is finished."@en ;
+    spf:activityRelationToWork "It happens in requirements and produces acceptance criteria, task flows, and scope."@en ;
+    spf:activityHowTo "For each item, list what must be true to accept it. Write them in Notion or Trello with the team."@en ;
+    spf:activityRequiresSkill spf:skill-problem-statements , spf:skill-ai-prompting , spf:skill-assumption-formation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile> .
+
+spf:activity-investigating-competitors a spf:Activity ;
+    rdfs:label "Investigating Competitors"@en ;
+    rdfs:comment "Investigating competitors is studying similar products to learn what they do well and poorly. It reads the competitive field."@en ;
+    spf:activityImportance "Knowing the competition helps a team find gaps to fill and mistakes to avoid."@en ;
+    spf:activityRelationToWork "It happens in discovery and produces the competitive analysis."@en ;
+    spf:activityHowTo "Review competing products against clear criteria and note the takeaways. Organize findings in a spreadsheet or Notion."@en ;
+    spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-data-analysis , spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
+
+spf:activity-choosing-an-agile-method a spf:Activity ;
+    rdfs:label "Choosing an Agile Method"@en ;
+    rdfs:comment "Choosing an agile method is picking the way of working that fits the team, like Scrum or Kanban. It sets the team's rhythm."@en ;
+    spf:activityImportance "The right method gives everyone a shared, proven way to plan, build, and improve."@en ;
+    spf:activityRelationToWork "It happens at intake and produces the agile method decision."@en ;
+    spf:activityHowTo "Weigh the options against how the team works, then agree on one. Decide it together in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:activity-leading-agile-transformation a spf:Activity ;
+    rdfs:label "Leading Agile Transformation"@en ;
+    rdfs:comment "Leading agile transformation is helping a team or organization shift to agile ways of working. It is guiding real change in how people work."@en ;
+    spf:activityImportance "Done well, it makes a team faster, more collaborative, and more resilient."@en ;
+    spf:activityRelationToWork "It happens at intake and produces the RACI chart, process map, agile method, and team charter."@en ;
+    spf:activityHowTo "Assess how things work now, guide the team toward new habits, and support the change. Facilitate it in FigJam and track in Notion."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:activity-defining-research-operations a spf:Activity ;
+    rdfs:label "Defining Research Operations"@en ;
+    rdfs:comment "Defining research operations is setting up how a team's research work runs, from tools to templates to process. It is the behind-the-scenes support for research."@en ;
+    spf:activityImportance "Good research ops make studies faster, more consistent, and easier to reuse."@en ;
+    spf:activityRelationToWork "It happens at intake and produces the team process map."@en ;
+    spf:activityHowTo "Standardize the tools, templates, and steps the research team uses. Document it in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-meeting-facilitation , spf:skill-process-management , spf:skill-scrum-management , spf:skill-working-agreements , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+
+spf:activity-defining-ux-design-operations a spf:Activity ;
+    rdfs:label "Defining UX Design Operations"@en ;
+    rdfs:comment "Defining UX design operations is setting up how a team's design work runs, from files to systems to process. It keeps design work organized and consistent."@en ;
+    spf:activityImportance "Solid design ops let designers focus on design instead of wrestling with process."@en ;
+    spf:activityRelationToWork "It happens at intake and produces the team process map."@en ;
+    spf:activityHowTo "Standardize the files, systems, and steps the design team uses. Document it in Notion or FigJam."@en ;
+    spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-meeting-facilitation , spf:skill-process-management , spf:skill-scrum-management , spf:skill-working-agreements , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
+

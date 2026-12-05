@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.8.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.9.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the 1,187 records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.8.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.9.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -467,6 +467,37 @@ spf:skillDailyUse a owl:DatatypeProperty ; rdfs:label "skill daily use"@en ;
 spf:skillImportance a owl:DatatypeProperty ; rdfs:label "skill importance"@en ;
     skos:definition "Why the skill matters to the work and the team."@en ;
     rdfs:domain spf:Skill .
+
+#################################################################
+#  ACTIVITY ATTRIBUTES & LINKS                        (added 0.9.0)
+#
+#  An activity carries a plain-language description (rdfs:comment) and
+#  three explainer prose fields, plus the hard skills it requires
+#  (through the shared requiresSkill family — everything ties back to
+#  skills) and the practices it involves. The other activity links
+#  (deliverables, milestones, tools, RACI/team-function, duties,
+#  specializations, methodologies) wait for those classes' instances
+#  and the Team-Function decision. Instances live in data/activities.ttl.
+#################################################################
+spf:activityRequiresSkill rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Activity ;
+    skos:definition "A hard skill a person needs to carry out the activity."@en .
+
+# "Practices" column: the practices that show up in how an activity is carried
+# out. Asserted once from the activity side; the reverse is free via owl:inverseOf.
+spf:activityInvolvesPractice a owl:ObjectProperty ; rdfs:label "activity involves practice"@en ;
+    skos:definition "A practice that shows up in how people carry out this activity together."@en ;
+    rdfs:domain spf:Activity ; rdfs:range spf:Practice ; owl:inverseOf spf:practiceInvolvedInActivity .
+spf:practiceInvolvedInActivity a owl:ObjectProperty ; rdfs:label "practice involved in activity"@en .
+
+spf:activityImportance a owl:DatatypeProperty ; rdfs:label "activity importance"@en ;
+    skos:definition "Why the activity matters to the work and the team."@en ;
+    rdfs:domain spf:Activity .
+spf:activityRelationToWork a owl:DatatypeProperty ; rdfs:label "activity relation to work"@en ;
+    skos:definition "How the activity relates to the milestones, deliverables, and workshops around it."@en ;
+    rdfs:domain spf:Activity .
+spf:activityHowTo a owl:DatatypeProperty ; rdfs:label "activity how-to"@en ;
+    skos:definition "How a person carries the activity out, in plain terms."@en ;
+    rdfs:domain spf:Activity .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
