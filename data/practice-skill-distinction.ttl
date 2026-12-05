@@ -1,0 +1,58 @@
+# Skills and Practices Framework — Practice vs Skill distinction (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_practice_instances.py
+# Source: the 'Difference between Practices and Skills' column of practices.csv,
+# identical across all 7 practice rows (checked). One shared resource; the Practice
+# and Skill classes point to it with rdfs:seeAlso in the schema, never copied per practice.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-ontology/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+spf:practice-skill-distinction a spf:Distinction ;
+    rdfs:label "Practice vs Skill distinction"@en ;
+    rdfs:comment "How a team practice differs from a skill, and where the two are alike. Each point is a practice trait, a skill trait, or a shared trait."@en ;
+    spf:distinctionComprisesPoint
+        spf:practice-trait-1 ,
+        spf:practice-trait-2 ,
+        spf:practice-trait-3 ,
+        spf:practice-trait-4 ,
+        spf:practice-trait-5 ,
+        spf:practice-trait-6 ,
+        spf:practice-trait-7 ,
+        spf:practice-trait-8 ,
+        spf:practice-trait-9 ,
+        spf:skill-trait-1 ,
+        spf:skill-trait-2 ,
+        spf:skill-trait-3 ,
+        spf:skill-trait-4 ,
+        spf:skill-trait-5 ,
+        spf:skill-trait-6 ,
+        spf:skill-trait-7 ,
+        spf:skill-trait-8 ,
+        spf:skill-trait-9 ,
+        spf:skill-trait-10 ,
+        spf:shared-trait-1 ,
+        spf:shared-trait-2 .
+
+spf:practice-trait-1 a spf:PracticeTrait ; spf:statementText "A practice requires working with other people."@en .
+spf:practice-trait-2 a spf:PracticeTrait ; spf:statementText "A practice never stops being built; you never become an expert in a practice, but the behaviors of a practice become more permanent over time."@en .
+spf:practice-trait-3 a spf:PracticeTrait ; spf:statementText "A practice is rooted in beliefs and behaviors."@en .
+spf:practice-trait-4 a spf:PracticeTrait ; spf:statementText "A practice can be measured through what other people believe about you."@en .
+spf:practice-trait-5 a spf:PracticeTrait ; spf:statementText "A practice cannot be concretely measured through deliverables."@en .
+spf:practice-trait-6 a spf:PracticeTrait ; spf:statementText "A practice is an intentional choice someone makes to do."@en .
+spf:practice-trait-7 a spf:PracticeTrait ; spf:statementText "You learn how to get good about your practice by reflecting to yourself."@en .
+spf:practice-trait-8 a spf:PracticeTrait ; spf:statementText "A practice can be measured through what you believe about yourself."@en .
+spf:practice-trait-9 a spf:PracticeTrait ; spf:statementText "You learn how to get good about your practice by reflecting with others."@en .
+spf:skill-trait-1 a spf:SkillTrait ; spf:statementText "A skill enables you to make a deliverable."@en .
+spf:skill-trait-2 a spf:SkillTrait ; spf:statementText "A skill is measured through how many times you have applied it."@en .
+spf:skill-trait-3 a spf:SkillTrait ; spf:statementText "A skill is rooted in knowledge and theory."@en .
+spf:skill-trait-4 a spf:SkillTrait ; spf:statementText "A skill applies to a specific activity."@en .
+spf:skill-trait-5 a spf:SkillTrait ; spf:statementText "A skill is expected to be performed in specific job functions."@en .
+spf:skill-trait-6 a spf:SkillTrait ; spf:statementText "A skill is something someone can become an expert in it with a lot of experience."@en .
+spf:skill-trait-7 a spf:SkillTrait ; spf:statementText "A skill you can perform yourself."@en .
+spf:skill-trait-8 a spf:SkillTrait ; spf:statementText "A skill can be practiced by applying it to work you deliver or duties you perform."@en .
+spf:skill-trait-9 a spf:SkillTrait ; spf:statementText "A skill is required in specific jobs, people may not have a choice to perform the skill if the job requires them."@en .
+spf:skill-trait-10 a spf:SkillTrait ; spf:statementText "A skill gets practiced by doing work and performing duties."@en .
+spf:shared-trait-1 a spf:SharedTrait ; spf:statementText "A practice and a skill can be lost if not continued to be practiced."@en .
+spf:shared-trait-2 a spf:SharedTrait ; spf:statementText "A practice and a skill require willingness to perform."@en .

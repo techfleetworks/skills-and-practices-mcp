@@ -35,6 +35,7 @@ DEFAULT_COMPONENTS = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practic
 DEFAULT_PRACTICES = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework/practices.csv")
 DEFAULT_ATOMS = SCRIPT_DIR / "practice-atoms.json"
 DEFAULT_OUT = REPO_ROOT / "data" / "practices.ttl"
+DEFAULT_OUT_DISTINCTION = REPO_ROOT / "data" / "practice-skill-distinction.ttl"
 
 NS = "https://techfleetworks.github.io/skills-and-practices-ontology/ns#"
 MIN_WORD_LEN = 5  # only words this long are checked for fabrication (short function words are allowed to be added)
@@ -102,12 +103,105 @@ def check_faithful(atom, source_cell, where, violations):
             violations.append(f"{where}: word '{w}' not found in source cell\n    atom:   {atom}\n    source: {ws(source_cell)}")
 
 
+# (section key, class, iri prefix) for the practice-vs-skill distinction
+DISTINCTION_SECTIONS = [
+    ("practice", "spf:PracticeTrait", "practice-trait"),
+    ("skill", "spf:SkillTrait", "skill-trait"),
+    ("shared", "spf:SharedTrait", "shared-trait"),
+]
+
+
+def parse_difference(cell):
+    """Parse the 'Difference between Practices and Skills' cell into {section: [points]}."""
+    section = None
+    out = {"practice": [], "skill": [], "shared": []}
+    for raw in cell.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if re.match(r"^\s*1\.", line):
+            if section is None:
+                die(f"distinction point before any section header: {line!r}")
+            out[section].append(re.sub(r"^\s*1\.\s*", "", line).strip())
+            continue
+        low = line.lower().rstrip(":").strip()
+        if low.startswith("practices"):
+            section = "practice"
+        elif low.startswith("skills"):
+            section = "skill"
+        elif low.startswith("what they both have in common"):
+            section = "shared"
+        else:
+            die(f"unrecognized line in distinction cell: {line!r}")
+    return out
+
+
+def build_distinction(practices, out_path):
+    col = "Difference between Practices and Skills"
+    cells = [(ws(p.get("Practice Name")), p.get(col, "")) for p in practices]
+    # all rows must carry the SAME text -> this is one shared resource, not per-practice
+    variants = {re.sub(r"\s+", " ", (c or "").strip()) for _n, c in cells}
+    if len(variants) != 1:
+        die(f"'{col}' is not identical across the {len(cells)} practices ({len(variants)} variants); resolve in source first")
+    canonical = cells[0][1]
+    raw_numbered = len(re.findall(r"(?m)^\s*1\.", canonical))
+    sections = parse_difference(canonical)
+    parsed = sum(len(v) for v in sections.values())
+    if parsed != raw_numbered:
+        die(f"distinction parse mismatch: {raw_numbered} numbered lines but {parsed} parsed")
+    for key, _cls, _pre in DISTINCTION_SECTIONS:
+        if not sections[key]:
+            die(f"distinction section '{key}' is empty")
+    # faithfulness: each point is verbatim from the source cell (no reworded content)
+    src_norm = norm(canonical)
+    for key, _cls, _pre in DISTINCTION_SECTIONS:
+        for t in sections[key]:
+            if norm(t) not in src_norm:
+                die(f"distinction point not found verbatim in source: {t!r}")
+
+    out, counts, point_lines, iris = [], {}, [], []
+    w = out.append
+    for key, cls, pre in DISTINCTION_SECTIONS:
+        counts[key] = 0
+        for i, text in enumerate(sections[key], 1):
+            iri = f"spf:{pre}-{i}"
+            iris.append(iri)
+            t = ws(text)
+            if t and t[-1] not in ".!?":
+                t += "."
+            point_lines.append(f'{iri} a {cls} ; spf:statementText "{ttl_str(t)}"@en .')
+            counts[key] += 1
+
+    w("# Skills and Practices Framework — Practice vs Skill distinction (A-Box)")
+    w("#")
+    w("# GENERATED FILE. Do not edit by hand. Rebuild with:")
+    w("#   python tools/build_practice_instances.py")
+    w("# Source: the 'Difference between Practices and Skills' column of practices.csv,")
+    w("# identical across all 7 practice rows (checked). One shared resource; the Practice")
+    w("# and Skill classes point to it with rdfs:seeAlso in the schema, never copied per practice.")
+    w("")
+    w(f"@prefix spf:  <{NS}> .")
+    w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
+    w("")
+    w("spf:practice-skill-distinction a spf:Distinction ;")
+    w('    rdfs:label "Practice vs Skill distinction"@en ;')
+    w('    rdfs:comment "How a team practice differs from a skill, and where the two are alike. Each point is a practice trait, a skill trait, or a shared trait."@en ;')
+    w("    spf:distinctionComprisesPoint\n        " + " ,\n        ".join(iris) + " .")
+    w("")
+    out.extend(point_lines)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return counts
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--components-csv", type=Path, default=DEFAULT_COMPONENTS)
     ap.add_argument("--practices-csv", type=Path, default=DEFAULT_PRACTICES)
     ap.add_argument("--atoms", type=Path, default=DEFAULT_ATOMS)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--out-distinction", type=Path, default=DEFAULT_OUT_DISTINCTION)
     args = ap.parse_args()
 
     for p in (args.components_csv, args.practices_csv, args.atoms):
@@ -266,6 +360,9 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(out) + "\n", encoding="utf-8")
 
+    # practice-vs-skill distinction (one shared resource, from the identical boilerplate column)
+    dist_counts = build_distinction(practices, args.out_distinction)
+
     total_atoms = sum(counts.values())
     print("OK — wrote " + str(args.out))
     print(f"  practices:          {len(practices)}")
@@ -277,6 +374,11 @@ def main():
     print(f"  learn-more sources: {len(url_label)}")
     print(f"  membership pairs:   {len(pairs_from_practice)} (both columns agree)")
     print(f"  faithfulness:       passed ({sum(1 for _ in comp_names)} components checked)")
+    print("OK — wrote " + str(args.out_distinction))
+    print(f"  practice-traits:    {dist_counts['practice']}")
+    print(f"  skill-traits:       {dist_counts['skill']}")
+    print(f"  shared-traits:      {dist_counts['shared']}")
+    print(f"  distinction total:  {sum(dist_counts.values())} (source column identical across all 7 practices)")
 
 
 if __name__ == "__main__":
