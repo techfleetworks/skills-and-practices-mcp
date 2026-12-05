@@ -4,9 +4,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.2.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.3.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the 1,187 records
@@ -35,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-ontology/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.2.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.3.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -298,7 +299,100 @@ spf:dutyDependsOnDuty a owl:ObjectProperty ; rdfs:label "duty depends on duty"@e
     # Directional (a dependency), not symmetric.
 
 #################################################################
-#  3. PENDING — soft "varies by context" cells, not yet wired.
+#  3. PRACTICE INTERNAL STRUCTURE                     (added 0.3.0)
+#
+#  A practice is built from components; a component is made up of
+#  beliefs, behaviors, and self-checks. This REUSES the composition
+#  family (spf:comprises, transitive) above, so no new "has" link is
+#  invented and Practice -> Belief/Behavior is inferred for free.
+#  Mindset and habits are DERIVED from the component links by
+#  property chains and are never stored (one owner, no copy).
+#  Scoring a person (per item, and on the 0 to 3 ladder) is a LATER
+#  release; this adds the structure and the shared ladder only.
+#################################################################
+
+### Classes ------------------------------------------------------------
+spf:Component a owl:Class ; rdfs:label "Component"@en ;
+    skos:definition "A single part a practice is built from, made of a belief and the behavior that comes with it."@en .
+spf:Belief a owl:Class ; rdfs:label "Belief"@en ;
+    skos:definition "A single belief that a component is made up of."@en .
+spf:Behavior a owl:Class ; rdfs:label "Behavior"@en ;
+    skos:definition "A single behavior that a component is made up of."@en .
+spf:SelfCheck a owl:Class ; rdfs:label "Self-check"@en ;
+    skos:definition "A single statement a person can rate themselves on for a component."@en .
+spf:MaturityLevel a owl:Class ; rdfs:label "Maturity Level"@en ;
+    skos:definition "One step on the shared 0 to 3 ladder that describes how far along a person is with a practice."@en .
+
+### Composition: practice -> component -> belief / behavior / self-check
+# Sub-properties of the existing transitive spf:comprises. A practice
+# comprises its components; a component comprises its beliefs, behaviors,
+# and self-checks. The spf:partOf reverse comes from the super-property.
+spf:practiceComprisesComponent  rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Practice ;  rdfs:range spf:Component ;
+    skos:definition "A practice is built from the components that make it up."@en .
+spf:componentComprisesBelief    rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Component ; rdfs:range spf:Belief ;
+    skos:definition "A component is made up of one or more beliefs."@en .
+spf:componentComprisesBehavior  rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Component ; rdfs:range spf:Behavior ;
+    skos:definition "A component is made up of one or more behaviors."@en .
+spf:componentComprisesSelfCheck rdfs:subPropertyOf spf:comprises ; rdfs:domain spf:Component ; rdfs:range spf:SelfCheck ;
+    skos:definition "A component is made up of one or more self-checks a person can rate themselves on."@en .
+
+### Mindset and habits: DERIVED, never stored --------------------------
+# A practice's mindset is the beliefs of its components; its habits are
+# the behaviors of its components. Property chains let a reasoner compute
+# them from the links above, so there is no second copy to drift.
+spf:practiceMindset a owl:ObjectProperty ; rdfs:label "practice mindset"@en ;
+    skos:definition "The beliefs of a practice's components, taken together. Derived from the component links, not stored."@en ;
+    rdfs:domain spf:Practice ; rdfs:range spf:Belief ;
+    owl:propertyChainAxiom ( spf:practiceComprisesComponent spf:componentComprisesBelief ) .
+spf:practiceHabits a owl:ObjectProperty ; rdfs:label "practice habits"@en ;
+    skos:definition "The behaviors of a practice's components, taken together. Derived from the component links, not stored."@en ;
+    rdfs:domain spf:Practice ; rdfs:range spf:Behavior ;
+    owl:propertyChainAxiom ( spf:practiceComprisesComponent spf:componentComprisesBehavior ) .
+
+### The shared 0 to 3 maturity ladder ----------------------------------
+# One ladder, used the same way by every practice. The source text is
+# generic and identical across the practices checked, so it is defined
+# ONCE here, not copied per practice. Descriptors are separate statements.
+spf:levelNumber a owl:DatatypeProperty ; rdfs:label "level number"@en ;
+    rdfs:domain spf:MaturityLevel ; rdfs:range xsd:integer ;
+    skos:definition "Where this level sits on the 0 to 3 ladder."@en .
+spf:levelDescriptor a owl:DatatypeProperty ; rdfs:label "level descriptor"@en ;
+    rdfs:domain spf:MaturityLevel ;
+    skos:definition "One statement describing what being at this level looks like."@en .
+
+spf:level0 a spf:MaturityLevel ; rdfs:label "Level 0"@en ; spf:levelNumber 0 ;
+    spf:levelDescriptor "You are not aware of what makes up the practice."@en ,
+                        "You are not willing to practice it."@en ,
+                        "You tried to practice it, but stopped."@en .
+spf:level1 a spf:MaturityLevel ; rdfs:label "Level 1"@en ; spf:levelNumber 1 ;
+    spf:levelDescriptor "You believe it is valuable to practice it."@en ,
+                        "You are willing to practice it."@en ,
+                        "You have knowledge about the components of the practice."@en ,
+                        "You have started practicing with others and reflecting."@en .
+spf:level2 a spf:MaturityLevel ; rdfs:label "Level 2"@en ; spf:levelNumber 2 ;
+    spf:levelDescriptor "You have seen growth in your own practice through reflection."@en ,
+                        "You are starting to work on changing habits."@en .
+spf:level3 a spf:MaturityLevel ; rdfs:label "Level 3"@en ; spf:levelNumber 3 ;
+    spf:levelDescriptor "Your habits are becoming automatic in your practice with others."@en ,
+                        "You are so practiced in it that you are a role model to others in the practice."@en ,
+                        "You can and do advocate for the practice when working with others."@en .
+
+### Still open here (flagged, not invented) ----------------------------
+# PENDING (measurement, LATER release): scoring a person on each belief,
+#   behavior, and self-check, and placing a person at a MaturityLevel for a
+#   given practice. Needs a subject/person node and a rating scale.
+# PENDING: if a level's descriptors must be scored one by one, promote each
+#   from a literal to its own node, the same way beliefs are nodes.
+# PENDING (Practice vs Skill distinction): the shared explainer that both
+#   spf:Practice and spf:Skill point to, as atomic typed points
+#   (practice-trait / skill-trait / shared-trait). Added once the
+#   instance-data home is settled.
+# PENDING ("all inclusive"): a component requires ALL of its beliefs,
+#   behaviors, and self-checks. This release asserts the full set per
+#   component; a membership axiom is an assessment-time concern.
+
+#################################################################
+#  4. PENDING — soft "varies by context" cells, not yet wired.
 #     The prose is weak/one-directional; these need the maintainer's
 #     read before they become properties (names shown as proposals).
 #################################################################
