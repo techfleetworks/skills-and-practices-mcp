@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.5.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.6.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the 1,187 records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-ontology/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.5.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-ontology/ns/0.6.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -274,6 +274,18 @@ spf:practiceShapesSkillUse a owl:ObjectProperty ; rdfs:label "practice shapes sk
     rdfs:domain spf:Practice ; rdfs:range spf:Skill ; owl:inverseOf spf:skillUseShapedByPractice .
 spf:skillUseShapedByPractice a owl:ObjectProperty ; rdfs:label "skill use shaped by practice"@en .
     # PENDING: modeled as ONE relationship (both matrix sentences point Practice -> Skill).
+
+### Directed self-link: a practice depends on other practices ------------
+# "Other Practices Required": to grow one practice you also lean on others.
+# Directed, so NOT symmetric (the data has one-way pairs); some pairs are
+# mutual, so NOT asymmetric either; and NOT transitive (the dependencies are
+# near-fully-connected, so a transitive closure would say nothing useful).
+# Asserted once; the reverse is free via owl:inverseOf. Irreflexive: no
+# practice requires itself.
+spf:practiceRequiresPractice a owl:ObjectProperty, owl:IrreflexiveProperty ; rdfs:label "requires practice"@en ;
+    skos:definition "To build this practice well, a person also leans on the practice this points to."@en ;
+    rdfs:domain spf:Practice ; rdfs:range spf:Practice ; owl:inverseOf spf:practiceRequiredBy .
+spf:practiceRequiredBy a owl:ObjectProperty ; rdfs:label "practice required by"@en .
 
 ### Family: peer relationships (symmetric self-links) --------------------
 spf:worksAlongside a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "works alongside"@en ;
