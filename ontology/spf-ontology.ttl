@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.9.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.10.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -102,7 +102,8 @@ spf:dutyRequiresSkill          rdfs:subPropertyOf spf:requiresSkill ; rdfs:domai
 spf:milestoneRequiresSkill     rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Milestone ;
     skos:definition "Each milestone calls for a particular set of skills before a team can complete it."@en .
 spf:deliverableRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Deliverable ;
-    skos:definition "Each deliverable calls for specific skills to make it well."@en .
+    skos:definition "The skills a deliverable calls for. DERIVED (0.10.0), not stored: the union of the hard skills required by the activities the deliverable requires, so it cannot drift from the activity data. See the property chain below."@en ;
+    owl:propertyChainAxiom ( spf:deliverableRequiresActivity spf:activityRequiresSkill ) .
 spf:jobFunctionRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:JobFunction ;
     skos:definition "A job function points to the skills a person is expected to have."@en .
 spf:methodologyRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Methodology ;
@@ -144,8 +145,11 @@ spf:produces a owl:ObjectProperty ; rdfs:label "produces"@en ;
     rdfs:range spf:Deliverable ; owl:inverseOf spf:producedBy .
 spf:producedBy a owl:ObjectProperty ; rdfs:label "produced by"@en ; rdfs:domain spf:Deliverable .
 
-spf:activityProducesDeliverable       rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Activity ;
-    skos:definition "Activities are the steps that produce a deliverable."@en .
+# NOTE (0.10.0): the activity<->deliverable edge is owned by
+# spf:deliverableRequiresActivity, asserted once from the deliverable side (its
+# inverse spf:activityRequiredByDeliverable gives the Activity->Deliverable
+# direction). There is deliberately no activityProducesDeliverable: a second
+# property for the same edge would be a drift risk the moment both were populated.
 spf:projectProducesDeliverable        rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Project ;
     skos:definition "Projects produce deliverables as the concrete results of the work."@en .
 spf:workshopProducesDeliverable       rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Workshop ;
@@ -474,9 +478,10 @@ spf:skillImportance a owl:DatatypeProperty ; rdfs:label "skill importance"@en ;
 #  An activity carries a plain-language description (rdfs:comment) and
 #  three explainer prose fields, plus the hard skills it requires
 #  (through the shared requiresSkill family — everything ties back to
-#  skills) and the practices it involves. The other activity links
-#  (deliverables, milestones, tools, RACI/team-function, duties,
-#  specializations, methodologies) wait for those classes' instances
+#  skills) and the practices it involves. The activity<->deliverable edge is
+#  owned by spf:deliverableRequiresActivity (asserted from the deliverable side,
+#  0.10.0). The other activity links (milestones, tools, RACI/team-function,
+#  duties, specializations, methodologies) wait for those classes' instances
 #  and the Team-Function decision. Instances live in data/activities.ttl.
 #################################################################
 spf:activityRequiresSkill rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Activity ;
@@ -498,6 +503,51 @@ spf:activityRelationToWork a owl:DatatypeProperty ; rdfs:label "activity relatio
 spf:activityHowTo a owl:DatatypeProperty ; rdfs:label "activity how-to"@en ;
     skos:definition "How a person carries the activity out, in plain terms."@en ;
     rdfs:domain spf:Activity .
+
+#################################################################
+#  DELIVERABLE ATTRIBUTES & LINKS                     (added 0.10.0)
+#
+#  A deliverable carries a plain-language description (rdfs:comment),
+#  two explainer prose fields (why it matters, how it relates to other
+#  deliverables), and a learn-more source. Its ONE owned link is the
+#  activities it requires. Its required skills and involved practices
+#  are NOT stored: they are DERIVED by property chain from those
+#  activities — a deliverable requires an activity, the activity requires
+#  skills and involves practices, so the deliverable requires those skills
+#  and involves those practices. The source "Required Skills" and "Required
+#  Practices" columns are exactly this union (verified 108/108), so storing
+#  them would be a second copy that could drift. The remaining links
+#  (milestones, workshops, owning duty, company and project types, the
+#  hand-off story arc) wait for those classes' instances. Instances live in
+#  data/deliverables.ttl.
+#################################################################
+
+# OWNED link: the activities a deliverable is built from. Written once from
+# the deliverable side; the reverse is free via owl:inverseOf. The generator
+# fails closed if this disagrees with the activities' own "Associated
+# Deliverables" column (the two sides mirror 241/241 today).
+spf:deliverableRequiresActivity a owl:ObjectProperty ; rdfs:label "deliverable requires activity"@en ;
+    skos:definition "An activity that has to be carried out to produce the deliverable."@en ;
+    rdfs:domain spf:Deliverable ; rdfs:range spf:Activity ;
+    owl:inverseOf spf:activityRequiredByDeliverable .
+spf:activityRequiredByDeliverable a owl:ObjectProperty ; rdfs:label "activity required by deliverable"@en .
+
+# DERIVED, never stored: the practices a deliverable involves are the practices
+# involved in the activities it requires. The property chain lets a reasoner
+# compute them, so there is no second copy to drift.
+spf:deliverableInvolvesPractice a owl:ObjectProperty ; rdfs:label "deliverable involves practice"@en ;
+    skos:definition "A practice that shapes how a deliverable is made. Derived from the activities the deliverable requires — the union of their involved practices — not stored."@en ;
+    rdfs:domain spf:Deliverable ; rdfs:range spf:Practice ;
+    owl:inverseOf spf:practiceInvolvedInDeliverable ;
+    owl:propertyChainAxiom ( spf:deliverableRequiresActivity spf:activityInvolvesPractice ) .
+spf:practiceInvolvedInDeliverable a owl:ObjectProperty ; rdfs:label "practice involved in deliverable"@en .
+
+spf:deliverableImportance a owl:DatatypeProperty ; rdfs:label "deliverable importance"@en ;
+    skos:definition "Why the deliverable matters to the work and the team."@en ;
+    rdfs:domain spf:Deliverable .
+spf:deliverableRelationToDeliverables a owl:DatatypeProperty ; rdfs:label "deliverable relation to deliverables"@en ;
+    skos:definition "How the deliverable relates to the other deliverables around it, in plain terms."@en ;
+    rdfs:domain spf:Deliverable .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
