@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.10.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.11.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -98,7 +98,10 @@ spf:requiresSkill a owl:ObjectProperty ; rdfs:label "requires skill"@en ;
 spf:skillRequiredBy a owl:ObjectProperty ; rdfs:label "skill required by"@en ; rdfs:domain spf:Skill .
 
 spf:dutyRequiresSkill          rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Duty ;
-    skos:definition "A duty defines which skills a person is expected to bring and keep growing."@en .
+    skos:definition "The skills a duty calls for. DERIVED (0.11.0), not stored: the union of the skills required by the activities the duty is Responsible, Accountable, or Consulted for (not Informed), so it cannot drift from the activity data. Including Consulted is a deliberate choice and makes this a broad set, since a duty can be consulted on many activities, so for several duties it covers most of the skill catalogue. That breadth is intended, not an error. See the property chains below."@en ;
+    owl:propertyChainAxiom ( spf:dutyComprisesActivity spf:activityRequiresSkill ) ;
+    owl:propertyChainAxiom ( spf:dutyAccountableForActivity spf:activityRequiresSkill ) ;
+    owl:propertyChainAxiom ( spf:dutyConsultedOnActivity spf:activityRequiresSkill ) .
 spf:milestoneRequiresSkill     rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Milestone ;
     skos:definition "Each milestone calls for a particular set of skills before a team can complete it."@en .
 spf:deliverableRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Deliverable ;
@@ -548,6 +551,86 @@ spf:deliverableImportance a owl:DatatypeProperty ; rdfs:label "deliverable impor
 spf:deliverableRelationToDeliverables a owl:DatatypeProperty ; rdfs:label "deliverable relation to deliverables"@en ;
     skos:definition "How the deliverable relates to the other deliverables around it, in plain terms."@en ;
     rdfs:domain spf:Deliverable .
+
+#################################################################
+#  DUTY ATTRIBUTES & LINKS                            (added 0.11.0)
+#
+#  A duty carries a description and three explainer prose fields (what it
+#  takes to succeed, why it matters, who might enjoy it), plus a learn-more
+#  source. Its OWNED links are the RACI assignment of activities (Responsible
+#  reuses spf:dutyComprisesActivity, since "a duty is made up of the activities
+#  it is responsible for"; plus Accountable, Consulted, Informed) and the
+#  deliverables it is Responsible for. Its required SKILLS and involved
+#  PRACTICES are NOT stored: they are DERIVED by property chain as the union
+#  over the activities the duty is Responsible/Accountable/Consulted for (not
+#  Informed, which is near-constant). The duty's own "Practices" column is
+#  superseded by this derivation, at the maintainer's direction. The duty's two
+#  hand-picked skill lists ("Skills Required For the Duty" and "Foundational
+#  Skills") are a different fact from the derived set, so they are STORED here,
+#  once, as spf:dutyCoreSkill and spf:dutyFoundationalSkill; a job function's
+#  skill lists are derived from them (see 0.12.0). Other links (tools, methodologies,
+#  workshops, milestones, team function, job function, duty<->duty, career
+#  transitions) wait for those classes or decisions. Instances live in
+#  data/duties.ttl.
+#################################################################
+
+# RACI: the activities a duty is Accountable / Consulted / Informed for.
+# (Responsible reuses spf:dutyComprisesActivity above.) Written once from the
+# duty side; the reverse is free via owl:inverseOf.
+spf:dutyAccountableForActivity a owl:ObjectProperty ; rdfs:label "duty accountable for activity"@en ;
+    skos:definition "An activity the duty is accountable for (the RACI 'A')."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Activity ; owl:inverseOf spf:activityAccountableToDuty .
+spf:activityAccountableToDuty a owl:ObjectProperty ; rdfs:label "activity accountable to duty"@en .
+
+spf:dutyConsultedOnActivity a owl:ObjectProperty ; rdfs:label "duty consulted on activity"@en ;
+    skos:definition "An activity the duty is consulted on (the RACI 'C')."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Activity ; owl:inverseOf spf:activityConsultsDuty .
+spf:activityConsultsDuty a owl:ObjectProperty ; rdfs:label "activity consults duty"@en .
+
+spf:dutyInformedOfActivity a owl:ObjectProperty ; rdfs:label "duty informed of activity"@en ;
+    skos:definition "An activity the duty is kept informed of (the RACI 'I'). Near-constant in the source: most duties are informed of nearly all activities, so this link carries little discriminating information."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Activity ; owl:inverseOf spf:activityInformsDuty .
+spf:activityInformsDuty a owl:ObjectProperty ; rdfs:label "activity informs duty"@en .
+
+# The deliverables a duty is Responsible for. Owned from the duty side; the
+# deliverable-side "Duty Who Owns the Deliverable" column disagrees on ~15% of
+# pairs, so it is reported as a soft cross-check, not used as a hard mirror.
+spf:dutyResponsibleForDeliverable a owl:ObjectProperty ; rdfs:label "duty responsible for deliverable"@en ;
+    skos:definition "A deliverable the duty is responsible for."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Deliverable ; owl:inverseOf spf:deliverableResponsibilityOfDuty .
+spf:deliverableResponsibilityOfDuty a owl:ObjectProperty ; rdfs:label "deliverable responsibility of duty"@en .
+
+# DERIVED, never stored: the practices a duty involves are the practices of the
+# activities it is Responsible/Accountable/Consulted for.
+spf:dutyInvolvesPractice a owl:ObjectProperty ; rdfs:label "duty involves practice"@en ;
+    skos:definition "A practice that shapes how a duty is carried out. Derived from the activities the duty is Responsible/Accountable/Consulted for — the union of their involved practices — not stored."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Practice ; owl:inverseOf spf:practiceInvolvedInDuty ;
+    owl:propertyChainAxiom ( spf:dutyComprisesActivity spf:activityInvolvesPractice ) ;
+    owl:propertyChainAxiom ( spf:dutyAccountableForActivity spf:activityInvolvesPractice ) ;
+    owl:propertyChainAxiom ( spf:dutyConsultedOnActivity spf:activityInvolvesPractice ) .
+spf:practiceInvolvedInDuty a owl:ObjectProperty ; rdfs:label "practice involved in duty"@en .
+
+# OWNED links: the two hand-picked skill lists the framework gives each duty.
+# They are NOT the derived spf:dutyRequiresSkill (which is every skill of the
+# duty's Responsible/Accountable/Consulted activities): these lists are shorter,
+# and include a few skills that derivation does not reach. Duty is their single
+# owner; written once from the duty side, inverses free via owl:inverseOf.
+spf:dutyCoreSkill a owl:ObjectProperty ; rdfs:label "duty core skill"@en ;
+    skos:definition "A skill the framework lists as required for the duty. Hand-picked, and stored from the \"Skills Required For the Duty\" column."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Skill ; owl:inverseOf spf:coreSkillOfDuty .
+spf:coreSkillOfDuty a owl:ObjectProperty ; rdfs:label "core skill of duty"@en .
+
+spf:dutyFoundationalSkill a owl:ObjectProperty ; rdfs:label "duty foundational skill"@en ;
+    skos:definition "A skill that forms part of the foundation a duty is built on. Hand-picked, and stored from the \"Foundational Skills\" column."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Skill ; owl:inverseOf spf:foundationalSkillOfDuty .
+spf:foundationalSkillOfDuty a owl:ObjectProperty ; rdfs:label "foundational skill of duty"@en .
+
+spf:dutySuccessFactors a owl:DatatypeProperty ; rdfs:label "duty success factors"@en ;
+    skos:definition "What it takes for the duty to succeed."@en ; rdfs:domain spf:Duty .
+spf:dutyImportance a owl:DatatypeProperty ; rdfs:label "duty importance"@en ;
+    skos:definition "Why the duty matters to a project's success."@en ; rdfs:domain spf:Duty .
+spf:dutyEnjoyIf a owl:DatatypeProperty ; rdfs:label "duty enjoy if"@en ;
+    skos:definition "Signs a person might enjoy taking on this duty."@en ; rdfs:domain spf:Duty .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
