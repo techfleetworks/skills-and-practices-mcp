@@ -3,8 +3,9 @@
 Generate data/duties.ttl (the Duty-class instance data, A-Box) from the framework
 source CSV (upstream: techfleetworks/skills-and-practices-framework):
   duties.csv -> 18 duties, their description + three explainer prose fields, a
-                learn-more source, their RACI assignment of activities, and the
-                deliverables they are responsible for.
+                learn-more source, their RACI assignment of activities, the
+                deliverables they are responsible for, and their two hand-picked
+                skill lists.
 
 References the schema (ontology/spf-ontology.ttl) by namespace (read_namespace).
 
@@ -40,19 +41,21 @@ Fail-closed checks run before anything is written (exit non-zero, write nothing)
   4. referential integrity: every RACI activity resolves to an Activity individual
      in data/activities.ttl, every responsible deliverable to a Deliverable in
      data/deliverables.ttl, and every listed skill to a Skill in data/skills.ttl.
-  5. every duty comprises >=1 Responsible activity. A duty with none is malformed,
-     and an all-empty column signals an emptied or renamed source column (the
-     deliverable generator guards the same way: build_deliverable_instances.py).
-  6. non-vacuous derivation: every duty derives >=1 skill via the property chain
-     (the union over its Responsible/Accountable/Consulted activities of
-     activityRequiresSkill). Because the source skill columns are dropped in
-     favour of the chain, this catches the chain silently yielding nothing.
+  5. no emptied link cell: every duty has at least one value in each of the seven
+     link columns, so an emptied cell cannot silently drop a duty's list (and
+     everything derived from it). A cell that merely lost some of its values is
+     NOT detected here. The only cells allowed to be empty are
+     the ones named in ALLOWED_EMPTY below, and an entry there that is no longer
+     empty in the source also stops the build, so the list can only shrink.
+  6. non-vacuous derivation: every duty derives >=1 skill via the property
+     chains the schema declares for spf:dutyRequiresSkill, which catches a chain
+     silently yielding nothing. The chains are read from the schema's own
+     owl:propertyChainAxiom, not restated here; a missing or unreadable chain
+     stops the build.
      Practices are intentionally NOT gated this way: one duty ("everyone")
      legitimately derives zero practices, so a zero there is not a defect.
   7. source shape: every consumed column is present in the CSV header, no row
-     with data has a blank name, no two rows share a slug, and each of the two
-     skill-list columns yields at least one value overall (one duty, "everyone",
-     legitimately lists none, so the lists are not required per duty).
+     with data has a blank name, and no two rows share a slug.
 
 A SOFT cross-check (reported, not gated): the duty-side "Responsible Deliverables"
 pairs vs the deliverable-side "Duty Who Owns the Deliverable" column. They do not
@@ -67,7 +70,7 @@ import re
 import sys
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF
+from rdflib import Graph, Namespace, OWL, RDF
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -102,7 +105,13 @@ LINKS = [
     ("Skills Required For the Duty", "spf:dutyCoreSkill", "skill"),
     ("Foundational Skills", "spf:dutyFoundationalSkill", "skill"),
 ]
-SKILL_LIST_COLS = ("Skills Required For the Duty", "Foundational Skills")
+
+# Gate 5: the only link cells allowed to be empty, keyed by duty slug. The
+# "everyone" duty is informed of nothing and has no hand-picked skill lists in
+# the source. Any other empty link cell stops the build.
+ALLOWED_EMPTY = {
+    "everyone": {"Informed Tasks", "Skills Required For the Duty", "Foundational Skills"},
+}
 
 
 def die(msg):
@@ -166,14 +175,36 @@ def local(iri):
     return str(iri).rsplit("#", 1)[-1]
 
 
+def read_skill_chain_cols(schema_path, ns):
+    """The source columns whose activities feed spf:dutyRequiresSkill, read from
+    the schema's own owl:propertyChainAxiom so the schema stays the single owner
+    of the derivation. Dies unless there is at least one chain and every chain is
+    (an owned duty->activity link written here) o spf:activityRequiresSkill."""
+    NS = Namespace(ns)
+    g = Graph()
+    g.parse(data=schema_path.read_text(encoding="utf-8"), format="turtle")
+    owned = {prop.split(":", 1)[1]: col for col, prop, kind in LINKS if kind == "activity"}
+    cols = []
+    for lst in g.objects(NS.dutyRequiresSkill, OWL.propertyChainAxiom):
+        links = tuple(local(x) for x in g.items(lst))
+        if len(links) != 2 or links[0] not in owned or links[1] != "activityRequiresSkill":
+            die(f"schema chain for spf:dutyRequiresSkill is not (an owned duty->activity "
+                f"link) o activityRequiresSkill: {links}")
+        cols.append(owned[links[0]])
+    if not cols:
+        die("schema declares no property chain for spf:dutyRequiresSkill")
+    return sorted(cols)
+
+
 def load_individuals(activities_ttl, deliverables_ttl, skills_ttl, ns):
-    """Valid Activity and Deliverable individuals, plus each activity's required
-    skills, from the built A-Box files (rdflib, not line-regex). Returns
-    (activity_locals, deliverable_locals, activity_skills) where the first two are
-    sets of local names ('activity-foo', 'deliverable-bar') and activity_skills
-    maps an activity local name to the set of its required skill local names
-    (used only to prove the duty skill-derivation is non-vacuous; nothing from it
-    is written, so activities.ttl stays the single owner of activity->skill)."""
+    """Valid Activity, Deliverable, and Skill individuals, plus each activity's
+    required skills, from the built A-Box files (rdflib, not line-regex). Returns
+    (activity_locals, deliverable_locals, activity_skills, skill_locals). The
+    three *_locals are sets of local names ('activity-foo', 'deliverable-bar',
+    'skill-baz'); activity_skills maps an activity local name to the set of its
+    required skill local names (used only to prove the duty skill-derivation is
+    non-vacuous; nothing from it is written, so activities.ttl stays the single
+    owner of activity->skill)."""
     g = Graph()
     for p in (activities_ttl, deliverables_ttl, skills_ttl):
         g.parse(data=Path(p).read_text(encoding="utf-8"), format="turtle")
@@ -219,9 +250,6 @@ def main():
     absent = [c for c in consumed if c not in duties[0]]
     if absent:
         die("source is missing consumed column(s) (renamed or removed?): " + ", ".join(absent))
-    for col in SKILL_LIST_COLS:
-        if not any(split_list(d.get(col)) for d in duties):
-            die(f"column '{col}' is empty for every duty")
     activity_locals, deliverable_locals, activity_skills, skill_locals = load_individuals(
         args.activities_ttl, args.deliverables_ttl, args.skills_ttl, ns)
     valid = {"activity": activity_locals, "deliverable": deliverable_locals, "skill": skill_locals}
@@ -229,12 +257,12 @@ def main():
     def resolves(val, kind):
         return f"{kind}-{slug(val)}" in valid[kind]
 
-    # The three RACI roles whose activities feed the skill/practice property
-    # chains (Informed is excluded — it is near-constant and carries no signal).
-    SKILL_CHAIN_COLS = ("Responsible Tasks", "Accountable Tasks", "Consulted Tasks")
+    # The RACI columns whose activities feed the dutyRequiresSkill chains, as the
+    # schema declares them (today Responsible, Accountable, and Consulted).
+    skill_chain_cols = read_skill_chain_cols(args.schema, ns)
 
     missing_prose, missing_url = [], []
-    no_responsible, no_derived_skill, derived_sizes = [], [], []
+    empty_cells, stale_allowed, no_derived_skill, derived_sizes = [], [], [], []
     seen_slug = {}
     refs_checked = 0   # raw references validated (may include within-cell duplicates)
     emitted_links = 0  # distinct link triples actually written
@@ -255,17 +283,20 @@ def main():
             missing_url.append(name)
         for col, _prop, kind in LINKS:
             vals = split_list(d.get(col))
+            allowed_empty = col in ALLOWED_EMPTY.get(sl, ())
+            if not vals and not allowed_empty:
+                empty_cells.append(f"{name}: '{col}'")
+            if vals and allowed_empty:
+                stale_allowed.append(f"{name}: '{col}'")
             for v in vals:
                 if not resolves(v, kind):
                     die(f"duty '{name}' column '{col}' references unknown {kind} '{ws(v)}'")
                 refs_checked += 1
             emitted_links += len({slug(v) for v in vals})
 
-        # (5) a duty must comprise >=1 Responsible activity; (6) it must derive
-        # >=1 skill via the Responsible/Accountable/Consulted property chain.
-        if not split_list(d.get("Responsible Tasks")):
-            no_responsible.append(name)
-        rac_acts = {slug(v) for col in SKILL_CHAIN_COLS for v in split_list(d.get(col))}
+        # (6) a duty must derive >=1 skill via the Responsible/Accountable/
+        # Consulted property chain.
+        rac_acts = {slug(v) for col in skill_chain_cols for v in split_list(d.get(col))}
         derived_skills = set()
         for a in rac_acts:
             derived_skills |= activity_skills.get(f"activity-{a}", set())
@@ -277,12 +308,16 @@ def main():
         die("missing prose fields: " + "; ".join(missing_prose))
     if missing_url:
         die("missing learn-more URL for: " + ", ".join(missing_url))
-    if no_responsible:
-        die("duties with no Responsible activity (each must comprise >=1): "
-            + ", ".join(no_responsible))
+    if empty_cells:
+        die("empty link cell (each duty needs >=1 value, or an "
+            "ALLOWED_EMPTY entry): " + "; ".join(empty_cells))
+    unknown_allowed = sorted(set(ALLOWED_EMPTY) - set(seen_slug))
+    if stale_allowed or unknown_allowed:
+        die("ALLOWED_EMPTY is stale, remove the entry: "
+            + "; ".join(stale_allowed + [f"no duty '{u}'" for u in unknown_allowed]))
     if no_derived_skill:
-        die("duties that derive zero skills over their Responsible/Accountable/"
-            "Consulted activities (the skill property chain would be vacuous): "
+        die("duties that derive zero skills over the schema's dutyRequiresSkill "
+            f"chains ({', '.join(skill_chain_cols)}): "
             + ", ".join(no_derived_skill))
 
     # --- SOFT cross-check (reported, not gated): duty-side vs deliverable-side ---
@@ -359,9 +394,9 @@ def main():
     print("OK — wrote " + str(args.out) + f" (source read as {enc})")
     print(f"  duties:                  {len(duties)}")
     print(f"  owned links:             {emitted_links} distinct ({refs_checked} refs checked, all resolve)")
-    print(f"  skills/practices:        DERIVED via property chains (not stored)")
+    print("  dutyRequiresSkill and practices: DERIVED via property chains (not stored)")
     print(f"  derived skills/duty:     min {min(derived_sizes)} / max {max(derived_sizes)} "
-          f"(all >= 1, over R/A/C activities)")
+          f"(all >= 1, over the schema's chains: {', '.join(skill_chain_cols)})")
     print(f"  deliverable cross-check:  agree {agree}, only-duty-side {only_duty}, "
           f"only-deliverable-side {only_deliv} (soft, reported not gated)")
     print(f"  learn-more sources:      {len(url_label)}")
