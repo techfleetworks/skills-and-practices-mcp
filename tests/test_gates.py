@@ -10,19 +10,21 @@ Covers:
   * tools/check_ontology.py          (the architecture gate)
   * tools/build_duty_instances.py    (fail-closed gates)
   * tools/build_jobfunction_instances.py (fail-closed gates, schema-bound chains)
+  * tools/build_workshop_instances.py (fail-closed gates, mirrors, schema-bound chains)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
 Run:  python tests/test_gates.py
 """
 import csv
+import importlib.util
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-from rdflib import Graph, OWL
+from rdflib import Graph, OWL, RDF
 
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA = REPO / "ontology" / "spf-ontology.ttl"
@@ -30,6 +32,7 @@ SCHEMA_TEXT = SCHEMA.read_text(encoding="utf-8")
 CHECK = REPO / "tools" / "check_ontology.py"
 DUTY_GEN = REPO / "tools" / "build_duty_instances.py"
 JF_GEN = REPO / "tools" / "build_jobfunction_instances.py"
+WS_GEN = REPO / "tools" / "build_workshop_instances.py"
 
 g = Graph()
 g.parse(data=SCHEMA_TEXT, format="turtle")
@@ -39,7 +42,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 72  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 110  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -65,6 +68,10 @@ def write_csv(path, fields, rows):
         wr = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         wr.writeheader()
         wr.writerows(rows)
+
+
+def slug_of(name):
+    return "-".join(name.lower().split())
 
 
 def swap(text, old, new):
@@ -172,6 +179,11 @@ with tempfile.TemporaryDirectory() as tmp:
     must_fail("a data file no chain reaches is missing",
               *gate(tmp, mutate=drop_file("practice-skill-distinction.ttl")),
               "the schema points at spf:practice-skill-distinction")
+    must_fail("functional property with two values on one subject",
+              *gate(tmp, plant="spf:workshop-planted a spf:Workshop ; "
+                               "spf:workshopRunByDuty spf:duty-pa , spf:duty-pb .\n"
+                               "spf:duty-pa a spf:Duty .\nspf:duty-pb a spf:Duty .\n"),
+              "is declared functional but")
     must_fail("chain names an undeclared link",
               *gate(tmp, schema_text=swap(SCHEMA_TEXT, CORE_CHAIN,
                                           CORE_CHAIN.replace("dutyCoreSkill", "notDeclaredLink"))),
@@ -380,6 +392,186 @@ with tempfile.TemporaryDirectory() as tmp:
          "not an owned link written here"),
     ]:
         rc, msg, wrote = jf(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  4. tools/build_workshop_instances.py
+# =====================================================================
+print("build_workshop_instances.py")
+
+_spec = importlib.util.spec_from_file_location("ws_gen", WS_GEN)
+ws_gen = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ws_gen)  # only to read its column tables and allow-list
+
+WS_COLS = ([ws_gen.NAMECOL] + [c for c, _ in ws_gen.PROSE] + [c[0] for c in ws_gen.CONTROLLED]
+           + [c for c, _ in ws_gen.URLS] + [l[0] for l in ws_gen.LINKS] + [d[0] for d in ws_gen.DERIVED])
+WS_BASE = {c: "some text" for c, _ in ws_gen.PROSE}
+WS_BASE.update({
+    ws_gen.NAMECOL: "Test Workshop",
+    "Does a Trainer Facilitate This Workshop At Tech Fleet?": "Always",
+    "When Does It Happen in the Project Phase?": "Kickoff",
+    "What Week Does It Typically Happen In Tech Fleet Projects?": "Sprint 1",
+    "Public Workshop Link": "https://example.com/template",
+    "Example Workshop": "https://example.com/example",
+    "Where Can I Learn More?": "https://example.com/more",
+    "Practices That This Workshop Teaches": "P",
+    "What Duty Runs This Workshop?": "D",
+    "Deliverable the Workshop Produces": "X",
+    "Related Activities": "Alpha",
+    "Related Workshop Skills": "One",
+})
+DELIV = "Deliverable the Workshop Produces"
+
+
+def allowed_rows():
+    """One row per ALLOWED_EMPTY workshop, blank exactly where the list allows."""
+    rows = []
+    for sl, cols in ws_gen.ALLOWED_EMPTY.items():
+        r = dict(WS_BASE, **{ws_gen.NAMECOL: sl.replace("-", " ")})
+        for c in cols:
+            r[c] = ""
+        if DELIV in cols:  # no deliverable -> the chains derive nothing
+            r["Related Activities"] = r["Related Workshop Skills"] = ""
+        rows.append(r)
+    return rows
+
+
+WS_TTL = {
+    "skills.ttl": P + "spf:skill-one a spf:Skill .\nspf:skill-two a spf:Skill .\n",
+    "practices.ttl": P + "spf:practice-p a spf:Practice .\n",
+    "activities.ttl": P + "spf:activity-alpha a spf:Activity ; spf:activityRequiresSkill spf:skill-one ; "
+                          "spf:activityInvolvesPractice spf:practice-p .\nspf:activity-beta a spf:Activity .\n",
+    "deliverables.ttl": P + "spf:deliverable-x a spf:Deliverable ; "
+                            "spf:deliverableRequiresActivity spf:activity-alpha .\n",
+    "duties.ttl": P + "spf:duty-d a spf:Duty .\nspf:duty-e a spf:Duty .\n",
+}
+WS_SKILL_CHAIN = ("owl:propertyChainAxiom ( spf:workshopProducesDeliverable "
+                  "spf:deliverableRequiresActivity spf:activityRequiresSkill )")
+
+
+def workshop(tmp, rows=None, drop=None, schema_text=None, ttl=None, mirror=None, remove=None,
+             raw_workshops=None, empty_mirror=None, **over):
+    src, data = Path(tmp) / "src", Path(tmp) / "data"
+    for d in (src, data):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+    for n, t in dict(WS_TTL, **(ttl or {})).items():
+        (data / n).write_text(t, encoding="utf-8")
+    if rows is None:
+        rows = allowed_rows() + [dict(WS_BASE, **over)]
+    write_csv(src / "workshops.csv", [c for c in WS_COLS if c != drop], rows)
+    if raw_workshops is not None:  # overwrite with raw bytes (e.g. an undecodable file)
+        (src / "workshops.csv").write_bytes(raw_workshops)
+    # Mirror files: by default they agree with the FIRST value of each link cell
+    # of the valid base rows, so a case that edits a workshop row must also say
+    # what the mirror holds if it wants them to keep agreeing.
+    base = allowed_rows() + [dict(WS_BASE)]
+    for col, _prop, _kind, mfile, mname, mcol in ws_gen.LINKS:
+        target = {"practices.csv": "P", "duties.csv": "D", "deliverables.csv": "X"}[mfile]
+        cell = ",".join(f'"{r[ws_gen.NAMECOL]}"' for r in base if r[col])
+        fields, row = [mname, mcol], {mname: target, mcol: cell}
+        if mirror and mfile in mirror:
+            fields, row = mirror[mfile](fields, row)
+        write_csv(src / mfile, fields, [] if mfile == empty_mirror else [row])
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([WS_GEN, "--src-dir", src, "--data-dir", data, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+def drop_test_workshop(fields, row):
+    col = fields[1]
+    return fields, dict(row, **{col: row[col].replace(',"Test Workshop"', "")})
+
+
+def add_stray_text(fields, row):
+    col = fields[1]
+    return fields, dict(row, **{col: row[col] + ",Not A Workshop"})
+
+
+def rename_mirror_column(fields, row):
+    return [fields[0], "Renamed"], {fields[0]: row[fields[0]], "Renamed": row[fields[1]]}
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = workshop(tmp)
+    check(rc == 0 and wrote, "CONTROL valid workshops -> exit 0 + file", msg)
+    blank = dict(WS_BASE, **{ws_gen.NAMECOL: ""})
+    one_allowed = next(iter(ws_gen.ALLOWED_EMPTY))
+    refilled = [dict(r, **{DELIV: "X", "Related Activities": "Alpha", "Related Workshop Skills": "One"})
+                if slug_of(r[ws_gen.NAMECOL]) == one_allowed else r for r in allowed_rows()]
+    for label, kw, needle in [
+        ("column removed", {"drop": "Workshop Goals"}, "missing consumed column"),
+        ("derived column removed", {"drop": "Related Activities"}, "missing consumed column"),
+        ("row with data, blank name", {"rows": allowed_rows() + [dict(WS_BASE), blank]}, "blank 'Workshop Name'"),
+        ("duplicate name", {"rows": allowed_rows() + [dict(WS_BASE), dict(WS_BASE)]}, "duplicate workshop"),
+        ("name slugs to empty", {ws_gen.NAMECOL: "!!!"}, "empty slug"),
+        ("emptied written field", {"Workshop Goals": ""}, "empty cell"),
+        ("emptied fixed-choice cell", {"When Does It Happen in the Project Phase?": ""}, "empty cell"),
+        ("emptied link out", {"Public Workshop Link": ""}, "empty cell"),
+        ("emptied owned link", {"Practices That This Workshop Teaches": ""}, "empty cell"),
+        ("allow-listed cell no longer empty", {"rows": refilled + [dict(WS_BASE)]}, "ALLOWED_EMPTY is stale"),
+        ("allow-listed workshop gone", {"rows": allowed_rows()[1:] + [dict(WS_BASE)]}, "ALLOWED_EMPTY is stale"),
+        ("unknown practice", {"Practices That This Workshop Teaches": "Nope"}, "unknown practice"),
+        ("unknown duty", {"What Duty Runs This Workshop?": "Nope"}, "unknown duty"),
+        ("functional link with two values", {"What Duty Runs This Workshop?": "D,E"},
+         "a functional link column names more than one value"),
+        ("fixed-choice value not in the schema", {"When Does It Happen in the Project Phase?": "Whenever"},
+         "fixed-choice value not defined in the schema"),
+        ("malformed link", {"Example Workshop": "not a url"}, "not a well-formed http(s) URL"),
+        ("mirror lacks a pair", {"mirror": {"practices.csv": drop_test_workshop}}, "mirror disagrees"),
+        ("mirror has stray text", {"mirror": {"deliverables.csv": add_stray_text}}, "not a workshop name"),
+        ("mirror column missing", {"mirror": {"duties.csv": rename_mirror_column}}, "missing the mirror column"),
+        ("mirror file missing", {"remove": "duties.csv"}, "input not found"),
+        ("activities unfaithful", {"Related Activities": "Alpha,Beta"}, "derivation NOT faithful"),
+        ("skills unfaithful", {"Related Workshop Skills": ""}, "derivation NOT faithful"),
+        ("unknown stored skill", {"Related Workshop Skills": "Zed"}, "unknown skill"),
+        ("schema chain removed",
+         {"schema_text": swap(SCHEMA_TEXT, " ;\n    " + WS_SKILL_CHAIN + " .", " .")},
+         "exactly one property chain"),
+        ("schema chain repointed",
+         {"schema_text": swap(SCHEMA_TEXT, WS_SKILL_CHAIN,
+                              WS_SKILL_CHAIN.replace("activityRequiresSkill", "activityInvolvesPractice"))},
+         "derivation NOT faithful"),
+        ("schema chain starts at a link not written here",
+         {"schema_text": swap(SCHEMA_TEXT, WS_SKILL_CHAIN,
+                              WS_SKILL_CHAIN.replace("workshopProducesDeliverable", "dutyComprisesActivity"))},
+         "not an owned link written here"),
+        ("schema defines no values for a fixed choice",
+         {"schema_text": schema_without(RDF.type, g.namespace_manager.expand_curie("spf:workshop-timing-kickoff"))
+          .replace("workshop-timing-before-sprints-begin a", "workshop-timing-before-sprints-begin rdfs:seeAlso")
+          .replace("workshop-timing-after-sprints-begin a", "workshop-timing-after-sprints-begin rdfs:seeAlso")},
+         "no labelled spf:WorkshopTiming individuals"),
+        ("schema gives two values the same label",
+         {"schema_text": SCHEMA_TEXT + '\nspf:workshop-week-copy a spf:WorkshopWeek ; rdfs:label "Sprint 1"@en .\n'},
+         "individuals the label"),
+        ("built data has no triples for a chain link",
+         {"ttl": {"deliverables.ttl": P + "spf:deliverable-x a spf:Deliverable .\n"}},
+         "no spf:deliverableRequiresActivity triples"),
+        ("built data has no individuals of a class",
+         {"ttl": {"practices.ttl": P}}, "no spf:Practice individuals"),
+        ("header-only workshops.csv (no rows)", {"rows": []}, "no workshops found in source"),
+        ("undecodable workshops.csv", {"raw_workshops": b"Workshop Name\n\x81\x81 bad bytes\n"},
+         "could not decode"),
+        ("schema with no spf prefix declaration",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("schema chain cut to one link",
+         {"schema_text": swap(SCHEMA_TEXT, WS_SKILL_CHAIN,
+                              "owl:propertyChainAxiom ( spf:workshopProducesDeliverable )")},
+         "exactly one property chain"),
+        ("mirror file has only a header (no rows)", {"empty_mirror": "duties.csv"}, "has no rows"),
+    ]:
+        rc, msg, wrote = workshop(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
