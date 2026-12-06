@@ -563,9 +563,12 @@ spf:deliverableRelationToDeliverables a owl:DatatypeProperty ; rdfs:label "deliv
 #  deliverables it is Responsible for. Its required SKILLS and involved
 #  PRACTICES are NOT stored: they are DERIVED by property chain as the union
 #  over the activities the duty is Responsible/Accountable/Consulted for (not
-#  Informed, which is near-constant). The duty's own "Skills Required",
-#  "Foundational Skills", and "Practices" columns are superseded by this
-#  derivation, at the maintainer's direction. Other links (tools, methodologies,
+#  Informed, which is near-constant). The duty's own "Practices" column is
+#  superseded by this derivation, at the maintainer's direction. The duty's two
+#  hand-picked skill lists ("Skills Required For the Duty" and "Foundational
+#  Skills") are a different fact from the derived set, so they are STORED here,
+#  once, as spf:dutyCoreSkill and spf:dutyFoundationalSkill; a job function's
+#  skill lists are derived from them (see 0.12.0). Other links (tools, methodologies,
 #  workshops, milestones, team function, job function, duty<->duty, career
 #  transitions) wait for those classes or decisions. Instances live in
 #  data/duties.ttl.
@@ -606,6 +609,21 @@ spf:dutyInvolvesPractice a owl:ObjectProperty ; rdfs:label "duty involves practi
     owl:propertyChainAxiom ( spf:dutyAccountableForActivity spf:activityInvolvesPractice ) ;
     owl:propertyChainAxiom ( spf:dutyConsultedOnActivity spf:activityInvolvesPractice ) .
 spf:practiceInvolvedInDuty a owl:ObjectProperty ; rdfs:label "practice involved in duty"@en .
+
+# OWNED links: the two hand-picked skill lists the framework gives each duty.
+# They are NOT the derived spf:dutyRequiresSkill (which is every skill of the
+# duty's Responsible/Accountable/Consulted activities): these lists are shorter,
+# and include a few skills that derivation does not reach. Duty is their single
+# owner; written once from the duty side, inverses free via owl:inverseOf.
+spf:dutyCoreSkill a owl:ObjectProperty ; rdfs:label "duty core skill"@en ;
+    skos:definition "A skill the framework lists as required for the duty. Hand-picked, and stored from the \"Skills Required For the Duty\" column."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Skill ; owl:inverseOf spf:coreSkillOfDuty .
+spf:coreSkillOfDuty a owl:ObjectProperty ; rdfs:label "core skill of duty"@en .
+
+spf:dutyFoundationalSkill a owl:ObjectProperty ; rdfs:label "duty foundational skill"@en ;
+    skos:definition "A skill that forms part of the foundation a duty is built on. Hand-picked, and stored from the \"Foundational Skills\" column."@en ;
+    rdfs:domain spf:Duty ; rdfs:range spf:Skill ; owl:inverseOf spf:foundationalSkillOfDuty .
+spf:foundationalSkillOfDuty a owl:ObjectProperty ; rdfs:label "foundational skill of duty"@en .
 
 spf:dutySuccessFactors a owl:DatatypeProperty ; rdfs:label "duty success factors"@en ;
     skos:definition "What it takes for the duty to succeed."@en ; rdfs:domain spf:Duty .

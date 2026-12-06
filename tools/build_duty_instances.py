@@ -17,6 +17,10 @@ Single-source discipline, enforced here:
       - "Consulted Tasks"    -> spf:dutyConsultedOnActivity
       - "Informed Tasks"     -> spf:dutyInformedOfActivity
       - "Responsible Deliverables" -> spf:dutyResponsibleForDeliverable
+      - "Skills Required For the Duty" -> spf:dutyCoreSkill
+      - "Foundational Skills"          -> spf:dutyFoundationalSkill
+        (the two hand-picked skill lists; Duty is their single owner, and a job
+        function's skill lists are derived from them through its duties)
     The inverses are free via owl:inverseOf.
   * A duty's required SKILLS and involved PRACTICES are NOT written here. They are
     DERIVED by property chain in the schema as the union over the activities the
@@ -24,17 +28,18 @@ Single-source discipline, enforced here:
         dutyRequiresSkill   <= {dutyComprisesActivity|dutyAccountableForActivity|
                                 dutyConsultedOnActivity} o activityRequiresSkill
         dutyInvolvesPractice<= (same three) o activityInvolvesPractice
-    The duty's own "Skills Required For the Duty" / "Foundational Skills" /
-    "Practices" columns are superseded by this derivation, at the maintainer's
-    direction, so they are not emitted.
+    The duty's own "Practices" column is superseded by this derivation, at the
+    maintainer's direction, so it is not emitted. The two hand-picked skill
+    lists are a different, shorter fact than the derived set, so they ARE stored
+    (above) and sit beside the derived spf:dutyRequiresSkill.
 
 Fail-closed checks run before anything is written (exit non-zero, write nothing):
   1. required prose: name, description, and the three explainer fields non-empty.
   2. a learn-more URL is present for every duty.
   3. slug uniqueness: no two duty names collapse to the same slug.
   4. referential integrity: every RACI activity resolves to an Activity individual
-     in data/activities.ttl, and every responsible deliverable to a Deliverable in
-     data/deliverables.ttl.
+     in data/activities.ttl, every responsible deliverable to a Deliverable in
+     data/deliverables.ttl, and every listed skill to a Skill in data/skills.ttl.
   5. every duty comprises >=1 Responsible activity. A duty with none is malformed,
      and an all-empty column signals an emptied or renamed source column (the
      deliverable generator guards the same way: build_deliverable_instances.py).
@@ -44,6 +49,10 @@ Fail-closed checks run before anything is written (exit non-zero, write nothing)
      favour of the chain, this catches the chain silently yielding nothing.
      Practices are intentionally NOT gated this way: one duty ("everyone")
      legitimately derives zero practices, so a zero there is not a defect.
+  7. source shape: every consumed column is present in the CSV header, no row
+     with data has a blank name, no two rows share a slug, and each of the two
+     skill-list columns yields at least one value overall (one duty, "everyone",
+     legitimately lists none, so the lists are not required per duty).
 
 A SOFT cross-check (reported, not gated): the duty-side "Responsible Deliverables"
 pairs vs the deliverable-side "Duty Who Owns the Deliverable" column. They do not
@@ -65,6 +74,7 @@ REPO_ROOT = SCRIPT_DIR.parent
 SRC_DIR = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework")
 DEFAULT_DUTIES = SRC_DIR / "duties.csv"
 DEFAULT_DELIVERABLES_CSV = SRC_DIR / "deliverables.csv"
+DEFAULT_SKILLS_TTL = REPO_ROOT / "data" / "skills.ttl"
 DEFAULT_ACTIVITIES_TTL = REPO_ROOT / "data" / "activities.ttl"
 DEFAULT_DELIVERABLES_TTL = REPO_ROOT / "data" / "deliverables.ttl"
 DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
@@ -89,7 +99,10 @@ LINKS = [
     ("Consulted Tasks", "spf:dutyConsultedOnActivity", "activity"),
     ("Informed Tasks", "spf:dutyInformedOfActivity", "activity"),
     ("Responsible Deliverables", "spf:dutyResponsibleForDeliverable", "deliverable"),
+    ("Skills Required For the Duty", "spf:dutyCoreSkill", "skill"),
+    ("Foundational Skills", "spf:dutyFoundationalSkill", "skill"),
 ]
+SKILL_LIST_COLS = ("Skills Required For the Duty", "Foundational Skills")
 
 
 def die(msg):
@@ -136,9 +149,16 @@ def read_csv_rows(path, namecol):
     for enc in ("utf-8-sig", "cp1252"):
         try:
             with open(path, encoding=enc, newline="") as f:
-                return [r for r in csv.DictReader(f) if (r.get(namecol) or "").strip()], enc
+                rows = list(csv.DictReader(f))
         except UnicodeDecodeError:
             continue
+        kept = []
+        for i, r in enumerate(rows, start=2):
+            if (r.get(namecol) or "").strip():
+                kept.append(r)
+            elif any((v or "").strip() for v in r.values() if isinstance(v, str)):
+                die(f"{path} line {i}: row has data but a blank '{namecol}' (it would be dropped)")
+        return kept, enc
     die(f"could not decode {path} as utf-8 or cp1252")
 
 
@@ -146,7 +166,7 @@ def local(iri):
     return str(iri).rsplit("#", 1)[-1]
 
 
-def load_individuals(activities_ttl, deliverables_ttl, ns):
+def load_individuals(activities_ttl, deliverables_ttl, skills_ttl, ns):
     """Valid Activity and Deliverable individuals, plus each activity's required
     skills, from the built A-Box files (rdflib, not line-regex). Returns
     (activity_locals, deliverable_locals, activity_skills) where the first two are
@@ -155,9 +175,12 @@ def load_individuals(activities_ttl, deliverables_ttl, ns):
     (used only to prove the duty skill-derivation is non-vacuous; nothing from it
     is written, so activities.ttl stays the single owner of activity->skill)."""
     g = Graph()
-    g.parse(str(activities_ttl), format="turtle")
-    g.parse(str(deliverables_ttl), format="turtle")
+    for p in (activities_ttl, deliverables_ttl, skills_ttl):
+        g.parse(data=Path(p).read_text(encoding="utf-8"), format="turtle")
     NS = Namespace(ns)
+    skills = {local(s) for s in g.subjects(RDF.type, NS.Skill)}
+    if not skills:
+        die(f"no spf:Skill individuals found in {skills_ttl}")
     acts = {local(s) for s in g.subjects(RDF.type, NS.Activity)}
     delivs = {local(s) for s in g.subjects(RDF.type, NS.Deliverable)}
     if not acts:
@@ -169,7 +192,7 @@ def load_individuals(activities_ttl, deliverables_ttl, ns):
         act_skills.setdefault(local(a), set()).add(local(s))
     if not act_skills:
         die(f"no spf:activityRequiresSkill triples found in {activities_ttl}")
-    return acts, delivs, act_skills
+    return acts, delivs, act_skills, skills
 
 
 def main():
@@ -177,13 +200,14 @@ def main():
     ap.add_argument("--duties-csv", type=Path, default=DEFAULT_DUTIES)
     ap.add_argument("--deliverables-csv", type=Path, default=DEFAULT_DELIVERABLES_CSV)
     ap.add_argument("--activities-ttl", type=Path, default=DEFAULT_ACTIVITIES_TTL)
+    ap.add_argument("--skills-ttl", type=Path, default=DEFAULT_SKILLS_TTL)
     ap.add_argument("--deliverables-ttl", type=Path, default=DEFAULT_DELIVERABLES_TTL)
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
     for p in (args.duties_csv, args.deliverables_csv, args.activities_ttl,
-              args.deliverables_ttl, args.schema):
+              args.deliverables_ttl, args.skills_ttl, args.schema):
         if not p.exists():
             die(f"input not found: {p}")
 
@@ -191,13 +215,19 @@ def main():
     duties, enc = read_csv_rows(args.duties_csv, NAMECOL)
     if not duties:
         die("no duties found in source")
-    activity_locals, deliverable_locals, activity_skills = load_individuals(
-        args.activities_ttl, args.deliverables_ttl, ns)
+    consumed = ([NAMECOL, LEARN_COL] + [c for c, _ in PROSE] + [c for c, _, _ in LINKS])
+    absent = [c for c in consumed if c not in duties[0]]
+    if absent:
+        die("source is missing consumed column(s) (renamed or removed?): " + ", ".join(absent))
+    for col in SKILL_LIST_COLS:
+        if not any(split_list(d.get(col)) for d in duties):
+            die(f"column '{col}' is empty for every duty")
+    activity_locals, deliverable_locals, activity_skills, skill_locals = load_individuals(
+        args.activities_ttl, args.deliverables_ttl, args.skills_ttl, ns)
+    valid = {"activity": activity_locals, "deliverable": deliverable_locals, "skill": skill_locals}
 
     def resolves(val, kind):
-        if kind == "activity":
-            return f"activity-{slug(val)}" in activity_locals
-        return f"deliverable-{slug(val)}" in deliverable_locals
+        return f"{kind}-{slug(val)}" in valid[kind]
 
     # The three RACI roles whose activities feed the skill/practice property
     # chains (Informed is excluded — it is near-constant and carries no signal).
@@ -212,8 +242,10 @@ def main():
     for d in duties:
         name = ws(d[NAMECOL])
         sl = slug(name)
-        if sl in seen_slug and seen_slug[sl] != name:
-            die(f"slug collision: '{name}' and '{seen_slug[sl]}' both -> spf:duty-{sl}")
+        if not sl:
+            die(f"duty name '{name}' produces an empty slug")
+        if sl in seen_slug:
+            die(f"duplicate duty: '{name}' and '{seen_slug[sl]}' both -> spf:duty-{sl}")
         seen_slug[sl] = name
         for col, _prop in PROSE:
             if not ws(d.get(col)):
@@ -281,11 +313,11 @@ def main():
     w("#   python tools/build_duty_instances.py")
     w("# Source: duties.csv (framework data). References the schema by namespace.")
     w("#")
-    w("# Single source: owned links (RACI activities + responsible deliverables) are")
-    w("# written once from the duty side; inverses are free via owl:inverseOf. A")
-    w("# duty's required SKILLS and involved PRACTICES are NOT stored: they are")
-    w("# derived by property chain from the activities the duty is Responsible/")
-    w("# Accountable/Consulted for. Cross-class links (tools, methodologies,")
+    w("# Single source: owned links (RACI activities, responsible deliverables, and the")
+    w("# two hand-picked skill lists) are written once from the duty side; inverses are")
+    w("# free via owl:inverseOf. A duty's derived required SKILLS (dutyRequiresSkill)")
+    w("# and involved PRACTICES are NOT stored: they are derived by property chain from")
+    w("# the activities the duty is Responsible/Accountable/Consulted for. Cross-class links (tools, methodologies,")
     w("# workshops, milestones, team function, job function, duty<->duty, career")
     w("# transitions) are DEFERRED and will be wired from those classes.")
     w("")
@@ -314,8 +346,7 @@ def main():
         for col, prop in PROSE:
             lines.append(f'    {prop} "{ttl_str(ws(d.get(col)))}"@en ;')
         for col, prop, kind in LINKS:
-            pref = "activity" if kind == "activity" else "deliverable"
-            items = sorted(dict.fromkeys(f"spf:{pref}-{slug(v)}" for v in split_list(d.get(col))))
+            items = sorted(dict.fromkeys(f"spf:{kind}-{slug(v)}" for v in split_list(d.get(col))))
             if items:
                 lines.append(f"    {prop} {' , '.join(items)} ;")
         lines.append(f"    rdfs:seeAlso <{url}> .")
