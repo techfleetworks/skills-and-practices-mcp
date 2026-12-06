@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.14.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.15.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.14.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.15.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -77,9 +77,7 @@ spf:JobIndustry a owl:Class ; rdfs:label "Job Industry"@en ;
 spf:Workshop a owl:Class ; rdfs:label "Workshop"@en ;
     skos:definition "A facilitated group activity that accomplishes a shared goal."@en .
 
-# These kinds have NO description in the source — surfaced, not guessed.
-spf:WorkshopStep a owl:Class ; rdfs:label "Workshop Step"@en .
-    # PENDING description.
+# This kind has NO description in the source — surfaced, not guessed.
 spf:ProjectType a owl:Class ; rdfs:label "Project Type"@en .
     # PENDING description.
 
@@ -88,6 +86,12 @@ spf:ProjectType a owl:Class ; rdfs:label "Project Type"@en .
 # workshop's template), not invented intent.
 spf:WorkshopTemplateSection a owl:Class ; rdfs:label "Workshop Template Section"@en ;
     skos:definition "A named part of a workshop's template, in a fixed order, saying what a team puts in that part."@en .
+
+# Built 0.15.0. The source gives no class-level description; this definition
+# states the structural role the data shows (a named, ordered step a team works
+# through when running a workshop), not invented intent.
+spf:WorkshopStep a owl:Class ; rdfs:label "Workshop Step"@en ;
+    skos:definition "A named step, in a fixed order, that a team works through when running a workshop."@en .
 
 #################################################################
 #  2. RELATIONSHIP VOCABULARY
@@ -840,6 +844,48 @@ spf:workshopHasTemplateSection a owl:ObjectProperty ; rdfs:label "workshop has t
 spf:sectionOrder a owl:DatatypeProperty ; rdfs:label "section order"@en ;
     skos:definition "Where this section sits in its workshop's template, counting from one."@en ;
     rdfs:domain spf:WorkshopTemplateSection ; rdfs:range xsd:integer .
+
+#################################################################
+#  WORKSHOP STEPS                                    (added 0.15.0)
+#
+#  Running a workshop is an ordered list of steps. Like template sections, the
+#  Workshop is the existing object and OWNS which steps it has and in what order,
+#  in its own ordered id-list in the source. Each step carries its single parent
+#  (spf:stepOfWorkshop, functional) and its position (spf:stepOrder, an integer);
+#  the workshop side (spf:workshopHasStep) is the free owl:inverseOf, never
+#  stored. Order has one owner — spf:stepOrder. Each step's title is its
+#  rdfs:label; the rest are written fields kept as the source wrote them. Three
+#  (do this now, done when, time box) are always present; three (prompts, output,
+#  tips and pitfalls) are optional and written only when the source has them.
+#  Instances live in data/workshop-steps.ttl.
+#################################################################
+
+# OWNED, written once per step; the workshop side is free via owl:inverseOf.
+spf:stepOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "step of workshop"@en ;
+    skos:definition "The one workshop whose run this step belongs to."@en ;
+    rdfs:domain spf:WorkshopStep ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopHasStep .
+spf:workshopHasStep a owl:ObjectProperty ; rdfs:label "workshop has step"@en .
+
+# The single owner of order in the built graph: a step's one-based position in
+# its workshop's run.
+spf:stepOrder a owl:DatatypeProperty ; rdfs:label "step order"@en ;
+    skos:definition "Where this step sits in its workshop's run, counting from one."@en ;
+    rdfs:domain spf:WorkshopStep ; rdfs:range xsd:integer .
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed).
+spf:stepDoThisNow a owl:DatatypeProperty ; rdfs:label "step do this now"@en ;
+    skos:definition "What the team does in this step."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepDoneWhen a owl:DatatypeProperty ; rdfs:label "step done when"@en ;
+    skos:definition "How the team knows this step is finished."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepTimeBox a owl:DatatypeProperty ; rdfs:label "step time box"@en ;
+    skos:definition "Roughly how long this step takes, in the source's own words."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepPrompts a owl:DatatypeProperty ; rdfs:label "step prompts"@en ;
+    skos:definition "Prompts or questions that help the team work through this step."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepOutput a owl:DatatypeProperty ; rdfs:label "step output"@en ;
+    skos:definition "What this step produces."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepTipsAndPitfalls a owl:DatatypeProperty ; rdfs:label "step tips and pitfalls"@en ;
+    skos:definition "Tips for this step and common pitfalls to avoid."@en ; rdfs:domain spf:WorkshopStep .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
