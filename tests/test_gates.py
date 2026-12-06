@@ -12,6 +12,7 @@ Covers:
   * tools/build_jobfunction_instances.py (fail-closed gates, schema-bound chains)
   * tools/build_workshop_instances.py (fail-closed gates, mirrors, schema-bound chains)
   * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
+  * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -43,7 +44,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 142  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 184  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -725,8 +726,185 @@ with tempfile.TemporaryDirectory() as tmp:
           "sec": [sec_row(1, workshop="Alpha Workshop!", order=1),
                   sec_row(2, workshop="Alpha Workshop?", order=1)]},
          "collide to one slug"),
+        ("row with data but a blank Unique ID (would be dropped)",
+         {"sec": [dict(sec_row(1, order=1), **{"Unique ID": ""}), sec_row(2, order=2)]},
+         "row has data but a blank"),
+        ("undecodable section file", {"raw_sections": b"Unique ID\n\x81\x81 bad bytes\n"},
+         "could not decode"),
+        ("workshop name slugs to empty",
+         {"wk": [{"Workshop Name": "!!!", "Workshop Template Sections": "1,2"}]}, "produces an empty slug"),
+        ("unparsable workshops.ttl", {"ttl": "@@@ not turtle @@@\n"}, "could not parse"),
     ]:
         rc, msg, wrote = section(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  6. tools/build_workshop_step_instances.py
+# =====================================================================
+print("build_workshop_step_instances.py")
+
+STEP_GEN = REPO / "tools" / "build_workshop_step_instances.py"
+STEP_COLS = ["id", "Workshop Step Unique ID", "Workshop", "Order", "Step Title",
+             "Do This Now", "Done When", "Time Box",
+             "Prompts / Questions", "Output of This Step", "Tips & Pitfalls"]
+WK_STEP_COLS = ["Workshop Name", "Workshop Steps"]
+STEP_FUNCTIONAL = ('spf:stepOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; '
+                   'rdfs:label "step of workshop"')
+STEP_PARENT_CON = ("rdfs:domain spf:WorkshopStep ; rdfs:range spf:Workshop ; "
+                   "owl:inverseOf spf:workshopHasStep .")
+STEP_ORDER_DECL = 'spf:stepOrder a owl:DatatypeProperty ; rdfs:label "step order"'
+STEP_ORDER_CON = "rdfs:domain spf:WorkshopStep ; rdfs:range xsd:integer ."
+STEP_PROSE_DECL = 'spf:stepDoThisNow a owl:DatatypeProperty ; rdfs:label "step do this now"'
+
+
+def step_row(uid, workshop="Alpha Workshop", order=None):
+    return {"id": str(uid), "Workshop Step Unique ID": str(uid), "Workshop": workshop,
+            "Order": str(order if order is not None else uid), "Step Title": "Title",
+            "Do This Now": "do", "Done When": "done", "Time Box": "5 min",
+            "Prompts / Questions": "q", "Output of This Step": "o", "Tips & Pitfalls": "t"}
+
+
+def step_base():
+    return [step_row(1, order=1), step_row(2, order=2)]
+
+
+def wk_step_base():
+    return [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1,2"}]
+
+
+def step(tmp, st=None, wk=None, ttl=None, schema_text=None, drop=None, remove=None, raw_steps=None):
+    src, data = Path(tmp) / "src", Path(tmp) / "data"
+    for d in (src, data):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+    (data / "workshops.ttl").write_text(WSEC_TTL_OK if ttl is None else ttl, encoding="utf-8")
+    write_csv(src / "workshop_steps.csv", [c for c in STEP_COLS if c != drop],
+              step_base() if st is None else st)
+    if raw_steps is not None:
+        (src / "workshop_steps.csv").write_bytes(raw_steps)
+    write_csv(src / "workshops.csv", WK_STEP_COLS, wk_step_base() if wk is None else wk)
+    if remove:
+        (data / remove if remove.endswith(".ttl") else src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([STEP_GEN, "--src-dir", src, "--data-dir", data, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = step(tmp)
+    check(rc == 0 and wrote, "CONTROL valid steps -> exit 0 + file", msg)
+    opt_blank = [dict(step_row(1, order=1), **{"Prompts / Questions": "", "Output of This Step": "",
+                                               "Tips & Pitfalls": ""}), step_row(2, order=2)]
+    rc, msg, wrote = step(tmp, st=opt_blank)
+    check(rc == 0 and wrote, "optional fields blank still -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("workshops.ttl missing", {"remove": "workshops.ttl"}, "input not found"),
+        ("schema parent not functional",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_FUNCTIONAL,
+                              STEP_FUNCTIONAL.replace(", owl:FunctionalProperty", ""))},
+         "must be owl:FunctionalProperty"),
+        ("schema parent not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_FUNCTIONAL,
+                              STEP_FUNCTIONAL.replace("owl:ObjectProperty, ", ""))},
+         "as an owl:ObjectProperty"),
+        ("schema parent range not Workshop",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PARENT_CON,
+                              STEP_PARENT_CON.replace("rdfs:range spf:Workshop ; ", ""))},
+         "must have rdfs:range spf:Workshop"),
+        ("schema parent domain not the step class",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PARENT_CON,
+                              STEP_PARENT_CON.replace("rdfs:domain spf:WorkshopStep ; ", ""))},
+         "spf:stepOfWorkshop must have rdfs:domain"),
+        ("schema parent not inverseOf the workshop side",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PARENT_CON,
+                              STEP_PARENT_CON.replace(" ; owl:inverseOf spf:workshopHasStep", ""))},
+         "must be owl:inverseOf spf:workshopHasStep"),
+        ("schema order not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_ORDER_DECL,
+                              STEP_ORDER_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:stepOrder as an owl:DatatypeProperty"),
+        ("schema order domain not the step class",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_ORDER_CON,
+                              STEP_ORDER_CON.replace("rdfs:domain spf:WorkshopStep ; ", ""))},
+         "spf:stepOrder must have rdfs:domain"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PROSE_DECL,
+                              STEP_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:stepDoThisNow as an owl:DatatypeProperty"),
+        ("schema lacks the step class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:WorkshopStep a owl:Class",
+                              "spf:WorkshopStep a owl:Thing")},
+         "as an owl:Class"),
+        ("workshops.ttl types no Workshop individuals", {"ttl": P}, "types no spf:Workshop individuals"),
+        ("header-only step file", {"st": []}, "workshop_steps.csv has no rows"),
+        ("header-only workshops file", {"wk": []}, "workshops.csv has no rows"),
+        ("step column removed", {"drop": "Done When"}, "is missing column"),
+        ("id vs Unique ID disagree",
+         {"st": [dict(step_row(1, order=1), id="9"), step_row(2, order=2)]},
+         "step id mirror disagrees"),
+        ("non-integer Unique ID",
+         {"st": [dict(step_row(1, order=1), **{"Workshop Step Unique ID": "x1"}), step_row(2, order=2)]},
+         "'Workshop Step Unique ID' is not a positive integer"),
+        ("duplicate Unique ID", {"st": step_base() + [step_row(1, order=1)]},
+         "duplicate step"),
+        ("empty title", {"st": [dict(step_row(1, order=1), **{"Step Title": ""}), step_row(2, order=2)]},
+         "empty 'Step Title'"),
+        ("empty required field", {"st": [dict(step_row(1, order=1), **{"Do This Now": ""}), step_row(2, order=2)]},
+         "empty required field 'Do This Now'"),
+        ("empty Workshop mirror", {"st": [dict(step_row(1, order=1), Workshop=""), step_row(2, order=2)]},
+         "empty 'Workshop' mirror"),
+        ("non-integer Order", {"st": [dict(step_row(1), Order="x"), step_row(2, order=2)]},
+         "'Order' is not a positive integer"),
+        ("workshop list has non-id text",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1,2,foo"}]},
+         "step list has non-id text"),
+        ("id listed by two workshops",
+         {"wk": wk_step_base() + [{"Workshop Name": "Beta Workshop", "Workshop Steps": "2"}]},
+         "listed by two workshops"),
+        ("one workshop lists an id twice",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1,2,2"}]},
+         "lists step id 2 more than once"),
+        ("step no workshop lists",
+         {"st": step_base() + [step_row(3, order=3)]}, "disagree on which steps exist"),
+        ("owning workshop has no built individual",
+         {"ttl": P + "spf:workshop-other a spf:Workshop .\n"}, "no built spf:Workshop"),
+        ("membership mirror disagrees",
+         {"st": [dict(step_row(1, order=1), Workshop="Wrong Workshop"), step_row(2, order=2)]},
+         "membership mirror disagrees"),
+        ("order mirror disagrees",
+         {"st": [dict(step_row(1), Order="5"), step_row(2, order=2)]}, "order mirror disagrees"),
+        ("duplicate workshop name merges rows and would drop steps",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1"},
+                 {"Workshop Name": "Alpha  Workshop", "Workshop Steps": "2"}],
+          "st": [step_row(1, order=1), step_row(2, workshop="Alpha  Workshop", order=1)]},
+         "duplicate workshop name"),
+        ("two workshop names collide to one slug",
+         {"wk": [{"Workshop Name": "Alpha Workshop!", "Workshop Steps": "1"},
+                 {"Workshop Name": "Alpha Workshop?", "Workshop Steps": "2"}],
+          "st": [step_row(1, workshop="Alpha Workshop!", order=1),
+                 step_row(2, workshop="Alpha Workshop?", order=1)]},
+         "collide to one slug"),
+        ("row with data but a blank Unique ID (would be dropped)",
+         {"st": [dict(step_row(1, order=1), **{"Workshop Step Unique ID": ""}), step_row(2, order=2)]},
+         "row has data but a blank"),
+        ("undecodable step file", {"raw_steps": b"Workshop Step Unique ID\n\x81\x81 bad bytes\n"},
+         "could not decode"),
+        ("workshop name slugs to empty",
+         {"wk": [{"Workshop Name": "!!!", "Workshop Steps": "1,2"}]}, "produces an empty slug"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("unparsable workshops.ttl", {"ttl": "@@@ not turtle @@@\n"}, "could not parse"),
+    ]:
+        rc, msg, wrote = step(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
