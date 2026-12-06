@@ -1,0 +1,1044 @@
+# Skills and Practices Framework — Workshop Template Section instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_workshop_section_instances.py
+# Source: workshop_template_sections.csv + workshops.csv (framework data).
+# References the schema by namespace.
+#
+# Single source: the Workshop owns which sections it has and in what order,
+# in its own ordered id-list in workshops.csv. Each section stores its one
+# workshop (spf:sectionOfWorkshop, functional) and its one-based position
+# (spf:sectionOrder); the workshop side (spf:workshopHasTemplateSection) is the
+# free owl:inverseOf and is NOT stored. The 'Workshop' and 'Order' columns in
+# the section file are mirrors, proven to agree before this was written, and the
+# stored order was proven to rebuild each workshop's source list exactly.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+#  Workshop Template Sections (191)
+#################################################################
+
+# team-ice-breakers-workshop-template
+spf:workshop-template-section-30 a spf:WorkshopTemplateSection ;
+    rdfs:label "Introductions Card"@en ;
+    rdfs:comment "Your intro: how you discovered Tech Fleet, your hidden talent or secret superpower, and where in the world you'd go if you could go anywhere."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-31 a spf:WorkshopTemplateSection ;
+    rdfs:label "Working Style Scales"@en ;
+    rdfs:comment "Place your name on each scale: extrovert/introvert; hands-on vs research-first learning; gut vs reflective decisions; direct vs constructive feedback; planner vs go-with-the-flow; group vs one-on-one."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-32 a spf:WorkshopTemplateSection ;
+    rdfs:label "Hopes, Fears, Learning, Support"@en ;
+    rdfs:comment "Sticky notes for your hopes and fears about the project, what you want to learn in the residency, and how Tech Fleet can best support you."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-33 a spf:WorkshopTemplateSection ;
+    rdfs:label "Crazy 6"@en ;
+    rdfs:comment "Six boxes: sketch your weekend vibe, favorite snack, guilty pleasure, something you can't live without, what you wanted to be as a kid, and your spirit animal (one minute each)."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:sectionOrder 4 .
+
+# agile-and-service-leadership-workshop-template
+spf:workshop-template-section-114 a spf:WorkshopTemplateSection ;
+    rdfs:label "Agile vs. Waterfall"@en ;
+    rdfs:comment "The two manifestos and lifecycles side by side: waterfall's siloed, sequential phases versus agile's parallel, iterative, feedback-driven work."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-115 a spf:WorkshopTemplateSection ;
+    rdfs:label "Tenets of Strong Agile Teams (and the Pyramid)"@en ;
+    rdfs:comment "Self-organization, psychological safety, servant leadership, iterative value, and continuous improvement, ordered as a pyramid with psychological safety at the base."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-116 a spf:WorkshopTemplateSection ;
+    rdfs:label "Agile Tenet Checklists"@en ;
+    rdfs:comment "Yes/no checklists to gauge each tenet on your team (for example: does the team volunteer for work, voice dissent, deliver incrementally, and fail forward?)."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-117 a spf:WorkshopTemplateSection ;
+    rdfs:label "The Four Stages of Team Growth"@en ;
+    rdfs:comment "Forming, Storming, Norming, and Performing: the tasks, feelings, and behaviors of each stage."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-118 a spf:WorkshopTemplateSection ;
+    rdfs:label "Living Agile Manifesto (Reflection)"@en ;
+    rdfs:comment "What a team actually does when it values individuals and interactions, working results, customer collaboration, and responding to change."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-119 a spf:WorkshopTemplateSection ;
+    rdfs:label "Checklist to Start Agile"@en ;
+    rdfs:comment "The Why (generate buy-in, educate on agile), the Who (build the first sprint RACI), and the How (project plan, process map, Kanban board, sprint plan, first sprint, working agreements)."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-120 a spf:WorkshopTemplateSection ;
+    rdfs:label "Storming Reflections"@en ;
+    rdfs:comment "The team's thoughts on what contributes to storming, and what actions and behaviors help move from storming toward performing."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:sectionOrder 7 .
+
+# conflict-resolution-workshop-template
+spf:workshop-template-section-27 a spf:WorkshopTemplateSection ;
+    rdfs:label "Contributing Factors of Conflict"@en ;
+    rdfs:comment "Sticky notes of the thoughts, behaviors, and decisions that have led you or teammates into conflict before."@en ;
+    spf:sectionOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-28 a spf:WorkshopTemplateSection ;
+    rdfs:label "Service Leadership Reflection"@en ;
+    rdfs:comment "Your thoughts on how this approach to conflict reflects psychological safety and service leadership."@en ;
+    spf:sectionOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-29 a spf:WorkshopTemplateSection ;
+    rdfs:label "Breakout Plan (per group)"@en ;
+    rdfs:comment "Name your team group, then agree: what actions will you take when conflict arises, and what is each teammate's responsibility when they notice conflict?"@en ;
+    spf:sectionOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:sectionOrder 3 .
+
+# client-kickoff-workshop-template
+spf:workshop-template-section-47 a spf:WorkshopTemplateSection ;
+    rdfs:label "Audiences"@en ;
+    rdfs:comment "Who are the audiences involved in this product? List each, with as much detail as known. (Capture takeaways and action items for the team.)"@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-48 a spf:WorkshopTemplateSection ;
+    rdfs:label "Business Goals"@en ;
+    rdfs:comment "The goals the business is trying to achieve."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-49 a spf:WorkshopTemplateSection ;
+    rdfs:label "Products and Services"@en ;
+    rdfs:comment "The products and services, existing or planned, the business uses to meet its goals."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-50 a spf:WorkshopTemplateSection ;
+    rdfs:label "Current-State Problems"@en ;
+    rdfs:comment "The problems this product solves, for users and businesses, and the pain points in the world today."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-51 a spf:WorkshopTemplateSection ;
+    rdfs:label "Current-State Flow"@en ;
+    rdfs:comment "How those problems and pain points get solved in the world today, with or without your product."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-52 a spf:WorkshopTemplateSection ;
+    rdfs:label "Audience Motivations"@en ;
+    rdfs:comment "What motivates each audience, from what you know so far."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-53 a spf:WorkshopTemplateSection ;
+    rdfs:label "Market Competitors"@en ;
+    rdfs:comment "Other products chasing the same goals: what they are, what they do well, their gaps, and what is still unknown."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 7 .
+spf:workshop-template-section-54 a spf:WorkshopTemplateSection ;
+    rdfs:label "Measures of Success"@en ;
+    rdfs:comment "What, in five years, would show the business succeeded."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 8 .
+spf:workshop-template-section-55 a spf:WorkshopTemplateSection ;
+    rdfs:label "Measures of Failure"@en ;
+    rdfs:comment "What, in five years, would deem the project a failure."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 9 .
+spf:workshop-template-section-56 a spf:WorkshopTemplateSection ;
+    rdfs:label "Ways of Working Together"@en ;
+    rdfs:comment "How the client wants to work with the team: meetings, communication, seeing work in progress, and who else to involve."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 10 .
+spf:workshop-template-section-57 a spf:WorkshopTemplateSection ;
+    rdfs:label "Previous Work"@en ;
+    rdfs:comment "A summary of, and links to, work done before this phase (by Tech Fleet or the business)."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 11 .
+spf:workshop-template-section-58 a spf:WorkshopTemplateSection ;
+    rdfs:label "Priorities and Near-Term Milestones"@en ;
+    rdfs:comment "The client's priorities for this phase, and the business milestones they want to hit in the next three to six months."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 12 .
+spf:workshop-template-section-59 a spf:WorkshopTemplateSection ;
+    rdfs:label "Returning Client: Retrospective and Scope Changes"@en ;
+    rdfs:comment "For returning clients only: what they liked, learned, lacked, and longed for last phase, and what has changed in scope."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 13 .
+spf:workshop-template-section-60 a spf:WorkshopTemplateSection ;
+    rdfs:label "Takeaways and Action Items"@en ;
+    rdfs:comment "For every topic above, a short summary of takeaways and the resulting action items for the team."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 14 .
+spf:workshop-template-section-61 a spf:WorkshopTemplateSection ;
+    rdfs:label "Kickoff Questions Table"@en ;
+    rdfs:comment "The team's own questions to ask the client, paired with the client's answers."@en ;
+    spf:sectionOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:sectionOrder 15 .
+
+# raci-hats-workshop-template
+spf:workshop-template-section-62 a spf:WorkshopTemplateSection ;
+    rdfs:label "RACI Definitions"@en ;
+    rdfs:comment "Responsible does the work; Accountable oversees it and ensures success (exactly one per activity); Consulted reviews and advises; Informed is kept in the loop."@en ;
+    spf:sectionOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-63 a spf:WorkshopTemplateSection ;
+    rdfs:label "Choose Your Hats (Avatar Builder)"@en ;
+    rdfs:comment "Each person builds an avatar and adds the hats (duties) they commit to this sprint, free to stretch beyond their usual function."@en ;
+    spf:sectionOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-64 a spf:WorkshopTemplateSection ;
+    rdfs:label "RACI Chart: General Project Activities"@en ;
+    rdfs:comment "R/A/C/I across the team for general project activities, such as the client kickoff, defining goals and deliverables, tracking progress, and scheduling meetings."@en ;
+    spf:sectionOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-65 a spf:WorkshopTemplateSection ;
+    rdfs:label "RACI Chart: UX Design and Writing Activities"@en ;
+    rdfs:comment "R/A/C/I for UX and writing activities, such as prototypes, design systems, copywriting, personas, journey maps, and UX audits."@en ;
+    spf:sectionOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-66 a spf:WorkshopTemplateSection ;
+    rdfs:label "RACI Chart: Managing the Product"@en ;
+    rdfs:comment "R/A/C/I for product activities, such as coaching, market research, unique value proposition, business plan, product-market fit, and feature analysis."@en ;
+    spf:sectionOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:sectionOrder 5 .
+
+# project-plan-workshop-template
+spf:workshop-template-section-76 a spf:WorkshopTemplateSection ;
+    rdfs:label "Project Goals"@en ;
+    rdfs:comment "A summary of the project goals, based on the client intake workshop."@en ;
+    spf:sectionOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-77 a spf:WorkshopTemplateSection ;
+    rdfs:label "Project Phase"@en ;
+    rdfs:comment "Which phase the project is in (1, 2, 3, or 4)."@en ;
+    spf:sectionOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-78 a spf:WorkshopTemplateSection ;
+    rdfs:label "Chosen Deliverables for This Phase"@en ;
+    rdfs:comment "The deliverables the team will produce this phase, grouped by milestone (Intake, Discovery, Vision, Scope, Requirements, Experience Design, Development, Acceptance Testing)."@en ;
+    spf:sectionOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-79 a spf:WorkshopTemplateSection ;
+    rdfs:label "Phase Project Plan (Pre-Kickoff to Hand-Off)"@en ;
+    rdfs:comment "The forecast of planned outcomes per function across the pre-kickoff sprint, four two-week sprints, and the hand-off week."@en ;
+    spf:sectionOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:sectionOrder 4 .
+
+# vision-and-scope-workshop-template
+spf:workshop-template-section-128 a spf:WorkshopTemplateSection ;
+    rdfs:label "Vision Components"@en ;
+    rdfs:comment "The building blocks: business why, target audiences, problems and opportunities, business goals, value, unique advantage, barriers and risks, costs, and KPIs."@en ;
+    spf:sectionOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-129 a spf:WorkshopTemplateSection ;
+    rdfs:label "Problem Prioritization Matrix (per audience)"@en ;
+    rdfs:comment "A MoSCoW matrix per audience, ranking problems by risk and certainty (or complexity and value)."@en ;
+    spf:sectionOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-130 a spf:WorkshopTemplateSection ;
+    rdfs:label "Top Problems per Audience"@en ;
+    rdfs:comment "The top few problems to solve near-term, chosen for the first release."@en ;
+    spf:sectionOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-131 a spf:WorkshopTemplateSection ;
+    rdfs:label "Release Vision Board (MVP and MMP, per audience)"@en ;
+    rdfs:comment "Per audience per release: vision statement, audience, user and business problems, business goals, value per problem, competitive advantage, barriers to success, costs, KPIs, and use cases to support."@en ;
+    spf:sectionOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-132 a spf:WorkshopTemplateSection ;
+    rdfs:label "Scope of Outcomes per Release"@en ;
+    rdfs:comment "The outcomes each release will achieve, based on the value and problems it addresses."@en ;
+    spf:sectionOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:sectionOrder 5 .
+
+# team-process-mapping-workshop-template
+spf:workshop-template-section-88 a spf:WorkshopTemplateSection ;
+    rdfs:label "Agile Methods Reference (Prerequisite Reading)"@en ;
+    rdfs:comment "Detailed breakdowns of Kanban, Scrum, and Scaled Agile: their goals, roles, how they work, and their pain points."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-89 a spf:WorkshopTemplateSection ;
+    rdfs:label "Kanban Board and WIP Limits"@en ;
+    rdfs:comment "How a Kanban board tracks work statuses (To Do, Doing, Done, Blocked) with work-in-progress limits so work keeps flowing."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-90 a spf:WorkshopTemplateSection ;
+    rdfs:label "Example Team Process Flow Chart"@en ;
+    rdfs:comment "A worked example of how work moves through a team, from intake through requirements, planning, sprint work, and demo, with decision branches."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-91 a spf:WorkshopTemplateSection ;
+    rdfs:label "Your Team Process Flow Chart"@en ;
+    rdfs:comment "Your team's own flow chart of how work gets done across functions (delete the example and build yours)."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-92 a spf:WorkshopTemplateSection ;
+    rdfs:label "Kanban Board Statuses"@en ;
+    rdfs:comment "The board columns and statuses your team will use to implement the process, with WIP limits."@en ;
+    spf:sectionOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:sectionOrder 5 .
+
+# sprint-goals-workshop-template
+spf:workshop-template-section-80 a spf:WorkshopTemplateSection ;
+    rdfs:label "Sprint Goal"@en ;
+    rdfs:comment "The single objective for this sprint, and why it brings value."@en ;
+    spf:sectionOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-81 a spf:WorkshopTemplateSection ;
+    rdfs:label "Outcomes for This Sprint"@en ;
+    rdfs:comment "The planned outcomes for this sprint, pulled from the project plan."@en ;
+    spf:sectionOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-82 a spf:WorkshopTemplateSection ;
+    rdfs:label "Steps and Assignees"@en ;
+    rdfs:comment "The goal broken into concrete steps, each with an owner."@en ;
+    spf:sectionOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:sectionOrder 3 .
+
+# backlog-management-workshop-template
+spf:workshop-template-section-133 a spf:WorkshopTemplateSection ;
+    rdfs:label "Epics and Features"@en ;
+    rdfs:comment "The release scope organized into themes (epics) and the user-facing capabilities (features) inside them."@en ;
+    spf:sectionOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-134 a spf:WorkshopTemplateSection ;
+    rdfs:label "Tasks"@en ;
+    rdfs:comment "The small, buildable task items inside each feature."@en ;
+    spf:sectionOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-135 a spf:WorkshopTemplateSection ;
+    rdfs:label "Release Roadmap"@en ;
+    rdfs:comment "The epics and features sequenced over time."@en ;
+    spf:sectionOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-136 a spf:WorkshopTemplateSection ;
+    rdfs:label "Prioritized Backlog"@en ;
+    rdfs:comment "The task tickets, ordered by priority and ready to write requirements against."@en ;
+    spf:sectionOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:sectionOrder 4 .
+
+# sprint-retro-workshop-template
+spf:workshop-template-section-106 a spf:WorkshopTemplateSection ;
+    rdfs:label "The 4 Ls"@en ;
+    rdfs:comment "Sticky notes under four headings: I Liked, I Learned in Hindsight, I Lacked, and I Longed For."@en ;
+    spf:sectionOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-107 a spf:WorkshopTemplateSection ;
+    rdfs:label "Service Leadership Shoutouts"@en ;
+    rdfs:comment "Which teammates showed great service leadership this sprint, and why."@en ;
+    spf:sectionOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-108 a spf:WorkshopTemplateSection ;
+    rdfs:label "Retro Action Items"@en ;
+    rdfs:comment "For each item learned: a How Might We statement, ideas to change it, whether it updates the working agreements, and who owns the action item."@en ;
+    spf:sectionOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:sectionOrder 3 .
+
+# working-agreements-workshop-template
+spf:workshop-template-section-34 a spf:WorkshopTemplateSection ;
+    rdfs:label "Psychological Safety"@en ;
+    rdfs:comment "How the team will build psychological safety (for example: celebrate disagreement, make space for every voice, allow first tries and experimentation)."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-35 a spf:WorkshopTemplateSection ;
+    rdfs:label "Service Leadership"@en ;
+    rdfs:comment "How the team will build service leadership (for example: seek to understand, check assumptions, support each other's growth, set clear expectations)."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-36 a spf:WorkshopTemplateSection ;
+    rdfs:label "Self-Organization"@en ;
+    rdfs:comment "How the team will build self-organization (for example: take initiative when things are unclear, build consensus, decide together how to work and what to prioritize)."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-37 a spf:WorkshopTemplateSection ;
+    rdfs:label "Continuous Improvement"@en ;
+    rdfs:comment "How the team will build continuous improvement (for example: make room to fail and adjust, reflect on root causes without judgment)."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-38 a spf:WorkshopTemplateSection ;
+    rdfs:label "Conflict"@en ;
+    rdfs:comment "How the team will resolve conflict (for example: be service leaders in conflict, confront it constructively, talk it out first, stay respectful)."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-39 a spf:WorkshopTemplateSection ;
+    rdfs:label "Pivoting"@en ;
+    rdfs:comment "How the team will handle pivoting (for example: embrace changing plans together, reflect continuously on whether to pivot, act when it's time)."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-40 a spf:WorkshopTemplateSection ;
+    rdfs:label "Communication"@en ;
+    rdfs:comment "How the team will communicate together, in the team's own words."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 7 .
+spf:workshop-template-section-41 a spf:WorkshopTemplateSection ;
+    rdfs:label "Cross-Functional Collaboration"@en ;
+    rdfs:comment "How the team will collaborate across functions, in the team's own words."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 8 .
+spf:workshop-template-section-42 a spf:WorkshopTemplateSection ;
+    rdfs:label "Moving Past Storming"@en ;
+    rdfs:comment "What the team agrees to do to move past the storming stage of team growth."@en ;
+    spf:sectionOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:sectionOrder 9 .
+
+# scenario-based-problem-statement-generation-workshop-template
+spf:workshop-template-section-111 a spf:WorkshopTemplateSection ;
+    rdfs:label "Dump Your Assumed Problems"@en ;
+    rdfs:comment "Every problem you assume about the current state of the world, listed per audience."@en ;
+    spf:sectionOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-112 a spf:WorkshopTemplateSection ;
+    rdfs:label "Table 1: Breaking Down Aspects"@en ;
+    rdfs:comment "Per problem: the unrefined statement, the audience experiencing it, and the raw aspects (the situations that contribute to it)."@en ;
+    spf:sectionOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-113 a spf:WorkshopTemplateSection ;
+    rdfs:label "Table 2: Problem Statements, Checklists, and User Stories"@en ;
+    rdfs:comment "Per aspect: the root (via the 5 Whys), the combined root-plus-aspect sentence, when it is a problem, why it matters, the formal problem statement, then the user goal, user need, consequences to avoid, and the resulting user story (As a [audience], I want [goal], so that [value])."@en ;
+    spf:sectionOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:sectionOrder 3 .
+
+# research-plan-workshop-template
+spf:workshop-template-section-121 a spf:WorkshopTemplateSection ;
+    rdfs:label "Research Topics"@en ;
+    rdfs:comment "Every topic you want to learn about your audiences or focus area, one per sticky note."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-122 a spf:WorkshopTemplateSection ;
+    rdfs:label "Topic Prioritization Matrix"@en ;
+    rdfs:comment "A MoSCoW matrix ranking topics by risk and certainty; pick the top few for this iteration."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-123 a spf:WorkshopTemplateSection ;
+    rdfs:label "Research Questions, Goals, and Assumptions"@en ;
+    rdfs:comment "Each chosen topic written as a research question and a goal, plus the assumptions you hold about it."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-124 a spf:WorkshopTemplateSection ;
+    rdfs:label "Assumption Table"@en ;
+    rdfs:comment "Per row: research topic question, assumption, priority, assumptive problem statement, audience, implication if true, implication if false, direct question to users, task for users, and observation to measure."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-125 a spf:WorkshopTemplateSection ;
+    rdfs:label "Assumption Prioritization Matrix"@en ;
+    rdfs:comment "A MoSCoW matrix ranking assumptions by risk and certainty."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-126 a spf:WorkshopTemplateSection ;
+    rdfs:label "Method Selection Guide"@en ;
+    rdfs:comment "Choosing a research method from the question type: generative vs evaluative, what vs why, short vs long term (for example: interview, survey, card sort, usability test, diary study, analytics audit)."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-127 a spf:WorkshopTemplateSection ;
+    rdfs:label "Research Test Plan"@en ;
+    rdfs:comment "The documented plan: background, research goals, research questions, assumptions, and methodology (participant description, screener criteria, test method, test materials, test measurements), plus the research's limitations."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:sectionOrder 7 .
+
+# rapid-ideation-workshop-template
+spf:workshop-template-section-3 a spf:WorkshopTemplateSection ;
+    rdfs:label "So What"@en ;
+    rdfs:comment "A short paragraph on why this work came about and why it is prioritized now, so everyone understands the stakes."@en ;
+    spf:sectionOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-4 a spf:WorkshopTemplateSection ;
+    rdfs:label "Problems You Assume (per audience)"@en ;
+    rdfs:comment "Every problem the team assumes about the current state, listed for each audience."@en ;
+    spf:sectionOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-5 a spf:WorkshopTemplateSection ;
+    rdfs:label "How Might We Transformation Table"@en ;
+    rdfs:comment "Columns: person who took the row, the original research result or assumed problem, and the resulting HMW statement (\"How might we solve the problem and serve the need?\")."@en ;
+    spf:sectionOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-6 a spf:WorkshopTemplateSection ;
+    rdfs:label "Prioritization Matrix (Risk and Certainty)"@en ;
+    rdfs:comment "A MoSCoW matrix: place each HMW by risk and certainty. Top = high risk, low certainty; High = high risk, high certainty; Medium = low risk, low certainty; Low = low risk, high certainty."@en ;
+    spf:sectionOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-7 a spf:WorkshopTemplateSection ;
+    rdfs:label "Crazy 8's, Round 1"@en ;
+    rdfs:comment "Eight boxes. Sketch eight ideas in eight minutes for your chosen HMW, one minute per idea."@en ;
+    spf:sectionOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-8 a spf:WorkshopTemplateSection ;
+    rdfs:label "Crazy 8's, Round 2"@en ;
+    rdfs:comment "Eight boxes. Sketch eight new ideas built on your starred favorite three, again eight minutes."@en ;
+    spf:sectionOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:sectionOrder 6 .
+
+# storyboarding-workshop-template
+spf:workshop-template-section-146 a spf:WorkshopTemplateSection ;
+    rdfs:label "Audience Segments"@en ;
+    rdfs:comment "The audiences you want to storyboard for."@en ;
+    spf:sectionOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-147 a spf:WorkshopTemplateSection ;
+    rdfs:label "Use Case Scenarios"@en ;
+    rdfs:comment "The current and future use case scenarios per audience."@en ;
+    spf:sectionOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-148 a spf:WorkshopTemplateSection ;
+    rdfs:label "Use Case Prioritization and Vote"@en ;
+    rdfs:comment "A MoSCoW matrix and a team vote to choose which use cases to storyboard."@en ;
+    spf:sectionOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-149 a spf:WorkshopTemplateSection ;
+    rdfs:label "Current-State Storyboard (8 panels)"@en ;
+    rdfs:comment "An eight-panel comic of the user's experience today: what they do, struggle with, feel, and wish they had."@en ;
+    spf:sectionOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-150 a spf:WorkshopTemplateSection ;
+    rdfs:label "Future-State Storyboard (8 panels)"@en ;
+    rdfs:comment "An eight-panel comic of the blue-sky future once the user's problems are solved, specific about how each problem is addressed."@en ;
+    spf:sectionOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:sectionOrder 5 .
+
+# audience-segmentation-goals-motivations-and-use-cases-workshop-template
+spf:workshop-template-section-93 a spf:WorkshopTemplateSection ;
+    rdfs:label "Segmentation Definition"@en ;
+    rdfs:comment "Your target audiences broken into geographic, behavioral, demographic, and socioeconomic segments."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-94 a spf:WorkshopTemplateSection ;
+    rdfs:label "Audience Label and Traits"@en ;
+    rdfs:comment "A semantic label per focus audience and the segment traits that define it."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-95 a spf:WorkshopTemplateSection ;
+    rdfs:label "Motivations"@en ;
+    rdfs:comment "What drives each audience to take action, and what they desire."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-96 a spf:WorkshopTemplateSection ;
+    rdfs:label "Situational Goals"@en ;
+    rdfs:comment "The outcomes each audience wants to achieve within your experience."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-97 a spf:WorkshopTemplateSection ;
+    rdfs:label "Life Goals"@en ;
+    rdfs:comment "The broader life outcomes each audience wants, based on their motivations."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-98 a spf:WorkshopTemplateSection ;
+    rdfs:label "Use Cases to Support"@en ;
+    rdfs:comment "Per audience: the scenario-based problem aspect, when it happens today, the business goal for changing it, and the future scenarios to support."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-99 a spf:WorkshopTemplateSection ;
+    rdfs:label "Use Case Prioritization"@en ;
+    rdfs:comment "A MoSCoW matrix ranking the use cases by risk and certainty, or effort and value."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:sectionOrder 7 .
+
+# case-study-creation-workshop-template
+spf:workshop-template-section-151 a spf:WorkshopTemplateSection ;
+    rdfs:label "What Makes a Good (and Bad) Case Study"@en ;
+    rdfs:comment "The team's reflections on what strong and weak case studies look like."@en ;
+    spf:sectionOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-152 a spf:WorkshopTemplateSection ;
+    rdfs:label "Team Actions and Events Needed"@en ;
+    rdfs:comment "What the team must do, and what events must happen during the project, to produce a great case study."@en ;
+    spf:sectionOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-153 a spf:WorkshopTemplateSection ;
+    rdfs:label "Cross-Team Collaboration"@en ;
+    rdfs:comment "How you will work with other teams to produce your case study."@en ;
+    spf:sectionOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-154 a spf:WorkshopTemplateSection ;
+    rdfs:label "Story-Driven Case Study Outline"@en ;
+    rdfs:comment "The outline of the story your case study will tell, from background through outcomes."@en ;
+    spf:sectionOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:sectionOrder 4 .
+
+# ux-research-analysis-workshop-template
+spf:workshop-template-section-137 a spf:WorkshopTemplateSection ;
+    rdfs:label "Raw Test Results"@en ;
+    rdfs:comment "Per question, task, and observation: the raw findings (for example, 'x of y people did Z')."@en ;
+    spf:sectionOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-138 a spf:WorkshopTemplateSection ;
+    rdfs:label "Affinity Map and Rainbow Table"@en ;
+    rdfs:comment "Findings clustered into themes, with a rainbow table tracking which participants exhibited each one."@en ;
+    spf:sectionOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-139 a spf:WorkshopTemplateSection ;
+    rdfs:label "Assumption Conclusions"@en ;
+    rdfs:comment "Per assumption: the results, the conclusion (true, false, or undetermined), and who owns it."@en ;
+    spf:sectionOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-140 a spf:WorkshopTemplateSection ;
+    rdfs:label "New Research Questions"@en ;
+    rdfs:comment "The new topics and assumptions that emerged from this round of testing."@en ;
+    spf:sectionOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-141 a spf:WorkshopTemplateSection ;
+    rdfs:label "Next-Round Prioritization"@en ;
+    rdfs:comment "A MoSCoW matrix ranking the new research topics for the next iteration."@en ;
+    spf:sectionOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:sectionOrder 5 .
+
+# market-research-and-competitive-analysis-workshop-template
+spf:workshop-template-section-15 a spf:WorkshopTemplateSection ;
+    rdfs:label "Problems to Solve"@en ;
+    rdfs:comment "The business and user problems that create the opportunity for this analysis."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-16 a spf:WorkshopTemplateSection ;
+    rdfs:label "Outcomes of the Analysis"@en ;
+    rdfs:comment "What the team hopes to gain from running the analysis."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-17 a spf:WorkshopTemplateSection ;
+    rdfs:label "Scope Selection"@en ;
+    rdfs:comment "Check which of the five analyses to run this round: market research, competitor analysis, feature comparison, design pattern analysis, product positioning."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-18 a spf:WorkshopTemplateSection ;
+    rdfs:label "Market Size Table"@en ;
+    rdfs:comment "Columns: Market, Channels/Segments, Today's Market Size, Top Companies in the Segment, Projected Growth. Fill from cited online research."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-19 a spf:WorkshopTemplateSection ;
+    rdfs:label "Market Opportunity"@en ;
+    rdfs:comment "Which market segment has the largest opportunity, and why."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-20 a spf:WorkshopTemplateSection ;
+    rdfs:label "Audience Segmentation"@en ;
+    rdfs:comment "Your target audience broken into geographic, behavioral, demographic, and socioeconomic segments."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-21 a spf:WorkshopTemplateSection ;
+    rdfs:label "Competitor Questions"@en ;
+    rdfs:comment "The questions you want answered about direct and indirect competitors, unique to your project."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 7 .
+spf:workshop-template-section-22 a spf:WorkshopTemplateSection ;
+    rdfs:label "Direct and Indirect Competitor Analysis Table"@en ;
+    rdfs:comment "Per competitor: direct or indirect, market segment, website, main features, how they differentiate, what they do well and poorly, plus your project-specific questions."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 8 .
+spf:workshop-template-section-23 a spf:WorkshopTemplateSection ;
+    rdfs:label "Feature Comparison Chart"@en ;
+    rdfs:comment "Your product versus competitors across each feature (present or absent), to reveal what is common, unique, and missing."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 9 .
+spf:workshop-template-section-24 a spf:WorkshopTemplateSection ;
+    rdfs:label "Design Pattern Analysis Table"@en ;
+    rdfs:comment "Per competitor: website, key design patterns, what makes them effective or ineffective, and how you will apply them."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 10 .
+spf:workshop-template-section-25 a spf:WorkshopTemplateSection ;
+    rdfs:label "Unique Value Summary"@en ;
+    rdfs:comment "What competitors do not do well, and what your business can do differently."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 11 .
+spf:workshop-template-section-26 a spf:WorkshopTemplateSection ;
+    rdfs:label "Product Positioning Statement"@en ;
+    rdfs:comment "Template: For [audience], our product solves [problems]. Other businesses [how they solve it]. Unlike them, we [your unique value]."@en ;
+    spf:sectionOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:sectionOrder 12 .
+
+# customer-experience-map-workshop-template
+spf:workshop-template-section-83 a spf:WorkshopTemplateSection ;
+    rdfs:label "Color Legend"@en ;
+    rdfs:comment "Red = a pain point, Yellow = an idea to change, Blue = a question to the team, Green = a strategy to solve a pain point (used on the future map)."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-84 a spf:WorkshopTemplateSection ;
+    rdfs:label "Current Experience Flow Chart (per audience)"@en ;
+    rdfs:comment "A flow chart of each audience's experience today across the funnel (awareness, engagement, consideration, conversion, retention, loyalty), showing each step, the audiences involved, and the pain points."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-85 a spf:WorkshopTemplateSection ;
+    rdfs:label "Future Experience Flow Chart (per audience)"@en ;
+    rdfs:comment "A flow chart of each audience's intended future experience across the funnel, with green strategies that solve the current pain points."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:sectionOrder 3 .
+
+# user-journey-map-workshop-template
+spf:workshop-template-section-86 a spf:WorkshopTemplateSection ;
+    rdfs:label "Customer Lifecycle Funnel"@en ;
+    rdfs:comment "The six stages every step maps to: Awareness, Engagement, Consideration, Conversion, Retention, and Loyalty."@en ;
+    spf:sectionOfWorkshop spf:workshop-user-journey-map-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-87 a spf:WorkshopTemplateSection ;
+    rdfs:label "Journey Table (per audience)"@en ;
+    rdfs:comment "One row per step, with columns: step in the process, funnel stage, description, audiences involved, common tasks, common pain points, current sentiment (negative/neutral/positive), potential KPI measurement, and ideas to improve the step."@en ;
+    spf:sectionOfWorkshop spf:workshop-user-journey-map-workshop-template ;
+    spf:sectionOrder 2 .
+
+# discovery-backlog-workshop-template
+spf:workshop-template-section-43 a spf:WorkshopTemplateSection ;
+    rdfs:label "Backlog of Work"@en ;
+    rdfs:comment "All the tasks and future work the team can identify, gathered together before prioritizing."@en ;
+    spf:sectionOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-44 a spf:WorkshopTemplateSection ;
+    rdfs:label "Priority Matrix: Risk and Certainty"@en ;
+    rdfs:comment "A MoSCoW matrix. Top = high risk, low certainty; High = high risk, high certainty; Medium = low risk, low certainty; Low = low risk, high certainty."@en ;
+    spf:sectionOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-45 a spf:WorkshopTemplateSection ;
+    rdfs:label "Priority Matrix: Effort and Value"@en ;
+    rdfs:comment "A MoSCoW matrix. Top = low effort, high value; High = high effort, high value; Medium = low effort, low value; Low = high effort, low value."@en ;
+    spf:sectionOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-46 a spf:WorkshopTemplateSection ;
+    rdfs:label "Top Priorities for the Next Iteration"@en ;
+    rdfs:comment "The dot-voted top work items the team commits to for the next iteration."@en ;
+    spf:sectionOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:sectionOrder 4 .
+
+# audience-persona-definition-workshop-template
+spf:workshop-template-section-67 a spf:WorkshopTemplateSection ;
+    rdfs:label "Demographics"@en ;
+    rdfs:comment "Age range, education background, and socioeconomic data for this audience."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-68 a spf:WorkshopTemplateSection ;
+    rdfs:label "Where They Go for Information"@en ;
+    rdfs:comment "Where the audience gets resources, practice, feedback, and community."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-69 a spf:WorkshopTemplateSection ;
+    rdfs:label "Accessibility and Social Considerations"@en ;
+    rdfs:comment "Ranges of cognitive and physical abilities, and cultural considerations."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-70 a spf:WorkshopTemplateSection ;
+    rdfs:label "Tools Used Today"@en ;
+    rdfs:comment "The products, technical or non-technical, the user uses to accomplish their goals today."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-71 a spf:WorkshopTemplateSection ;
+    rdfs:label "Life and Situational Goals"@en ;
+    rdfs:comment "What the user wants to achieve, both in the moment and in life."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-72 a spf:WorkshopTemplateSection ;
+    rdfs:label "User Motivations"@en ;
+    rdfs:comment "What motivates this user to succeed."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-73 a spf:WorkshopTemplateSection ;
+    rdfs:label "Common Tasks Today"@en ;
+    rdfs:comment "The common tasks the user does related to the experience today."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 7 .
+spf:workshop-template-section-74 a spf:WorkshopTemplateSection ;
+    rdfs:label "User Pain Points"@en ;
+    rdfs:comment "The challenges this user faces today."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 8 .
+spf:workshop-template-section-75 a spf:WorkshopTemplateSection ;
+    rdfs:label "Additional Notes"@en ;
+    rdfs:comment "Anything else worth capturing that the other fields do not cover."@en ;
+    spf:sectionOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:sectionOrder 9 .
+
+# empathy-map-workshop-template
+spf:workshop-template-section-9 a spf:WorkshopTemplateSection ;
+    rdfs:label "I THINK"@en ;
+    rdfs:comment "What is going on in the user's mind: their thoughts, beliefs, and preoccupations about the situation."@en ;
+    spf:sectionOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-10 a spf:WorkshopTemplateSection ;
+    rdfs:label "I ACT"@en ;
+    rdfs:comment "What the user actually does: their observable behaviors and actions."@en ;
+    spf:sectionOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-11 a spf:WorkshopTemplateSection ;
+    rdfs:label "I'M MOTIVATED BY"@en ;
+    rdfs:comment "What drives this user: their goals and motivations."@en ;
+    spf:sectionOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-12 a spf:WorkshopTemplateSection ;
+    rdfs:label "I FEEL"@en ;
+    rdfs:comment "The user's emotional state: worries, frustrations, and hopes."@en ;
+    spf:sectionOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-13 a spf:WorkshopTemplateSection ;
+    rdfs:label "I SAY"@en ;
+    rdfs:comment "What the user says out loud about the situation; representative quotes."@en ;
+    spf:sectionOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-14 a spf:WorkshopTemplateSection ;
+    rdfs:label "I VALUE"@en ;
+    rdfs:comment "What matters most to this user: their principles and priorities."@en ;
+    spf:sectionOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:sectionOrder 6 .
+
+# research-analysis-presentation-slide-template
+spf:workshop-template-section-142 a spf:WorkshopTemplateSection ;
+    rdfs:label "Presentation Structure"@en ;
+    rdfs:comment "Background, research goals, method, key findings, conclusions, recommendations, and next steps."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-143 a spf:WorkshopTemplateSection ;
+    rdfs:label "Key Findings"@en ;
+    rdfs:comment "The main results and what they mean for the product and its users."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-144 a spf:WorkshopTemplateSection ;
+    rdfs:label "Representation and Limitations"@en ;
+    rdfs:comment "Who the data represents and the honest limits of the research."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-145 a spf:WorkshopTemplateSection ;
+    rdfs:label "Recommendations and Next Steps"@en ;
+    rdfs:comment "The actionable recommendations and what the team should do next."@en ;
+    spf:sectionOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:sectionOrder 4 .
+
+# kpi-success-measurements-definition-workshop-template
+spf:workshop-template-section-100 a spf:WorkshopTemplateSection ;
+    rdfs:label "Business Purpose and Goals"@en ;
+    rdfs:comment "The business's purpose and the goals it is trying to achieve (reuse the client intake's goals if available)."@en ;
+    spf:sectionOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-101 a spf:WorkshopTemplateSection ;
+    rdfs:label "Business Measurements of Success"@en ;
+    rdfs:comment "How the business will measure success against its goals, plus ideas for how to collect each measurement."@en ;
+    spf:sectionOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-102 a spf:WorkshopTemplateSection ;
+    rdfs:label "Per-Audience: Goals, Pains, Motivations, Tasks, Steps"@en ;
+    rdfs:comment "For each target audience: their relevant goals, pain points, motivations, common tasks, and the steps in their process today."@en ;
+    spf:sectionOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-103 a spf:WorkshopTemplateSection ;
+    rdfs:label "Success Measurements per Step"@en ;
+    rdfs:comment "Success measurements and KPIs tied to each step of the audience's current process."@en ;
+    spf:sectionOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-104 a spf:WorkshopTemplateSection ;
+    rdfs:label "Success Measurements per Outcome"@en ;
+    rdfs:comment "Success measurements and KPIs tied to the outcomes and goals each audience wants to achieve."@en ;
+    spf:sectionOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-105 a spf:WorkshopTemplateSection ;
+    rdfs:label "How to Collect the Measurements"@en ;
+    rdfs:comment "Ideas for collecting each measurement, inside or outside the experience."@en ;
+    spf:sectionOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:sectionOrder 6 .
+
+# product-and-service-development-milestones-for-different-types-of-projects-workshop-template
+spf:workshop-template-section-155 a spf:WorkshopTemplateSection ;
+    rdfs:label "The Agile Product and Service Lifecycle"@en ;
+    rdfs:comment "The milestones (Intake, Discovery, Vision, Scope, Requirements, Implement, Acceptance Testing) and how they flow, non-linearly and in parallel."@en ;
+    spf:sectionOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-156 a spf:WorkshopTemplateSection ;
+    rdfs:label "Deliverables per Milestone"@en ;
+    rdfs:comment "The deliverable sets that belong to each milestone."@en ;
+    spf:sectionOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-157 a spf:WorkshopTemplateSection ;
+    rdfs:label "Workshops per Milestone"@en ;
+    rdfs:comment "Which workshops produce each milestone's deliverables."@en ;
+    spf:sectionOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-158 a spf:WorkshopTemplateSection ;
+    rdfs:label "Project Types and Their Deliverables"@en ;
+    rdfs:comment "How deliverables differ across business-strategy, website, and service-design projects (discovery-only, discovery-plus-design, and full build), and how MVP builds toward MMP."@en ;
+    spf:sectionOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:sectionOrder 4 .
+
+# personal-growth-vision-scope-and-roadmap-workshop-template
+spf:workshop-template-section-163 a spf:WorkshopTemplateSection ;
+    rdfs:label "Personal Growth Vision Components"@en ;
+    rdfs:comment "Your why, growth audiences, problems and opportunities, goals, value per problem, what makes you unique, barriers, costs, and KPIs."@en ;
+    spf:sectionOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-164 a spf:WorkshopTemplateSection ;
+    rdfs:label "Growth Priorities"@en ;
+    rdfs:comment "A MoSCoW matrix ranking your growth opportunities by effort and value."@en ;
+    spf:sectionOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-165 a spf:WorkshopTemplateSection ;
+    rdfs:label "Top Growth Problems"@en ;
+    rdfs:comment "Your top few growth opportunities to work on near-term."@en ;
+    spf:sectionOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-166 a spf:WorkshopTemplateSection ;
+    rdfs:label "Personal Growth Vision Boards (MVP and MMP)"@en ;
+    rdfs:comment "Your near-term and longer-term growth vision, each with vision statement, audiences, problems, goals, value, uniqueness, barriers, costs, and KPIs."@en ;
+    spf:sectionOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-167 a spf:WorkshopTemplateSection ;
+    rdfs:label "Growth Backlog (Epics, Features, Tasks)"@en ;
+    rdfs:comment "Your growth work organized into epics, features, and tasks."@en ;
+    spf:sectionOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-168 a spf:WorkshopTemplateSection ;
+    rdfs:label "Personal Growth Roadmap"@en ;
+    rdfs:comment "Your growth epics and features sequenced into a roadmap over the year."@en ;
+    spf:sectionOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:sectionOrder 6 .
+
+# agile-team-maturity-measurements-workshop-template
+spf:workshop-template-section-109 a spf:WorkshopTemplateSection ;
+    rdfs:label "Agility Ratings (0 to 10)"@en ;
+    rdfs:comment "Rate the past sprint from 0 to 10 on each dimension: Clarity, Psychological Safety, Service Leadership, Cross-Functional Teamwork, Teammate Ownership, and Self-Organization."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-team-maturity-measurements-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-110 a spf:WorkshopTemplateSection ;
+    rdfs:label "Score Reasoning"@en ;
+    rdfs:comment "For each dimension, a sticky note explaining your score and what contributed to it."@en ;
+    spf:sectionOfWorkshop spf:workshop-agile-team-maturity-measurements-workshop-template ;
+    spf:sectionOrder 2 .
+
+# tech-fleet-sprint-demo-slide-deck-template
+spf:workshop-template-section-169 a spf:WorkshopTemplateSection ;
+    rdfs:label "Sprint Goal and What's Done"@en ;
+    rdfs:comment "The sprint goal, and what was and was not completed this sprint."@en ;
+    spf:sectionOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-170 a spf:WorkshopTemplateSection ;
+    rdfs:label "Demo of the Increment"@en ;
+    rdfs:comment "The demonstration of the completed work to stakeholders."@en ;
+    spf:sectionOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-171 a spf:WorkshopTemplateSection ;
+    rdfs:label "What Went Well and Problems Solved"@en ;
+    rdfs:comment "The team's reflections on what went well this sprint and the problems it solved."@en ;
+    spf:sectionOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-172 a spf:WorkshopTemplateSection ;
+    rdfs:label "Stakeholder Feedback and Next Steps"@en ;
+    rdfs:comment "The feedback gathered from stakeholders and how the plan adapts as a result."@en ;
+    spf:sectionOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:sectionOrder 4 .
+
+# customer-experience-strategy-workshop-template
+spf:workshop-template-section-173 a spf:WorkshopTemplateSection ;
+    rdfs:label "Target Personas (prep)"@en ;
+    rdfs:comment "The target personas, with each one's traits and pain points, that the strategy is built around."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-174 a spf:WorkshopTemplateSection ;
+    rdfs:label "Designing for Personas (strategy)"@en ;
+    rdfs:comment "The design strategy for each persona: how you intend to meet their needs and expectations."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-175 a spf:WorkshopTemplateSection ;
+    rdfs:label "Customer Experience Funnel Strategy"@en ;
+    rdfs:comment "How each persona will be supported across the lifecycle funnel (awareness, engagement, consideration, conversion, retention, loyalty), and how you will drive conversion and long-term engagement."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-176 a spf:WorkshopTemplateSection ;
+    rdfs:label "Direction for the Site Map and Content"@en ;
+    rdfs:comment "The content topics and navigation direction each audience needs, readying the Site Map and CX Map workshops (which produce those artifacts)."@en ;
+    spf:sectionOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:sectionOrder 4 .
+
+# brand-strategy-and-identity-workshop-template
+spf:workshop-template-section-189 a spf:WorkshopTemplateSection ;
+    rdfs:label "Mission / Vision / Values"@en ;
+    rdfs:comment "Post your current mission, vision, and values so the group can see them during every part."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-190 a spf:WorkshopTemplateSection ;
+    rdfs:label "Who are we as an org?"@en ;
+    rdfs:comment "Use Simon Sinek's Golden Circle. Start with Why (the reason you exist), then What (what you deliver), then How (the way you work)."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-191 a spf:WorkshopTemplateSection ;
+    rdfs:label "Who needs to know?"@en ;
+    rdfs:comment "Who must know this brand? One audience per sticky."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-192 a spf:WorkshopTemplateSection ;
+    rdfs:label "How will they find out?"@en ;
+    rdfs:comment "Where do people first meet the brand? One place or touchpoint per sticky."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-193 a spf:WorkshopTemplateSection ;
+    rdfs:label "Why should they care?"@en ;
+    rdfs:comment "Why should people pay attention, and what do they gain?"@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-194 a spf:WorkshopTemplateSection ;
+    rdfs:label "Our personality SHOULD be…"@en ;
+    rdfs:comment "On each slider, mark where the brand should sit. Push to the ends, not the middle. Vote with dots."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-195 a spf:WorkshopTemplateSection ;
+    rdfs:label "Our personality SHOULD NOT be…"@en ;
+    rdfs:comment "One trait the brand should never have per sticky, such as preachy, pushy, or cold. Vote the top three to five limits to rule out."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 7 .
+spf:workshop-template-section-196 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Personality Traits"@en ;
+    rdfs:comment "From the agreed personality, pick the four to five traits to invoke across culture, visuals, voice, and community."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 8 .
+spf:workshop-template-section-197 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Archetype"@en ;
+    rdfs:comment "Match the personality to the archetype that fits best. Twelve archetypes in four families (Mark and Pearson, 2001). Vote a primary, plus an optional secondary."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 9 .
+spf:workshop-template-section-198 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Metaphor"@en ;
+    rdfs:comment "If the brand were a thing in the world, what would it be? Fill in ideas, vote the best, decide on one."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 10 .
+spf:workshop-template-section-199 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Promise"@en ;
+    rdfs:comment "The one thing people can always count on, in one sentence in the brand's voice. Fill in, vote, decide."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 11 .
+spf:workshop-template-section-200 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Story"@en ;
+    rdfs:comment "Agree the shape of the story: the customer is the hero and the brand is the guide. Fill each line, read aloud."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 12 .
+spf:workshop-template-section-201 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Assets (Voice and Tone)"@en ;
+    rdfs:comment "The rules for how the brand speaks on every channel."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 13 .
+spf:workshop-template-section-202 a spf:WorkshopTemplateSection ;
+    rdfs:label "Brand Brief"@en ;
+    rdfs:comment "The main output. Copy the agreed result from each part into a one-page source of truth and get a final yes."@en ;
+    spf:sectionOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:sectionOrder 14 .
+
+# nonprofit-strategy-definition-workshop
+spf:workshop-template-section-203 a spf:WorkshopTemplateSection ;
+    rdfs:label "Introduction"@en ;
+    rdfs:comment "Why this workshop exists: a mission-driven org works toward no longer being needed in the world, and starts from why it exists."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 1 .
+spf:workshop-template-section-204 a spf:WorkshopTemplateSection ;
+    rdfs:label "Mission (The Why, What, How)"@en ;
+    rdfs:comment "Use the Golden Circle to separate Why you exist, What you offer, and How you offer it. Then write a one-sentence mission statement: Our mission is to ___."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 2 .
+spf:workshop-template-section-205 a spf:WorkshopTemplateSection ;
+    rdfs:label "Vision (a different world)"@en ;
+    rdfs:comment "Describe the world when the mission is fully accomplished. Action-based, not theoretical. Write: We envision a world where ___."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 3 .
+spf:workshop-template-section-206 a spf:WorkshopTemplateSection ;
+    rdfs:label "Values"@en ;
+    rdfs:comment "Decide the values the organization and its members uphold, and explain each in your own words. Write: These are the values we hold true: ___."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 4 .
+spf:workshop-template-section-207 a spf:WorkshopTemplateSection ;
+    rdfs:label "Positioning"@en ;
+    rdfs:comment "Name the audiences you serve, the problems they face, the other orgs solving them, and what makes you unique. Write a positioning statement using the FOR / WE PROVIDE / THROUGH / UNLIKE format."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 5 .
+spf:workshop-template-section-208 a spf:WorkshopTemplateSection ;
+    rdfs:label "10-Year Commitment"@en ;
+    rdfs:comment "Name the barriers in your way, then the goals, interventions, and measures to overcome them. Write: In the next ten years, we're committed to ___ and we will do this by ___."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 6 .
+spf:workshop-template-section-209 a spf:WorkshopTemplateSection ;
+    rdfs:label "5-Year Strategic Plan"@en ;
+    rdfs:comment "From the commitment, set the strategic goals for the next five years: Over the next five years, our strategic goals are to ___."@en ;
+    spf:sectionOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:sectionOrder 7 .
