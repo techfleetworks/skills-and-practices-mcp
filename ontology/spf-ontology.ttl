@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.16.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.17.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.16.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.17.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -926,6 +926,42 @@ spf:methodologyWorkEnvironments a owl:DatatypeProperty ; rdfs:label "methodology
     skos:definition "The kinds of work environments this methodology suits best."@en ; rdfs:domain spf:Methodology .
 spf:methodologySteps a owl:DatatypeProperty ; rdfs:label "methodology steps"@en ;
     skos:definition "The steps to perform this methodology, as a prose summary. This is written text, not the structured workshop-step individuals."@en ; rdfs:domain spf:Methodology .
+
+#################################################################
+#  MILESTONE ATTRIBUTES                               (added 0.17.0)
+#
+#  A milestone is a measured outcome of work progress (Intake, Scope, Vision,
+#  Requirements, Implement, Acceptance Testing, Launch, Continuous Discovery, and
+#  an "All Milestones" aggregate the source also types as a Milestone). This pass
+#  models each milestone's OWN written facts: its description (rdfs:comment), why
+#  it matters, and when to do it. Its name is its rdfs:label and the learn-more
+#  link is rdfs:seeAlso (the URL is labelled once, as the sibling classes do).
+#  Instances live in data/milestones.ttl.
+#
+#  DEFERRED, by decision, to a later pass:
+#   - Ordering. The source's "Milestone Order" has ties (two milestones share
+#     rank 3) and a 0 for the "All Milestones" aggregate, and its "Should Be Done
+#     Before"/"Should Be Done After" columns are NOT inverse-consistent (three
+#     pairs disagree). Storing them as spf:milestonePrecedesMilestone (which this
+#     schema declares transitive with a clean inverse) would assert an order the
+#     data does not actually hold, so the ordering waits for the maintainer's read.
+#   - Cross-class links: the deliverables, skills, practices, and activities in the
+#     milestone (they resolve to existing individuals, and the skill/activity lists
+#     look like roll-ups), the RACI roles (named two ways — job functions AND team
+#     functions), and the projects, project phases, project types, and workshops a
+#     milestone appears in. Several target classes are not built yet (Project,
+#     ProjectType, Project Phase, Team Function), and the RACI shape repeats the
+#     Duty decision, so these are a modeling decision left for the maintainer.
+#   - The splash image is presentation metadata, not stored. The "affects other
+#     milestones" column is empty in the source.
+#################################################################
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed). The description is rdfs:comment.
+spf:milestoneImportance a owl:DatatypeProperty ; rdfs:label "milestone importance"@en ;
+    skos:definition "Why this milestone matters."@en ; rdfs:domain spf:Milestone .
+spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"@en ;
+    skos:definition "When to do this milestone in a project."@en ; rdfs:domain spf:Milestone .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.

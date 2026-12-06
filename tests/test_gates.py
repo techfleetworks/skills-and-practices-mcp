@@ -14,6 +14,7 @@ Covers:
   * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
   * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
   * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields)
+  * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -45,7 +46,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 201  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 218  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1007,6 +1008,104 @@ with tempfile.TemporaryDirectory() as tmp:
          {"raw": b"Agile Method Name\n\x81\x81 bad bytes\n"}, "could not decode"),
     ]:
         rc, msg, wrote = meth(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  8. tools/build_milestone_instances.py
+# =====================================================================
+print("build_milestone_instances.py")
+
+MILE_GEN = REPO / "tools" / "build_milestone_instances.py"
+MILE_COLS = ["Milestone Name", "Data Type", "Where Can I Learn More?",
+             "Milestone Description", "Why Is This Milestone Important?",
+             "When Should You Do This Milestone In Projects?"]
+MILE_PROSE_DECL = ('spf:milestoneImportance a owl:DatatypeProperty ; '
+                   'rdfs:label "milestone importance"')
+MILE_DOMAIN = ('skos:definition "When to do this milestone in a project."@en ; '
+               'rdfs:domain spf:Milestone .')
+
+
+def mile_row(name="Intake", learn="Atlassian Agile Coach: https://www.atlassian.com/agile"):
+    return {"Milestone Name": name, "Data Type": "Milestone",
+            "Where Can I Learn More?": learn, "Milestone Description": "desc",
+            "Why Is This Milestone Important?": "why",
+            "When Should You Do This Milestone In Projects?": "when"}
+
+
+def mile_base():
+    return [mile_row("Intake"), mile_row("Scope")]
+
+
+def mile(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "milestones.csv", [c for c in MILE_COLS if c != drop],
+              mile_base() if rows is None else rows)
+    if raw is not None:
+        (src / "milestones.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([MILE_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = mile(tmp)
+    check(rc == 0 and wrote, "CONTROL valid milestones -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "milestones.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:Milestone a owl:Class",
+                              "spf:Milestone a owl:Thing")},
+         "as an owl:Class"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_PROSE_DECL,
+                              MILE_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:milestoneImportance as an owl:DatatypeProperty"),
+        ("schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_DOMAIN,
+                              MILE_DOMAIN.replace(" ; rdfs:domain spf:Milestone", ""))},
+         "must have rdfs:domain spf:Milestone"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Why Is This Milestone Important?"},
+         "is missing consumed column"),
+        ("Data Type not Milestone",
+         {"rows": [dict(mile_row("Intake"), **{"Data Type": "Workshop"}),
+                   mile_row("Scope")]}, "expected 'Milestone'"),
+        ("blank required written field",
+         {"rows": [dict(mile_row("Intake"), **{"Milestone Description": ""}),
+                   mile_row("Scope")]}, "a required written field"),
+        ("learn-more cell has no URL",
+         {"rows": [dict(mile_row("Intake"), **{"Where Can I Learn More?": "no link here"}),
+                   mile_row("Scope")]}, "has no http(s) URL"),
+        ("one URL labelled two ways",
+         {"rows": [mile_row("Intake", learn="Label One: https://ex.com/a"),
+                   mile_row("Scope", learn="Label Two: https://ex.com/a")]},
+         "labelled two ways"),
+        ("name slugs to empty", {"rows": [mile_row("!!!"), mile_row("Scope")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [mile_row("Intake!"), mile_row("Intake?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(mile_row("Intake"), **{"Milestone Name": ""}), mile_row("Scope")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Milestone Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = mile(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
