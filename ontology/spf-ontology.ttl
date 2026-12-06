@@ -7,10 +7,10 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.9.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.12.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
-#  relationship vocabulary. The instance data (the 1,187 records
+#  relationship vocabulary. The instance data (the records
 #  and their links) stays in the data/ files and references this
 #  schema by namespace — this file is intentionally small.
 #
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.11.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.12.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -98,7 +98,7 @@ spf:requiresSkill a owl:ObjectProperty ; rdfs:label "requires skill"@en ;
 spf:skillRequiredBy a owl:ObjectProperty ; rdfs:label "skill required by"@en ; rdfs:domain spf:Skill .
 
 spf:dutyRequiresSkill          rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Duty ;
-    skos:definition "The skills a duty calls for. DERIVED (0.11.0), not stored: the union of the skills required by the activities the duty is Responsible, Accountable, or Consulted for (not Informed), so it cannot drift from the activity data. Including Consulted is a deliberate choice and makes this a broad set, since a duty can be consulted on many activities, so for several duties it covers most of the skill catalogue. That breadth is intended, not an error. See the property chains below."@en ;
+    skos:definition "The skills a duty calls for. DERIVED (0.11.0), not stored: the union of the skills required by the activities the duty is Responsible, Accountable, or Consulted for (not Informed), so it cannot drift from the activity data. This is not the hand-picked list the framework gives each duty, which is spf:dutyCoreSkill. Including Consulted is a deliberate choice and makes this a broad set, since a duty can be consulted on many activities, so for several duties it covers most of the skill catalogue. That breadth is intended, not an error. See the property chains below."@en ;
     owl:propertyChainAxiom ( spf:dutyComprisesActivity spf:activityRequiresSkill ) ;
     owl:propertyChainAxiom ( spf:dutyAccountableForActivity spf:activityRequiresSkill ) ;
     owl:propertyChainAxiom ( spf:dutyConsultedOnActivity spf:activityRequiresSkill ) .
@@ -108,7 +108,8 @@ spf:deliverableRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domai
     skos:definition "The skills a deliverable calls for. DERIVED (0.10.0), not stored: the union of the hard skills required by the activities the deliverable requires, so it cannot drift from the activity data. See the property chain below."@en ;
     owl:propertyChainAxiom ( spf:deliverableRequiresActivity spf:activityRequiresSkill ) .
 spf:jobFunctionRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:JobFunction ;
-    skos:definition "A job function points to the skills a person is expected to have."@en .
+    skos:definition "The skills a job function calls for. DERIVED (0.12.0), not stored: the union over the duties the job function comprises of each duty's core skills (spf:dutyCoreSkill), so it cannot drift from the duty data. It rolls up the hand-picked core list, not the broader derived spf:dutyRequiresSkill, so a job function can list fewer skills here than one of its own duties derives. A person qualifies for the job function by having them. See the property chain below."@en ;
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCoreSkill ) .
 spf:methodologyRequiresSkill   rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Methodology ;
     skos:definition "A methodology calls for certain skills, like facilitation or planning, to run it well."@en .
 spf:toolRequiresSkill          rdfs:subPropertyOf spf:requiresSkill ; rdfs:domain spf:Tool ;
@@ -158,7 +159,8 @@ spf:projectProducesDeliverable        rdfs:subPropertyOf spf:produces ; rdfs:dom
 spf:workshopProducesDeliverable       rdfs:subPropertyOf spf:produces ; rdfs:domain spf:Workshop ;
     skos:definition "Many workshops are designed to produce a specific deliverable."@en .
 spf:jobFunctionProducesDeliverable    rdfs:subPropertyOf spf:produces ; rdfs:domain spf:JobFunction ;
-    skos:definition "Each job function is known for the deliverables it produces."@en .
+    skos:definition "The deliverables a job function is known for. DERIVED (0.12.0), not stored: the union over the duties the job function comprises of the deliverables each duty is responsible for, so it cannot drift from the duty data. See the property chain below."@en ;
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyResponsibleForDeliverable ) .
 spf:specializationProducesDeliverable rdfs:subPropertyOf spf:produces ; rdfs:domain spf:JobSpecialization ;
     skos:definition "Each specialization tends to produce its own kinds of deliverables."@en .
 
@@ -616,12 +618,12 @@ spf:practiceInvolvedInDuty a owl:ObjectProperty ; rdfs:label "practice involved 
 # and include a few skills that derivation does not reach. Duty is their single
 # owner; written once from the duty side, inverses free via owl:inverseOf.
 spf:dutyCoreSkill a owl:ObjectProperty ; rdfs:label "duty core skill"@en ;
-    skos:definition "A skill the framework lists as required for the duty. Hand-picked, and stored from the \"Skills Required For the Duty\" column."@en ;
+    skos:definition "A skill the framework lists as required for the duty. Hand-picked, and stored from the \"Skills Required For the Duty\" column. It is not the derived spf:dutyRequiresSkill and is not a subset of it: the list is shorter, and a few of its skills are not reached by that derivation."@en ;
     rdfs:domain spf:Duty ; rdfs:range spf:Skill ; owl:inverseOf spf:coreSkillOfDuty .
 spf:coreSkillOfDuty a owl:ObjectProperty ; rdfs:label "core skill of duty"@en .
 
 spf:dutyFoundationalSkill a owl:ObjectProperty ; rdfs:label "duty foundational skill"@en ;
-    skos:definition "A skill that forms part of the foundation a duty is built on. Hand-picked, and stored from the \"Foundational Skills\" column."@en ;
+    skos:definition "A skill that forms part of the foundation a duty is built on. Hand-picked, and stored from the \"Foundational Skills\" column. It is a separate list from spf:dutyCoreSkill and from the derived spf:dutyRequiresSkill."@en ;
     rdfs:domain spf:Duty ; rdfs:range spf:Skill ; owl:inverseOf spf:foundationalSkillOfDuty .
 spf:foundationalSkillOfDuty a owl:ObjectProperty ; rdfs:label "foundational skill of duty"@en .
 
@@ -631,6 +633,62 @@ spf:dutyImportance a owl:DatatypeProperty ; rdfs:label "duty importance"@en ;
     skos:definition "Why the duty matters to a project's success."@en ; rdfs:domain spf:Duty .
 spf:dutyEnjoyIf a owl:DatatypeProperty ; rdfs:label "duty enjoy if"@en ;
     skos:definition "Signs a person might enjoy taking on this duty."@en ; rdfs:domain spf:Duty .
+
+#################################################################
+#  JOB FUNCTION ATTRIBUTES & LINKS                   (added 0.12.0)
+#
+#  A job function carries a description, an "enjoy it if" explainer, and the
+#  other job titles it goes by. Its OWNED links are the duties it comprises
+#  (spf:jobFunctionComprisesDuty, above) and the activities it requires
+#  (spf:jobFunctionRequiresActivity). Everything else is DERIVED, not stored.
+#  Through its duties: its required skills (spf:jobFunctionRequiresSkill, above,
+#  from each duty's core skills), its foundational skills
+#  (spf:jobFunctionFoundationalSkill, from each duty's foundational skills), and
+#  its deliverables (spf:jobFunctionProducesDeliverable, above, from each duty's
+#  responsible deliverables). Through its required activities: its practices
+#  (spf:jobFunctionInvolvesPractice). The source columns for all four are exact
+#  rollups, proven at build time before they are dropped. Links to tools, specializations, project types, milestones,
+#  workshops, methodologies, company types, job industries, and peer job
+#  functions wait for those classes or a source column. Instances live in
+#  data/job-functions.ttl.
+#################################################################
+
+# OWNED link: the activities a job function requires. A hand-picked list that
+# is not a rollup of its duties: it mostly falls within the activities its duties
+# are Responsible for, but not always, and rarely equals them. So it is stored,
+# not derived. Written once from the job-function side; the reverse is free via
+# owl:inverseOf.
+spf:jobFunctionRequiresActivity a owl:ObjectProperty ; rdfs:label "job function requires activity"@en ;
+    skos:definition "An activity the framework lists as required for the job function. Hand-picked, and not the same as the activities its duties are Responsible for."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:Activity ;
+    owl:inverseOf spf:activityRequiredByJobFunction .
+spf:activityRequiredByJobFunction a owl:ObjectProperty ; rdfs:label "activity required by job function"@en .
+
+# DERIVED, never stored: a job function's foundational skills are the
+# foundational skills of the duties it comprises. Kept DISTINCT from
+# spf:jobFunctionRequiresSkill; the two lists differ, so this is its own
+# property, not a sub-property of requiresSkill.
+spf:jobFunctionFoundationalSkill a owl:ObjectProperty ; rdfs:label "job function foundational skill"@en ;
+    skos:definition "A skill that forms part of the foundation a job function is built on. Derived from the duties the job function comprises, as the union of their foundational skills, not stored."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:Skill ;
+    owl:inverseOf spf:foundationalSkillOfJobFunction ;
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyFoundationalSkill ) .
+spf:foundationalSkillOfJobFunction a owl:ObjectProperty ; rdfs:label "foundational skill of job function"@en .
+
+# DERIVED, never stored: the practices a job function involves are the practices
+# involved in the activities it requires. The property chain lets a reasoner
+# compute them, so there is no second copy to drift.
+spf:jobFunctionInvolvesPractice a owl:ObjectProperty ; rdfs:label "job function involves practice"@en ;
+    skos:definition "A practice that shapes how a job function is carried out. Derived from the activities the job function requires, as the union of their involved practices, not stored."@en ;
+    rdfs:domain spf:JobFunction ; rdfs:range spf:Practice ;
+    owl:inverseOf spf:practiceInvolvedInJobFunction ;
+    owl:propertyChainAxiom ( spf:jobFunctionRequiresActivity spf:activityInvolvesPractice ) .
+spf:practiceInvolvedInJobFunction a owl:ObjectProperty ; rdfs:label "practice involved in job function"@en .
+
+spf:jobFunctionEnjoyIf a owl:DatatypeProperty ; rdfs:label "job function enjoy if"@en ;
+    skos:definition "Signs a person might enjoy taking on this job function."@en ; rdfs:domain spf:JobFunction .
+spf:jobFunctionAlternateTitle a owl:DatatypeProperty ; rdfs:label "job function alternate title"@en ;
+    skos:definition "Another job title a job function commonly goes by in the world."@en ; rdfs:domain spf:JobFunction .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.

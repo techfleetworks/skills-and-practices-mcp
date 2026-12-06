@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""
+Proof that the repository's gates can fail. Each case runs the REAL script as a
+subprocess against a small fixture with one planted violation and requires
+exit 1, the right message, and (for the generators) no output file. A control
+case with no violation must exit 0. A gate that passes a planted violation is
+blind, and this script exits 1.
+
+Covers:
+  * tools/check_ontology.py          (the architecture gate)
+  * tools/build_duty_instances.py    (fail-closed gates)
+  * tools/build_jobfunction_instances.py (fail-closed gates, schema-bound chains)
+
+It needs only this repo (no framework source CSVs), so it runs in CI.
+
+Run:  python tests/test_gates.py
+"""
+import csv
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from rdflib import Graph, OWL
+
+REPO = Path(__file__).resolve().parent.parent
+SCHEMA = REPO / "ontology" / "spf-ontology.ttl"
+SCHEMA_TEXT = SCHEMA.read_text(encoding="utf-8")
+CHECK = REPO / "tools" / "check_ontology.py"
+DUTY_GEN = REPO / "tools" / "build_duty_instances.py"
+JF_GEN = REPO / "tools" / "build_jobfunction_instances.py"
+
+g = Graph()
+g.parse(data=SCHEMA_TEXT, format="turtle")
+NS = next(str(u) for p, u in g.namespaces() if p == "spf")
+P = f"@prefix spf: <{NS}> .\n"
+CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCoreSkill )"
+
+fails = []
+ran = 0
+FLOOR = 72  # the number of cases below; a run that executes fewer is not a pass
+
+
+def check(cond, label, detail=""):
+    global ran
+    ran += 1
+    print(("  ok  " if cond else "FAIL  ") + label + ("" if cond else f"\n        {detail[-400:]}"))
+    if not cond:
+        fails.append(label)
+
+
+def run(cmd):
+    p = subprocess.run([sys.executable, "-I", *map(str, cmd)], capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+def must_fail(label, rc, msg, needle, wrote=False):
+    check(rc == 1 and needle in msg and not wrote, f"{label} -> exit 1, names '{needle}'",
+          f"rc={rc} wrote={wrote} output={msg}")
+
+
+def write_csv(path, fields, rows):
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        wr.writeheader()
+        wr.writerows(rows)
+
+
+def swap(text, old, new):
+    assert text.count(old) == 1, f"fixture drift: expected exactly one {old!r}"
+    return text.replace(old, new)
+
+
+# =====================================================================
+#  1. tools/check_ontology.py, against a copy of the real repo data
+# =====================================================================
+print("check_ontology.py")
+
+
+def gate(tmp, schema_text=SCHEMA_TEXT, plant=None, empty=False, mutate=None):
+    d = Path(tmp) / "data"
+    shutil.rmtree(d, ignore_errors=True)
+    d.mkdir()
+    if not empty:
+        for f in (REPO / "data").glob("*.ttl"):
+            shutil.copy(f, d / f.name)
+    if plant is not None:
+        (d / "zz-planted.ttl").write_text(P + plant, encoding="utf-8")
+    if mutate:
+        mutate(d)
+    schema = Path(tmp) / "schema.ttl"
+    schema.write_text(schema_text, encoding="utf-8")
+    return run([CHECK, "--schema", schema, "--data-dir", d])
+
+
+def strip_predicate(file_name, predicate):
+    def go(d):
+        gg = Graph()
+        gg.parse(data=(d / file_name).read_text(encoding="utf-8"), format="turtle")
+        n = len(gg)
+        gg.remove((None, gg.namespace_manager.expand_curie(predicate), None))
+        assert len(gg) < n, f"fixture drift: no {predicate} in {file_name}"
+        (d / file_name).write_text(gg.serialize(format="turtle"), encoding="utf-8")
+    return go
+
+
+def schema_without(predicate, subject=None):
+    gg = Graph()
+    gg.parse(data=SCHEMA_TEXT, format="turtle")
+    n = len(gg)
+    gg.remove((subject, predicate, None))
+    assert len(gg) < n, f"fixture drift: nothing to remove for {predicate}"
+    return gg.serialize(format="turtle")
+
+
+def drop_file(name):
+    def go(d):
+        (d / name).unlink()
+    return go
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg = gate(tmp)
+    check(rc == 0 and "OK: architecture gate passed" in msg, "CONTROL real data -> exit 0", msg)
+    must_fail("derived property stored",
+              *gate(tmp, plant="spf:job-function-engineer spf:jobFunctionRequiresSkill spf:skill-planted .\n"
+                               "spf:skill-planted a spf:Skill .\n"),
+              "is derived by property chain and must not be stored")
+    must_fail("both directions of an inverse stored",
+              *gate(tmp, plant="spf:skill-planted a spf:Skill ; spf:coreSkillOfDuty spf:duty-planted .\n"
+                               "spf:duty-planted a spf:Duty .\n"),
+              "both directions of an inverse pair are stored")
+    must_fail("undeclared predicate",
+              *gate(tmp, plant="spf:skill-planted a spf:Skill ; spf:notInTheSchema spf:skill-planted .\n"),
+              "which the schema does not declare")
+    must_fail("dangling link",
+              *gate(tmp, plant="spf:duty-planted a spf:Duty ; spf:dutyCoreSkill spf:skill-nobody-typed .\n"),
+              "which neither the data nor the schema types")
+    must_fail("inverse of a derived property stored",
+              *gate(tmp, plant="spf:skill-planted a spf:Skill ; "
+                               "spf:foundationalSkillOfJobFunction spf:job-function-planted .\n"
+                               "spf:job-function-planted a spf:JobFunction .\n"),
+              "is the inverse of derived property")
+    must_fail("undeclared class",
+              *gate(tmp, plant="spf:thing-planted a spf:NotAClass .\n"),
+              "a class the schema does not declare")
+    must_fail("link to an individual of the wrong class",
+              *gate(tmp, plant="spf:duty-planted a spf:Duty ; spf:dutyCoreSkill spf:deliverable-planted .\n"
+                               "spf:deliverable-planted a spf:Deliverable .\n"),
+              "the property's declared range")
+    must_fail("literal on an object property",
+              *gate(tmp, plant='spf:duty-planted a spf:Duty ; spf:dutyCoreSkill "not an individual" .\n'),
+              "holds a literal")
+    must_fail("literal on a property typed only through its parent",
+              *gate(tmp, plant='spf:job-function-planted a spf:JobFunction ; '
+                               'spf:jobFunctionComprisesDuty "not an individual" .\n'),
+              "spf:jobFunctionComprisesDuty holds a literal")
+    must_fail("wrong class, range inherited from the parent property",
+              *gate(tmp, plant="spf:activity-planted a spf:Activity ; "
+                               "spf:activityRequiresSkill spf:deliverable-planted .\n"
+                               "spf:deliverable-planted a spf:Deliverable .\n"),
+              "the property's declared range")
+    must_fail("property used on a subject of the wrong class",
+              *gate(tmp, plant="spf:skill-planted a spf:Skill ; spf:dutyCoreSkill spf:skill-planted .\n"),
+              "the property's declared domain")
+    must_fail("rollup stored on the parent of a derived property",
+              *gate(tmp, plant="spf:job-function-planted a spf:JobFunction ; "
+                               "spf:requiresSkill spf:skill-planted .\n"
+                               "spf:skill-planted a spf:Skill .\n"),
+              "storing it there would store a rollup")
+    must_fail("a data file no chain reaches is missing",
+              *gate(tmp, mutate=drop_file("practice-skill-distinction.ttl")),
+              "the schema points at spf:practice-skill-distinction")
+    must_fail("chain names an undeclared link",
+              *gate(tmp, schema_text=swap(SCHEMA_TEXT, CORE_CHAIN,
+                                          CORE_CHAIN.replace("dutyCoreSkill", "notDeclaredLink"))),
+              "names spf:notDeclaredLink, which the schema does not declare")
+    must_fail("chain emptied of its second link",
+              *gate(tmp, mutate=strip_predicate("duties.ttl", "spf:dutyCoreSkill")),
+              "chain derives nothing from the data")
+    must_fail("a data file is missing",
+              *gate(tmp, mutate=drop_file("job-functions.ttl")),
+              "chain derives nothing from the data")
+    must_fail("schema and data on different namespaces",
+              *gate(tmp, schema_text=SCHEMA_TEXT.replace(NS, NS.replace("ns#", "ns2#"))),
+              "uses no predicate in the schema's namespace")
+    must_fail("no data files", *gate(tmp, empty=True), "no data files")
+    must_fail("data files hold no triples", *gate(tmp, empty=True, plant=""), "hold no triples")
+    must_fail("schema with no chains", *gate(tmp, schema_text=schema_without(OWL.propertyChainAxiom)),
+              "declares no owl:propertyChainAxiom")
+    must_fail("schema with no inverses", *gate(tmp, schema_text=schema_without(OWL.inverseOf)),
+              "declares no owl:inverseOf")
+    must_fail("schema with no spf prefix", *gate(tmp, schema_text=SCHEMA_TEXT.replace("spf:", "zzz:")),
+              "no '@prefix spf:'")
+    must_fail("schema file missing",
+              *run([CHECK, "--schema", Path(tmp) / "nope.ttl", "--data-dir", REPO / "data"]),
+              "schema not found")
+    must_fail("unparsable data file", *gate(tmp, plant="this is not turtle\n"), "could not parse")
+
+# =====================================================================
+#  2. tools/build_duty_instances.py
+# =====================================================================
+print("build_duty_instances.py")
+
+DUTY_LINK_COLS = ["Responsible Tasks", "Accountable Tasks", "Consulted Tasks", "Informed Tasks",
+                  "Responsible Deliverables", "Skills Required For the Duty", "Foundational Skills"]
+DUTY_BASE = {"Duty Name": "Test Duty", "Duty Description": "d",
+             "What Does It Take for This Duty To Succeed?": "s",
+             "Why Is This Duty Important to Project Success?": "i",
+             "You Might Enjoy This Duty If...": "e",
+             "Where Can I Learn More?": "ref https://example.com/x",
+             "Responsible Tasks": "Alpha", "Accountable Tasks": "Alpha", "Consulted Tasks": "Alpha",
+             "Informed Tasks": "Alpha", "Responsible Deliverables": "X",
+             "Skills Required For the Duty": "One", "Foundational Skills": "One"}
+# The one duty the generator allows to have empty link cells (ALLOWED_EMPTY).
+EVERYONE = dict(DUTY_BASE, **{"Duty Name": "Everyone", "Informed Tasks": "",
+                              "Skills Required For the Duty": "", "Foundational Skills": ""})
+DUTY_TTL = {
+    "activities.ttl": P + "spf:activity-alpha a spf:Activity ; spf:activityRequiresSkill spf:skill-one .\n"
+                          "spf:activity-beta a spf:Activity .\n",
+    "deliverables.ttl": P + "spf:deliverable-x a spf:Deliverable .\n",
+    "skills.ttl": P + "spf:skill-one a spf:Skill .\n",
+}
+
+
+def duty(tmp, rows=None, drop=None, schema_text=None, **over):
+    d = Path(tmp)
+    for n, t in DUTY_TTL.items():
+        (d / n).write_text(t, encoding="utf-8")
+    if rows is None:
+        rows = [dict(EVERYONE), dict(DUTY_BASE, **over)]
+    write_csv(d / "duties.csv", [c for c in DUTY_BASE if c != drop], rows)
+    write_csv(d / "deliverables.csv", ["Deliverable Name", "Duty Who Owns the Deliverable"],
+              [{"Deliverable Name": "X", "Duty Who Owns the Deliverable": ""}])
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = d / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = d / "out.ttl"
+    out.unlink(missing_ok=True)  # so a file can only mean THIS run wrote it
+    rc, msg = run([DUTY_GEN, "--duties-csv", d / "duties.csv", "--deliverables-csv", d / "deliverables.csv",
+                   "--activities-ttl", d / "activities.ttl", "--deliverables-ttl", d / "deliverables.ttl",
+                   "--skills-ttl", d / "skills.ttl", "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+def duty_chains_to_informed():
+    t = SCHEMA_TEXT
+    for first in ("dutyComprisesActivity", "dutyAccountableForActivity", "dutyConsultedOnActivity"):
+        t = swap(t, f"( spf:{first} spf:activityRequiresSkill )",
+                 "( spf:dutyInformedOfActivity spf:activityRequiresSkill )")
+    return t
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = duty(tmp)
+    check(rc == 0 and wrote, "CONTROL valid duties -> exit 0 + file", msg)
+    rc, msg, wrote = duty(tmp, **{"Responsible Tasks": "Beta", "Consulted Tasks": "Beta"})
+    check(rc == 0 and wrote, "CONTROL one R/A/C activity has a skill -> exit 0 + file", msg)
+    for col in DUTY_LINK_COLS:
+        rc, msg, wrote = duty(tmp, **{col: ""})
+        must_fail(f"emptied cell '{col}'", rc, msg, "empty link cell", wrote)
+    rc, msg, wrote = duty(tmp, rows=[dict(EVERYONE, **{"Informed Tasks": "Alpha"}), dict(DUTY_BASE)])
+    must_fail("allow-listed cell no longer empty", rc, msg, "ALLOWED_EMPTY is stale", wrote)
+    rc, msg, wrote = duty(tmp, rows=[dict(DUTY_BASE)])
+    must_fail("allow-listed duty gone", rc, msg, "ALLOWED_EMPTY is stale", wrote)
+    rc, msg, wrote = duty(tmp, **{"Responsible Tasks": "Beta", "Accountable Tasks": "Beta",
+                                  "Consulted Tasks": "Beta"})
+    must_fail("no R/A/C activity has a skill", rc, msg, "derive zero skills", wrote)
+    # Gate 6 must follow the schema's own dutyRequiresSkill chains.
+    rc, msg, wrote = duty(tmp, **{"Informed Tasks": "Beta"})
+    check(rc == 0 and wrote, "CONTROL Informed activity has no skill, real schema -> exit 0 + file", msg)
+    rc, msg, wrote = duty(tmp, schema_text=duty_chains_to_informed(), **{"Informed Tasks": "Beta"})
+    must_fail("schema skill chains repointed to Informed", rc, msg, "derive zero skills", wrote)
+    rc, msg, wrote = duty(tmp, schema_text=schema_without(
+        OWL.propertyChainAxiom, g.namespace_manager.expand_curie("spf:dutyRequiresSkill")))
+    must_fail("schema skill chains removed", rc, msg, "declares no property chain for spf:dutyRequiresSkill", wrote)
+    rc, msg, wrote = duty(tmp, schema_text=swap(
+        SCHEMA_TEXT, "( spf:dutyConsultedOnActivity spf:activityRequiresSkill )",
+        "( spf:dutyConsultedOnActivity spf:activityInvolvesPractice )"))
+    must_fail("schema skill chain malformed", rc, msg, "is not (an owned duty->activity link)", wrote)
+    blank = dict(DUTY_BASE, **{"Duty Name": ""})
+    for label, kw, needle in [
+        ("unknown activity", {"Accountable Tasks": "Nope"}, "unknown activity"),
+        ("unknown deliverable", {"Responsible Deliverables": "Nope"}, "unknown deliverable"),
+        ("unknown core skill", {"Skills Required For the Duty": "Nope"}, "unknown skill"),
+        ("empty prose", {"Duty Description": ""}, "missing prose"),
+        ("no learn-more URL", {"Where Can I Learn More?": "no link"}, "missing learn-more URL"),
+        ("name slugs to empty", {"Duty Name": "!!!"}, "empty slug"),
+        ("column removed", {"drop": "Foundational Skills"}, "missing consumed column"),
+        ("row with data, blank name", {"rows": [dict(EVERYONE), dict(DUTY_BASE), blank]}, "blank 'Duty Name'"),
+        ("duplicate name", {"rows": [dict(EVERYONE), dict(DUTY_BASE), dict(DUTY_BASE)]}, "duplicate duty"),
+    ]:
+        rc, msg, wrote = duty(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  3. tools/build_jobfunction_instances.py
+# =====================================================================
+print("build_jobfunction_instances.py")
+
+ALT = "Other Job Titles You May See in the World"
+JF_BASE = {"Job Function": "Test JF", "Job Function Description": "d",
+           "You May Like This Job Function If...": "e", ALT: "T1, T2",
+           "Associated Duties": "D", "Required Activities": "Alpha",
+           "Skills Required for the Role": "One", "Foundational Skills": "Two",
+           "Responsible Deliverables": "X", "Practices": "P"}
+JF_TTL = {
+    "skills.ttl": P + "spf:skill-one a spf:Skill .\nspf:skill-two a spf:Skill .\n",
+    "practices.ttl": P + "spf:practice-p a spf:Practice .\n",
+    "activities.ttl": P + "spf:activity-alpha a spf:Activity ; spf:activityInvolvesPractice spf:practice-p .\n",
+    "deliverables.ttl": P + "spf:deliverable-x a spf:Deliverable .\nspf:deliverable-y a spf:Deliverable .\n",
+    "duties.ttl": P + "spf:duty-d a spf:Duty ; spf:dutyResponsibleForDeliverable spf:deliverable-x ; "
+                      "spf:dutyCoreSkill spf:skill-one ; spf:dutyFoundationalSkill spf:skill-two .\n",
+}
+
+
+def jf(tmp, rows=None, drop=None, schema_text=None, ttl=None, **over):
+    d = Path(tmp)
+    for n, t in dict(JF_TTL, **(ttl or {})).items():
+        (d / n).write_text(t, encoding="utf-8")
+    if rows is None:
+        rows = [dict(JF_BASE, **over)]
+    write_csv(d / "jf.csv", [c for c in JF_BASE if c != drop], rows)
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = d / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = d / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([JF_GEN, "--job-functions-csv", d / "jf.csv", "--skills-ttl", d / "skills.ttl",
+                   "--practices-ttl", d / "practices.ttl", "--activities-ttl", d / "activities.ttl",
+                   "--deliverables-ttl", d / "deliverables.ttl", "--duties-ttl", d / "duties.ttl",
+                   "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = jf(tmp)
+    check(rc == 0 and wrote, "CONTROL valid job function -> exit 0 + file", msg)
+    blank = dict(JF_BASE, **{"Job Function": ""})
+    for label, kw, needle in [
+        ("empty prose", {"Job Function Description": ""}, "missing prose"),
+        ("empty alternate titles", {ALT: ""}, "missing prose or alternate titles"),
+        ("title column removed", {"drop": ALT}, "missing consumed column"),
+        ("derived column removed", {"drop": "Foundational Skills"}, "missing consumed column"),
+        ("row with data, blank name", {"rows": [dict(JF_BASE), blank]}, "blank 'Job Function'"),
+        ("duplicate name", {"rows": [dict(JF_BASE), dict(JF_BASE)]}, "duplicate job function"),
+        ("name slugs to empty", {"Job Function": "!!!"}, "empty slug"),
+        ("unknown duty", {"Associated Duties": "Nope"}, "unknown duty"),
+        ("empty owned link", {"Required Activities": ""}, "missing a required owned link"),
+        ("required skills unfaithful", {"Skills Required for the Role": "One,Two"}, "derivation NOT faithful"),
+        ("foundational unfaithful", {"Foundational Skills": ""}, "derivation NOT faithful"),
+        ("deliverables unfaithful", {"Responsible Deliverables": "X,Y"}, "derivation NOT faithful"),
+        ("practices unfaithful", {"Practices": ""}, "derivation NOT faithful"),
+        ("unknown stored skill", {"Skills Required for the Role": "Zed"}, "unknown skill"),
+        # The proof must be about the schema's own chains, not a private copy.
+        ("schema chain removed",
+         {"schema_text": swap(SCHEMA_TEXT, " ;\n    " + CORE_CHAIN + " .", " .")},
+         "exactly one two-link property chain"),
+        ("schema chain duplicated",
+         {"schema_text": swap(SCHEMA_TEXT, CORE_CHAIN + " .", CORE_CHAIN + " ;\n    "
+                              "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyFoundationalSkill ) .")},
+         "exactly one two-link property chain"),
+        ("schema chain repointed to another list",
+         {"schema_text": swap(SCHEMA_TEXT, CORE_CHAIN, CORE_CHAIN.replace("dutyCoreSkill", "dutyFoundationalSkill"))},
+         "derivation NOT faithful"),
+        ("schema chain has three links",
+         {"schema_text": swap(SCHEMA_TEXT, CORE_CHAIN, CORE_CHAIN[:-2] + " spf:hasPrerequisiteSkill )")},
+         "exactly one two-link property chain"),
+        ("built data has no triples for a chain's second link",
+         {"ttl": {"duties.ttl": P + "spf:duty-d a spf:Duty ; spf:dutyResponsibleForDeliverable "
+                                "spf:deliverable-x ; spf:dutyFoundationalSkill spf:skill-two .\n"}},
+         "no spf:dutyCoreSkill triples"),
+        ("built data has no individuals of a class",
+         {"ttl": {"practices.ttl": P}}, "no spf:Practice individuals"),
+        ("schema chain starts at a link not written here",
+         {"schema_text": swap(SCHEMA_TEXT, CORE_CHAIN, CORE_CHAIN.replace("jobFunctionComprisesDuty", "dutyComprisesActivity"))},
+         "not an owned link written here"),
+    ]:
+        rc, msg, wrote = jf(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
+if ran < FLOOR:  # fail closed: a harness that silently ran few cases is not a pass
+    print(f"ERROR: only {ran} cases ran; expected at least {FLOOR}", file=sys.stderr)
+    sys.exit(1)
+sys.exit(1 if fails else 0)
