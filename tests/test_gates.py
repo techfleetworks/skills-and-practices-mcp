@@ -13,6 +13,7 @@ Covers:
   * tools/build_workshop_instances.py (fail-closed gates, mirrors, schema-bound chains)
   * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
   * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
+  * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -44,7 +45,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 184  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 201  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -905,6 +906,107 @@ with tempfile.TemporaryDirectory() as tmp:
         ("unparsable workshops.ttl", {"ttl": "@@@ not turtle @@@\n"}, "could not parse"),
     ]:
         rc, msg, wrote = step(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  7. tools/build_methodology_instances.py
+# =====================================================================
+print("build_methodology_instances.py")
+
+METH_GEN = REPO / "tools" / "build_methodology_instances.py"
+METH_COLS = ["Agile Method Name", "Data Type", "Resource to Learn More",
+             "When Is This Method Used?", "Who Created This Method?",
+             "How Does This Method Compare to to Other Agile Methods?",
+             "During While Kinds of Work Environments Is It Best to Use This Method?",
+             "Steps to Perform the Method"]
+METH_PROSE_DECL = ('spf:methodologyWhenUsed a owl:DatatypeProperty ; '
+                   'rdfs:label "methodology when used"')
+METH_DOMAIN = ('skos:definition "How this methodology compares to other agile methods."@en ; '
+               'rdfs:domain spf:Methodology .')
+
+
+def meth_row(name="Scrum Method"):
+    return {"Agile Method Name": name, "Data Type": "Methodology",
+            "Resource to Learn More": "https://example.com/" + slug_of(name),
+            "When Is This Method Used?": "when", "Who Created This Method?": "someone",
+            "How Does This Method Compare to to Other Agile Methods?": "compare",
+            "During While Kinds of Work Environments Is It Best to Use This Method?": "env",
+            "Steps to Perform the Method": "steps"}
+
+
+def meth_base():
+    return [meth_row("Scrum Method"), meth_row("Kanban Method")]
+
+
+def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "agile_methodologies.csv", [c for c in METH_COLS if c != drop],
+              meth_base() if rows is None else rows)
+    if raw is not None:
+        (src / "agile_methodologies.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([METH_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = meth(tmp)
+    check(rc == 0 and wrote, "CONTROL valid methodologies -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "agile_methodologies.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:Methodology a owl:Class",
+                              "spf:Methodology a owl:Thing")},
+         "as an owl:Class"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, METH_PROSE_DECL,
+                              METH_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:methodologyWhenUsed as an owl:DatatypeProperty"),
+        ("schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, METH_DOMAIN,
+                              METH_DOMAIN.replace(" ; rdfs:domain spf:Methodology", ""))},
+         "must have rdfs:domain spf:Methodology"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Who Created This Method?"},
+         "is missing consumed column"),
+        ("Data Type not Methodology",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Data Type": "Workshop"}),
+                   meth_row("Kanban Method")]}, "expected 'Methodology'"),
+        ("blank required written field",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Steps to Perform the Method": ""}),
+                   meth_row("Kanban Method")]}, "a required written field"),
+        ("blank learn-more link",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Resource to Learn More": ""}),
+                   meth_row("Kanban Method")]}, "the learn-more link"),
+        ("malformed learn-more URL",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Resource to Learn More": "not a url"}),
+                   meth_row("Kanban Method")]}, "not a well-formed http(s) URL"),
+        ("name slugs to empty", {"rows": [meth_row("!!!"), meth_row("Kanban Method")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [meth_row("Scrum Method!"), meth_row("Scrum Method?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Agile Method Name": ""}),
+                   meth_row("Kanban Method")]}, "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Agile Method Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = meth(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")

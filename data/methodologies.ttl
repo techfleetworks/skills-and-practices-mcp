@@ -1,0 +1,72 @@
+# Skills and Practices Framework — Methodology-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_methodology_instances.py
+# Source: agile_methodologies.csv (framework data). References the schema by namespace.
+#
+# This pass stores each methodology's OWN written facts only. The tasks it
+# involves (spf:Activity) and the job roles that use it (spf:JobFunction) are
+# cross-class links DEFERRED to a later pass, with 'other agile methods' and the
+# splash image; see the schema's METHODOLOGY ATTRIBUTES note.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Methodologies (6)
+#################################################################
+spf:methodology-google-design-sprint-method a spf:Methodology ;
+    rdfs:label "Google Design Sprint Method"@en ;
+    spf:methodologyWhenUsed "Reach for a Design Sprint when you have one big, risky question and need a real answer fast, before pouring months into building. It shines when a team is unsure which direction to take and wants to test an idea with actual users in days rather than quarters. It is also a quick way to get a group aligned, since everyone works through the problem together in the same room."@en ;
+    spf:methodologyCreatedBy "The Design Sprint was created by Jake Knapp at Google in 2010, then refined with John Zeratsky and Braden Kowitz at Google Ventures (GV). The three shared the full process in their 2016 book, Sprint. Official source: gv.com/sprint."@en ;
+    spf:methodologyComparison "Unlike Scrum and Kanban, which run continuously, a Design Sprint is a short, one-week burst aimed at answering a single question. It shares the fast, test-driven spirit of Lean UX and Continuous Discovery but packs it into a fixed five-day structure. Teams often use a sprint to kick off an idea, then hand it to a Scrum or Kanban team for ongoing delivery."@en ;
+    spf:methodologyWorkEnvironments "A Design Sprint works best when a team faces one big question or opportunity and needs a tested answer fast, before committing months of work. It fits small, cross-functional teams that can clear a full week and get access to real users. It is a strong fit for startups and new product bets."@en ;
+    spf:methodologySteps "The Design Sprint runs over five days:\n1. Monday: map the problem and choose one target to focus on.\n2. Tuesday: sketch competing solutions on your own.\n3. Wednesday: decide on the strongest ideas and turn them into a storyboard.\n4. Thursday: build a realistic prototype.\n5. Friday: test the prototype with about five real users and learn what works."@en ;
+    rdfs:seeAlso <https://www.gv.com/sprint/> .
+
+spf:methodology-scrum-method a spf:Methodology ;
+    rdfs:label "Scrum Method"@en ;
+    spf:methodologyWhenUsed "Scrum fits when you are building something complex that keeps changing, and the team needs a steady rhythm to stay on top of it. It helps most when regular feedback and quick course-correction matter, and when clear roles and a predictable cadence keep everyone moving in the same direction. If a team does better with routine than with a free-for-all, Scrum gives it that shape."@en ;
+    spf:methodologyCreatedBy "Scrum was created by Ken Schwaber and Jeff Sutherland, who first presented it together at the OOPSLA conference in 1995. They keep its official definition in the Scrum Guide, maintained independently of any company, with the latest version released in 2020. Official source: scrumguides.org."@en ;
+    spf:methodologyComparison "Scrum gives more structure than Kanban, with fixed-length Sprints and set events, while Kanban focuses on continuous flow with fewer rules. It is broader than a Design Sprint, which is a single one-week event, and it provides the delivery cadence that discovery methods like Lean UX and Continuous Discovery feed into. For very large organizations, SAFe wraps Scrum-style teams into a bigger coordinated structure."@en ;
+    spf:methodologyWorkEnvironments "Scrum fits complex product work where requirements change and the team benefits from a steady rhythm. It works best with a stable, cross-functional team that can commit to the regular events and that values routine and clear roles."@en ;
+    spf:methodologySteps "Scrum organizes work into short cycles called Sprints, usually one to four weeks:\n1. Keep a Product Backlog of prioritized work.\n2. Hold Sprint Planning to choose what to build this Sprint.\n3. Meet for a 15-minute Daily Scrum to sync and adjust.\n4. Do the work through the Sprint and produce a usable Increment.\n5. Hold a Sprint Review to show the work and gather feedback.\n6. Hold a Sprint Retrospective to improve how the team works, then start the next Sprint.\nThree roles support this: the Product Owner, the Scrum Master, and the Developers."@en ;
+    rdfs:seeAlso <https://www.scrum.org/resources/what-scrum-module> .
+
+spf:methodology-kanban-method a spf:Methodology ;
+    rdfs:label "Kanban Method"@en ;
+    spf:methodologyWhenUsed "Kanban is the method to reach for when work arrives as a steady stream, like support, operations, or maintenance, and you want to improve how it flows without tearing up the way you already work. It suits teams whose priorities shift often and who value flexibility over fixed cycles. Because you can lay it on top of an existing process, it is often an easy first step into agile."@en ;
+    spf:methodologyCreatedBy "The Kanban Method for knowledge work was formalized by David J. Anderson around 2010, building on lean manufacturing ideas from Toyota's production system. Its official definition lives in the Kanban Guide from Kanban University. Official source: kanban.university."@en ;
+    spf:methodologyComparison "Kanban is lighter than Scrum. It has no fixed Sprints or required roles, so a team can adopt it on top of how they already work. Where Scrum plans in time-boxed batches, Kanban manages a continuous flow. It pairs well with discovery methods like Lean UX and Continuous Discovery, and unlike SAFe it is meant for a single team's flow rather than coordinating many teams."@en ;
+    spf:methodologyWorkEnvironments "Kanban fits teams with a steady stream of incoming work, like support, operations, or maintenance, and teams that want to improve without overhauling their current process. It suits work where priorities shift often and flexibility matters more than fixed cycles."@en ;
+    spf:methodologySteps "Kanban improves how work flows through six core practices:\n1. Visualize the work on a board so everyone can see it.\n2. Limit work in progress (WIP) so the team focuses and finishes.\n3. Manage flow to keep work moving smoothly.\n4. Make policies explicit so everyone knows the rules.\n5. Add feedback loops like regular reviews.\n6. Improve collaboratively over time.\nTeams pull new work only when they have capacity for it."@en ;
+    rdfs:seeAlso <https://kanban.university/kanban-guide/> .
+
+spf:methodology-continuous-discovery-method a spf:Methodology ;
+    rdfs:label "Continuous Discovery Method"@en ;
+    spf:methodologyWhenUsed "Use Continuous Discovery when you want to stay close to your users and let what you learn shape the product as you go. It is most useful when user needs are unclear or keep changing, and when the team would rather adjust based on real evidence than commit to a fixed plan up front. It fits teams that treat learning as a constant habit, not a one-time phase."@en ;
+    spf:methodologyCreatedBy "Continuous Discovery was shaped and popularized by product coach Teresa Torres in her 2021 book, Continuous Discovery Habits. It builds on lean and agile ideas about learning from customers often. Official source: producttalk.org."@en ;
+    spf:methodologyComparison "Continuous Discovery is not a delivery method like Scrum or Kanban. It focuses on deciding what to build, while Scrum and Kanban focus on building it, so teams usually run it alongside one of them. It shares the test-and-learn mindset of Lean UX, but as an ongoing weekly habit rather than a project-by-project cycle."@en ;
+    spf:methodologyWorkEnvironments "It fits product teams that can reach customers regularly and that work toward an outcome rather than a fixed feature list. It is best where user needs change or are not fully understood, and where a cross-functional trio can share the discovery work."@en ;
+    spf:methodologySteps "Continuous Discovery is a set of weekly habits:\n1. Talk to at least one customer every week as a full product trio (product, design, and engineering).\n2. Map what you learn on an opportunity solution tree that connects customer needs to a clear outcome.\n3. Surface and test your assumptions before building anything.\n4. Run small experiments to check ideas quickly.\n5. Keep repeating so learning never stops."@en ;
+    rdfs:seeAlso <https://www.interaction-design.org/literature/topics/continuous-discovery> .
+
+spf:methodology-lean-ux-method a spf:Methodology ;
+    rdfs:label "Lean UX Method"@en ;
+    spf:methodologyWhenUsed "Lean UX is the right call when you are building something user-centered and are open to changing course based on what you learn. It helps most early on, when the real need is still fuzzy and the team wants to test ideas quickly instead of building a lot on a guess. It suits groups that value working closely together over producing polished documents."@en ;
+    spf:methodologyCreatedBy "Lean UX was created by Jeff Gothelf with Josh Seiden, who described it in their 2013 book, Lean UX. It blends the Lean Startup's build-measure-learn loop (from Eric Ries), Agile, and Design Thinking."@en ;
+    spf:methodologyComparison "Lean UX guides how a team designs and validates ideas, while Scrum and Kanban manage how the work gets delivered, so they are usually used together. It is close in spirit to Continuous Discovery, since both test assumptions with users, and it provides the fast, experiment-first thinking that a Design Sprint compresses into five days."@en ;
+    spf:methodologyWorkEnvironments "Lean UX fits early or uncertain products where the team needs to validate ideas quickly instead of building a lot up front. It works best with collaborative, cross-functional teams that care more about outcomes than polished documents."@en ;
+    spf:methodologySteps "Lean UX works in a learning loop:\n1. Declare your assumptions about the users and the problem.\n2. Turn those assumptions into clear hypotheses you can test.\n3. Design the smallest thing that can test a hypothesis, a minimum viable product (MVP).\n4. Run an experiment and put it in front of users.\n5. Measure the results and learn whether to keep, change, or drop the idea, then repeat."@en ;
+    rdfs:seeAlso <https://www.interaction-design.org/literature/article/a-simple-introduction-to-lean-ux> .
+
+spf:methodology-scaled-agile-framework-method a spf:Methodology ;
+    rdfs:label "Scaled Agile Framework Method"@en ;
+    spf:methodologyWhenUsed "SAFe comes into play when the work is simply too big for one team, and many teams across an organization need to pull in the same direction. It helps when coordination, alignment, and planning at scale are the real challenge, and when leaders need everyone responding to change together rather than drifting apart. It is built for large, complex efforts, not small ones."@en ;
+    spf:methodologyCreatedBy "The Scaled Agile Framework (SAFe) was created by Dean Leffingwell and first released in 2011 through Scaled Agile, Inc. Its official source of truth is scaledagileframework.com."@en ;
+    spf:methodologyComparison "SAFe is the heaviest of these methods because it coordinates many teams at once, while Scrum and Kanban each run a single team. It uses Scrum-style and Kanban-style teams inside a larger structure. Smaller, faster methods like Design Sprints, Lean UX, and Continuous Discovery can still run inside a SAFe organization to shape what each team builds."@en ;
+    spf:methodologyWorkEnvironments "SAFe fits large organizations that need many agile teams working toward shared goals. It is best when the work is too big for one team and when coordination, alignment, and planning at scale really matter."@en ;
+    spf:methodologySteps "SAFe scales agile across many teams. At a high level:\n1. Organize teams around value into an Agile Release Train (ART), a team of teams of about 50 to 125 people.\n2. Align the whole ART in PI Planning, a two-day event that sets shared goals for the next Planning Interval (about 8 to 12 weeks).\n3. Deliver in short iterations within each team while coordinating dependencies across the train.\n4. Integrate and demo the work regularly.\n5. Hold an Inspect and Adapt session to review results and improve.\nSAFe is guided by four core values: alignment, transparency, respect for people, and relentless improvement."@en ;
+    rdfs:seeAlso <https://scaledagileframework.com/> .
+

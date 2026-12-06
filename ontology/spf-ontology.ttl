@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.15.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.16.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.15.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.16.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -886,6 +886,46 @@ spf:stepOutput a owl:DatatypeProperty ; rdfs:label "step output"@en ;
     skos:definition "What this step produces."@en ; rdfs:domain spf:WorkshopStep .
 spf:stepTipsAndPitfalls a owl:DatatypeProperty ; rdfs:label "step tips and pitfalls"@en ;
     skos:definition "Tips for this step and common pitfalls to avoid."@en ; rdfs:domain spf:WorkshopStep .
+
+#################################################################
+#  METHODOLOGY ATTRIBUTES                             (added 0.16.0)
+#
+#  A methodology is a named agile method (Scrum, Kanban, a Design Sprint).
+#  This pass models each methodology's OWN written facts: when to reach for it,
+#  who created it, how it compares to other methods, the work environments it
+#  suits, and a prose summary of its steps. Its name is its rdfs:label, and the
+#  "learn more" link is rdfs:seeAlso (the same place the Workshop class keeps its
+#  learn-more link). The steps field is a prose summary, NOT the structured
+#  WorkshopStep individuals; a methodology has no step objects of its own.
+#  Instances live in data/methodologies.ttl.
+#
+#  DEFERRED, by decision, to a later pass (see the roadmap note below):
+#   - The tasks a methodology involves (its source task columns resolve to
+#     existing spf:Activity individuals) and the job roles that use it (they
+#     resolve to existing spf:JobFunction individuals). These are cross-class
+#     links to objects other classes already own, and the source carries them
+#     per role as well as an "all tasks" roll-up that is NOT the union of the
+#     per-role lists, so the intended shape (per-role vs rolled-up, and which
+#     side owns the link) is a modeling decision, left for the maintainer.
+#   - "Other agile methods" (spf:methodologyBlendsWith exists for it) is a
+#     complete graph in the source: every method lists every other, so it
+#     carries no signal to store yet.
+#   - The splash image is presentation metadata the ontology models nowhere
+#     else; not stored.
+#################################################################
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed).
+spf:methodologyWhenUsed a owl:DatatypeProperty ; rdfs:label "methodology when used"@en ;
+    skos:definition "When to reach for this methodology."@en ; rdfs:domain spf:Methodology .
+spf:methodologyCreatedBy a owl:DatatypeProperty ; rdfs:label "methodology created by"@en ;
+    skos:definition "Who created this methodology, in the source's own words. This is a free-text note, not a link to a person or organisation."@en ; rdfs:domain spf:Methodology .
+spf:methodologyComparison a owl:DatatypeProperty ; rdfs:label "methodology comparison"@en ;
+    skos:definition "How this methodology compares to other agile methods."@en ; rdfs:domain spf:Methodology .
+spf:methodologyWorkEnvironments a owl:DatatypeProperty ; rdfs:label "methodology work environments"@en ;
+    skos:definition "The kinds of work environments this methodology suits best."@en ; rdfs:domain spf:Methodology .
+spf:methodologySteps a owl:DatatypeProperty ; rdfs:label "methodology steps"@en ;
+    skos:definition "The steps to perform this methodology, as a prose summary. This is written text, not the structured workshop-step individuals."@en ; rdfs:domain spf:Methodology .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
