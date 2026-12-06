@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.13.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.14.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.13.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.14.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -77,13 +77,17 @@ spf:JobIndustry a owl:Class ; rdfs:label "Job Industry"@en ;
 spf:Workshop a owl:Class ; rdfs:label "Workshop"@en ;
     skos:definition "A facilitated group activity that accomplishes a shared goal."@en .
 
-# 3 kinds have NO description in the source — surfaced, not guessed.
+# These kinds have NO description in the source — surfaced, not guessed.
 spf:WorkshopStep a owl:Class ; rdfs:label "Workshop Step"@en .
-    # PENDING description.
-spf:WorkshopTemplateSection a owl:Class ; rdfs:label "Workshop Template Section"@en .
     # PENDING description.
 spf:ProjectType a owl:Class ; rdfs:label "Project Type"@en .
     # PENDING description.
+
+# Built 0.14.0. The source gives no class-level description; this definition
+# states the structural role the data shows (a named, ordered part of a
+# workshop's template), not invented intent.
+spf:WorkshopTemplateSection a owl:Class ; rdfs:label "Workshop Template Section"@en ;
+    skos:definition "A named part of a workshop's template, in a fixed order, saying what a team puts in that part."@en .
 
 #################################################################
 #  2. RELATIONSHIP VOCABULARY
@@ -807,6 +811,35 @@ spf:workshopBrief a owl:DatatypeProperty ; rdfs:label "workshop brief"@en ;
     skos:definition "A brief on the workshop's purpose and what it produces."@en ; rdfs:domain spf:Workshop .
 spf:workshopRawFigJamContent a owl:DatatypeProperty ; rdfs:label "workshop raw FigJam content"@en ;
     skos:definition "The unedited text of the workshop's FigJam board."@en ; rdfs:domain spf:Workshop .
+
+#################################################################
+#  WORKSHOP TEMPLATE SECTIONS                        (added 0.14.0)
+#
+#  A workshop's template is laid out as an ordered list of named sections.
+#  Each section says what a team puts there. The Workshop is the existing
+#  object, so it OWNS which sections it has and in what order: that order
+#  lives in the workshop's own ordered id-list in the source. In the built
+#  graph each section carries its single parent (spf:sectionOfWorkshop,
+#  functional) and its position (spf:sectionOrder, an integer); the workshop
+#  side (spf:workshopHasTemplateSection) is the free inverse, never stored.
+#  Order has one owner — spf:sectionOrder — and the workshop-to-section set is
+#  recovered through the inverse and sorted on it. Each section's name is its
+#  rdfs:label and what-goes-here note its rdfs:comment. Instances live in
+#  data/workshop-template-sections.ttl.
+#################################################################
+
+# OWNED, written once per section; the workshop side is free via owl:inverseOf.
+spf:sectionOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "section of workshop"@en ;
+    skos:definition "The one workshop whose template this section belongs to."@en ;
+    rdfs:domain spf:WorkshopTemplateSection ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopHasTemplateSection .
+spf:workshopHasTemplateSection a owl:ObjectProperty ; rdfs:label "workshop has template section"@en .
+
+# The single owner of order in the built graph: a section's one-based position
+# in its workshop's ordered list. The workshop-to-section set is unordered and
+# recovered by sorting on this.
+spf:sectionOrder a owl:DatatypeProperty ; rdfs:label "section order"@en ;
+    skos:definition "Where this section sits in its workshop's template, counting from one."@en ;
+    rdfs:domain spf:WorkshopTemplateSection ; rdfs:range xsd:integer .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.

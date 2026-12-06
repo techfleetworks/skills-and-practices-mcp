@@ -11,6 +11,7 @@ Covers:
   * tools/build_duty_instances.py    (fail-closed gates)
   * tools/build_jobfunction_instances.py (fail-closed gates, schema-bound chains)
   * tools/build_workshop_instances.py (fail-closed gates, mirrors, schema-bound chains)
+  * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -42,7 +43,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 110  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 142  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -572,6 +573,160 @@ with tempfile.TemporaryDirectory() as tmp:
         ("mirror file has only a header (no rows)", {"empty_mirror": "duties.csv"}, "has no rows"),
     ]:
         rc, msg, wrote = workshop(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  5. tools/build_workshop_section_instances.py
+# =====================================================================
+print("build_workshop_section_instances.py")
+
+WSEC_GEN = REPO / "tools" / "build_workshop_section_instances.py"
+SEC_COLS = ["id", "Unique ID", "Workshop", "Order", "Section / Prompt", "What Goes Here"]
+WK_COLS = ["Workshop Name", "Workshop Template Sections"]
+SEC_FUNCTIONAL = ('spf:sectionOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; '
+                  'rdfs:label "section of workshop"')
+# The parent property's constraint line and the order property's declaration,
+# each a unique substring of the real schema, so a test can drop one part.
+SEC_PARENT_CON = ("rdfs:domain spf:WorkshopTemplateSection ; rdfs:range spf:Workshop ; "
+                  "owl:inverseOf spf:workshopHasTemplateSection .")
+SEC_ORDER_DECL = 'spf:sectionOrder a owl:DatatypeProperty ; rdfs:label "section order"'
+SEC_ORDER_CON = "rdfs:domain spf:WorkshopTemplateSection ; rdfs:range xsd:integer ."
+WSEC_TTL_OK = P + "spf:workshop-alpha-workshop a spf:Workshop .\n"
+
+
+def sec_row(uid, workshop="Alpha Workshop", order=None, label="Sec", comment="what"):
+    return {"id": str(uid), "Unique ID": str(uid), "Workshop": workshop,
+            "Order": str(order if order is not None else uid),
+            "Section / Prompt": label, "What Goes Here": comment}
+
+
+def sec_base():
+    return [sec_row(1, order=1), sec_row(2, order=2)]
+
+
+def wk_base():
+    return [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1,2"}]
+
+
+def section(tmp, sec=None, wk=None, ttl=None, schema_text=None, drop=None,
+            remove=None, raw_sections=None):
+    src, data = Path(tmp) / "src", Path(tmp) / "data"
+    for d in (src, data):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+    (data / "workshops.ttl").write_text(WSEC_TTL_OK if ttl is None else ttl, encoding="utf-8")
+    write_csv(src / "workshop_template_sections.csv", [c for c in SEC_COLS if c != drop],
+              sec_base() if sec is None else sec)
+    if raw_sections is not None:
+        (src / "workshop_template_sections.csv").write_bytes(raw_sections)
+    write_csv(src / "workshops.csv", WK_COLS, wk_base() if wk is None else wk)
+    if remove:
+        (data / remove if remove.endswith(".ttl") else src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([WSEC_GEN, "--src-dir", src, "--data-dir", data, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = section(tmp)
+    check(rc == 0 and wrote, "CONTROL valid sections -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("workshops.ttl missing", {"remove": "workshops.ttl"}, "input not found"),
+        ("schema parent not functional",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_FUNCTIONAL,
+                              SEC_FUNCTIONAL.replace(", owl:FunctionalProperty", ""))},
+         "must be owl:FunctionalProperty"),
+        ("schema parent not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_FUNCTIONAL,
+                              SEC_FUNCTIONAL.replace("owl:ObjectProperty, ", ""))},
+         "as an owl:ObjectProperty"),
+        ("schema parent range not Workshop",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_PARENT_CON,
+                              SEC_PARENT_CON.replace("rdfs:range spf:Workshop ; ", ""))},
+         "must have rdfs:range spf:Workshop"),
+        ("schema parent domain not the section class",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_PARENT_CON,
+                              SEC_PARENT_CON.replace("rdfs:domain spf:WorkshopTemplateSection ; ", ""))},
+         "spf:sectionOfWorkshop must have rdfs:domain"),
+        ("schema parent not inverseOf the workshop side",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_PARENT_CON,
+                              SEC_PARENT_CON.replace(" ; owl:inverseOf spf:workshopHasTemplateSection", ""))},
+         "must be owl:inverseOf spf:workshopHasTemplateSection"),
+        ("schema order not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_ORDER_DECL,
+                              SEC_ORDER_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "as an owl:DatatypeProperty"),
+        ("schema order domain not the section class",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_ORDER_CON,
+                              SEC_ORDER_CON.replace("rdfs:domain spf:WorkshopTemplateSection ; ", ""))},
+         "spf:sectionOrder must have rdfs:domain"),
+        ("schema lacks the section class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:WorkshopTemplateSection a owl:Class",
+                              "spf:WorkshopTemplateSection a owl:Thing")},
+         "as an owl:Class"),
+        ("workshops.ttl types no Workshop individuals", {"ttl": P}, "types no spf:Workshop individuals"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only section file", {"sec": []}, "workshop_template_sections.csv has no rows"),
+        ("header-only workshops file", {"wk": []}, "workshops.csv has no rows"),
+        ("section column removed", {"drop": "What Goes Here"}, "is missing column"),
+        ("id vs Unique ID disagree",
+         {"sec": [dict(sec_row(1, order=1), id="9"), sec_row(2, order=2)]},
+         "section id mirror disagrees"),
+        ("non-integer Unique ID",
+         {"sec": [{"id": "x1", "Unique ID": "x1", "Workshop": "Alpha Workshop", "Order": "1",
+                   "Section / Prompt": "Sec", "What Goes Here": "what"}, sec_row(2, order=2)]},
+         "'Unique ID' is not a positive integer"),
+        ("duplicate Unique ID", {"sec": sec_base() + [sec_row(1, order=1)]},
+         "duplicate section Unique ID"),
+        ("empty label", {"sec": [dict(sec_row(1, order=1), **{"Section / Prompt": ""}), sec_row(2, order=2)]},
+         "empty 'Section / Prompt'"),
+        ("empty comment", {"sec": [dict(sec_row(1, order=1), **{"What Goes Here": ""}), sec_row(2, order=2)]},
+         "empty 'What Goes Here'"),
+        ("empty Workshop mirror", {"sec": [dict(sec_row(1, order=1), Workshop=""), sec_row(2, order=2)]},
+         "empty 'Workshop' mirror"),
+        ("non-integer Order", {"sec": [dict(sec_row(1), Order="x"), sec_row(2, order=2)]},
+         "'Order' is not a positive integer"),
+        ("workshop list has non-id text",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1,2,foo"}]},
+         "section list has non-id text"),
+        ("id listed by two workshops",
+         {"wk": wk_base() + [{"Workshop Name": "Beta Workshop", "Workshop Template Sections": "2"}]},
+         "listed by two workshops"),
+        ("one workshop lists an id twice",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1,2,2"}]},
+         "lists section id 2 more than once"),
+        ("section no workshop lists",
+         {"sec": sec_base() + [sec_row(3, order=3)]}, "disagree on which sections exist"),
+        ("owning workshop has no built individual",
+         {"ttl": P + "spf:workshop-other a spf:Workshop .\n"}, "no built spf:Workshop"),
+        ("membership mirror disagrees",
+         {"sec": [dict(sec_row(1, order=1), Workshop="Wrong Workshop"), sec_row(2, order=2)]},
+         "membership mirror disagrees"),
+        ("order mirror disagrees",
+         {"sec": [dict(sec_row(1), Order="5"), sec_row(2, order=2)]}, "order mirror disagrees"),
+        ("duplicate workshop name merges rows and would drop sections",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1"},
+                 {"Workshop Name": "Alpha  Workshop", "Workshop Template Sections": "2"}],
+          "sec": [sec_row(1, order=1), sec_row(2, workshop="Alpha  Workshop", order=1)]},
+         "duplicate workshop name"),
+        ("two workshop names collide to one slug",
+         {"wk": [{"Workshop Name": "Alpha Workshop!", "Workshop Template Sections": "1"},
+                 {"Workshop Name": "Alpha Workshop?", "Workshop Template Sections": "2"}],
+          "sec": [sec_row(1, workshop="Alpha Workshop!", order=1),
+                  sec_row(2, workshop="Alpha Workshop?", order=1)]},
+         "collide to one slug"),
+    ]:
+        rc, msg, wrote = section(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
