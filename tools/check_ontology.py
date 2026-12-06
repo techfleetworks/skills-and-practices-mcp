@@ -24,6 +24,8 @@ its properties are declared:
   5. no vacuous chain: every property chain derives at least one result from the
      data. A chain that derives nothing means a data file is missing or emptied,
      or the schema and the data have drifted onto different names.
+  6. functional once: a property the schema declares owl:FunctionalProperty has
+     at most one object per subject in the data.
 
 It fails closed: no data files, an unparsable file, data that uses no spf:
 predicate at all, or a schema with no property chains or no inverses is an
@@ -205,6 +207,15 @@ def main():
                                 + " o ".join(loc(x) for x in links))
             derived_total += len(frontier)
 
+    # --- 6. functional properties: at most one object per subject -----------
+    functional = {fp for fp in schema.subjects(RDF.type, OWL.FunctionalProperty) if in_ns(fp)}
+    for fp in sorted(functional):
+        for subj in sorted(set(data.subjects(fp, None))):
+            objs = set(data.objects(subj, fp))
+            if len(objs) > 1:
+                problems.append(f"spf:{loc(fp)} is declared functional but spf:{loc(subj)} has "
+                                f"{len(objs)} values ({', '.join(sorted(loc(o) for o in objs))})")
+
     if problems:
         print(f"FAIL: {len(problems)} problem(s)", file=sys.stderr)
         for m in problems:
@@ -223,6 +234,7 @@ def main():
     print(f"  typed individuals:      {len(types)}, links well-formed "
           f"({sum(1 for p in used if domains[p])} predicates domain-checked, "
           f"{sum(1 for p in used if ranges[p])} range-checked)")
+    print(f"  functional properties:  {len(functional)}, each <= 1 value per subject")
 
 
 if __name__ == "__main__":

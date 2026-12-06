@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.12.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.13.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.12.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.13.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -689,6 +689,124 @@ spf:jobFunctionEnjoyIf a owl:DatatypeProperty ; rdfs:label "job function enjoy i
     skos:definition "Signs a person might enjoy taking on this job function."@en ; rdfs:domain spf:JobFunction .
 spf:jobFunctionAlternateTitle a owl:DatatypeProperty ; rdfs:label "job function alternate title"@en ;
     skos:definition "Another job title a job function commonly goes by in the world."@en ; rdfs:domain spf:JobFunction .
+
+#################################################################
+#  WORKSHOP ATTRIBUTES & LINKS                       (added 0.13.0)
+#
+#  A workshop carries a summary, sixteen more written fields, a link to its
+#  public template, an example, and a learn-more source. Its OWNED links are
+#  the practices it teaches (spf:workshopTeachesPractice), the duty that runs
+#  it (spf:workshopRunByDuty), and the deliverables it produces
+#  (spf:workshopProducesDeliverable, above). Three fixed-choice facts point at
+#  controlled values defined once here: whether a trainer facilitates it, when
+#  it happens in a project, and the week it typically falls in. Two more source
+#  columns are exact rollups, so they are DERIVED, not stored: the activities a
+#  workshop involves (the activities its deliverables require) and the skills
+#  it applies (the skills those activities require). Links to milestones,
+#  stakeholders, workshop steps, template sections, tools, job functions, and
+#  other workshops wait for those classes. Instances live in data/workshops.ttl.
+#################################################################
+
+# OWNED links, written once from the workshop side; the reverse is free via
+# owl:inverseOf.
+spf:workshopTeachesPractice a owl:ObjectProperty ; rdfs:label "workshop teaches practice"@en ;
+    skos:definition "Workshops are where teams learn and rehearse healthy practices."@en ;
+    rdfs:domain spf:Workshop ; rdfs:range spf:Practice ; owl:inverseOf spf:practiceTaughtInWorkshop .
+spf:practiceTaughtInWorkshop a owl:ObjectProperty ; rdfs:label "practice taught in workshop"@en .
+
+spf:workshopRunByDuty a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "workshop run by duty"@en ;
+    skos:definition "The duty that runs the workshop."@en ;
+    rdfs:domain spf:Workshop ; rdfs:range spf:Duty ; owl:inverseOf spf:dutyRunsWorkshop .
+spf:dutyRunsWorkshop a owl:ObjectProperty ; rdfs:label "duty runs workshop"@en .
+
+# DERIVED, never stored: the activities a workshop involves are the activities
+# required by the deliverables it produces.
+spf:workshopInvolvesActivity a owl:ObjectProperty ; rdfs:label "workshop involves activity"@en ;
+    skos:definition "An activity that is part of the work a workshop does. Derived from the deliverables the workshop produces, as the union of the activities those deliverables require, not stored."@en ;
+    rdfs:domain spf:Workshop ; rdfs:range spf:Activity ; owl:inverseOf spf:activityInvolvedInWorkshop ;
+    owl:propertyChainAxiom ( spf:workshopProducesDeliverable spf:deliverableRequiresActivity ) .
+spf:activityInvolvedInWorkshop a owl:ObjectProperty ; rdfs:label "activity involved in workshop"@en .
+
+# DERIVED, never stored: the skills a workshop applies are the skills required
+# by the activities its deliverables require. This is the workshop-to-skill
+# direction of spf:skillAppliedInWorkshop (above), which is its inverse.
+spf:workshopAppliesSkill a owl:ObjectProperty ; rdfs:label "workshop applies skill"@en ;
+    rdfs:subPropertyOf spf:appliesSkill ;
+    skos:definition "A skill people bring and use to take part in the workshop. Derived from the deliverables the workshop produces, as the union of the skills required by the activities those deliverables require, not stored."@en ;
+    rdfs:domain spf:Workshop ; owl:inverseOf spf:skillAppliedInWorkshop ;
+    owl:propertyChainAxiom ( spf:workshopProducesDeliverable spf:deliverableRequiresActivity spf:activityRequiresSkill ) .
+
+# Controlled values: each fixed choice is one individual, defined here once.
+spf:TrainerFacilitation a owl:Class ; rdfs:label "Trainer Facilitation"@en ;
+    skos:definition "How often a trainer facilitates a workshop at Tech Fleet."@en .
+spf:trainer-facilitation-always a spf:TrainerFacilitation ; rdfs:label "Always"@en .
+spf:trainer-facilitation-sometimes a spf:TrainerFacilitation ; rdfs:label "Sometimes"@en .
+spf:trainer-facilitation-no a spf:TrainerFacilitation ; rdfs:label "No"@en .
+spf:workshopTrainerFacilitation a owl:ObjectProperty ; rdfs:label "workshop trainer facilitation"@en ;
+    skos:definition "Whether a trainer facilitates the workshop at Tech Fleet."@en ;
+    rdfs:domain spf:Workshop ; rdfs:range spf:TrainerFacilitation .
+
+spf:WorkshopTiming a owl:Class ; rdfs:label "Workshop Timing"@en ;
+    skos:definition "The point in a project when a workshop happens."@en .
+spf:workshop-timing-kickoff a spf:WorkshopTiming ; rdfs:label "Kickoff"@en .
+spf:workshop-timing-before-sprints-begin a spf:WorkshopTiming ; rdfs:label "Before Sprints Begin"@en .
+spf:workshop-timing-after-sprints-begin a spf:WorkshopTiming ; rdfs:label "After Sprints Begin"@en .
+spf:workshopTiming a owl:ObjectProperty ; rdfs:label "workshop timing"@en ;
+    skos:definition "When the workshop happens in a project."@en ;
+    rdfs:domain spf:Workshop ; rdfs:range spf:WorkshopTiming .
+
+spf:WorkshopWeek a owl:Class ; rdfs:label "Workshop Week"@en ;
+    skos:definition "The week a workshop typically happens in on Tech Fleet projects."@en .
+spf:workshop-week-onboarding-week-1-of-3 a spf:WorkshopWeek ; rdfs:label "Onboarding Week 1 of 3"@en .
+spf:workshop-week-onboarding-week-2-of-3 a spf:WorkshopWeek ; rdfs:label "Onboarding Week 2 of 3"@en .
+spf:workshop-week-onboarding-week-3-of-3 a spf:WorkshopWeek ; rdfs:label "Onboarding Week 3 of 3"@en .
+spf:workshop-week-sprint-1 a spf:WorkshopWeek ; rdfs:label "Sprint 1"@en .
+spf:workshop-week-sprint-2 a spf:WorkshopWeek ; rdfs:label "Sprint 2"@en .
+spf:workshop-week-team-decides a spf:WorkshopWeek ; rdfs:label "Team Decides"@en .
+spf:workshopTypicalWeek a owl:ObjectProperty ; rdfs:label "workshop typical week"@en ;
+    skos:definition "The week the workshop typically happens in on Tech Fleet projects."@en ;
+    rdfs:domain spf:Workshop ; rdfs:range spf:WorkshopWeek .
+
+# Links out to the workshop's own materials.
+spf:workshopTemplateLink a owl:ObjectProperty ; rdfs:label "workshop template link"@en ;
+    skos:definition "The public template a team copies to run the workshop."@en ; rdfs:domain spf:Workshop .
+spf:workshopExampleLink a owl:ObjectProperty ; rdfs:label "workshop example link"@en ;
+    skos:definition "A filled-in example of the workshop."@en ; rdfs:domain spf:Workshop .
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed).
+spf:workshopGoals a owl:DatatypeProperty ; rdfs:label "workshop goals"@en ;
+    skos:definition "What the workshop sets out to achieve."@en ; rdfs:domain spf:Workshop .
+spf:workshopStepsToComplete a owl:DatatypeProperty ; rdfs:label "workshop steps to complete"@en ;
+    skos:definition "The steps a team works through to complete the workshop, in summary."@en ; rdfs:domain spf:Workshop .
+spf:workshopValue a owl:DatatypeProperty ; rdfs:label "workshop value"@en ;
+    skos:definition "Why the workshop is valuable."@en ; rdfs:domain spf:Workshop .
+spf:workshopFrequency a owl:DatatypeProperty ; rdfs:label "workshop frequency"@en ;
+    skos:definition "How often a team should run the workshop."@en ; rdfs:domain spf:Workshop .
+spf:workshopOwnership a owl:DatatypeProperty ; rdfs:label "workshop ownership"@en ;
+    skos:definition "Who owns the workshop, as the source's free-text note. The structured, single owner is spf:workshopRunByDuty; this field may read differently and is not authoritative."@en ; rdfs:domain spf:Workshop .
+spf:workshopExpectedOutcomes a owl:DatatypeProperty ; rdfs:label "workshop expected outcomes"@en ;
+    skos:definition "What a team will have by the end of the workshop."@en ; rdfs:domain spf:Workshop .
+spf:workshopAdditionalDetails a owl:DatatypeProperty ; rdfs:label "workshop additional details"@en ;
+    skos:definition "Further notes on running the workshop."@en ; rdfs:domain spf:Workshop .
+spf:workshopPitch a owl:DatatypeProperty ; rdfs:label "workshop pitch"@en ;
+    skos:definition "A short statement of what the workshop is and why a team would run it."@en ; rdfs:domain spf:Workshop .
+spf:workshopPrerequisites a owl:DatatypeProperty ; rdfs:label "workshop prerequisites"@en ;
+    skos:definition "What a team needs before it starts the workshop."@en ; rdfs:domain spf:Workshop .
+spf:workshopCoreQuestions a owl:DatatypeProperty ; rdfs:label "workshop core questions"@en ;
+    skos:definition "The core questions the workshop answers."@en ; rdfs:domain spf:Workshop .
+spf:workshopDoneWell a owl:DatatypeProperty ; rdfs:label "workshop done well"@en ;
+    skos:definition "What the workshop looks like when it is done well."@en ; rdfs:domain spf:Workshop .
+spf:workshopTimeNeeded a owl:DatatypeProperty ; rdfs:label "workshop time needed"@en ;
+    skos:definition "How long the workshop takes."@en ; rdfs:domain spf:Workshop .
+spf:workshopPitfallsAndTips a owl:DatatypeProperty ; rdfs:label "workshop pitfalls and tips"@en ;
+    skos:definition "Common pitfalls in the workshop and tips for avoiding them."@en ; rdfs:domain spf:Workshop .
+spf:workshopOutputLocation a owl:DatatypeProperty ; rdfs:label "workshop output location"@en ;
+    skos:definition "Where to keep what the workshop produces."@en ; rdfs:domain spf:Workshop .
+spf:workshopBrief a owl:DatatypeProperty ; rdfs:label "workshop brief"@en ;
+    skos:definition "A brief on the workshop's purpose and what it produces."@en ; rdfs:domain spf:Workshop .
+spf:workshopRawFigJamContent a owl:DatatypeProperty ; rdfs:label "workshop raw FigJam content"@en ;
+    skos:definition "The unedited text of the workshop's FigJam board."@en ; rdfs:domain spf:Workshop .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
