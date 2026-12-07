@@ -1,0 +1,40 @@
+# Skills and Practices Framework — Project Type-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_projecttype_instances.py
+# Source: "export - Project Types.csv" (framework data). References the
+# schema by namespace.
+#
+# This pass stores each project type's OWN written facts only: its name
+# (rdfs:label) and description (rdfs:comment). The class-level definition of
+# spf:ProjectType is blank upstream and left PENDING. Every CROSS-CLASS link
+# (key specializations, functions, per-discipline deliverables, product
+# milestones) is DEFERRED; see the schema's PROJECT TYPE ATTRIBUTES note.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Project types (5)
+#################################################################
+spf:project-type-website-project a spf:ProjectType ;
+    rdfs:label "Website Project"@en ;
+    rdfs:comment "A Website Project is a comprehensive initiative to design, develop, and optimize a digital platform that meets user needs and business goals. During this project, teams produce deliverables such as user personas, site maps, and accessibility analyses to inform design decisions, along with prototypes, content strategies, and analytics reports to ensure a user-centered and high-performing website."@en .
+
+spf:project-type-web-application-project a spf:ProjectType ;
+    rdfs:label "Web Application Project"@en ;
+    rdfs:comment "A Web Application Project is a collaborative effort to design, develop, and optimize a user-centric web platform that meets business goals and user needs. During this project, teams produce detailed user experience strategies, wireframes, prototypes, and functional code, along with comprehensive research reports, branding assets, and accessibility guidelines to ensure a seamless and engaging user experience."@en .
+
+spf:project-type-mobile-app-project a spf:ProjectType ;
+    rdfs:label "Mobile App Project"@en ;
+    rdfs:comment "A Mobile App Project is a collaborative effort to design, develop, and optimize a mobile application that meets user needs and business goals. During this project, teams produce detailed user experience and interface designs, research insights, functional prototypes, and comprehensive documentation to guide development and ensure a seamless user experience."@en .
+
+spf:project-type-service-design-project a spf:ProjectType ;
+    rdfs:label "Service Design Project"@en ;
+    rdfs:comment "A Service Design Project is a comprehensive initiative aimed at creating seamless and effective customer experiences by integrating various design and research disciplines. During this project, teams produce detailed service blueprints, customer journey maps, and user personas, along with prototypes, wireframes, and content strategies to ensure a cohesive and user-centered service delivery."@en .
+
+spf:project-type-discovery-project a spf:ProjectType ;
+    rdfs:label "Discovery Project"@en ;
+    rdfs:comment "A Discovery Project is a collaborative effort to understand user needs, define problem spaces, and identify viable solutions to inform product development. During this project, teams produce insights through qualitative and quantitative UX research, user journey maps, and strategic documentation, culminating in a clear product vision and prioritized roadmap to guide subsequent design and development phases."@en .
+

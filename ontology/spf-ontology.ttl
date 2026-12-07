@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.18.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.19.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.18.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.19.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -971,6 +971,31 @@ spf:milestoneImportance a owl:DatatypeProperty ; rdfs:label "milestone importanc
     skos:definition "Why this milestone matters."@en ; rdfs:domain spf:Milestone .
 spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"@en ;
     skos:definition "When to do this milestone in a project."@en ; rdfs:domain spf:Milestone .
+
+#################################################################
+#  PROJECT TYPE ATTRIBUTES                            (added 0.19.0)
+#
+#  A project type is a kind of initiative a team runs (Website Project, Web
+#  Application Project, Mobile App Project, Service Design Project, Discovery
+#  Project). This pass models each project type's OWN written facts only: its
+#  name (rdfs:label) and its description (rdfs:comment, from "Project Type
+#  Description"). Instances live in data/project-types.ttl; spf:ProjectType is
+#  already declared above. No new term is needed — the facts are rdfs built-ins.
+#
+#  PENDING: the class-level definition of spf:ProjectType. The data-types matrix
+#  leaves "Project Type" without a description, so the class carries only a label;
+#  a definition is NOT invented and waits for the maintainer's wording.
+#
+#  Source note: the export's "Data Types" column labels only the first row
+#  "Project Type" and is blank on the rest (a grouping artifact). The generator
+#  accepts a blank there but fails closed on any other type and if no row carries
+#  "Project Type" at all.
+#
+#  DEFERRED, by decision, to a later pass: every cross-class link — the key
+#  specializations and functions involved, the per-discipline deliverables a
+#  project type produces, and the product milestones it comprises. Several of
+#  those target classes are not built yet.
+#################################################################
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.

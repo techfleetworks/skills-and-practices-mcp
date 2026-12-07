@@ -14,7 +14,8 @@ Covers:
   * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
   * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
   * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields)
-  * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing)
+  * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
+  * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -46,7 +47,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 231  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 246  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1173,6 +1174,98 @@ with tempfile.TemporaryDirectory() as tmp:
          "immediately after it"),
     ]:
         rc, msg, wrote = mile(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  9. tools/build_projecttype_instances.py
+# =====================================================================
+print("build_projecttype_instances.py")
+
+PT_GEN = REPO / "tools" / "build_projecttype_instances.py"
+PT_COLS = ["Project Type", "Data Types", "Project Type Description"]
+
+
+def pt_row(name="Website Project", dtype="Project Type", desc="a kind of project"):
+    return {"Project Type": name, "Data Types": dtype,
+            "Project Type Description": desc}
+
+
+def pt_base():
+    # the export labels only the first row's "Data Types"; the rest are blank.
+    return [pt_row("Website Project", "Project Type", "desc one"),
+            pt_row("Mobile App Project", "", "desc two")]
+
+
+def pt(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "export - Project Types.csv", [c for c in PT_COLS if c != drop],
+              pt_base() if rows is None else rows)
+    if raw is not None:
+        (src / "export - Project Types.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([PT_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = pt(tmp)
+    # the base has a blank "Data Types" on the second row; passing proves the
+    # blank-is-accepted export quirk is handled.
+    check(rc == 0 and wrote, "CONTROL valid project types (blank 2nd Data Types) -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:project-type-website-project a spf:ProjectType" in ctrl_out,
+          "CONTROL emits a ProjectType individual", ctrl_out[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "export - Project Types.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:ProjectType a owl:Class",
+                              "spf:ProjectType a owl:Thing")},
+         "as an owl:Class"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Project Type Description"},
+         "is missing consumed column"),
+        ("Data Types a foreign type",
+         {"rows": [pt_row("Website Project", "Workshop", "d"),
+                   pt_row("Mobile App Project", "", "d")]},
+         "expected 'Project Type' or blank"),
+        ("no row carries the expected Data Type",
+         {"rows": [pt_row("Website Project", "", "d"),
+                   pt_row("Mobile App Project", "", "d")]},
+         "wrong source file?"),
+        ("blank description",
+         {"rows": [pt_row("Website Project", "Project Type", ""),
+                   pt_row("Mobile App Project", "", "d")]},
+         "a required written field"),
+        ("name slugs to empty",
+         {"rows": [pt_row("!!!", "Project Type", "d"), pt_row("Mobile App Project", "", "d")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [pt_row("Website Project!", "Project Type", "d"),
+                   pt_row("Website Project?", "", "d")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(pt_row("Website Project"), **{"Project Type": ""}),
+                   pt_row("Mobile App Project", "", "d")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Project Type\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = pt(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
