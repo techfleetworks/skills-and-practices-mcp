@@ -46,7 +46,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 218  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 231  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1018,22 +1018,33 @@ print("build_milestone_instances.py")
 MILE_GEN = REPO / "tools" / "build_milestone_instances.py"
 MILE_COLS = ["Milestone Name", "Data Type", "Where Can I Learn More?",
              "Milestone Description", "Why Is This Milestone Important?",
-             "When Should You Do This Milestone In Projects?"]
+             "When Should You Do This Milestone In Projects?",
+             "Milestone Order", "Should Be Done Before", "Should Be Done After"]
 MILE_PROSE_DECL = ('spf:milestoneImportance a owl:DatatypeProperty ; '
                    'rdfs:label "milestone importance"')
 MILE_DOMAIN = ('skos:definition "When to do this milestone in a project."@en ; '
                'rdfs:domain spf:Milestone .')
+# The exact ordering-property declaration line and the precedes super-property
+# declaration, for the ordering schema-shape mutations (swap guards drift).
+MILE_ORDER_DECL = ("spf:milestonePrecedesMilestone   rdfs:subPropertyOf spf:precedes ; "
+                   "rdfs:domain spf:Milestone ;   rdfs:range spf:Milestone ;")
+MILE_PRECEDES_DECL = "spf:precedes a owl:ObjectProperty, owl:TransitiveProperty"
 
 
-def mile_row(name="Intake", learn="Atlassian Agile Coach: https://www.atlassian.com/agile"):
+def mile_row(name="Intake", learn="Atlassian Agile Coach: https://www.atlassian.com/agile",
+             order="1", before="", after=""):
     return {"Milestone Name": name, "Data Type": "Milestone",
             "Where Can I Learn More?": learn, "Milestone Description": "desc",
             "Why Is This Milestone Important?": "why",
-            "When Should You Do This Milestone In Projects?": "when"}
+            "When Should You Do This Milestone In Projects?": "when",
+            "Milestone Order": order, "Should Be Done Before": before,
+            "Should Be Done After": after}
 
 
 def mile_base():
-    return [mile_row("Intake"), mile_row("Scope")]
+    # a valid two-milestone sequence: Intake (1) -> Scope (2)
+    return [mile_row("Intake", order="1", before="Scope", after=""),
+            mile_row("Scope", order="2", before="", after="Intake")]
 
 
 def mile(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
@@ -1059,6 +1070,9 @@ def mile(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
 with tempfile.TemporaryDirectory() as tmp:
     rc, msg, wrote = mile(tmp)
     check(rc == 0 and wrote, "CONTROL valid milestones -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:milestone-intake spf:milestonePrecedesMilestone spf:milestone-scope ." in ctrl_out,
+          "CONTROL emits the milestonePrecedesMilestone edge", ctrl_out[-400:])
     for label, kw, needle in [
         ("source csv missing", {"remove": "milestones.csv"}, "input not found"),
         ("schema lacks the class",
@@ -1104,6 +1118,59 @@ with tempfile.TemporaryDirectory() as tmp:
          "row has data but a blank"),
         ("undecodable file",
          {"raw": b"Milestone Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+        # --- ordering gates (0.18.0) ---
+        ("ordering prop not a sub-property of precedes",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_ORDER_DECL,
+                              MILE_ORDER_DECL.replace("rdfs:subPropertyOf spf:precedes",
+                                                      "rdfs:subPropertyOf spf:comprises"))},
+         "as rdfs:subPropertyOf spf:precedes"),
+        ("precedes super-property not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_PRECEDES_DECL,
+                              "spf:precedes a owl:TransitiveProperty")},
+         "spf:precedes as an owl:ObjectProperty"),
+        ("ordering prop domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_ORDER_DECL,
+                              MILE_ORDER_DECL.replace(" rdfs:domain spf:Milestone ;", "", 1))},
+         "spf:milestonePrecedesMilestone must have rdfs:domain spf:Milestone"),
+        ("ordering prop range not the class",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_ORDER_DECL,
+                              MILE_ORDER_DECL.replace("   rdfs:range spf:Milestone ;", "", 1))},
+         "spf:milestonePrecedesMilestone must have rdfs:range spf:Milestone"),
+        ("milestone order not an integer",
+         {"rows": [mile_row("Intake", order="two", before="Scope", after=""),
+                   mile_row("Scope", order="2", before="", after="Intake")]},
+         "not a non-negative integer"),
+        ("milestone order ranks tie",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="1", before="", after="Intake")]},
+         "not a clean 1..2 sequence"),
+        ("milestone order ranks gap",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="3", before="", after="Intake")]},
+         "not a clean 1..2 sequence"),
+        ("aggregate has a non-empty before/after",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="2", before="", after="Intake"),
+                   mile_row("All Milestones", order="0", before="Intake", after="")]},
+         "must sit outside the sequence"),
+        ("no sequenced milestones",
+         {"rows": [mile_row("Intake", order="0", before="", after=""),
+                   mile_row("Scope", order="0", before="", after="")]},
+         "no sequenced milestones"),
+        ("before/after names an unknown milestone",
+         {"rows": [mile_row("Intake", order="1", before="Ghost", after=""),
+                   mile_row("Scope", order="2", before="", after="Intake")]},
+         "is not a known milestone"),
+        ("'after' disagrees with the rank order",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="2", before="Launch", after="Intake"),
+                   mile_row("Launch", order="3", before="", after="Intake")]},
+         "immediately before it"),
+        ("'before' disagrees with the rank order",
+         {"rows": [mile_row("Intake", order="1", before="Launch", after=""),
+                   mile_row("Scope", order="2", before="Launch", after="Intake"),
+                   mile_row("Launch", order="3", before="", after="Scope")]},
+         "immediately after it"),
     ]:
         rc, msg, wrote = mile(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)

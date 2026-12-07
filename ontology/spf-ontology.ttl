@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.17.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.18.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.17.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.18.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -928,7 +928,7 @@ spf:methodologySteps a owl:DatatypeProperty ; rdfs:label "methodology steps"@en 
     skos:definition "The steps to perform this methodology, as a prose summary. This is written text, not the structured workshop-step individuals."@en ; rdfs:domain spf:Methodology .
 
 #################################################################
-#  MILESTONE ATTRIBUTES                               (added 0.17.0)
+#  MILESTONE ATTRIBUTES                   (added 0.17.0; ordering 0.18.0)
 #
 #  A milestone is a measured outcome of work progress (Intake, Scope, Vision,
 #  Requirements, Implement, Acceptance Testing, Launch, Continuous Discovery, and
@@ -938,13 +938,22 @@ spf:methodologySteps a owl:DatatypeProperty ; rdfs:label "methodology steps"@en 
 #  link is rdfs:seeAlso (the URL is labelled once, as the sibling classes do).
 #  Instances live in data/milestones.ttl.
 #
+#  ORDERING (0.18.0). The eight sequenced milestones are linked by
+#  spf:milestonePrecedesMilestone, ONE edge per adjacent pair only — the chain
+#  Intake -> Continuous Discovery -> Vision -> Scope -> Requirements -> Implement
+#  -> Acceptance Testing -> Launch. spf:precedes is transitive with a clean
+#  inverse (spf:follows), so the reasoner derives every non-adjacent pair and the
+#  reverse direction; only the immediate edges are stored (derive, don't store).
+#  The "All Milestones" aggregate (order 0) is outside the sequence and gets no
+#  edge. The order is taken from the source's "Milestone Order" rank, and the
+#  generator cross-checks the "Should Be Done Before"/"Should Be Done After"
+#  columns against it and FAILS CLOSED on any disagreement, so an inconsistent
+#  re-export cannot produce a wrong order silently. (The source's rank and
+#  before-column were corrected upstream in step with this pass; the "after"
+#  column — the only internally complete and consistent ordering signal in the
+#  source — placed Vision before Scope, which this chain follows.)
+#
 #  DEFERRED, by decision, to a later pass:
-#   - Ordering. The source's "Milestone Order" has ties (two milestones share
-#     rank 3) and a 0 for the "All Milestones" aggregate, and its "Should Be Done
-#     Before"/"Should Be Done After" columns are NOT inverse-consistent (three
-#     pairs disagree). Storing them as spf:milestonePrecedesMilestone (which this
-#     schema declares transitive with a clean inverse) would assert an order the
-#     data does not actually hold, so the ordering waits for the maintainer's read.
 #   - Cross-class links: the deliverables, skills, practices, and activities in the
 #     milestone (they resolve to existing individuals, and the skill/activity lists
 #     look like roll-ups), the RACI roles (named two ways — job functions AND team

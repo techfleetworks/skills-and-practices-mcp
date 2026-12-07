@@ -5,8 +5,8 @@ Build the Milestone A-Box (data/milestones.ttl) from the framework source CSV
   milestones.csv -> the milestones, each with its own written facts and a
   learn-more link.
 
-This pass models each milestone's OWN facts only. In the built graph each
-milestone carries:
+This pass models each milestone's own written facts and the milestone ordering.
+In the built graph each milestone carries:
   - rdfs:label             <- "Milestone Name"
   - rdfs:comment           <- "Milestone Description"
   - spf:milestoneImportance <- "Why Is This Milestone Important?"
@@ -16,14 +16,22 @@ milestone carries:
 All three written fields are always present in the source, so each fails closed
 on a blank.
 
-DEFERRED, by decision (see the schema's MILESTONE ATTRIBUTES note): the ordering
-("Milestone Order" has ties and a 0 for the "All Milestones" aggregate, and
-"Should Be Done Before"/"Should Be Done After" are not inverse-consistent), and
-every cross-class link (deliverables, skills, practices, activities, the RACI
-roles named as job functions and as team functions, and the projects, project
-phases, project types, and workshops a milestone appears in). Several of those
-target classes are not built yet. The splash image is not stored; the "affects
-other milestones" column is empty.
+ORDERING (0.18.0): the sequenced milestones are linked by
+spf:milestonePrecedesMilestone, ONE edge per adjacent pair only. spf:precedes is
+transitive with a clean inverse (spf:follows), so the reasoner derives every
+non-adjacent pair and the reverse; only the immediate edges are stored (derive,
+don't store). The rank is read from the source's "Milestone Order" column, and
+the "Should Be Done Before"/"Should Be Done After" columns are cross-checked
+against that rank and FAIL CLOSED on any disagreement, so an inconsistent
+re-export cannot silently produce a wrong order. The "All Milestones" aggregate
+(order 0) sits outside the sequence and gets no edge.
+
+DEFERRED, by decision (see the schema's MILESTONE ATTRIBUTES note): every
+cross-class link (deliverables, skills, practices, activities, the RACI roles
+named as job functions and as team functions, and the projects, project phases,
+project types, and workshops a milestone appears in). Several of those target
+classes are not built yet. The splash image is not stored; the "affects other
+milestones" column is empty.
 
 Single source: nothing here is derived or mirrored; every triple is the
 milestone's own fact, written once. The learn-more URL is labelled once per URL.
@@ -58,7 +66,17 @@ DTYPE_COL = "Data Type"
 DTYPE_EXPECTED = "Milestone"
 LEARN_COL = "Where Can I Learn More?"
 
+# Ordering columns. The rank is the owner; before/after are cross-checked against it.
+ORDER_COL = "Milestone Order"
+BEFORE_COL = "Should Be Done Before"
+AFTER_COL = "Should Be Done After"
+# A milestone at this rank is the non-sequenced aggregate (outside the chain).
+AGG_RANK = "0"
+
 CLS = "Milestone"
+
+# The ordering object-property this generator writes (checked for shape in the schema).
+ORDER_PROP = "milestonePrecedesMilestone"
 
 # (csv column, predicate) for the written fields; the description reuses rdfs:comment.
 PROSE = [
@@ -69,7 +87,7 @@ PROSE = [
 # The schema properties this generator writes (checked for shape in the schema).
 PROSE_PROPS = ["milestoneImportance", "milestoneWhenToDo"]
 
-CONSUMED = [NAMECOL, DTYPE_COL, LEARN_COL] + [c for c, _ in PROSE]
+CONSUMED = [NAMECOL, DTYPE_COL, LEARN_COL, ORDER_COL, BEFORE_COL, AFTER_COL] + [c for c, _ in PROSE]
 
 
 def die(msg):
@@ -147,6 +165,17 @@ def bind_schema(schema_path, ns):
             die(f"schema does not declare spf:{prop} as an owl:DatatypeProperty")
         if (NS[prop], RDFS.domain, NS[CLS]) not in g:
             die(f"spf:{prop} must have rdfs:domain spf:{CLS}")
+    # The ordering property must be a Milestone->Milestone sub-property of the
+    # ordering super-property spf:precedes (which the schema types as the object
+    # property; sub-properties inherit the type, as the schema declares them).
+    if (NS[ORDER_PROP], RDFS.subPropertyOf, NS["precedes"]) not in g:
+        die(f"schema does not declare spf:{ORDER_PROP} as rdfs:subPropertyOf spf:precedes")
+    if (NS["precedes"], RDF.type, OWL.ObjectProperty) not in g:
+        die("schema does not declare spf:precedes as an owl:ObjectProperty")
+    if (NS[ORDER_PROP], RDFS.domain, NS[CLS]) not in g:
+        die(f"spf:{ORDER_PROP} must have rdfs:domain spf:{CLS}")
+    if (NS[ORDER_PROP], RDFS.range, NS[CLS]) not in g:
+        die(f"spf:{ORDER_PROP} must have rdfs:range spf:{CLS}")
 
 
 def main():
@@ -200,6 +229,49 @@ def main():
             die(f"learn-more URL {url} is labelled two ways: "
                 f"'{url_label[url]}' and '{label}'")
 
+    # --- ordering gates: rank is the owner, before/after cross-checked ----------
+    # "Milestone Order" is the authoritative rank. The non-sequenced aggregate
+    # carries rank AGG_RANK and must sit outside the chain. The before/after
+    # columns are redundant and are cross-checked against the rank; any
+    # disagreement fails closed, so an inconsistent re-export cannot slip through.
+    rowby = {ws(r[NAMECOL]): r for r in rows}
+    seq = []          # (rank:int, name) for sequenced milestones (rank >= 1)
+    aggregates = []   # names outside the sequence (rank AGG_RANK)
+    for r in rows:
+        name = ws(r[NAMECOL])
+        rank = ws(r.get(ORDER_COL))
+        if rank == AGG_RANK:
+            aggregates.append(name)
+            if ws(r.get(BEFORE_COL)) or ws(r.get(AFTER_COL)):
+                die(f"milestone '{name}' has order {AGG_RANK} (aggregate) but a non-empty "
+                    f"'{BEFORE_COL}'/'{AFTER_COL}'; an aggregate must sit outside the sequence")
+            continue
+        if not rank.isdigit():
+            die(f"milestone '{name}': '{ORDER_COL}' is '{rank}', not a non-negative integer")
+        seq.append((int(rank), name))
+    if not seq:
+        die(f"no sequenced milestones (every row has order {AGG_RANK})")
+    ranks = sorted(rank for rank, _ in seq)
+    if ranks != list(range(1, len(seq) + 1)):
+        die(f"'{ORDER_COL}' is not a clean 1..{len(seq)} sequence (a tie, gap, or duplicate): "
+            f"ranks {ranks}")
+    ordered = [name for _rank, name in sorted(seq)]   # milestone names, in rank order
+    known = set(rowby)
+    for i, name in enumerate(ordered):
+        exp_after = ordered[i - 1] if i > 0 else ""                  # immediate predecessor
+        exp_before = ordered[i + 1] if i < len(ordered) - 1 else ""  # immediate successor
+        got_before = ws(rowby[name].get(BEFORE_COL))
+        got_after = ws(rowby[name].get(AFTER_COL))
+        for col, val in ((AFTER_COL, got_after), (BEFORE_COL, got_before)):
+            if val and val not in known:
+                die(f"milestone '{name}': '{col}' names '{val}', which is not a known milestone")
+        if got_after != exp_after:
+            die(f"milestone '{name}': '{AFTER_COL}' is '{got_after}' but the rank order puts "
+                f"'{exp_after}' immediately before it")
+        if got_before != exp_before:
+            die(f"milestone '{name}': '{BEFORE_COL}' is '{got_before}' but the rank order puts "
+                f"'{exp_before}' immediately after it")
+
     # --- emit Turtle -----------------------------------------------------------
     out = []
     w = out.append
@@ -209,11 +281,12 @@ def main():
     w("#   python tools/build_milestone_instances.py")
     w("# Source: milestones.csv (framework data). References the schema by namespace.")
     w("#")
-    w("# This pass stores each milestone's OWN written facts only. The ordering")
-    w("# (Milestone Order, Should Be Done Before/After) and every cross-class link")
-    w("# (deliverables, skills, practices, activities, RACI roles, projects, project")
-    w("# phases, project types, workshops) are DEFERRED; see the schema's MILESTONE")
-    w("# ATTRIBUTES note.")
+    w("# This pass stores each milestone's OWN written facts and the milestone")
+    w("# ordering (spf:milestonePrecedesMilestone, immediate edges only; the")
+    w("# transitive closure and the reverse direction are DERIVED, not stored).")
+    w("# Every CROSS-CLASS link (deliverables, skills, practices, activities, RACI")
+    w("# roles, projects, project phases, project types, workshops) is DEFERRED;")
+    w("# see the schema's MILESTONE ATTRIBUTES note.")
     w("")
     w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
@@ -240,6 +313,16 @@ def main():
     for url in sorted(url_label):
         w(f'<{url}> rdfs:label "{ttl_str(url_label[url])}"@en .')
 
+    w("")
+    w("#################################################################")
+    w(f"#  Ordering: {len(ordered)} sequenced milestones, {len(ordered) - 1} immediate edges")
+    w("#  spf:precedes is transitive with inverse spf:follows, so every non-adjacent")
+    w("#  pair and the reverse direction are DERIVED by the reasoner, not stored.")
+    w("#  Outside the sequence (no edge): " + (", ".join(aggregates) if aggregates else "(none)"))
+    w("#################################################################")
+    for a, b in zip(ordered, ordered[1:]):
+        w(f"spf:milestone-{slug(a)} spf:milestonePrecedesMilestone spf:milestone-{slug(b)} .")
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -247,6 +330,8 @@ def main():
     print(f"  milestones:        {len(rows)}")
     print(f"  written fields:    {n_prose}")
     print(f"  learn-more URLs:   {len(url_label)} (labelled once each)")
+    print(f"  ordering edges:    {len(ordered) - 1} ({' -> '.join(ordered)})")
+    print(f"  outside sequence:  {len(aggregates)} ({', '.join(aggregates) or 'none'})")
 
 
 if __name__ == "__main__":

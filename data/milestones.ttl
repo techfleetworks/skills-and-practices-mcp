@@ -4,11 +4,12 @@
 #   python tools/build_milestone_instances.py
 # Source: milestones.csv (framework data). References the schema by namespace.
 #
-# This pass stores each milestone's OWN written facts only. The ordering
-# (Milestone Order, Should Be Done Before/After) and every cross-class link
-# (deliverables, skills, practices, activities, RACI roles, projects, project
-# phases, project types, workshops) are DEFERRED; see the schema's MILESTONE
-# ATTRIBUTES note.
+# This pass stores each milestone's OWN written facts and the milestone
+# ordering (spf:milestonePrecedesMilestone, immediate edges only; the
+# transitive closure and the reverse direction are DERIVED, not stored).
+# Every CROSS-CLASS link (deliverables, skills, practices, activities, RACI
+# roles, projects, project phases, project types, workshops) is DEFERRED;
+# see the schema's MILESTONE ATTRIBUTES note.
 
 @prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -84,3 +85,17 @@ spf:milestone-all-milestones a spf:Milestone ;
 #  Learn-more links, labelled once per URL
 #################################################################
 <https://www.atlassian.com/agile> rdfs:label "Atlassian Agile Coach, with guides on agile, Scrum, and Kanban"@en .
+
+#################################################################
+#  Ordering: 8 sequenced milestones, 7 immediate edges
+#  spf:precedes is transitive with inverse spf:follows, so every non-adjacent
+#  pair and the reverse direction are DERIVED by the reasoner, not stored.
+#  Outside the sequence (no edge): All Milestones
+#################################################################
+spf:milestone-intake spf:milestonePrecedesMilestone spf:milestone-continuous-discovery .
+spf:milestone-continuous-discovery spf:milestonePrecedesMilestone spf:milestone-vision .
+spf:milestone-vision spf:milestonePrecedesMilestone spf:milestone-scope .
+spf:milestone-scope spf:milestonePrecedesMilestone spf:milestone-requirements .
+spf:milestone-requirements spf:milestonePrecedesMilestone spf:milestone-implement .
+spf:milestone-implement spf:milestonePrecedesMilestone spf:milestone-acceptance-testing .
+spf:milestone-acceptance-testing spf:milestonePrecedesMilestone spf:milestone-launch .
