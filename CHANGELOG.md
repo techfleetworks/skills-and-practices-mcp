@@ -2,6 +2,41 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.23.0] — DRAFT (unreleased)
+
+Methodology → Job Function cross-class link added — the job functions that use each
+methodology. Builds on the 0.22.0 Methodology → Activity link in the same file.
+
+- One owned link: `spf:methodologyUsedByJobFunction`, written into
+  `data/methodologies.ttl` from the source's "Job Roles that Use the Method" column
+  (44 links across the 6 methodologies). Two new terms: that property
+  (`owl:ObjectProperty`, `rdfs:domain spf:Methodology`, `rdfs:range spf:JobFunction`)
+  and its inverse `spf:jobFunctionUsesMethodology` (reverse never written — inverse-once).
+- **Curated discipline → JobFunction map.** The source names broad disciplines ("UX
+  Design", "Product Ownership", "Development") that do not string-match the JobFunction
+  labels, so a 9-entry map in the generator is the one owner of that correspondence;
+  each target is validated to be a built `spf:JobFunction`.
+- **Two roles left unlinked, by decision.** "Solutions Architecture" and "Scrum Master"
+  have no JobFunction (nor JobSpecialization) individual — the Scrum row lists "Scrum
+  Master" and "Agile Coaching" as separate roles, so they are distinct and not folded
+  together — so they are explicitly known-unmapped and flagged for a later pass. The
+  generator fails closed on any *other* unrecognised role, and on a known-unmapped role
+  that no longer appears in the source (a stale allowlist).
+- Single source: `job_functions.csv` carries no reverse methodology column, so there is
+  no mirror to cross-check; the generator fails closed on an unrecognised role instead.
+- The architecture gate (`tools/check_ontology.py`) covers the link with no rule
+  change: range-checked to `spf:JobFunction`, domain-checked to `spf:Methodology`,
+  stored one direction only (inverse pairs 38 → 39; spf predicates in data 79 → 80).
+- `tests/test_gates.py` now runs 302 cases, 15 new for this link (controls that the
+  mapped link is emitted and the known-unmapped roles are *not* linked, plus a killing
+  test for every new fail-closed check — missing/empty job-functions file, a map target
+  that is not a built JobFunction, blank/duplicate/unrecognised role, stale allowlist,
+  a corpus floor that at least one method resolves a job function, and the four
+  schema-shape guards).
+- Still deferred (see the schema's METHODOLOGY ATTRIBUTES note): the generic per-role
+  task columns (a future role→activity pass), "Other agile methods" (a complete graph —
+  no signal), and the splash image.
+
 ## [0.22.0] — DRAFT (unreleased)
 
 Methodology → Activity cross-class link added. This is the first pass that wires a
