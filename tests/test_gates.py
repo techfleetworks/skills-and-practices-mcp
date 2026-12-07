@@ -14,7 +14,8 @@ Covers:
   * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
   * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
   * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields,
-    owned methodology->activity tasks link resolved against the built activities)
+    owned methodology->activity tasks link resolved against the built activities, and
+    methodology->jobfunction roles link via a curated map + known-unmapped allowlist)
   * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
   * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
   * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
@@ -49,7 +50,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 287  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 302  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -922,7 +923,8 @@ METH_COLS = ["Agile Method Name", "Data Type", "Resource to Learn More",
              "When Is This Method Used?", "Who Created This Method?",
              "How Does This Method Compare to to Other Agile Methods?",
              "During While Kinds of Work Environments Is It Best to Use This Method?",
-             "Steps to Perform the Method", "All Tasks Involving the Methodology"]
+             "Steps to Perform the Method", "All Tasks Involving the Methodology",
+             "Job Roles that Use the Method"]
 METH_PROSE_DECL = ('spf:methodologyWhenUsed a owl:DatatypeProperty ; '
                    'rdfs:label "methodology when used"')
 METH_DOMAIN = ('skos:definition "How this methodology compares to other agile methods."@en ; '
@@ -932,18 +934,33 @@ METH_LINK_DECL = ('spf:methodologyRequiresActivity a owl:ObjectProperty ; '
                   'rdfs:label "methodology requires activity"@en')
 METH_LINK_DR = ('rdfs:domain spf:Methodology ; rdfs:range spf:Activity ;\n'
                 '    owl:inverseOf spf:activityInvolvedInMethodology .')
+# The owned roles link's schema shape (methodology -> job function), for swap-based tests.
+METH_ROLE_DECL = ('spf:methodologyUsedByJobFunction a owl:ObjectProperty ; '
+                  'rdfs:label "methodology used by job function"@en')
+METH_ROLE_DR = ('rdfs:domain spf:Methodology ; rdfs:range spf:JobFunction ;\n'
+                '    owl:inverseOf spf:jobFunctionUsesMethodology .')
 # The built Activity A-Box the tasks link resolves against.
 METH_ACT_TTL = P + "spf:activity-alpha a spf:Activity .\nspf:activity-beta a spf:Activity .\n"
+# The built JobFunction A-Box the roles link resolves against: ALL nine ROLE_MAP
+# targets must exist (the generator validates the whole curated map up front).
+METH_JF_TARGETS = ["ux-designer", "ux-researcher", "ux-writer", "product-owner",
+                   "product-manager", "business-analyst", "project-manager",
+                   "engineer", "agile-coach"]
+METH_JF_TTL = P + "".join(f"spf:job-function-{t} a spf:JobFunction .\n" for t in METH_JF_TARGETS)
+# A roles cell that maps one discipline (-> engineer) and includes BOTH known-unmapped
+# roles, so the generator's stale-allowlist check is satisfied in the control.
+METH_ROLES = "Development,Solutions Architecture,Scrum Master"
 
 
-def meth_row(name="Scrum Method", tasks="Alpha"):
+def meth_row(name="Scrum Method", tasks="Alpha", roles=METH_ROLES):
     return {"Agile Method Name": name, "Data Type": "Methodology",
             "Resource to Learn More": "https://example.com/" + slug_of(name),
             "When Is This Method Used?": "when", "Who Created This Method?": "someone",
             "How Does This Method Compare to to Other Agile Methods?": "compare",
             "During While Kinds of Work Environments Is It Best to Use This Method?": "env",
             "Steps to Perform the Method": "steps",
-            "All Tasks Involving the Methodology": tasks}
+            "All Tasks Involving the Methodology": tasks,
+            "Job Roles that Use the Method": roles}
 
 
 def meth_base():
@@ -951,7 +968,7 @@ def meth_base():
 
 
 def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
-         act_ttl=METH_ACT_TTL, no_act=False):
+         act_ttl=METH_ACT_TTL, no_act=False, jf_ttl=METH_JF_TTL, no_jf=False):
     src = Path(tmp) / "src"
     shutil.rmtree(src, ignore_errors=True)
     src.mkdir()
@@ -965,6 +982,10 @@ def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
     act.write_text(act_ttl, encoding="utf-8")
     if no_act:
         act.unlink()
+    jf = Path(tmp) / "job-functions.ttl"
+    jf.write_text(jf_ttl, encoding="utf-8")
+    if no_jf:
+        jf.unlink()
     schema = SCHEMA
     if schema_text is not None:
         schema = Path(tmp) / "schema.ttl"
@@ -972,7 +993,7 @@ def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
     out = Path(tmp) / "out.ttl"
     out.unlink(missing_ok=True)
     rc, msg = run([METH_GEN, "--src-dir", src, "--schema", schema,
-                   "--activities-ttl", act, "--out", out])
+                   "--activities-ttl", act, "--jobfunctions-ttl", jf, "--out", out])
     return rc, msg, out.exists()
 
 
@@ -982,11 +1003,58 @@ with tempfile.TemporaryDirectory() as tmp:
     ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
     check("spf:methodologyRequiresActivity spf:activity-alpha" in ctrl_out,
           "CONTROL emits the methodology->activity link", ctrl_out[:200])
+    check("spf:methodologyUsedByJobFunction spf:job-function-engineer" in ctrl_out,
+          "CONTROL emits the methodology->jobfunction link (mapped role)", ctrl_out[:200])
+    check("job-function-solutions" not in ctrl_out and "scrum-master" not in ctrl_out,
+          "CONTROL does NOT link the known-unmapped roles", ctrl_out[:200])
     for label, kw, needle in [
         ("source csv missing", {"remove": "agile_methodologies.csv"}, "input not found"),
         ("activities file missing", {"no_act": True}, "input not found"),
         ("activities file has no Activity", {"act_ttl": P + "spf:skill-x a spf:Skill .\n"},
          "no spf:Activity individuals found"),
+        ("jobfunctions file missing", {"no_jf": True}, "input not found"),
+        ("jobfunctions file has no JobFunction", {"jf_ttl": P + "spf:skill-x a spf:Skill .\n"},
+         "no spf:JobFunction individuals found"),
+        ("ROLE_MAP target not a built JobFunction",
+         {"jf_ttl": P + "".join(f"spf:job-function-{t} a spf:JobFunction .\n"
+                                for t in METH_JF_TARGETS if t != "engineer")},
+         "is not a built JobFunction"),
+        ("roles column removed", {"drop": "Job Roles that Use the Method"},
+         "is missing consumed column"),
+        ("blank roles link",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Job Roles that Use the Method": ""}),
+                   meth_row("Kanban Method", tasks="Beta")]}, "the owned roles link"),
+        ("unrecognised role",
+         {"rows": [meth_row("Scrum Method", roles="Nope,Solutions Architecture,Scrum Master"),
+                   meth_row("Kanban Method", tasks="Beta")]},
+         "neither in the curated"),
+        ("role listed more than once in one cell",
+         {"rows": [meth_row("Scrum Method", roles="Development,Development,Solutions Architecture,Scrum Master"),
+                   meth_row("Kanban Method", tasks="Beta")]}, "listed more than once"),
+        ("known-unmapped role no longer appears (stale allowlist)",
+         {"rows": [meth_row("Scrum Method", roles="Development,Solutions Architecture"),
+                   meth_row("Kanban Method", tasks="Beta", roles="Development,Solutions Architecture")]},
+         "is stale"),
+        ("every method's roles are all known-unmapped (corpus floor)",
+         {"rows": [meth_row("Scrum Method", roles="Solutions Architecture,Scrum Master"),
+                   meth_row("Kanban Method", tasks="Beta", roles="Solutions Architecture,Scrum Master")]},
+         "no methodology resolved any job function"),
+        ("schema roles link not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, METH_ROLE_DECL,
+                              METH_ROLE_DECL.replace("owl:ObjectProperty", "owl:DatatypeProperty"))},
+         "spf:methodologyUsedByJobFunction as an owl:ObjectProperty"),
+        ("schema roles link domain removed",
+         {"schema_text": swap(SCHEMA_TEXT, METH_ROLE_DR,
+                              "rdfs:range spf:JobFunction ;\n    owl:inverseOf spf:jobFunctionUsesMethodology .")},
+         "spf:methodologyUsedByJobFunction must have rdfs:domain spf:Methodology"),
+        ("schema roles link range removed",
+         {"schema_text": swap(SCHEMA_TEXT, METH_ROLE_DR,
+                              "rdfs:domain spf:Methodology ;\n    owl:inverseOf spf:jobFunctionUsesMethodology .")},
+         "spf:methodologyUsedByJobFunction must have rdfs:range spf:JobFunction"),
+        ("schema roles link inverse removed",
+         {"schema_text": swap(SCHEMA_TEXT, METH_ROLE_DR,
+                              "rdfs:domain spf:Methodology ; rdfs:range spf:JobFunction .")},
+         "spf:methodologyUsedByJobFunction must declare owl:inverseOf"),
         ("all-tasks column removed", {"drop": "All Tasks Involving the Methodology"},
          "is missing consumed column"),
         ("blank all-tasks link",
