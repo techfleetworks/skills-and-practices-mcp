@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.19.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.20.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.19.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.20.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -995,6 +995,26 @@ spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"
 #  specializations and functions involved, the per-discipline deliverables a
 #  project type produces, and the product milestones it comprises. Several of
 #  those target classes are not built yet.
+#################################################################
+
+#################################################################
+#  COMPANY TYPE ATTRIBUTES                           (added 0.20.0)
+#
+#  A company type is the formation type of a company that shapes how work gets
+#  delivered (In-house Company, Agency, Freelance and Consulting, Startup). This
+#  pass models each company type's OWN written facts only: its name (rdfs:label).
+#  Instances live in data/company-types.ttl; spf:CompanyType is already declared
+#  above (with a source definition). No new term is needed.
+#
+#  No per-instance description: the source's "Work Type Description" column is
+#  empty for every row, so no rdfs:comment is written. The name is the only
+#  self-owned fact. (If that column is filled upstream later, add rdfs:comment.)
+#
+#  DEFERRED, by decision, to a later pass: every cross-class link — the key
+#  project deliverables for the environment ("Key Project Deliverables for This
+#  Environment") and the stakeholders a company type works with. The Stakeholder
+#  class is not built yet; the weak "company type shapes which X matters" family
+#  is still PENDING below.
 #################################################################
 
 #################################################################

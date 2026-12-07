@@ -16,6 +16,7 @@ Covers:
   * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields)
   * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
   * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
+  * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -47,7 +48,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 246  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 260  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1266,6 +1267,84 @@ with tempfile.TemporaryDirectory() as tmp:
          {"raw": b"Project Type\n\x81\x81 bad bytes\n"}, "could not decode"),
     ]:
         rc, msg, wrote = pt(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  10. tools/build_companytype_instances.py
+# =====================================================================
+print("build_companytype_instances.py")
+
+CT_GEN = REPO / "tools" / "build_companytype_instances.py"
+CT_COLS = ["Name", "Data Type"]
+
+
+def ct_row(name="In-house Company", dtype="Company Type"):
+    return {"Name": name, "Data Type": dtype}
+
+
+def ct_base():
+    return [ct_row("In-house Company"), ct_row("Agency")]
+
+
+def ct(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "company_type.csv", [c for c in CT_COLS if c != drop],
+              ct_base() if rows is None else rows)
+    if raw is not None:
+        (src / "company_type.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([CT_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = ct(tmp)
+    check(rc == 0 and wrote, "CONTROL valid company types -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:company-type-in-house-company a spf:CompanyType" in ctrl_out,
+          "CONTROL emits a CompanyType individual", ctrl_out[-400:])
+    ctrl_body = "\n".join(l for l in ctrl_out.splitlines() if not l.lstrip().startswith("#"))
+    check("rdfs:comment" not in ctrl_body,
+          "CONTROL emits label only, no rdfs:comment triple (source has no description)", ctrl_body[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "company_type.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:CompanyType a owl:Class",
+                              "spf:CompanyType a owl:Thing")},
+         "as an owl:Class"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Data Type"},
+         "is missing consumed column"),
+        ("Data Type not Company Type",
+         {"rows": [dict(ct_row("In-house Company"), **{"Data Type": "Workshop"}),
+                   ct_row("Agency")]}, "expected 'Company Type'"),
+        ("name slugs to empty", {"rows": [ct_row("!!!"), ct_row("Agency")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [ct_row("Agency!"), ct_row("Agency?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(ct_row("In-house Company"), **{"Name": ""}), ct_row("Agency")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = ct(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
