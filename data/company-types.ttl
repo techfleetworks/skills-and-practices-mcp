@@ -1,0 +1,31 @@
+# Skills and Practices Framework — Company Type-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_companytype_instances.py
+# Source: company_type.csv (framework data). References the schema by namespace.
+#
+# This pass stores each company type's OWN written facts only: its name
+# (rdfs:label). The source's "Work Type Description" column is blank for every
+# row, so no rdfs:comment is written (the class-level definition is in the
+# schema). Every CROSS-CLASS link (key project deliverables, stakeholders) is
+# DEFERRED; see the schema's COMPANY TYPE ATTRIBUTES note.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Company types (4)
+#################################################################
+spf:company-type-in-house-company a spf:CompanyType ;
+    rdfs:label "In-house Company"@en .
+
+spf:company-type-agency a spf:CompanyType ;
+    rdfs:label "Agency"@en .
+
+spf:company-type-freelance-and-consulting a spf:CompanyType ;
+    rdfs:label "Freelance and Consulting"@en .
+
+spf:company-type-startup a spf:CompanyType ;
+    rdfs:label "Startup"@en .
+

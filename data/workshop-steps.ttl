@@ -1,0 +1,1871 @@
+# Skills and Practices Framework — Workshop Step instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_workshop_step_instances.py
+# Source: workshop_steps.csv + workshops.csv (framework data).
+# References the schema by namespace.
+#
+# Single source: the Workshop owns which steps it has and in what order, in
+# its own ordered id-list in workshops.csv. Each step stores its one workshop
+# (spf:stepOfWorkshop, functional) and its one-based position (spf:stepOrder);
+# the workshop side (spf:workshopHasStep) is the free owl:inverseOf and is NOT
+# stored. The 'Workshop' and 'Order' columns in the step file are mirrors,
+# proven to agree before this was written. Three written fields are always
+# present; three are written only where the source has them.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+#################################################################
+#  Workshop Steps (183)
+#################################################################
+
+# team-ice-breakers-workshop-template
+spf:workshop-step-40 a spf:WorkshopStep ;
+    rdfs:label "Introductions"@en ;
+    spf:stepOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Fill out your intro card, then share out loud with the team."@en ;
+    spf:stepDoneWhen "Everyone has shared their intro."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "How did you discover Tech Fleet? What is your hidden talent or secret superpower? Where in the world would you go if you could go anywhere?"@en ;
+    spf:stepOutput "Everyone introduced, with a first sense of each other."@en ;
+    spf:stepTipsAndPitfalls "Keep it light; stickers and doodles are welcome."@en .
+spf:workshop-step-41 a spf:WorkshopStep ;
+    rdfs:label "Working style"@en ;
+    spf:stepOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Place your name on each scale, then review the board to learn how your teammates like to work."@en ;
+    spf:stepDoneWhen "Everyone has placed themselves and reviewed the board."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Are you extrovert or introvert? Hands-on or plan-first? Gut or reflective decisions? Direct or constructive feedback? Planner or go-with-the-flow? Group or one-on-one?"@en ;
+    spf:stepOutput "A shared map of the team's working styles."@en ;
+    spf:stepTipsAndPitfalls "There is no right answer; this is about understanding each other."@en .
+spf:workshop-step-42 a spf:WorkshopStep ;
+    rdfs:label "Hopes, fears, learning, and support"@en ;
+    spf:stepOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Add sticky notes about your hopes and fears for the project, what you want to learn, and how Tech Fleet can best support you."@en ;
+    spf:stepDoneWhen "Everyone has contributed their thoughts."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What excites you about this project? What are you afraid of? What do you want to learn? How can we support you?"@en ;
+    spf:stepOutput "Shared hopes, fears, learning goals, and support needs."@en ;
+    spf:stepTipsAndPitfalls "Honesty here builds the safety the team will lean on later."@en .
+spf:workshop-step-43 a spf:WorkshopStep ;
+    rdfs:label "Crazy 6"@en ;
+    spf:stepOfWorkshop spf:workshop-team-ice-breakers-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Sketch six quick things about yourself, one minute each, then share whatever you want."@en ;
+    spf:stepDoneWhen "Everyone has sketched and shared."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Weekend vibe, favorite snack, guilty pleasure, something you can't live without, what you wanted to be as a kid, your spirit animal."@en ;
+    spf:stepOutput "A fun, personal sketch from each teammate."@en ;
+    spf:stepTipsAndPitfalls "Rough drawings are perfect; it is about personality, not art."@en .
+
+# agile-and-service-leadership-workshop-template
+spf:workshop-step-116 a spf:WorkshopStep ;
+    rdfs:label "Read the agile foundations first"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Read the Agile Handbook references this board links: waterfall versus agile ways of work, agile philosophies, making strong teams, the Scrum method, and common deliverables."@en ;
+    spf:stepDoneWhen "The team has read the foundations."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What does the Agile Handbook say agile is, and how teams work?"@en ;
+    spf:stepOutput "Shared background before the discussion."@en ;
+    spf:stepTipsAndPitfalls "This is prerequisite reading; the session assumes it."@en .
+spf:workshop-step-117 a spf:WorkshopStep ;
+    rdfs:label "Learn agile versus waterfall"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Compare the two manifestos and lifecycles: waterfall's siloed, sequential phases versus agile's parallel, iterative, feedback-driven work."@en ;
+    spf:stepDoneWhen "The team can explain the difference."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How is agile different from waterfall, in values and in how work flows?"@en ;
+    spf:stepOutput "A clear grasp of the agile-versus-waterfall difference."@en ;
+    spf:stepTipsAndPitfalls "Agile values the same things waterfall lists, but values the left side more."@en .
+spf:workshop-step-118 a spf:WorkshopStep ;
+    rdfs:label "Learn the tenets of strong agile teams"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Study the tenets (self-organization, psychological safety, servant leadership, iterative value, continuous improvement) and the pyramid that orders them."@en ;
+    spf:stepDoneWhen "The team understands the tenets and pyramid."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What makes an agile team strong, and in what order do the tenets build?"@en ;
+    spf:stepOutput "Shared understanding of the tenets and their order."@en ;
+    spf:stepTipsAndPitfalls "Psychological safety is the base; nothing else holds without it."@en .
+spf:workshop-step-119 a spf:WorkshopStep ;
+    rdfs:label "Learn the Four Stages of Team Growth"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Walk through Forming, Storming, Norming, and Performing, and the feelings and behaviors of each."@en ;
+    spf:stepDoneWhen "The team understands the four stages."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which stage are we in, and what does each stage feel like?"@en ;
+    spf:stepOutput "A shared model of how teams grow."@en ;
+    spf:stepTipsAndPitfalls "Every team storms; naming it makes it easier to move through."@en .
+spf:workshop-step-120 a spf:WorkshopStep ;
+    rdfs:label "Reflect together"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Fill the Living Agile Manifesto (what a team does when it lives each value), then reflect on what causes storming and how to move past it."@en ;
+    spf:stepDoneWhen "The team has reflected and shared."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What does living each agile value look like for us, and how will we move toward performing?"@en ;
+    spf:stepOutput "Shared reflections that shape how the team will work."@en ;
+    spf:stepTipsAndPitfalls "There are no wrong answers; this builds the team's own norms."@en .
+spf:workshop-step-121 a spf:WorkshopStep ;
+    rdfs:label "Plan how to start agile"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-and-service-leadership-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Walk the Why, Who, and How checklist for standing up agile on your team."@en ;
+    spf:stepDoneWhen "The team knows how it will start agile."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What do we need to do to actually start working the agile way?"@en ;
+    spf:stepOutput "A shared checklist of next steps to start agile."@en ;
+    spf:stepTipsAndPitfalls "The Why (buy-in) often matters most; sell it as a service leader."@en .
+
+# conflict-resolution-workshop-template
+spf:workshop-step-33 a spf:WorkshopStep ;
+    rdfs:label "Set the context: conflict is constructive"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Watch the two short conflict videos and discuss why healthy conflict is generative, and how it depends on psychological safety and service leadership."@en ;
+    spf:stepDoneWhen "The team agrees conflict is something to prepare for, not avoid."@en ;
+    spf:stepTimeBox "10 min"@en ;
+    spf:stepPrompts "Why can conflict actually be good for a team?"@en ;
+    spf:stepOutput "A shared understanding that conflict is normal and workable."@en ;
+    spf:stepTipsAndPitfalls "Name that anger and frustration are normal, but aiming them at people is not; own your own feelings."@en .
+spf:workshop-step-34 a spf:WorkshopStep ;
+    rdfs:label "Name what has led to conflict before"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "On sticky notes, write the thoughts, behaviors, and decisions that have put you or teammates into conflict in the past."@en ;
+    spf:stepDoneWhen "Everyone has added their sticky notes."@en ;
+    spf:stepTimeBox "3 min"@en ;
+    spf:stepPrompts "What have you reacted strongly to? What behaviors have caused conflict?"@en ;
+    spf:stepOutput "A wall of past conflict triggers."@en ;
+    spf:stepTipsAndPitfalls "Be honest; this is about self-awareness, not blame."@en .
+spf:workshop-step-35 a spf:WorkshopStep ;
+    rdfs:label "Vote on your top contributing factors"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Read the team's stickies, then stamp your own top three triggers most likely to cause conflict for you."@en ;
+    spf:stepDoneWhen "Everyone has voted."@en ;
+    spf:stepTimeBox "3 min"@en ;
+    spf:stepPrompts "Which behaviors might trigger me, or might my behavior trigger others?"@en ;
+    spf:stepOutput "Each person's top three triggers."@en ;
+    spf:stepTipsAndPitfalls "Notice where your own behavior might set others off, not just what sets you off."@en .
+spf:workshop-step-36 a spf:WorkshopStep ;
+    rdfs:label "Review the conflict-resolution process"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Individually read Tech Fleet's conflict-resolution process in the Agile Handbook."@en ;
+    spf:stepDoneWhen "Everyone has read the process."@en ;
+    spf:stepTimeBox "10 min"@en ;
+    spf:stepPrompts "What does our process ask of us when conflict happens?"@en ;
+    spf:stepOutput "Shared familiarity with the process: own your experience, avoid blame, stay factual, seek support, never resolve conflict over text."@en ;
+    spf:stepTipsAndPitfalls "Humility is central; use the situation to learn."@en .
+spf:workshop-step-37 a spf:WorkshopStep ;
+    rdfs:label "Reflect on service leadership in conflict"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "On sticky notes, capture how this approach to conflict reflects psychological safety and service leadership."@en ;
+    spf:stepDoneWhen "Everyone has added a reflection."@en ;
+    spf:stepTimeBox "10 min"@en ;
+    spf:stepPrompts "How does this approach invoke service leadership and psychological safety?"@en ;
+    spf:stepOutput "Shared reflections connecting the process to the team's values."@en ;
+    spf:stepTipsAndPitfalls "There is no wrong answer; share your genuine perspective."@en .
+spf:workshop-step-38 a spf:WorkshopStep ;
+    rdfs:label "Brainstorm in breakouts"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "In groups of three, brainstorm what you will do when conflict arises and what your responsibility is when you notice it. One person captures ideas on stickies."@en ;
+    spf:stepDoneWhen "Each breakout has captured its actions."@en ;
+    spf:stepTimeBox "10 min"@en ;
+    spf:stepPrompts "What will we do when we run into conflict? What is each person's responsibility when they notice it?"@en ;
+    spf:stepOutput "Each group's agreed actions and responsibilities."@en ;
+    spf:stepTipsAndPitfalls "Name your group and make the actions concrete."@en .
+spf:workshop-step-39 a spf:WorkshopStep ;
+    rdfs:label "Reflect together as a full group"@en ;
+    spf:stepOfWorkshop spf:workshop-conflict-resolution-workshop-template ;
+    spf:stepOrder 7 ;
+    spf:stepDoThisNow "Come back together and discuss what you learned and what surprised you that you want to remember going forward."@en ;
+    spf:stepDoneWhen "The team has discussed its takeaways."@en ;
+    spf:stepTimeBox "10 min"@en ;
+    spf:stepPrompts "What did you take away? What surprised you?"@en ;
+    spf:stepOutput "Shared takeaways to carry into the project."@en ;
+    spf:stepTipsAndPitfalls "Close on a note of shared commitment, not just talk."@en .
+
+# client-kickoff-workshop-template
+spf:workshop-step-51 a spf:WorkshopStep ;
+    rdfs:label "Pick the right intake path"@en ;
+    spf:stepOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Choose the section that matches the client: one path for clients new to Tech Fleet, another for returning clients."@en ;
+    spf:stepDoneWhen "You are working in the right section for this client."@en ;
+    spf:stepTimeBox "~2 min"@en ;
+    spf:stepPrompts "Has this client worked with Tech Fleet before?"@en ;
+    spf:stepOutput "The correct intake path selected."@en ;
+    spf:stepTipsAndPitfalls "A returning client adds a phase retrospective and a scope-change review."@en .
+spf:workshop-step-52 a spf:WorkshopStep ;
+    rdfs:label "Walk the client through each topic"@en ;
+    spf:stepOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Go topic by topic and capture the client's answers in their own words: audiences, goals, products, problems, current solutions, motivations, competitors, success and failure measures, ways of working, prior work, priorities, and milestones."@en ;
+    spf:stepDoneWhen "Every topic has the client's input captured."@en ;
+    spf:stepTimeBox "~45 min"@en ;
+    spf:stepPrompts "(Use the core questions.) What do you know about each of these areas?"@en ;
+    spf:stepOutput "The client's input recorded for every topic."@en ;
+    spf:stepTipsAndPitfalls "Listen and capture; do not jump to solving. Record even fuzzy answers."@en .
+spf:workshop-step-53 a spf:WorkshopStep ;
+    rdfs:label "Summarize takeaways per topic"@en ;
+    spf:stepOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each section, write a short summary of the key takeaways from what the client shared."@en ;
+    spf:stepDoneWhen "Each topic has a takeaways summary."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What are the most important takeaways from this topic?"@en ;
+    spf:stepOutput "A takeaways summary per topic."@en ;
+    spf:stepTipsAndPitfalls "Keep takeaways tight; they feed the team's plan."@en .
+spf:workshop-step-54 a spf:WorkshopStep ;
+    rdfs:label "Turn takeaways into team action items"@en ;
+    spf:stepOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "For each section, translate the takeaways into concrete action items the team should make happen."@en ;
+    spf:stepDoneWhen "Each topic has action items."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Based on this, what should the team actually do?"@en ;
+    spf:stepOutput "Action items per topic for the team."@en ;
+    spf:stepTipsAndPitfalls "This is what turns intake notes into a plan."@en .
+spf:workshop-step-55 a spf:WorkshopStep ;
+    rdfs:label "Capture the team's own kickoff questions"@en ;
+    spf:stepOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Using the Kickoff Questions Table, list the questions the team wants to ask the client, and record the answers."@en ;
+    spf:stepDoneWhen "The team's questions are asked and answered."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What else does the team need to ask the client before starting?"@en ;
+    spf:stepOutput "A filled kickoff questions table."@en ;
+    spf:stepTipsAndPitfalls "Bring the team's real unknowns, not just the standard questions."@en .
+spf:workshop-step-56 a spf:WorkshopStep ;
+    rdfs:label "Document it in the project repository"@en ;
+    spf:stepOfWorkshop spf:workshop-client-kickoff-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Move the takeaways and action items into a Notion page in the project repository under Deliverables so the incoming team can review them."@en ;
+    spf:stepDoneWhen "The intake lives in the repository for the team."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Where will the team find this when they join?"@en ;
+    spf:stepOutput "The intake documented in the project repository."@en ;
+    spf:stepTipsAndPitfalls "Teammates are handed this to review when they are interviewed."@en .
+
+# raci-hats-workshop-template
+spf:workshop-step-57 a spf:WorkshopStep ;
+    rdfs:label "Learn the cross-functional \"hats\" model"@en ;
+    spf:stepOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Review how cross-functional agile teams work: like a heist crew, people commit to the duties they want rather than sticking to one fixed title, and they re-decide every sprint."@en ;
+    spf:stepDoneWhen "The team understands the hats model."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What does it mean that we wear hats rather than hold fixed titles?"@en ;
+    spf:stepOutput "A shared understanding of the cross-functional model."@en ;
+    spf:stepTipsAndPitfalls "Titles do not limit you; you can commit to duties you have never done, and the team supports first-timers."@en .
+spf:workshop-step-58 a spf:WorkshopStep ;
+    rdfs:label "Review the typical responsibilities per function"@en ;
+    spf:stepOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Look at the template RACI charts showing industry-standard duties per function, as a starting reference."@en ;
+    spf:stepDoneWhen "The team has reviewed the typical responsibilities."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What does each function typically own?"@en ;
+    spf:stepOutput "Shared reference for typical duties."@en ;
+    spf:stepTipsAndPitfalls "This is a starting point, not a rule; the team can change it."@en .
+spf:workshop-step-59 a spf:WorkshopStep ;
+    rdfs:label "Choose your hats for the sprint"@en ;
+    spf:stepOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Each person picks the duties they want to commit to this sprint and adds those hats to their avatar."@en ;
+    spf:stepDoneWhen "Everyone has chosen their hats."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which duties do I want to commit to and grow into this sprint?"@en ;
+    spf:stepOutput "Each person's committed hats."@en ;
+    spf:stepTipsAndPitfalls "Choose based on the sprint goal and what you want to learn."@en .
+spf:workshop-step-60 a spf:WorkshopStep ;
+    rdfs:label "Build the team's RACI from everyone's hats"@en ;
+    spf:stepOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Assemble the cross-functional picture and mark Responsible, Accountable, Consulted, and Informed for each activity."@en ;
+    spf:stepDoneWhen "The sprint's RACI chart is complete."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "For each activity, who is R, A, C, and I?"@en ;
+    spf:stepOutput "A completed RACI chart for the sprint."@en ;
+    spf:stepTipsAndPitfalls "Exactly one Accountable per activity; the rest are Responsible, Consulted, or Informed."@en .
+spf:workshop-step-61 a spf:WorkshopStep ;
+    rdfs:label "Rebuild it each sprint"@en ;
+    spf:stepOfWorkshop spf:workshop-raci-hats-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Make it a habit to re-discuss commitments and rebuild the RACI every sprint during planning."@en ;
+    spf:stepDoneWhen "The team plans to refresh the RACI next sprint."@en ;
+    spf:stepTimeBox "ongoing"@en ;
+    spf:stepPrompts "Have our commitments changed for the coming sprint?"@en ;
+    spf:stepOutput "An up-to-date RACI each sprint."@en ;
+    spf:stepTipsAndPitfalls "The Scrum Master keeps this habit alive across the weeks."@en .
+
+# project-plan-workshop-template
+spf:workshop-step-66 a spf:WorkshopStep ;
+    rdfs:label "Review the deliverables per milestone"@en ;
+    spf:stepOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Look at the pre-determined deliverables for each milestone in the agile lifecycle, for your project type (web platform, discovery, or service design)."@en ;
+    spf:stepDoneWhen "The team has reviewed the deliverables reference."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What deliverables belong to each milestone for our kind of project?"@en ;
+    spf:stepOutput "Shared understanding of the deliverables available per milestone."@en ;
+    spf:stepTipsAndPitfalls "The lifecycle is non-linear; milestones repeat and overlap across phases."@en .
+spf:workshop-step-67 a spf:WorkshopStep ;
+    rdfs:label "Enter your project goals"@en ;
+    spf:stepOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Summarize the project goals based on the client intake workshop."@en ;
+    spf:stepDoneWhen "The project goals are written down."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What are the goals for this project, from the intake?"@en ;
+    spf:stepOutput "A clear summary of project goals."@en ;
+    spf:stepTipsAndPitfalls "Ground the plan in the client's actual goals, not assumptions."@en .
+spf:workshop-step-68 a spf:WorkshopStep ;
+    rdfs:label "Set your project phase"@en ;
+    spf:stepOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Mark whether the project is in phase 1, 2, 3, or 4."@en ;
+    spf:stepDoneWhen "The phase is chosen."@en ;
+    spf:stepTimeBox "~2 min"@en ;
+    spf:stepPrompts "Which phase are we in?"@en ;
+    spf:stepOutput "The project phase selected."@en ;
+    spf:stepTipsAndPitfalls "Phase determines which pre-built plan you will use."@en .
+spf:workshop-step-69 a spf:WorkshopStep ;
+    rdfs:label "Choose your deliverables for this phase"@en ;
+    spf:stepOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Pick the deliverables your team should produce this phase, using the milestone reference."@en ;
+    spf:stepDoneWhen "The phase's deliverables are chosen."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Which deliverables should we commit to this phase?"@en ;
+    spf:stepOutput "A chosen set of phase deliverables, grouped by milestone."@en ;
+    spf:stepTipsAndPitfalls "Choose based on the goals and phase, not everything at once."@en .
+spf:workshop-step-70 a spf:WorkshopStep ;
+    rdfs:label "Pick the matching phase plan"@en ;
+    spf:stepOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Choose the pre-built project plan for your phase and delete the ones that do not apply."@en ;
+    spf:stepDoneWhen "Only your phase's plan remains."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Which pre-built plan matches our phase?"@en ;
+    spf:stepOutput "The right phase plan selected."@en ;
+    spf:stepTipsAndPitfalls "Deleting the others keeps the board focused on your plan."@en .
+spf:workshop-step-71 a spf:WorkshopStep ;
+    rdfs:label "Review and confirm sprint outcomes as a team"@en ;
+    spf:stepOfWorkshop spf:workshop-project-plan-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Walk each sprint's planned outcomes with the whole team and adjust the timeline where needed."@en ;
+    spf:stepDoneWhen "The whole team has confirmed the sprint outcomes."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "Do these planned outcomes look right for each sprint?"@en ;
+    spf:stepOutput "A confirmed, adjusted phase plan."@en ;
+    spf:stepTipsAndPitfalls "This is a forecast; expect to shift outcomes as you learn."@en .
+
+# vision-and-scope-workshop-template
+spf:workshop-step-129 a spf:WorkshopStep ;
+    rdfs:label "Enter your release-level vision components"@en ;
+    spf:stepOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Capture the building blocks: your business why, target audiences, the problems and opportunities you assume, business goals, the value you deliver, your unique advantage, barriers and risks, costs, and KPIs."@en ;
+    spf:stepDoneWhen "The vision components are captured."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "Who are our audiences, what problems and goals matter, and what makes us different?"@en ;
+    spf:stepOutput "The raw components for your vision boards."@en ;
+    spf:stepTipsAndPitfalls "These are assumptions; they do not need to be validated yet."@en .
+spf:workshop-step-130 a spf:WorkshopStep ;
+    rdfs:label "Prioritize each audience's problems"@en ;
+    spf:stepOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "For each audience, place the problems in a MoSCoW matrix by risk and certainty (or complexity and value)."@en ;
+    spf:stepDoneWhen "Each audience's problems are prioritized."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Which problems are riskiest and least certain, so most worth solving first?"@en ;
+    spf:stepOutput "A prioritized problem set per audience."@en ;
+    spf:stepTipsAndPitfalls "No one knows the right order for sure; it is a judgment call agile lets you adjust."@en .
+spf:workshop-step-131 a spf:WorkshopStep ;
+    rdfs:label "Pick the top problems for the first release"@en ;
+    spf:stepOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Choose the top few problems per audience as the near-term problems for MVP #1."@en ;
+    spf:stepDoneWhen "The top problems are chosen."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Which problems will we solve first?"@en ;
+    spf:stepOutput "The near-term problems for MVP #1."@en ;
+    spf:stepTipsAndPitfalls "Keep the first release focused; the rest belong to MMP."@en .
+spf:workshop-step-132 a spf:WorkshopStep ;
+    rdfs:label "Create vision boards per audience per release"@en ;
+    spf:stepOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Build one vision board for MVP #1 (top problems) and one for MMP (all problems), per audience: vision statement, audience, problems, business goals, value per problem, competitive advantage, barriers, costs, KPIs, and use cases."@en ;
+    spf:stepDoneWhen "Each audience has an MVP and MMP vision board."@en ;
+    spf:stepTimeBox "~30 min"@en ;
+    spf:stepPrompts "For this audience and release: what is the vision, and what value do we deliver?"@en ;
+    spf:stepOutput "A vision board per audience per release."@en ;
+    spf:stepTipsAndPitfalls "Write the one-sentence vision statement last, after the rest is filled in."@en .
+spf:workshop-step-133 a spf:WorkshopStep ;
+    rdfs:label "Define the scope of outcomes per release"@en ;
+    spf:stepOfWorkshop spf:workshop-vision-and-scope-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "For each release, define the scope of outcomes to achieve based on the value and problems."@en ;
+    spf:stepDoneWhen "Each release has a scope of outcomes."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What outcomes will each release actually achieve?"@en ;
+    spf:stepOutput "A scope of outcomes per release."@en ;
+    spf:stepTipsAndPitfalls "Scope the outcomes, not a fixed feature list; it evolves."@en .
+
+# team-process-mapping-workshop-template
+spf:workshop-step-85 a spf:WorkshopStep ;
+    rdfs:label "Learn the agile methods"@en ;
+    spf:stepOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Read the detailed breakdowns of Kanban, Scrum, and Scaled Agile: their goals, roles, how they work, and pain points."@en ;
+    spf:stepDoneWhen "The team understands the methods."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "How does each agile method work, and which fits how we want to operate?"@en ;
+    spf:stepOutput "Shared understanding of the agile methods."@en ;
+    spf:stepTipsAndPitfalls "This is prerequisite reading; an informed process beats a guessed one."@en .
+spf:workshop-step-86 a spf:WorkshopStep ;
+    rdfs:label "Learn the Kanban board and WIP limits"@en ;
+    spf:stepOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Study how a Kanban board tracks work statuses (To Do, Doing, Done, Blocked) and how work-in-progress limits keep work flowing."@en ;
+    spf:stepDoneWhen "The team understands the board and WIP limits."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How do statuses and WIP limits keep our work moving?"@en ;
+    spf:stepOutput "Shared understanding of Kanban mechanics."@en ;
+    spf:stepTipsAndPitfalls "WIP limits force finishing before starting; a blocked lane keeps flow honest."@en .
+spf:workshop-step-87 a spf:WorkshopStep ;
+    rdfs:label "Study the example process flow chart"@en ;
+    spf:stepOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Walk through the worked example of how work moves from intake through requirements, planning, sprint work, and demo, with its decision branches."@en ;
+    spf:stepDoneWhen "The team has studied the example."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How does the example handle new work, priorities, and pivots?"@en ;
+    spf:stepOutput "A shared read of the example process."@en ;
+    spf:stepTipsAndPitfalls "Notice the decision branches; your process will have its own."@en .
+spf:workshop-step-88 a spf:WorkshopStep ;
+    rdfs:label "Build your own team process flow chart"@en ;
+    spf:stepOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Delete the example and map how work should actually flow on your team, across functions."@en ;
+    spf:stepDoneWhen "The team's process flow chart is built."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "How does work really move through our team, step by step?"@en ;
+    spf:stepOutput "Your team's own process flow chart."@en ;
+    spf:stepTipsAndPitfalls "Make it yours; it should reflect how your team wants to work."@en .
+spf:workshop-step-89 a spf:WorkshopStep ;
+    rdfs:label "Implement it as Kanban board statuses"@en ;
+    spf:stepOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Turn the flow into columns and statuses on your Notion Kanban board, with WIP limits."@en ;
+    spf:stepDoneWhen "The board statuses are set up."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "What board statuses and limits express our process?"@en ;
+    spf:stepOutput "Kanban board statuses set up in Notion."@en ;
+    spf:stepTipsAndPitfalls "Keep statuses in priority order with fully refined items ready to pull."@en .
+spf:workshop-step-90 a spf:WorkshopStep ;
+    rdfs:label "Keep it updated"@en ;
+    spf:stepOfWorkshop spf:workshop-team-process-mapping-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Revisit and adjust the process whenever working agreements or retros change."@en ;
+    spf:stepDoneWhen "The team plans to keep it current."@en ;
+    spf:stepTimeBox "ongoing"@en ;
+    spf:stepPrompts "Has our process changed since last retro?"@en ;
+    spf:stepOutput "A living process map."@en ;
+    spf:stepTipsAndPitfalls "This changes with your working agreements and retrospectives."@en .
+
+# sprint-goals-workshop-template
+spf:workshop-step-72 a spf:WorkshopStep ;
+    rdfs:label "Review this sprint's outcomes"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Pull up the outcomes the project plan calls for this sprint."@en ;
+    spf:stepDoneWhen "The team knows this sprint's planned outcomes."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What outcomes are planned for this sprint?"@en ;
+    spf:stepOutput "Clarity on the sprint's planned outcomes."@en ;
+    spf:stepTipsAndPitfalls "Start from the project plan so the sprint ladders up to the phase."@en .
+spf:workshop-step-73 a spf:WorkshopStep ;
+    rdfs:label "Agree your single sprint goal"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "As a team, distill the sprint into one clear objective that says why this sprint brings value."@en ;
+    spf:stepDoneWhen "The team agrees on one sprint goal."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What is the one thing this sprint is really about?"@en ;
+    spf:stepOutput "A single, agreed sprint goal."@en ;
+    spf:stepTipsAndPitfalls "One focus, not a list; it should be attainable in the sprint."@en .
+spf:workshop-step-74 a spf:WorkshopStep ;
+    rdfs:label "Break the goal into steps"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Break the sprint goal and its outcomes into concrete steps of work."@en ;
+    spf:stepDoneWhen "The goal is broken into steps."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What steps get us to this goal?"@en ;
+    spf:stepOutput "A list of steps for the sprint."@en ;
+    spf:stepTipsAndPitfalls "Small, clear steps make progress easy to track."@en .
+spf:workshop-step-75 a spf:WorkshopStep ;
+    rdfs:label "Assign an owner to each step"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Have teammates commit to owning each step."@en ;
+    spf:stepDoneWhen "Every step has an owner."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Who owns each step?"@en ;
+    spf:stepOutput "Steps with named owners."@en ;
+    spf:stepTipsAndPitfalls "Owners can be anyone; commitments follow the RACI hats."@en .
+spf:workshop-step-76 a spf:WorkshopStep ;
+    rdfs:label "Confirm as a team and start the sprint"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-goals-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Confirm the goal, steps, and owners together, then begin."@en ;
+    spf:stepDoneWhen "The team is aligned and the sprint begins."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Are we aligned and ready to start?"@en ;
+    spf:stepOutput "A confirmed sprint plan the team is committed to."@en ;
+    spf:stepTipsAndPitfalls "Keep the goal visible for the daily standup."@en .
+
+# backlog-management-workshop-template
+spf:workshop-step-134 a spf:WorkshopStep ;
+    rdfs:label "Start from your release scope"@en ;
+    spf:stepOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Bring the scope of outcomes from the Vision and Scope workshop as your starting point."@en ;
+    spf:stepDoneWhen "The team has the release scope in hand."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What outcomes did we scope for this release?"@en ;
+    spf:stepOutput "The release scope, ready to break down."@en ;
+    spf:stepTipsAndPitfalls "The backlog should ladder up to the release vision and scope."@en .
+spf:workshop-step-135 a spf:WorkshopStep ;
+    rdfs:label "Create epics and features"@en ;
+    spf:stepOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Organize the scope into themes (epics) and the user-facing capabilities (features) inside them."@en ;
+    spf:stepDoneWhen "The scope is organized into epics and features."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What are the big themes, and what features sit inside each?"@en ;
+    spf:stepOutput "Epics and their features."@en ;
+    spf:stepTipsAndPitfalls "Epics are big bodies of work; features are the usable pieces within."@en .
+spf:workshop-step-136 a spf:WorkshopStep ;
+    rdfs:label "Break features into tasks"@en ;
+    spf:stepOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Break each feature into small, buildable task items."@en ;
+    spf:stepDoneWhen "Features are broken into tasks."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What tasks make up each feature?"@en ;
+    spf:stepOutput "A set of tasks per feature."@en ;
+    spf:stepTipsAndPitfalls "Small tasks (INVEST) keep the work testable and fast to deliver."@en .
+spf:workshop-step-137 a spf:WorkshopStep ;
+    rdfs:label "Build the release roadmap"@en ;
+    spf:stepOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Sequence the epics and features over time into a roadmap."@en ;
+    spf:stepDoneWhen "The roadmap is built."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "When will each epic and feature happen?"@en ;
+    spf:stepOutput "A release roadmap."@en ;
+    spf:stepTipsAndPitfalls "Keep it living; adjust as priorities and learning change."@en .
+spf:workshop-step-138 a spf:WorkshopStep ;
+    rdfs:label "Populate and prioritize the backlog"@en ;
+    spf:stepOfWorkshop spf:workshop-backlog-management-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Create the task tickets, order them by priority, and get them ready to write requirements against."@en ;
+    spf:stepDoneWhen "The backlog is populated and prioritized."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What is in the backlog, and in what order?"@en ;
+    spf:stepOutput "A populated, prioritized backlog."@en ;
+    spf:stepTipsAndPitfalls "Keep the top of the backlog refined and ready to pull at any moment."@en .
+
+# sprint-retro-workshop-template
+spf:workshop-step-102 a spf:WorkshopStep ;
+    rdfs:label "Run the 4 Ls retro"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Everyone adds sticky notes to the four columns: I Liked, I Learned in Hindsight, I Lacked, and I Longed For."@en ;
+    spf:stepDoneWhen "Everyone has reflected across the 4 Ls."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "This past sprint, what did you like, learn in hindsight, lack, and long for?"@en ;
+    spf:stepOutput "A full picture of how the sprint felt to the team."@en ;
+    spf:stepTipsAndPitfalls "Reflect honestly; this is a safe space, not a performance review."@en .
+spf:workshop-step-103 a spf:WorkshopStep ;
+    rdfs:label "Recognize service leadership"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Name the teammates who showed great service leadership this sprint, and say why."@en ;
+    spf:stepDoneWhen "Teammates have been recognized."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Who acted in service of others' growth this sprint, and how?"@en ;
+    spf:stepOutput "Service-leadership recognition for the team."@en ;
+    spf:stepTipsAndPitfalls "Specific praise means more than a generic thank-you."@en .
+spf:workshop-step-104 a spf:WorkshopStep ;
+    rdfs:label "Turn reflections into action items"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each thing learned, write a How Might We statement, ideas to change it, whether it changes the working agreements, and who will own it."@en ;
+    spf:stepDoneWhen "Each change has an owner."@en ;
+    spf:stepTimeBox "~25 min"@en ;
+    spf:stepPrompts "What should we change, and who owns making it happen?"@en ;
+    spf:stepOutput "A set of owned action items to improve the process."@en ;
+    spf:stepTipsAndPitfalls "An action item without an owner rarely happens; assign each one."@en .
+spf:workshop-step-105 a spf:WorkshopStep ;
+    rdfs:label "Update working agreements and share"@en ;
+    spf:stepOfWorkshop spf:workshop-sprint-retro-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Update the working agreements based on the action items and send the summary to the team."@en ;
+    spf:stepDoneWhen "Agreements are updated and the summary is sent."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What in our working agreements should change based on this?"@en ;
+    spf:stepOutput "Updated working agreements and a shared summary."@en ;
+    spf:stepTipsAndPitfalls "Product operations also updates the leadership project form."@en .
+
+# working-agreements-workshop-template
+spf:workshop-step-44 a spf:WorkshopStep ;
+    rdfs:label "Read about strong agile teams"@en ;
+    spf:stepOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Review the Agile Handbook material on the tenets (psychological safety, servant leadership, self-organization, continuous improvement, iterative value) and the pyramid that shows psychological safety as the foundation."@en ;
+    spf:stepDoneWhen "The team shares a common understanding of the tenets."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What makes an agile team strong, and why is psychological safety the base of the pyramid?"@en ;
+    spf:stepOutput "A shared understanding of the agile tenets before writing agreements."@en ;
+    spf:stepTipsAndPitfalls "The pyramid order matters; each tenet has to be in place before the next."@en .
+spf:workshop-step-45 a spf:WorkshopStep ;
+    rdfs:label "Define your agreements for each tenet"@en ;
+    spf:stepOfWorkshop spf:workshop-working-agreements-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "As a team, answer how you will build each tenet and handle conflict, pivoting, communication, and collaboration, capturing takeaway agreements in each section."@en ;
+    spf:stepDoneWhen "Each category holds agreements the whole team buys into."@en ;
+    spf:stepTimeBox "~45 min"@en ;
+    spf:stepPrompts "How will we build psychological safety, service leadership, self-organization, and continuous improvement, and how will we handle conflict, pivoting, and communication?"@en ;
+    spf:stepOutput "Written agreements the whole team accepts, per category."@en ;
+    spf:stepTipsAndPitfalls "Use your own words; aim for agreements you will actually keep."@en .
+
+# scenario-based-problem-statement-generation-workshop-template
+spf:workshop-step-110 a spf:WorkshopStep ;
+    rdfs:label "Dump all your assumed problems"@en ;
+    spf:stepOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "For each audience, capture every problem you assume about the current state of the world."@en ;
+    spf:stepDoneWhen "Every assumed problem is captured."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What problems do we assume exist for each audience?"@en ;
+    spf:stepOutput "A raw pile of assumed problems, per audience."@en ;
+    spf:stepTipsAndPitfalls "Assumptions are welcome here; you will refine them next."@en .
+spf:workshop-step-111 a spf:WorkshopStep ;
+    rdfs:label "Break down the aspects (Table 1)"@en ;
+    spf:stepOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "For each problem, name the audience experiencing it and the raw aspects, the situations that contribute to it."@en ;
+    spf:stepDoneWhen "Each problem is broken into aspects."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "Who faces this, and what situations contribute to it?"@en ;
+    spf:stepOutput "A breakdown of each problem into its aspects."@en ;
+    spf:stepTipsAndPitfalls "One problem often hides several distinct aspects."@en .
+spf:workshop-step-112 a spf:WorkshopStep ;
+    rdfs:label "Find the root with the 5 Whys"@en ;
+    spf:stepOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each aspect, keep asking why it is a problem until you reach the meaningful root."@en ;
+    spf:stepDoneWhen "Each aspect has a root."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Why is this a problem? And why is that? (Keep going.)"@en ;
+    spf:stepOutput "The root cause behind each aspect."@en ;
+    spf:stepTipsAndPitfalls "Stop when you reach a root that actually matters to the audience."@en .
+spf:workshop-step-113 a spf:WorkshopStep ;
+    rdfs:label "Compile the formal problem statement"@en ;
+    spf:stepOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Combine the root and aspect with who faces it, when it is a problem, and why it matters."@en ;
+    spf:stepDoneWhen "Each aspect has a formal problem statement."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Root + aspect + who + when + why: what is the full problem statement?"@en ;
+    spf:stepOutput "A formal problem statement per aspect."@en ;
+    spf:stepTipsAndPitfalls "Keep it a problem, never a solution."@en .
+spf:workshop-step-114 a spf:WorkshopStep ;
+    rdfs:label "Build the problem checklist"@en ;
+    spf:stepOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "For each problem statement, add the user goal, the user need(s), and the consequences the user is trying to avoid. One audience per checklist."@en ;
+    spf:stepDoneWhen "Each problem has a checklist."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What is their goal, their underlying need, and what are they trying to avoid?"@en ;
+    spf:stepOutput "A problem checklist per problem statement."@en ;
+    spf:stepTipsAndPitfalls "Goals and needs are outcomes, not solutions; watch that trap."@en .
+spf:workshop-step-115 a spf:WorkshopStep ;
+    rdfs:label "Generate the user story"@en ;
+    spf:stepOfWorkshop spf:workshop-scenario-based-problem-statement-generation-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Turn each checklist into a user story: As a [audience], I want [goal], so that [value or consequence avoided]."@en ;
+    spf:stepDoneWhen "Each problem has a user story."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How do we say this as a user story?"@en ;
+    spf:stepOutput "A user story per problem."@en ;
+    spf:stepTipsAndPitfalls "Small, testable stories keep the build fast and adjustable."@en .
+
+# research-plan-workshop-template
+spf:workshop-step-122 a spf:WorkshopStep ;
+    rdfs:label "List potential research topics"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Brainstorm everything you want to learn about your audiences or focus area, one topic per sticky."@en ;
+    spf:stepDoneWhen "Topics are captured."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What do we want to learn right now?"@en ;
+    spf:stepOutput "A pool of possible research topics."@en ;
+    spf:stepTipsAndPitfalls "Cast wide; you will prioritize next."@en .
+spf:workshop-step-123 a spf:WorkshopStep ;
+    rdfs:label "Prioritize topics and pick the top ones"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Place topics in a MoSCoW matrix by risk and certainty, and pick the top five or so for this iteration."@en ;
+    spf:stepDoneWhen "The top topics are chosen."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which topics are riskiest and least certain, so most worth researching now?"@en ;
+    spf:stepOutput "A prioritized shortlist of topics."@en ;
+    spf:stepTipsAndPitfalls "You cannot research everything in one iteration; choose the vital few."@en .
+spf:workshop-step-124 a spf:WorkshopStep ;
+    rdfs:label "Turn topics into questions, goals, and assumptions"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each chosen topic, write a research question and goal, and the assumptions you hold about it."@en ;
+    spf:stepDoneWhen "Each topic has a question, goal, and assumptions."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What is the question, the goal, and what do we assume is true?"@en ;
+    spf:stepOutput "Research questions, goals, and assumptions."@en ;
+    spf:stepTipsAndPitfalls "An assumption is a hypothesis; you will test it, not trust it."@en .
+spf:workshop-step-125 a spf:WorkshopStep ;
+    rdfs:label "Prioritize your assumptions"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Place your assumptions in a MoSCoW matrix by risk and certainty."@en ;
+    spf:stepDoneWhen "Assumptions are prioritized."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which assumptions are riskiest and least certain?"@en ;
+    spf:stepOutput "A prioritized set of assumptions."@en ;
+    spf:stepTipsAndPitfalls "Test the assumptions that would hurt most if wrong."@en .
+spf:workshop-step-126 a spf:WorkshopStep ;
+    rdfs:label "Map each assumption to a test"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "For each assumption, capture the problem statement, implications if true and if false, direct questions to users, a task, and observations to measure."@en ;
+    spf:stepDoneWhen "Each assumption maps to a way to test it."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "How would we test this assumption, and what does it mean if it's true or false?"@en ;
+    spf:stepOutput "A filled assumption table."@en ;
+    spf:stepTipsAndPitfalls "Measure what people do (tasks, observations), not only what they say."@en .
+spf:workshop-step-127 a spf:WorkshopStep ;
+    rdfs:label "Choose your research methods"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "For each question, pick the fitting method using the guide (generative vs evaluative, what vs why, short vs long term)."@en ;
+    spf:stepDoneWhen "Methods are chosen."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What method best answers this question?"@en ;
+    spf:stepOutput "A method chosen per question."@en ;
+    spf:stepTipsAndPitfalls "Method is the type of test; approach is how you run it. You may mix several."@en .
+spf:workshop-step-128 a spf:WorkshopStep ;
+    rdfs:label "Build the research test plan"@en ;
+    spf:stepOfWorkshop spf:workshop-research-plan-workshop-template ;
+    spf:stepOrder 7 ;
+    spf:stepDoThisNow "Document the plan: background, goals, questions, assumptions, and methodology (participants, screener, method, materials, measurements), plus the limitations."@en ;
+    spf:stepDoneWhen "The test plan is complete."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What is our full, repeatable test plan?"@en ;
+    spf:stepOutput "A complete, documented research test plan."@en ;
+    spf:stepTipsAndPitfalls "Document it so it can be repeated, and state its limitations honestly."@en .
+
+# rapid-ideation-workshop-template
+spf:workshop-step-12 a spf:WorkshopStep ;
+    rdfs:label "Set the \"So What\" context"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Write a short paragraph on why this work came about and why it is being prioritized now, so everyone understands the stakes before ideating."@en ;
+    spf:stepDoneWhen "The team agrees on why this matters now."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Why did this work come about, and why is it a priority right now?"@en ;
+    spf:stepOutput "A shared context statement."@en ;
+    spf:stepTipsAndPitfalls "Skipping this leaves people ideating without knowing why it matters."@en .
+spf:workshop-step-13 a spf:WorkshopStep ;
+    rdfs:label "List the problems you assume"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Brainstorm every problem you assume about the current state of the world, for each audience."@en ;
+    spf:stepDoneWhen "Problems are captured for each audience."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What problems do we assume exist for each audience?"@en ;
+    spf:stepOutput "A list of assumed problems per audience."@en ;
+    spf:stepTipsAndPitfalls "Assumptions are fine here; you will validate them later."@en .
+spf:workshop-step-14 a spf:WorkshopStep ;
+    rdfs:label "Translate problems into How Might We statements"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Turn each problem into an open question using the format: How might we [solve the problem and serve the need]? Log who took each row, the original problem, and the HMW."@en ;
+    spf:stepDoneWhen "Every problem has at least one HMW statement."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How might we solve this problem and serve the need?"@en ;
+    spf:stepOutput "A filled How Might We transformation table (person, original problem, HMW)."@en ;
+    spf:stepTipsAndPitfalls "Keep them open; do not smuggle a solution into the question."@en .
+spf:workshop-step-15 a spf:WorkshopStep ;
+    rdfs:label "Prioritize the HMWs on the risk/certainty matrix"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Place each HMW on a Must-Should-Could-Won't (MoSCoW) matrix by risk and certainty: top priority is high risk and low certainty; high is high risk and high certainty; medium is low risk and low certainty; low is low risk and high certainty."@en ;
+    spf:stepDoneWhen "Each HMW sits in a priority quadrant."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How risky is it if we do not validate this, and how certain are we already?"@en ;
+    spf:stepOutput "A prioritized HMW matrix."@en ;
+    spf:stepTipsAndPitfalls "Top priority is the risky, uncertain work; that is where ideation pays off most."@en .
+spf:workshop-step-16 a spf:WorkshopStep ;
+    rdfs:label "Vote on the top HMWs"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "As a team, vote to confirm the HMW statements to ideate on. Run more than one voting round if you need to narrow further."@en ;
+    spf:stepDoneWhen "The team agrees on the HMWs to ideate on."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Which HMW statements deserve our ideation time?"@en ;
+    spf:stepOutput "The chosen HMW statements, backed by the group."@en ;
+    spf:stepTipsAndPitfalls "Voting makes the focus shared, not one person's call."@en .
+spf:workshop-step-17 a spf:WorkshopStep ;
+    rdfs:label "Run Crazy 8's, Round 1"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Each person picks one HMW and sketches eight ideas in eight minutes, one minute per idea, one per box. No judging."@en ;
+    spf:stepDoneWhen "Everyone has eight sketches."@en ;
+    spf:stepTimeBox "8 min"@en ;
+    spf:stepPrompts "What are eight different ways we might solve this?"@en ;
+    spf:stepOutput "Eight rough idea sketches per person."@en ;
+    spf:stepTipsAndPitfalls "Speed over polish; wild ideas are welcome."@en .
+spf:workshop-step-18 a spf:WorkshopStep ;
+    rdfs:label "Star your favorite three"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 7 ;
+    spf:stepDoThisNow "Each person reviews their own eight ideas and stars their favorite three."@en ;
+    spf:stepDoneWhen "Everyone has three starred ideas."@en ;
+    spf:stepTimeBox "~3 min"@en ;
+    spf:stepPrompts "Which three of my ideas are strongest?"@en ;
+    spf:stepOutput "Three starred ideas per person."@en ;
+    spf:stepTipsAndPitfalls "Trust your gut; you will refine them next."@en .
+spf:workshop-step-19 a spf:WorkshopStep ;
+    rdfs:label "Run Crazy 8's, Round 2"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 8 ;
+    spf:stepDoThisNow "Sketch eight new, unique ideas built on your favorite three, again eight minutes, one minute each."@en ;
+    spf:stepDoneWhen "Everyone has a Round 2 set."@en ;
+    spf:stepTimeBox "8 min"@en ;
+    spf:stepPrompts "How can I push my best three ideas further?"@en ;
+    spf:stepOutput "Eight refined idea sketches per person."@en ;
+    spf:stepTipsAndPitfalls "Build on the best; do not just repeat Round 1."@en .
+spf:workshop-step-20 a spf:WorkshopStep ;
+    rdfs:label "Present and vote on the top choices"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 9 ;
+    spf:stepDoThisNow "Each person shares their ideas; the team votes on the strongest to pursue, combining similar ideas into stronger ones."@en ;
+    spf:stepDoneWhen "The team agrees on the ideas to move forward."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which ideas are most worth testing?"@en ;
+    spf:stepOutput "A short list of the top ideas."@en ;
+    spf:stepTipsAndPitfalls "Merge overlapping ideas rather than treating them as competitors."@en .
+spf:workshop-step-21 a spf:WorkshopStep ;
+    rdfs:label "Write requirements and move to design and test"@en ;
+    spf:stepOfWorkshop spf:workshop-rapid-ideation-workshop-template ;
+    spf:stepOrder 10 ;
+    spf:stepDoThisNow "Turn the chosen ideas into clear requirements to hand to design, then design, build, and test the solution."@en ;
+    spf:stepDoneWhen "Chosen ideas have requirements and a plan to test."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What has to be true for this idea to work, and does it hold up with users?"@en ;
+    spf:stepOutput "Requirements ready for design, and a tested concept."@en ;
+    spf:stepTipsAndPitfalls "Write just enough to start; testing is how you validate the assumptions."@en .
+
+# storyboarding-workshop-template
+spf:workshop-step-150 a spf:WorkshopStep ;
+    rdfs:label "Add your audience segments"@en ;
+    spf:stepOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Drop in the audiences you want to storyboard for."@en ;
+    spf:stepDoneWhen "The audiences are listed."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Which audiences are we telling stories about?"@en ;
+    spf:stepOutput "The audiences chosen to storyboard."@en ;
+    spf:stepTipsAndPitfalls "Focus on the audiences that matter most to this work."@en .
+spf:workshop-step-151 a spf:WorkshopStep ;
+    rdfs:label "Add your use case scenarios"@en ;
+    spf:stepOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Add the current and future use case scenarios, per audience, that you might storyboard."@en ;
+    spf:stepDoneWhen "Scenarios are captured per audience."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What scenarios could we storyboard for each audience?"@en ;
+    spf:stepOutput "A set of candidate use case scenarios."@en ;
+    spf:stepTipsAndPitfalls "Pull these from your segmentation and discovery work."@en .
+spf:workshop-step-152 a spf:WorkshopStep ;
+    rdfs:label "Prioritize and vote on the use cases"@en ;
+    spf:stepOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Place the use cases in a MoSCoW matrix, then vote to choose which to storyboard."@en ;
+    spf:stepDoneWhen "The team agrees which use cases to storyboard."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which use cases are most worth storyboarding now?"@en ;
+    spf:stepOutput "The chosen use cases to storyboard."@en ;
+    spf:stepTipsAndPitfalls "Use more than one voting round if the top is unclear."@en .
+spf:workshop-step-153 a spf:WorkshopStep ;
+    rdfs:label "Draw the current-state storyboard"@en ;
+    spf:stepOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "In breakouts, sketch each chosen use case as an eight-panel comic of the experience today: what the user does, struggles with, feels, and wishes they had."@en ;
+    spf:stepDoneWhen "Each chosen use case has a current-state storyboard."@en ;
+    spf:stepTimeBox "~10 min each"@en ;
+    spf:stepPrompts "What is the user's experience today, panel by panel?"@en ;
+    spf:stepOutput "A current-state storyboard per use case."@en ;
+    spf:stepTipsAndPitfalls "Low-fi is perfect; the narrative matters, not the art."@en .
+spf:workshop-step-154 a spf:WorkshopStep ;
+    rdfs:label "Draw the future-state storyboard"@en ;
+    spf:stepOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Sketch the blue-sky future: how the experience works once the user's problems are solved. Be specific about the solution, not just \"less confusion.\""@en ;
+    spf:stepDoneWhen "Each use case has a future-state storyboard."@en ;
+    spf:stepTimeBox "~10 min each"@en ;
+    spf:stepPrompts "What could this experience be once the problems are gone?"@en ;
+    spf:stepOutput "A future-state storyboard per use case."@en ;
+    spf:stepTipsAndPitfalls "Go wild here; this is your creative wish list."@en .
+spf:workshop-step-155 a spf:WorkshopStep ;
+    rdfs:label "Analyze together"@en ;
+    spf:stepOfWorkshop spf:workshop-storyboarding-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Regroup, walk the storyboards as a team, and fill in the connecting details."@en ;
+    spf:stepDoneWhen "The team has analyzed the storyboards."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What do these stories tell us, and what's missing between the panels?"@en ;
+    spf:stepOutput "Shared understanding and a fuller story."@en ;
+    spf:stepTipsAndPitfalls "Bring the whole team's eyes to each story."@en .
+
+# audience-segmentation-goals-motivations-and-use-cases-workshop-template
+spf:workshop-step-91 a spf:WorkshopStep ;
+    rdfs:label "Brainstorm segment traits"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "As a team, brainstorm possible audience traits across geography, behavior, demographics, and socioeconomic status."@en ;
+    spf:stepDoneWhen "Traits are captured across all four lenses."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What traits could describe our audiences across these four lenses?"@en ;
+    spf:stepOutput "A pool of possible segment traits."@en ;
+    spf:stepTipsAndPitfalls "Cast wide first; you will narrow to what matters next."@en .
+spf:workshop-step-92 a spf:WorkshopStep ;
+    rdfs:label "Choose impactful traits and label your audiences"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Pick the most impactful traits and use them to describe and label the focus audiences."@en ;
+    spf:stepDoneWhen "Focus audiences are labeled and described."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which traits matter most, and what do we call each focus audience?"@en ;
+    spf:stepOutput "Labeled focus audiences with defining traits."@en ;
+    spf:stepTipsAndPitfalls "A clear label gives the team shared language for each audience."@en .
+spf:workshop-step-93 a spf:WorkshopStep ;
+    rdfs:label "Identify each audience's motivations"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each audience, capture what drives them to act and what they desire."@en ;
+    spf:stepDoneWhen "Each audience has its motivations."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What drives this audience, and what do they want?"@en ;
+    spf:stepOutput "Motivations per audience."@en ;
+    spf:stepTipsAndPitfalls "Motivations explain the goals that follow."@en .
+spf:workshop-step-94 a spf:WorkshopStep ;
+    rdfs:label "Identify situational and life goals"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "For each audience, capture the outcomes they want within your experience (situational) and in their life more broadly."@en ;
+    spf:stepDoneWhen "Each audience has situational and life goals."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What do they want to achieve in our experience, and in life?"@en ;
+    spf:stepOutput "Situational and life goals per audience."@en ;
+    spf:stepTipsAndPitfalls "Tie goals back to the motivations you named."@en .
+spf:workshop-step-95 a spf:WorkshopStep ;
+    rdfs:label "Identify use cases to support"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "For each audience, capture the most impactful scenarios to support: the problem aspect today, when it happens, the business goal for changing it, and future scenarios."@en ;
+    spf:stepDoneWhen "Each audience has its key use cases."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Which scenarios must we support to change this audience's experience?"@en ;
+    spf:stepOutput "Use case scenarios per audience."@en ;
+    spf:stepTipsAndPitfalls "Focus on the scenarios that most change the experience."@en .
+spf:workshop-step-96 a spf:WorkshopStep ;
+    rdfs:label "Prioritize the use cases"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Place the use cases in a MoSCoW matrix by risk and certainty (or effort and value) to focus on the most valuable."@en ;
+    spf:stepDoneWhen "The use cases are prioritized."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which use cases matter most right now?"@en ;
+    spf:stepOutput "A prioritized set of use cases."@en ;
+    spf:stepTipsAndPitfalls "This tells the team where to aim research and design first."@en .
+
+# case-study-creation-workshop-template
+spf:workshop-step-156 a spf:WorkshopStep ;
+    rdfs:label "Reflect on good versus bad case studies"@en ;
+    spf:stepOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "As a team, capture what makes a case study strong and what makes one weak."@en ;
+    spf:stepDoneWhen "The team agrees on what strong looks like."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What makes a good case study? What makes a bad one?"@en ;
+    spf:stepOutput "A shared picture of what to aim for and avoid."@en ;
+    spf:stepTipsAndPitfalls "Look at examples if you have them; specifics beat generalities."@en .
+spf:workshop-step-157 a spf:WorkshopStep ;
+    rdfs:label "Identify the team actions and events needed"@en ;
+    spf:stepOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Name what the team must do, and what events must happen during the project, to produce a great case study."@en ;
+    spf:stepDoneWhen "The needed actions and events are named."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What must happen during the project for us to have a great story to tell?"@en ;
+    spf:stepOutput "A list of team actions and events to plan for."@en ;
+    spf:stepTipsAndPitfalls "Capturing decisions and collaboration as they happen is the secret."@en .
+spf:workshop-step-158 a spf:WorkshopStep ;
+    rdfs:label "Plan cross-team collaboration"@en ;
+    spf:stepOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Decide how you will work with other teams to produce your case study."@en ;
+    spf:stepDoneWhen "The collaboration plan is set."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How do we need to work with other teams to produce our case study?"@en ;
+    spf:stepOutput "A plan for the cross-team collaboration."@en ;
+    spf:stepTipsAndPitfalls "Case studies are richer when they capture real cross-functional work."@en .
+spf:workshop-step-159 a spf:WorkshopStep ;
+    rdfs:label "Build a story-driven case study outline"@en ;
+    spf:stepOfWorkshop spf:workshop-case-study-creation-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Outline the story your case study will tell, from background through outcomes."@en ;
+    spf:stepDoneWhen "The team has an outline to carry forward."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What is the story-driven outline of our case study?"@en ;
+    spf:stepOutput "A story-driven case study outline."@en ;
+    spf:stepTipsAndPitfalls "Structure it as a story of growth, not a list of deliverables."@en .
+
+# ux-research-analysis-workshop-template
+spf:workshop-step-139 a spf:WorkshopStep ;
+    rdfs:label "Document the raw results"@en ;
+    spf:stepOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "For each question, task, and observation, record what actually happened, for example \"x of y people did Z.\""@en ;
+    spf:stepDoneWhen "The raw results are documented."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What were the raw results of each question, task, and observation?"@en ;
+    spf:stepOutput "Documented raw results across the test."@en ;
+    spf:stepTipsAndPitfalls "Capture what people did and said separately; do not interpret yet."@en .
+spf:workshop-step-140 a spf:WorkshopStep ;
+    rdfs:label "Cluster themes with an affinity map"@en ;
+    spf:stepOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Group the observations into themes on an affinity map, and use a rainbow table to track which participants showed each finding."@en ;
+    spf:stepDoneWhen "Themes are clustered and tracked."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What patterns and themes repeat across participants?"@en ;
+    spf:stepOutput "An affinity map of themes and a rainbow table."@en ;
+    spf:stepTipsAndPitfalls "The rainbow table shows what is common versus a one-off."@en .
+spf:workshop-step-141 a spf:WorkshopStep ;
+    rdfs:label "Tie results back to each assumption"@en ;
+    spf:stepOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Map the findings back to the assumptions you set out to test."@en ;
+    spf:stepDoneWhen "Each assumption has its evidence attached."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What does the evidence say about each assumption we tested?"@en ;
+    spf:stepOutput "Findings mapped to each assumption."@en ;
+    spf:stepTipsAndPitfalls "Stay honest; let the data speak, not your hopes."@en .
+spf:workshop-step-142 a spf:WorkshopStep ;
+    rdfs:label "Conclude each assumption"@en ;
+    spf:stepOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Mark each assumption true, false, or undetermined, and assign an owner to the conclusion."@en ;
+    spf:stepDoneWhen "Every assumption has a conclusion."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Was this assumption true, false, or undetermined?"@en ;
+    spf:stepOutput "A conclusion per assumption, with an owner."@en ;
+    spf:stepTipsAndPitfalls "\"Undetermined\" is a valid, useful result; do not force a verdict."@en .
+spf:workshop-step-143 a spf:WorkshopStep ;
+    rdfs:label "Capture new research questions"@en ;
+    spf:stepOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Write down the new assumptions and questions that emerged from this round."@en ;
+    spf:stepDoneWhen "New questions are captured."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What new questions do these results raise?"@en ;
+    spf:stepOutput "A list of new research questions."@en ;
+    spf:stepTipsAndPitfalls "Good research always breeds the next round of questions."@en .
+spf:workshop-step-144 a spf:WorkshopStep ;
+    rdfs:label "Prioritize the next research topics"@en ;
+    spf:stepOfWorkshop spf:workshop-ux-research-analysis-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Place the new topics in a MoSCoW matrix, then feed them into the next Research Plan iteration."@en ;
+    spf:stepDoneWhen "The next round is prioritized."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which new topics matter most next?"@en ;
+    spf:stepOutput "A prioritized set of next-round topics."@en ;
+    spf:stepTipsAndPitfalls "This is the loop; research never stops in agile."@en .
+
+# market-research-and-competitive-analysis-workshop-template
+spf:workshop-step-26 a spf:WorkshopStep ;
+    rdfs:label "Answer the basic setup questions"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Fill in the framing: the business and user problems that led here, and what you hope to gain from the analysis."@en ;
+    spf:stepDoneWhen "The problems and outcomes are written down."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What problems lead us to do this, and what do we hope to gain?"@en ;
+    spf:stepOutput "A clear framing: problems to solve plus desired outcomes."@en ;
+    spf:stepTipsAndPitfalls "Framing keeps the whole analysis pointed at a real decision."@en .
+spf:workshop-step-27 a spf:WorkshopStep ;
+    rdfs:label "Choose the scope of your analysis"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Check off which of the five areas you will do this round: market research, competitor analysis, feature comparison, design pattern analysis, and product positioning."@en ;
+    spf:stepDoneWhen "The team agrees on the scope."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Which analyses does this round of work actually need?"@en ;
+    spf:stepOutput "An agreed scope for this round."@en ;
+    spf:stepTipsAndPitfalls "You do not have to do all five every time; scope to the decision."@en .
+spf:workshop-step-28 a spf:WorkshopStep ;
+    rdfs:label "Perform market research"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Identify your market segments, size each one in market cap, and spot the biggest opportunity (a large segment with few competitors). Use the AI prompts to speed it up and cite every source."@en ;
+    spf:stepDoneWhen "Segments, sizes, and the top opportunity are documented."@en ;
+    spf:stepTimeBox "30+ min"@en ;
+    spf:stepPrompts "What segments exist, how big is each, and where is the gap?"@en ;
+    spf:stepOutput "Market segments, sizes, and the leading opportunity, with sources."@en ;
+    spf:stepTipsAndPitfalls "Ground the numbers in cited online research, not gut feel."@en .
+spf:workshop-step-29 a spf:WorkshopStep ;
+    rdfs:label "Analyze direct and indirect competitors"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "List your top five to seven direct competitors and key indirect ones, write the questions you want answered, then fill the table: business model, features, strengths, weaknesses, and how they differentiate."@en ;
+    spf:stepDoneWhen "Competitors are analyzed and the gaps summarized."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "Who competes with us, and what do they do well and poorly?"@en ;
+    spf:stepOutput "A completed competitor analysis table and a summary of market gaps."@en ;
+    spf:stepTipsAndPitfalls "Direct competitors sell the same thing to the same customers; indirect ones solve the same need differently."@en .
+spf:workshop-step-30 a spf:WorkshopStep ;
+    rdfs:label "Run a feature comparison"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "List your features and competitors' features and compare them side by side to see what is common, unique, and missing."@en ;
+    spf:stepDoneWhen "The comparison is filled and gaps noted."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "What features do competitors offer, and where are the gaps?"@en ;
+    spf:stepOutput "A feature comparison chart with gaps identified."@en ;
+    spf:stepTipsAndPitfalls "Focus on features people want but no one does well yet."@en .
+spf:workshop-step-31 a spf:WorkshopStep ;
+    rdfs:label "Do a design pattern analysis (if in scope)"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Study how competitors handle navigation, buttons, forms, and layouts; note what is effective and how you will apply it."@en ;
+    spf:stepDoneWhen "Patterns are analyzed and decisions noted."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "What design patterns work well, and how do we adapt them?"@en ;
+    spf:stepOutput "A design pattern analysis table."@en ;
+    spf:stepTipsAndPitfalls "Borrowing familiar patterns makes your product feel easy to use."@en .
+spf:workshop-step-32 a spf:WorkshopStep ;
+    rdfs:label "Define your positioning and unique value"@en ;
+    spf:stepOfWorkshop spf:workshop-market-research-and-competitive-analysis-workshop-template ;
+    spf:stepOrder 7 ;
+    spf:stepDoThisNow "Identify your target audiences and their problems, summarize what makes you different, and write a product positioning statement using the template."@en ;
+    spf:stepDoneWhen "You have a positioning statement and a clear unique value."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "Who are we for, what do they value, and what makes us different?"@en ;
+    spf:stepOutput "A unique-value summary and a product positioning statement."@en ;
+    spf:stepTipsAndPitfalls "Position on a real gap that competitors leave open."@en .
+
+# customer-experience-map-workshop-template
+spf:workshop-step-77 a spf:WorkshopStep ;
+    rdfs:label "Map the current experience per audience"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "For each audience, build a flow chart of their experience today across the funnel: awareness, engagement, consideration, conversion, retention, loyalty. Note each step and the other audiences involved."@en ;
+    spf:stepDoneWhen "Each audience has a current-experience flow chart."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "What does this audience actually do at each stage today?"@en ;
+    spf:stepOutput "A current-experience flow chart per audience."@en ;
+    spf:stepTipsAndPitfalls "Map what really happens today, not what you wish happened."@en .
+spf:workshop-step-78 a spf:WorkshopStep ;
+    rdfs:label "Mark pain points, ideas, and questions"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Using the color legend, add red stickies for pain points, yellow for ideas to change, and blue for questions to the team."@en ;
+    spf:stepDoneWhen "The current map is annotated with pains, ideas, and questions."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "Where does the experience break down, and what could change?"@en ;
+    spf:stepOutput "Pain points, ideas, and questions marked across the flow."@en ;
+    spf:stepTipsAndPitfalls "The legend keeps everyone reading the map the same way."@en .
+spf:workshop-step-79 a spf:WorkshopStep ;
+    rdfs:label "Map the future experience per audience"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Build a future-experience flow chart for each audience, adding green stickies for the strategies that solve the current pain points."@en ;
+    spf:stepDoneWhen "Each audience has a future-experience flow chart."@en ;
+    spf:stepTimeBox "varies"@en ;
+    spf:stepPrompts "How should this experience work, and what strategy fixes each pain point?"@en ;
+    spf:stepOutput "A future-experience flow chart per audience with strategies."@en ;
+    spf:stepTipsAndPitfalls "Tie each future strategy back to a real current pain point."@en .
+spf:workshop-step-80 a spf:WorkshopStep ;
+    rdfs:label "Iterate through continuous discovery"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-map-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Revisit and update the maps as research teaches you more."@en ;
+    spf:stepDoneWhen "The team has a plan to keep the maps current."@en ;
+    spf:stepTimeBox "ongoing"@en ;
+    spf:stepPrompts "What has research changed about the current or future experience?"@en ;
+    spf:stepOutput "Living CX maps that stay accurate."@en ;
+    spf:stepTipsAndPitfalls "These are never finished; update them every research round."@en .
+
+# user-journey-map-workshop-template
+spf:workshop-step-81 a spf:WorkshopStep ;
+    rdfs:label "Choose the audience and scenario"@en ;
+    spf:stepOfWorkshop spf:workshop-user-journey-map-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Pick one audience and the use-case scenario you will map their journey through."@en ;
+    spf:stepDoneWhen "The audience and scenario are set."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Which single audience and scenario are we mapping?"@en ;
+    spf:stepOutput "A chosen audience and scenario."@en ;
+    spf:stepTipsAndPitfalls "One audience per map keeps the journey clear and specific."@en .
+spf:workshop-step-82 a spf:WorkshopStep ;
+    rdfs:label "Lay out the steps in the table"@en ;
+    spf:stepOfWorkshop spf:workshop-user-journey-map-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "List the steps of the journey in the table, tagging each to a funnel stage (awareness, engagement, consideration, conversion, retention, loyalty)."@en ;
+    spf:stepDoneWhen "Every step is listed and tagged to a stage."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What steps does this audience move through, and where in the funnel?"@en ;
+    spf:stepOutput "A table of journey steps mapped to funnel stages."@en ;
+    spf:stepTipsAndPitfalls "Base the steps on real use case scenarios, not guesses."@en .
+spf:workshop-step-83 a spf:WorkshopStep ;
+    rdfs:label "Detail each step"@en ;
+    spf:stepOfWorkshop spf:workshop-user-journey-map-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each step, capture the description, audiences involved, common tasks, pain points, sentiment (negative, neutral, positive), a potential KPI, and ideas to improve."@en ;
+    spf:stepDoneWhen "Each step has its full detail."@en ;
+    spf:stepTimeBox "~25 min"@en ;
+    spf:stepPrompts "At this step: what happens, what do they do and feel, where does it hurt, and how would we measure it?"@en ;
+    spf:stepOutput "A fully detailed journey table."@en ;
+    spf:stepTipsAndPitfalls "Honest sentiment at each step is where the insight lives."@en .
+spf:workshop-step-84 a spf:WorkshopStep ;
+    rdfs:label "Iterate through discovery"@en ;
+    spf:stepOfWorkshop spf:workshop-user-journey-map-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Revisit and refine the journey as research changes your understanding."@en ;
+    spf:stepDoneWhen "The team has a plan to keep the journey current."@en ;
+    spf:stepTimeBox "ongoing"@en ;
+    spf:stepPrompts "What has research changed about this journey?"@en ;
+    spf:stepOutput "A living journey map that stays accurate."@en ;
+    spf:stepTipsAndPitfalls "Pair it with the CX map; the two together tell the whole story."@en .
+
+# discovery-backlog-workshop-template
+spf:workshop-step-46 a spf:WorkshopStep ;
+    rdfs:label "Add your work items"@en ;
+    spf:stepOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "As a team, add all the tasks and future work you can identify into one shared space."@en ;
+    spf:stepDoneWhen "The team has captured all the work it can think of."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What work and future tasks can we identify together?"@en ;
+    spf:stepOutput "A backlog of candidate work."@en ;
+    spf:stepTipsAndPitfalls "Gather broadly first; do not judge or rank yet."@en .
+spf:workshop-step-47 a spf:WorkshopStep ;
+    rdfs:label "Choose your prioritization lens"@en ;
+    spf:stepOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Decide whether to prioritize by risk and certainty or by effort and value."@en ;
+    spf:stepDoneWhen "The team agrees on one lens."@en ;
+    spf:stepTimeBox "~3 min"@en ;
+    spf:stepPrompts "Which lens fits this decision?"@en ;
+    spf:stepOutput "One agreed prioritization lens."@en ;
+    spf:stepTipsAndPitfalls "Risk and certainty suits validating assumptions; effort and value suits choosing what to build."@en .
+spf:workshop-step-48 a spf:WorkshopStep ;
+    rdfs:label "Place items in the MoSCoW matrix"@en ;
+    spf:stepOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Put each item into Must, Should, Could, or Won't based on the lens you chose."@en ;
+    spf:stepDoneWhen "Every item has a place on the matrix."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "Where does each item fall on the matrix?"@en ;
+    spf:stepOutput "A filled priority matrix."@en ;
+    spf:stepTipsAndPitfalls "It is a judgment call, and that is expected; agile lets you adjust later."@en .
+spf:workshop-step-49 a spf:WorkshopStep ;
+    rdfs:label "Dot-vote the top items"@en ;
+    spf:stepOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Agree how many votes each person gets, then vote. Run a second or third round to narrow."@en ;
+    spf:stepDoneWhen "The top items are clear."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which items matter most right now?"@en ;
+    spf:stepOutput "The voted-up top items."@en ;
+    spf:stepTipsAndPitfalls "Multiple rounds sharpen a fuzzy top."@en .
+spf:workshop-step-50 a spf:WorkshopStep ;
+    rdfs:label "Finalize your top priorities"@en ;
+    spf:stepOfWorkshop spf:workshop-discovery-backlog-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Confirm the top pieces of work for the next iteration and move them into your plan."@en ;
+    spf:stepDoneWhen "The team agrees on the next iteration's priorities."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What are we committing to next?"@en ;
+    spf:stepOutput "A finalized top-priority list for the next iteration."@en ;
+    spf:stepTipsAndPitfalls "Leave with something the team is genuinely committed to."@en .
+
+# audience-persona-definition-workshop-template
+spf:workshop-step-62 a spf:WorkshopStep ;
+    rdfs:label "Identify your key audiences"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "As a team, list the distinct audiences you need to support in the experience."@en ;
+    spf:stepDoneWhen "The team agrees on the audiences to profile."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Who are the key audiences for this product or service?"@en ;
+    spf:stepOutput "A list of audiences to profile."@en ;
+    spf:stepTipsAndPitfalls "Support all the audiences the experience serves, not just the obvious one."@en .
+spf:workshop-step-63 a spf:WorkshopStep ;
+    rdfs:label "Set up a persona section per audience"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Copy a persona section for each audience and name it."@en ;
+    spf:stepDoneWhen "Each audience has its own section."@en ;
+    spf:stepTimeBox "~3 min"@en ;
+    spf:stepPrompts "How many distinct personas do we need?"@en ;
+    spf:stepOutput "One labeled persona section per audience."@en ;
+    spf:stepTipsAndPitfalls "One section per audience keeps them from blurring together."@en .
+spf:workshop-step-64 a spf:WorkshopStep ;
+    rdfs:label "Fill in each field with sticky notes"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "As a cross-functional group, fill every field for each persona with sticky notes: demographics, where they go for info, accessibility considerations, tools used, goals, motivations, common tasks, and pain points."@en ;
+    spf:stepDoneWhen "Every field holds the team's input for each audience."@en ;
+    spf:stepTimeBox "~15 min per audience"@en ;
+    spf:stepPrompts "For this audience: who are they, what do they need, and what gets in their way?"@en ;
+    spf:stepOutput "A filled persona per audience."@en ;
+    spf:stepTipsAndPitfalls "There is no wrong answer; capture every perspective, and flag guesses."@en .
+spf:workshop-step-65 a spf:WorkshopStep ;
+    rdfs:label "Refine as research comes in"@en ;
+    spf:stepOfWorkshop spf:workshop-audience-persona-definition-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Revisit and sharpen the personas as real research changes your understanding."@en ;
+    spf:stepDoneWhen "The team has a plan to keep personas current."@en ;
+    spf:stepTimeBox "ongoing"@en ;
+    spf:stepPrompts "What has research taught us that changes this persona?"@en ;
+    spf:stepOutput "Personas that stay true as you learn."@en ;
+    spf:stepTipsAndPitfalls "Proto-personas become real personas once research backs them."@en .
+
+# empathy-map-workshop-template
+spf:workshop-step-22 a spf:WorkshopStep ;
+    rdfs:label "Create or review your audience personas"@en ;
+    spf:stepOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Before mapping, make sure you have audience personas (use the persona workshop if not), then review them so everyone knows who they are mapping."@en ;
+    spf:stepDoneWhen "You have a persona for each audience to map."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Who are the key audiences we are building for?"@en ;
+    spf:stepOutput "Reviewed personas, ready to map."@en ;
+    spf:stepTipsAndPitfalls "An empathy map without a clear audience is just guessing."@en .
+spf:workshop-step-23 a spf:WorkshopStep ;
+    rdfs:label "Set up one empathy map per audience"@en ;
+    spf:stepOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Copy an empathy-map section for each audience and write the audience description in the \"Empathy Map for ___ Audience\" space."@en ;
+    spf:stepDoneWhen "Each audience has its own labeled map."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "How many distinct audiences do we need to map?"@en ;
+    spf:stepOutput "One labeled empathy map per audience."@en ;
+    spf:stepTipsAndPitfalls "One map per audience keeps perspectives from blurring together."@en .
+spf:workshop-step-24 a spf:WorkshopStep ;
+    rdfs:label "Fill in each prompt with sticky notes"@en ;
+    spf:stepOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "As a cross-functional group, add sticky notes to each prompt: I Think, I Act, I'm Motivated By, I Feel, I Say, I Value. Add as many thoughts as you can; there is no wrong answer."@en ;
+    spf:stepDoneWhen "Each prompt holds the team's thoughts for that audience."@en ;
+    spf:stepTimeBox "~20 min per audience"@en ;
+    spf:stepPrompts "For this audience, what do they think, do, feel, say, value, and what motivates them?"@en ;
+    spf:stepOutput "A filled empathy map per audience."@en ;
+    spf:stepTipsAndPitfalls "Get every function's perspective; more views make a truer map."@en .
+spf:workshop-step-25 a spf:WorkshopStep ;
+    rdfs:label "Discuss, align, and flag gaps"@en ;
+    spf:stepOfWorkshop spf:workshop-empathy-map-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Step back, discuss whether the map rings true, and mark where you are guessing versus where you have evidence."@en ;
+    spf:stepDoneWhen "The team agrees the map reflects their shared understanding."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Where are we confident, and where are we assuming?"@en ;
+    spf:stepOutput "A shared, agreed empathy map with assumptions flagged."@en ;
+    spf:stepTipsAndPitfalls "Flagging assumptions tells you exactly what to research next."@en .
+
+# research-analysis-presentation-slide-template
+spf:workshop-step-145 a spf:WorkshopStep ;
+    rdfs:label "Pull your analyzed findings"@en ;
+    spf:stepOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Bring the conclusions and themes from the Research Analysis workshop."@en ;
+    spf:stepDoneWhen "The findings are gathered."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What did our analysis conclude?"@en ;
+    spf:stepOutput "Your findings, ready to shape into a story."@en ;
+    spf:stepTipsAndPitfalls "Present analyzed conclusions, not raw notes."@en .
+spf:workshop-step-146 a spf:WorkshopStep ;
+    rdfs:label "Structure the presentation"@en ;
+    spf:stepOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Lay out the slides: background, goals, method, key findings, conclusions, recommendations, and next steps."@en ;
+    spf:stepDoneWhen "The structure is set."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What structure will carry the story clearly?"@en ;
+    spf:stepOutput "A clear presentation structure."@en ;
+    spf:stepTipsAndPitfalls "A consistent structure helps stakeholders follow and trust it."@en .
+spf:workshop-step-147 a spf:WorkshopStep ;
+    rdfs:label "Lead with the key findings"@en ;
+    spf:stepOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Put the main findings and what they mean up front."@en ;
+    spf:stepDoneWhen "The key findings are clear and prominent."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What are the most important things we learned, and why do they matter?"@en ;
+    spf:stepOutput "Key findings framed for impact."@en ;
+    spf:stepTipsAndPitfalls "Lead with meaning; details support, they do not open."@en .
+spf:workshop-step-148 a spf:WorkshopStep ;
+    rdfs:label "Present honestly"@en ;
+    spf:stepOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "State who the data represents and the research's limitations."@en ;
+    spf:stepDoneWhen "Representation and limits are stated."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "Who does this data represent, and where might it fall short?"@en ;
+    spf:stepOutput "An honest framing of representation and limits."@en ;
+    spf:stepTipsAndPitfalls "Truthful limits protect the team from costly overreach."@en .
+spf:workshop-step-149 a spf:WorkshopStep ;
+    rdfs:label "Turn findings into recommendations and next steps"@en ;
+    spf:stepOfWorkshop spf:workshop-research-analysis-presentation-slide-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Translate the findings into actionable recommendations and clear next steps."@en ;
+    spf:stepDoneWhen "Recommendations and next steps are defined."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "So what should the team do next?"@en ;
+    spf:stepOutput "Actionable recommendations and next steps."@en ;
+    spf:stepTipsAndPitfalls "Findings without recommendations rarely change anything."@en .
+
+# kpi-success-measurements-definition-workshop-template
+spf:workshop-step-97 a spf:WorkshopStep ;
+    rdfs:label "Define the business purpose and goals"@en ;
+    spf:stepOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "State the business's purpose and goals; if you did the client intake, copy the business goals over."@en ;
+    spf:stepDoneWhen "Business purpose and goals are written down."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What is the business trying to achieve, and why?"@en ;
+    spf:stepOutput "Clear business purpose and goals."@en ;
+    spf:stepTipsAndPitfalls "Reuse the intake's goals so the KPIs ladder up to them."@en .
+spf:workshop-step-98 a spf:WorkshopStep ;
+    rdfs:label "Define business success measurements and collection"@en ;
+    spf:stepOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Define how the business will measure success against those goals, and how you will collect each measurement."@en ;
+    spf:stepDoneWhen "Business measurements and collection are defined."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "How will the business know it succeeded, and how do we measure it?"@en ;
+    spf:stepOutput "Business success measurements plus collection ideas."@en ;
+    spf:stepTipsAndPitfalls "A measure without a way to collect it is just a wish."@en .
+spf:workshop-step-99 a spf:WorkshopStep ;
+    rdfs:label "Map each audience's world"@en ;
+    spf:stepOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each target audience, capture their relevant goals, pain points, motivations, common tasks, and steps in their process today."@en ;
+    spf:stepDoneWhen "Each audience's world is mapped."@en ;
+    spf:stepTimeBox "~15 min per audience"@en ;
+    spf:stepPrompts "For this audience: what are their goals, pains, motivations, tasks, and current steps?"@en ;
+    spf:stepOutput "A picture of each audience's current world."@en ;
+    spf:stepTipsAndPitfalls "Pull pains from your problem-statement and CX work if you have them."@en .
+spf:workshop-step-100 a spf:WorkshopStep ;
+    rdfs:label "Define success measurements per step and outcome"@en ;
+    spf:stepOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "For each audience, define success measurements tied to the steps in their process and to the outcomes they want."@en ;
+    spf:stepDoneWhen "Measurements are defined for steps and outcomes."@en ;
+    spf:stepTimeBox "~15 min per audience"@en ;
+    spf:stepPrompts "What would show success at each step, and for each outcome they want?"@en ;
+    spf:stepOutput "Success measurements per step and per outcome."@en ;
+    spf:stepTipsAndPitfalls "Measure both the journey (steps) and the destination (outcomes)."@en .
+spf:workshop-step-101 a spf:WorkshopStep ;
+    rdfs:label "Define how to collect each measurement"@en ;
+    spf:stepOfWorkshop spf:workshop-kpi-success-measurements-definition-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "For each measurement, capture how you could collect it, inside or outside the experience."@en ;
+    spf:stepDoneWhen "Every measurement has a collection idea."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How could we actually collect this measurement?"@en ;
+    spf:stepOutput "A collection plan for each measurement."@en ;
+    spf:stepTipsAndPitfalls "Think analytics, surveys, and observation, inside and outside the product."@en .
+
+# product-and-service-development-milestones-for-different-types-of-projects-workshop-template
+spf:workshop-step-160 a spf:WorkshopStep ;
+    rdfs:label "Learn the agile product and service development lifecycle"@en ;
+    spf:stepOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Study the lifecycle and how its milestones flow, in parallel and repeating, not in a straight line."@en ;
+    spf:stepDoneWhen "The team understands the lifecycle."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What are the milestones, and how do they actually flow?"@en ;
+    spf:stepOutput "A shared model of the lifecycle."@en ;
+    spf:stepTipsAndPitfalls "These milestones repeat and overlap; they are not sequential phases."@en .
+spf:workshop-step-161 a spf:WorkshopStep ;
+    rdfs:label "Review each milestone and its deliverables"@en ;
+    spf:stepOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Go milestone by milestone: what each one means and the deliverables it produces."@en ;
+    spf:stepDoneWhen "The team knows each milestone's deliverables."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What does each milestone mean, and what does it produce?"@en ;
+    spf:stepOutput "Shared understanding of milestones and their deliverables."@en ;
+    spf:stepTipsAndPitfalls "Milestones are markers of progress, not fixed calendar phases."@en .
+spf:workshop-step-162 a spf:WorkshopStep ;
+    rdfs:label "Learn the workshops per milestone"@en ;
+    spf:stepOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "See which workshops produce the deliverables in each milestone."@en ;
+    spf:stepDoneWhen "The team can map workshops to milestones."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which workshops produce each milestone's deliverables?"@en ;
+    spf:stepOutput "A map from milestones to the workshops that feed them."@en ;
+    spf:stepTipsAndPitfalls "This connects the training to the actual workshops the team runs."@en .
+spf:workshop-step-163 a spf:WorkshopStep ;
+    rdfs:label "Review project types and their deliverables"@en ;
+    spf:stepOfWorkshop spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Look at Tech Fleet's project types (business strategy, website, service design; discovery-only through full build) and how their deliverables differ."@en ;
+    spf:stepDoneWhen "The team understands the project types."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How do deliverables differ across our project types?"@en ;
+    spf:stepOutput "Understanding of how project type shapes the work."@en ;
+    spf:stepTipsAndPitfalls "Not every project does every milestone; match the deliverables to the type."@en .
+
+# personal-growth-vision-scope-and-roadmap-workshop-template
+spf:workshop-step-168 a spf:WorkshopStep ;
+    rdfs:label "Enter your growth vision components"@en ;
+    spf:stepOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Capture your why, the people you grow with, your growth problems and opportunities (service leadership, teamwork, skills, communication), your goals, the value you will bring, what makes you unique, your barriers, costs, and KPIs."@en ;
+    spf:stepDoneWhen "Your growth components are captured."@en ;
+    spf:stepTimeBox "~25 min"@en ;
+    spf:stepPrompts "Why do I do this work, and where do I want to grow?"@en ;
+    spf:stepOutput "The building blocks of your growth vision."@en ;
+    spf:stepTipsAndPitfalls "Be honest about the hard growth areas; that is where the value is."@en .
+spf:workshop-step-169 a spf:WorkshopStep ;
+    rdfs:label "Prioritize your growth problems"@en ;
+    spf:stepOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Place your growth opportunities in a MoSCoW matrix by effort and value."@en ;
+    spf:stepDoneWhen "Your growth problems are prioritized."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Which growth areas are high value and worth the effort now?"@en ;
+    spf:stepOutput "A prioritized set of growth opportunities."@en ;
+    spf:stepTipsAndPitfalls "You cannot grow everything at once; choose a few."@en .
+spf:workshop-step-170 a spf:WorkshopStep ;
+    rdfs:label "Pick your top few to work on now"@en ;
+    spf:stepOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Choose the top few growth opportunities as your near-term focus."@en ;
+    spf:stepDoneWhen "Your top growth focus is chosen."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What will I focus my growth on now?"@en ;
+    spf:stepOutput "Your near-term growth focus."@en ;
+    spf:stepTipsAndPitfalls "Near-term is your MVP; the rest is your MMP."@en .
+spf:workshop-step-171 a spf:WorkshopStep ;
+    rdfs:label "Create your growth vision boards"@en ;
+    spf:stepOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Build a near-term (MVP) and a longer-term (MMP) vision board for your growth: vision statement, audiences, problems, goals, value, uniqueness, barriers, costs, KPIs."@en ;
+    spf:stepDoneWhen "You have MVP and MMP growth vision boards."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What is my near-term and long-term growth vision?"@en ;
+    spf:stepOutput "MVP and MMP personal growth vision boards."@en ;
+    spf:stepTipsAndPitfalls "Write your one-sentence vision statement last."@en .
+spf:workshop-step-172 a spf:WorkshopStep ;
+    rdfs:label "Organize a growth backlog"@en ;
+    spf:stepOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Break your growth vision into epics, features, and tasks."@en ;
+    spf:stepDoneWhen "Your growth backlog is organized."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What are the concrete pieces of my growth work?"@en ;
+    spf:stepOutput "A backlog of growth epics, features, and tasks."@en ;
+    spf:stepTipsAndPitfalls "Small, concrete tasks make growth actually happen."@en .
+spf:workshop-step-173 a spf:WorkshopStep ;
+    rdfs:label "Create your personal growth roadmap"@en ;
+    spf:stepOfWorkshop spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Sequence your growth epics and features into a roadmap over the year."@en ;
+    spf:stepDoneWhen "Your growth roadmap is built."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "When will I work on each part of my growth?"@en ;
+    spf:stepOutput "A personal growth roadmap."@en ;
+    spf:stepTipsAndPitfalls "Keep it living; revisit and pivot as you grow."@en .
+
+# agile-team-maturity-measurements-workshop-template
+spf:workshop-step-106 a spf:WorkshopStep ;
+    rdfs:label "Run it right after the retro"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-team-maturity-measurements-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Hold this every sprint, immediately after the sprint retrospective."@en ;
+    spf:stepDoneWhen "The session is underway after the retro."@en ;
+    spf:stepTimeBox "~2 min"@en ;
+    spf:stepPrompts "Are we measuring our agility right after reflecting on the sprint?"@en ;
+    spf:stepOutput "The measurement session set up after the retro."@en ;
+    spf:stepTipsAndPitfalls "Doing it alongside the retro keeps reflection and measurement connected."@en .
+spf:workshop-step-107 a spf:WorkshopStep ;
+    rdfs:label "Rate each agility dimension 0 to 10"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-team-maturity-measurements-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Everyone stamps a dot on the 0-to-10 scale for each dimension: clarity, psychological safety, service leadership, cross-functional teamwork, teammate ownership, and self-organization."@en ;
+    spf:stepDoneWhen "Every dimension has the team's dots."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "On a 0 to 10 scale, how strongly did we show each dimension this sprint?"@en ;
+    spf:stepOutput "The team's ratings across all dimensions."@en ;
+    spf:stepTipsAndPitfalls "Rate the past sprint honestly; a low score is useful, not shameful."@en .
+spf:workshop-step-108 a spf:WorkshopStep ;
+    rdfs:label "Explain your scores"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-team-maturity-measurements-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "For each dimension, add a sticky note saying what contributed to your score."@en ;
+    spf:stepDoneWhen "Each dimension has reasons attached."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "Why did you score this dimension the way you did?"@en ;
+    spf:stepOutput "The reasons behind each score."@en ;
+    spf:stepTipsAndPitfalls "The reasons matter more than the numbers."@en .
+spf:workshop-step-109 a spf:WorkshopStep ;
+    rdfs:label "Discuss and feed into action items"@en ;
+    spf:stepOfWorkshop spf:workshop-agile-team-maturity-measurements-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Talk through the patterns and route the improvements into the retro's action items."@en ;
+    spf:stepDoneWhen "The insights feed the retro action items."@en ;
+    spf:stepTimeBox "~5 min"@en ;
+    spf:stepPrompts "What do these scores tell us to change?"@en ;
+    spf:stepOutput "Improvements routed into the retro action items."@en ;
+    spf:stepTipsAndPitfalls "This is how measurement turns into real change."@en .
+
+# tech-fleet-sprint-demo-slide-deck-template
+spf:workshop-step-174 a spf:WorkshopStep ;
+    rdfs:label "Prepare the walk-through"@en ;
+    spf:stepOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Line up what is Done and not Done this sprint against the sprint goal."@en ;
+    spf:stepDoneWhen "The walk-through is prepared."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What did we complete this sprint, measured against our sprint goal?"@en ;
+    spf:stepOutput "A clear picture of completed and incomplete work."@en ;
+    spf:stepTipsAndPitfalls "Be honest about what did not get done; that is useful information."@en .
+spf:workshop-step-175 a spf:WorkshopStep ;
+    rdfs:label "Demonstrate the increment"@en ;
+    spf:stepOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Show the completed work to stakeholders."@en ;
+    spf:stepDoneWhen "The increment has been shown."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What does the completed work actually do?"@en ;
+    spf:stepOutput "A demonstration of the increment."@en ;
+    spf:stepTipsAndPitfalls "A demo is one way to show results, not the whole point of the review."@en .
+spf:workshop-step-176 a spf:WorkshopStep ;
+    rdfs:label "Share what went well and problems solved"@en ;
+    spf:stepOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Walk stakeholders through what went well this sprint and the problems the team solved."@en ;
+    spf:stepDoneWhen "The team has shared its progress."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "What went well, and what did we work through?"@en ;
+    spf:stepOutput "Shared understanding of the sprint's progress."@en ;
+    spf:stepTipsAndPitfalls "Honest reflection builds trust with stakeholders."@en .
+spf:workshop-step-177 a spf:WorkshopStep ;
+    rdfs:label "Gather stakeholder feedback"@en ;
+    spf:stepOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Collaborate with stakeholders on the value created and what matters next."@en ;
+    spf:stepDoneWhen "Feedback has been gathered."@en ;
+    spf:stepTimeBox "~15 min"@en ;
+    spf:stepPrompts "What do stakeholders think, and what should we prioritize next?"@en ;
+    spf:stepOutput "Stakeholder feedback and direction."@en ;
+    spf:stepTipsAndPitfalls "This is the real purpose: collaborate on what to do next."@en .
+spf:workshop-step-178 a spf:WorkshopStep ;
+    rdfs:label "Route feedback into the plan"@en ;
+    spf:stepOfWorkshop spf:workshop-tech-fleet-sprint-demo-slide-deck-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Turn the feedback and next steps into backlog items and plan adjustments."@en ;
+    spf:stepDoneWhen "The feedback is captured in the plan."@en ;
+    spf:stepTimeBox "~10 min"@en ;
+    spf:stepPrompts "How does this feedback change our backlog and plan?"@en ;
+    spf:stepOutput "Feedback routed into the backlog and plan."@en ;
+    spf:stepTipsAndPitfalls "Feedback that never reaches the backlog changes nothing."@en .
+
+# customer-experience-strategy-workshop-template
+spf:workshop-step-179 a spf:WorkshopStep ;
+    rdfs:label "Identify your target personas"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Define the target personas and capture each one's traits and pain points (this readies the strategy)."@en ;
+    spf:stepDoneWhen "The target personas are defined."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "Who are we designing for, and what are their traits and pains?"@en ;
+    spf:stepOutput "A set of target personas with traits and pains."@en ;
+    spf:stepTipsAndPitfalls "Pull from existing personas and stakeholder knowledge where you can."@en .
+spf:workshop-step-180 a spf:WorkshopStep ;
+    rdfs:label "Define how you will design for your personas"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Decide the design strategy for each persona: how you intend to meet their needs and expectations."@en ;
+    spf:stepDoneWhen "The design strategy is defined per persona."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "How do we want to design for each persona?"@en ;
+    spf:stepOutput "A design strategy per persona."@en ;
+    spf:stepTipsAndPitfalls "Tie each strategic choice back to a persona's need or pain."@en .
+spf:workshop-step-181 a spf:WorkshopStep ;
+    rdfs:label "Define your customer experience funnel strategy"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Define how you will support each persona across the lifecycle funnel (awareness through loyalty), and how you will drive conversion and long-term engagement."@en ;
+    spf:stepDoneWhen "The CX funnel strategy is defined."@en ;
+    spf:stepTimeBox "~25 min"@en ;
+    spf:stepPrompts "How will we support and move each persona through the funnel?"@en ;
+    spf:stepOutput "A customer experience strategy and funnel definition."@en ;
+    spf:stepTipsAndPitfalls "Strategize the whole funnel, not just the first visit."@en .
+spf:workshop-step-182 a spf:WorkshopStep ;
+    rdfs:label "Set the direction for the site map and content"@en ;
+    spf:stepOfWorkshop spf:workshop-customer-experience-strategy-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Define the content topics and navigation direction each audience needs, so the Site Map and CX Map workshops can build from it."@en ;
+    spf:stepDoneWhen "The direction for the site map and content is set."@en ;
+    spf:stepTimeBox "~20 min"@en ;
+    spf:stepPrompts "What must the site map, CX map, and content deliver, based on this strategy?"@en ;
+    spf:stepOutput "Strategic direction and requirements for the site map, CX map, and content."@en ;
+    spf:stepTipsAndPitfalls "This readies those workshops; it does not replace them."@en .
+
+# brand-strategy-and-identity-workshop-template
+spf:workshop-step-194 a spf:WorkshopStep ;
+    rdfs:label "Set roles and ground rules"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Name a facilitator, scribe, timekeeper, and a tie-breaker. Post the current mission, vision, and values."@en ;
+    spf:stepDoneWhen "Roles are set and the current mission, vision, and values are visible."@en ;
+    spf:stepTimeBox "~5 min"@en .
+spf:workshop-step-195 a spf:WorkshopStep ;
+    rdfs:label "Define who you are (Golden Circle)"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Fill the Why, What, and How rings with sticky notes, starting from Why."@en ;
+    spf:stepDoneWhen "The group agrees on the Why first, then What and How."@en ;
+    spf:stepTimeBox "~15 min"@en .
+spf:workshop-step-196 a spf:WorkshopStep ;
+    rdfs:label "Map audiences and touchpoints"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Answer who needs to know, how they find out, and why they care."@en ;
+    spf:stepDoneWhen "Each question has agreed sticky notes."@en ;
+    spf:stepTimeBox "~15 min"@en .
+spf:workshop-step-197 a spf:WorkshopStep ;
+    rdfs:label "Set the personality"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "Vote each slider toward an end, list what the brand should not be, and pick four to five traits."@en ;
+    spf:stepDoneWhen "Sliders, limits, and traits are agreed."@en ;
+    spf:stepTimeBox "~20 min"@en .
+spf:workshop-step-198 a spf:WorkshopStep ;
+    rdfs:label "Choose the archetype"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Shortlist from the twelve archetypes and vote a primary plus an optional secondary."@en ;
+    spf:stepDoneWhen "One primary archetype is chosen."@en ;
+    spf:stepTimeBox "~15 min"@en .
+spf:workshop-step-199 a spf:WorkshopStep ;
+    rdfs:label "Write the metaphor and promise"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Run fill, vote, decide for the metaphor, then the promise."@en ;
+    spf:stepDoneWhen "One metaphor and one promise are chosen."@en ;
+    spf:stepTimeBox "~20 min"@en .
+spf:workshop-step-200 a spf:WorkshopStep ;
+    rdfs:label "Shape the brand story"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 7 ;
+    spf:stepDoThisNow "Fill each story line with the customer as the hero and read it aloud."@en ;
+    spf:stepDoneWhen "The story reads like you and the group agrees."@en ;
+    spf:stepTimeBox "~15 min"@en .
+spf:workshop-step-201 a spf:WorkshopStep ;
+    rdfs:label "Assemble the Brand Brief"@en ;
+    spf:stepOfWorkshop spf:workshop-brand-strategy-and-identity-workshop-template ;
+    spf:stepOrder 8 ;
+    spf:stepDoThisNow "Copy each agreed result into the one-page brief, read it aloud, and get a final yes."@en ;
+    spf:stepDoneWhen "Everyone can live with the brief."@en ;
+    spf:stepTimeBox "~15 min"@en .
+
+# nonprofit-strategy-definition-workshop
+spf:workshop-step-202 a spf:WorkshopStep ;
+    rdfs:label "Frame the session"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 1 ;
+    spf:stepDoThisNow "Read the introduction: a nonprofit works toward no longer being needed. Set roles."@en ;
+    spf:stepDoneWhen "The group shares the framing and roles are set."@en ;
+    spf:stepTimeBox "~10 min"@en .
+spf:workshop-step-203 a spf:WorkshopStep ;
+    rdfs:label "Define the mission"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 2 ;
+    spf:stepDoThisNow "Fill the Golden Circle (Why, What, How) and write a one-sentence mission."@en ;
+    spf:stepDoneWhen "A mission statement is agreed."@en ;
+    spf:stepTimeBox "~25 min"@en .
+spf:workshop-step-204 a spf:WorkshopStep ;
+    rdfs:label "Define the vision"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 3 ;
+    spf:stepDoThisNow "Describe the world when you succeed and write a one-sentence vision."@en ;
+    spf:stepDoneWhen "A vision statement is agreed."@en ;
+    spf:stepTimeBox "~20 min"@en .
+spf:workshop-step-205 a spf:WorkshopStep ;
+    rdfs:label "Agree the values"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 4 ;
+    spf:stepDoThisNow "List values and explain each, then pick the set to hold true."@en ;
+    spf:stepDoneWhen "The values and their meanings are agreed."@en ;
+    spf:stepTimeBox "~20 min"@en .
+spf:workshop-step-206 a spf:WorkshopStep ;
+    rdfs:label "Write the positioning"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 5 ;
+    spf:stepDoThisNow "Name audiences, problems, competitors, and what makes you unique, then write the positioning statement."@en ;
+    spf:stepDoneWhen "A positioning statement is agreed."@en ;
+    spf:stepTimeBox "~30 min"@en .
+spf:workshop-step-207 a spf:WorkshopStep ;
+    rdfs:label "Name barriers and goals"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 6 ;
+    spf:stepDoThisNow "Dump the barriers, then break them into goals, interventions, and measures."@en ;
+    spf:stepDoneWhen "The top barriers and the goals to beat them are chosen."@en ;
+    spf:stepTimeBox "~30 min"@en .
+spf:workshop-step-208 a spf:WorkshopStep ;
+    rdfs:label "Set the 10-year commitment"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 7 ;
+    spf:stepDoThisNow "Summarize into one commitment statement."@en ;
+    spf:stepDoneWhen "A ten-year commitment is agreed."@en ;
+    spf:stepTimeBox "~15 min"@en .
+spf:workshop-step-209 a spf:WorkshopStep ;
+    rdfs:label "Draft the 5-year plan"@en ;
+    spf:stepOfWorkshop spf:workshop-nonprofit-strategy-definition-workshop ;
+    spf:stepOrder 8 ;
+    spf:stepDoThisNow "Turn the commitment into five-year strategic goals."@en ;
+    spf:stepDoneWhen "The strategic goals are agreed."@en ;
+    spf:stepTimeBox "~20 min"@en .

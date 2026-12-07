@@ -11,6 +11,12 @@ Covers:
   * tools/build_duty_instances.py    (fail-closed gates)
   * tools/build_jobfunction_instances.py (fail-closed gates, schema-bound chains)
   * tools/build_workshop_instances.py (fail-closed gates, mirrors, schema-bound chains)
+  * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
+  * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
+  * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields)
+  * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
+  * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
+  * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -42,7 +48,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 110  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 276  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -572,6 +578,865 @@ with tempfile.TemporaryDirectory() as tmp:
         ("mirror file has only a header (no rows)", {"empty_mirror": "duties.csv"}, "has no rows"),
     ]:
         rc, msg, wrote = workshop(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  5. tools/build_workshop_section_instances.py
+# =====================================================================
+print("build_workshop_section_instances.py")
+
+WSEC_GEN = REPO / "tools" / "build_workshop_section_instances.py"
+SEC_COLS = ["id", "Unique ID", "Workshop", "Order", "Section / Prompt", "What Goes Here"]
+WK_COLS = ["Workshop Name", "Workshop Template Sections"]
+SEC_FUNCTIONAL = ('spf:sectionOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; '
+                  'rdfs:label "section of workshop"')
+# The parent property's constraint line and the order property's declaration,
+# each a unique substring of the real schema, so a test can drop one part.
+SEC_PARENT_CON = ("rdfs:domain spf:WorkshopTemplateSection ; rdfs:range spf:Workshop ; "
+                  "owl:inverseOf spf:workshopHasTemplateSection .")
+SEC_ORDER_DECL = 'spf:sectionOrder a owl:DatatypeProperty ; rdfs:label "section order"'
+SEC_ORDER_CON = "rdfs:domain spf:WorkshopTemplateSection ; rdfs:range xsd:integer ."
+WSEC_TTL_OK = P + "spf:workshop-alpha-workshop a spf:Workshop .\n"
+
+
+def sec_row(uid, workshop="Alpha Workshop", order=None, label="Sec", comment="what"):
+    return {"id": str(uid), "Unique ID": str(uid), "Workshop": workshop,
+            "Order": str(order if order is not None else uid),
+            "Section / Prompt": label, "What Goes Here": comment}
+
+
+def sec_base():
+    return [sec_row(1, order=1), sec_row(2, order=2)]
+
+
+def wk_base():
+    return [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1,2"}]
+
+
+def section(tmp, sec=None, wk=None, ttl=None, schema_text=None, drop=None,
+            remove=None, raw_sections=None):
+    src, data = Path(tmp) / "src", Path(tmp) / "data"
+    for d in (src, data):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+    (data / "workshops.ttl").write_text(WSEC_TTL_OK if ttl is None else ttl, encoding="utf-8")
+    write_csv(src / "workshop_template_sections.csv", [c for c in SEC_COLS if c != drop],
+              sec_base() if sec is None else sec)
+    if raw_sections is not None:
+        (src / "workshop_template_sections.csv").write_bytes(raw_sections)
+    write_csv(src / "workshops.csv", WK_COLS, wk_base() if wk is None else wk)
+    if remove:
+        (data / remove if remove.endswith(".ttl") else src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([WSEC_GEN, "--src-dir", src, "--data-dir", data, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = section(tmp)
+    check(rc == 0 and wrote, "CONTROL valid sections -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("workshops.ttl missing", {"remove": "workshops.ttl"}, "input not found"),
+        ("schema parent not functional",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_FUNCTIONAL,
+                              SEC_FUNCTIONAL.replace(", owl:FunctionalProperty", ""))},
+         "must be owl:FunctionalProperty"),
+        ("schema parent not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_FUNCTIONAL,
+                              SEC_FUNCTIONAL.replace("owl:ObjectProperty, ", ""))},
+         "as an owl:ObjectProperty"),
+        ("schema parent range not Workshop",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_PARENT_CON,
+                              SEC_PARENT_CON.replace("rdfs:range spf:Workshop ; ", ""))},
+         "must have rdfs:range spf:Workshop"),
+        ("schema parent domain not the section class",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_PARENT_CON,
+                              SEC_PARENT_CON.replace("rdfs:domain spf:WorkshopTemplateSection ; ", ""))},
+         "spf:sectionOfWorkshop must have rdfs:domain"),
+        ("schema parent not inverseOf the workshop side",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_PARENT_CON,
+                              SEC_PARENT_CON.replace(" ; owl:inverseOf spf:workshopHasTemplateSection", ""))},
+         "must be owl:inverseOf spf:workshopHasTemplateSection"),
+        ("schema order not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_ORDER_DECL,
+                              SEC_ORDER_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "as an owl:DatatypeProperty"),
+        ("schema order domain not the section class",
+         {"schema_text": swap(SCHEMA_TEXT, SEC_ORDER_CON,
+                              SEC_ORDER_CON.replace("rdfs:domain spf:WorkshopTemplateSection ; ", ""))},
+         "spf:sectionOrder must have rdfs:domain"),
+        ("schema lacks the section class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:WorkshopTemplateSection a owl:Class",
+                              "spf:WorkshopTemplateSection a owl:Thing")},
+         "as an owl:Class"),
+        ("workshops.ttl types no Workshop individuals", {"ttl": P}, "types no spf:Workshop individuals"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only section file", {"sec": []}, "workshop_template_sections.csv has no rows"),
+        ("header-only workshops file", {"wk": []}, "workshops.csv has no rows"),
+        ("section column removed", {"drop": "What Goes Here"}, "is missing column"),
+        ("id vs Unique ID disagree",
+         {"sec": [dict(sec_row(1, order=1), id="9"), sec_row(2, order=2)]},
+         "section id mirror disagrees"),
+        ("non-integer Unique ID",
+         {"sec": [{"id": "x1", "Unique ID": "x1", "Workshop": "Alpha Workshop", "Order": "1",
+                   "Section / Prompt": "Sec", "What Goes Here": "what"}, sec_row(2, order=2)]},
+         "'Unique ID' is not a positive integer"),
+        ("duplicate Unique ID", {"sec": sec_base() + [sec_row(1, order=1)]},
+         "duplicate section Unique ID"),
+        ("empty label", {"sec": [dict(sec_row(1, order=1), **{"Section / Prompt": ""}), sec_row(2, order=2)]},
+         "empty 'Section / Prompt'"),
+        ("empty comment", {"sec": [dict(sec_row(1, order=1), **{"What Goes Here": ""}), sec_row(2, order=2)]},
+         "empty 'What Goes Here'"),
+        ("empty Workshop mirror", {"sec": [dict(sec_row(1, order=1), Workshop=""), sec_row(2, order=2)]},
+         "empty 'Workshop' mirror"),
+        ("non-integer Order", {"sec": [dict(sec_row(1), Order="x"), sec_row(2, order=2)]},
+         "'Order' is not a positive integer"),
+        ("workshop list has non-id text",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1,2,foo"}]},
+         "section list has non-id text"),
+        ("id listed by two workshops",
+         {"wk": wk_base() + [{"Workshop Name": "Beta Workshop", "Workshop Template Sections": "2"}]},
+         "listed by two workshops"),
+        ("one workshop lists an id twice",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1,2,2"}]},
+         "lists section id 2 more than once"),
+        ("section no workshop lists",
+         {"sec": sec_base() + [sec_row(3, order=3)]}, "disagree on which sections exist"),
+        ("owning workshop has no built individual",
+         {"ttl": P + "spf:workshop-other a spf:Workshop .\n"}, "no built spf:Workshop"),
+        ("membership mirror disagrees",
+         {"sec": [dict(sec_row(1, order=1), Workshop="Wrong Workshop"), sec_row(2, order=2)]},
+         "membership mirror disagrees"),
+        ("order mirror disagrees",
+         {"sec": [dict(sec_row(1), Order="5"), sec_row(2, order=2)]}, "order mirror disagrees"),
+        ("duplicate workshop name merges rows and would drop sections",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Template Sections": "1"},
+                 {"Workshop Name": "Alpha  Workshop", "Workshop Template Sections": "2"}],
+          "sec": [sec_row(1, order=1), sec_row(2, workshop="Alpha  Workshop", order=1)]},
+         "duplicate workshop name"),
+        ("two workshop names collide to one slug",
+         {"wk": [{"Workshop Name": "Alpha Workshop!", "Workshop Template Sections": "1"},
+                 {"Workshop Name": "Alpha Workshop?", "Workshop Template Sections": "2"}],
+          "sec": [sec_row(1, workshop="Alpha Workshop!", order=1),
+                  sec_row(2, workshop="Alpha Workshop?", order=1)]},
+         "collide to one slug"),
+        ("row with data but a blank Unique ID (would be dropped)",
+         {"sec": [dict(sec_row(1, order=1), **{"Unique ID": ""}), sec_row(2, order=2)]},
+         "row has data but a blank"),
+        ("undecodable section file", {"raw_sections": b"Unique ID\n\x81\x81 bad bytes\n"},
+         "could not decode"),
+        ("workshop name slugs to empty",
+         {"wk": [{"Workshop Name": "!!!", "Workshop Template Sections": "1,2"}]}, "produces an empty slug"),
+        ("unparsable workshops.ttl", {"ttl": "@@@ not turtle @@@\n"}, "could not parse"),
+    ]:
+        rc, msg, wrote = section(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  6. tools/build_workshop_step_instances.py
+# =====================================================================
+print("build_workshop_step_instances.py")
+
+STEP_GEN = REPO / "tools" / "build_workshop_step_instances.py"
+STEP_COLS = ["id", "Workshop Step Unique ID", "Workshop", "Order", "Step Title",
+             "Do This Now", "Done When", "Time Box",
+             "Prompts / Questions", "Output of This Step", "Tips & Pitfalls"]
+WK_STEP_COLS = ["Workshop Name", "Workshop Steps"]
+STEP_FUNCTIONAL = ('spf:stepOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; '
+                   'rdfs:label "step of workshop"')
+STEP_PARENT_CON = ("rdfs:domain spf:WorkshopStep ; rdfs:range spf:Workshop ; "
+                   "owl:inverseOf spf:workshopHasStep .")
+STEP_ORDER_DECL = 'spf:stepOrder a owl:DatatypeProperty ; rdfs:label "step order"'
+STEP_ORDER_CON = "rdfs:domain spf:WorkshopStep ; rdfs:range xsd:integer ."
+STEP_PROSE_DECL = 'spf:stepDoThisNow a owl:DatatypeProperty ; rdfs:label "step do this now"'
+
+
+def step_row(uid, workshop="Alpha Workshop", order=None):
+    return {"id": str(uid), "Workshop Step Unique ID": str(uid), "Workshop": workshop,
+            "Order": str(order if order is not None else uid), "Step Title": "Title",
+            "Do This Now": "do", "Done When": "done", "Time Box": "5 min",
+            "Prompts / Questions": "q", "Output of This Step": "o", "Tips & Pitfalls": "t"}
+
+
+def step_base():
+    return [step_row(1, order=1), step_row(2, order=2)]
+
+
+def wk_step_base():
+    return [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1,2"}]
+
+
+def step(tmp, st=None, wk=None, ttl=None, schema_text=None, drop=None, remove=None, raw_steps=None):
+    src, data = Path(tmp) / "src", Path(tmp) / "data"
+    for d in (src, data):
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+    (data / "workshops.ttl").write_text(WSEC_TTL_OK if ttl is None else ttl, encoding="utf-8")
+    write_csv(src / "workshop_steps.csv", [c for c in STEP_COLS if c != drop],
+              step_base() if st is None else st)
+    if raw_steps is not None:
+        (src / "workshop_steps.csv").write_bytes(raw_steps)
+    write_csv(src / "workshops.csv", WK_STEP_COLS, wk_step_base() if wk is None else wk)
+    if remove:
+        (data / remove if remove.endswith(".ttl") else src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([STEP_GEN, "--src-dir", src, "--data-dir", data, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = step(tmp)
+    check(rc == 0 and wrote, "CONTROL valid steps -> exit 0 + file", msg)
+    opt_blank = [dict(step_row(1, order=1), **{"Prompts / Questions": "", "Output of This Step": "",
+                                               "Tips & Pitfalls": ""}), step_row(2, order=2)]
+    rc, msg, wrote = step(tmp, st=opt_blank)
+    check(rc == 0 and wrote, "optional fields blank still -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("workshops.ttl missing", {"remove": "workshops.ttl"}, "input not found"),
+        ("schema parent not functional",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_FUNCTIONAL,
+                              STEP_FUNCTIONAL.replace(", owl:FunctionalProperty", ""))},
+         "must be owl:FunctionalProperty"),
+        ("schema parent not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_FUNCTIONAL,
+                              STEP_FUNCTIONAL.replace("owl:ObjectProperty, ", ""))},
+         "as an owl:ObjectProperty"),
+        ("schema parent range not Workshop",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PARENT_CON,
+                              STEP_PARENT_CON.replace("rdfs:range spf:Workshop ; ", ""))},
+         "must have rdfs:range spf:Workshop"),
+        ("schema parent domain not the step class",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PARENT_CON,
+                              STEP_PARENT_CON.replace("rdfs:domain spf:WorkshopStep ; ", ""))},
+         "spf:stepOfWorkshop must have rdfs:domain"),
+        ("schema parent not inverseOf the workshop side",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PARENT_CON,
+                              STEP_PARENT_CON.replace(" ; owl:inverseOf spf:workshopHasStep", ""))},
+         "must be owl:inverseOf spf:workshopHasStep"),
+        ("schema order not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_ORDER_DECL,
+                              STEP_ORDER_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:stepOrder as an owl:DatatypeProperty"),
+        ("schema order domain not the step class",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_ORDER_CON,
+                              STEP_ORDER_CON.replace("rdfs:domain spf:WorkshopStep ; ", ""))},
+         "spf:stepOrder must have rdfs:domain"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, STEP_PROSE_DECL,
+                              STEP_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:stepDoThisNow as an owl:DatatypeProperty"),
+        ("schema lacks the step class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:WorkshopStep a owl:Class",
+                              "spf:WorkshopStep a owl:Thing")},
+         "as an owl:Class"),
+        ("workshops.ttl types no Workshop individuals", {"ttl": P}, "types no spf:Workshop individuals"),
+        ("header-only step file", {"st": []}, "workshop_steps.csv has no rows"),
+        ("header-only workshops file", {"wk": []}, "workshops.csv has no rows"),
+        ("step column removed", {"drop": "Done When"}, "is missing column"),
+        ("id vs Unique ID disagree",
+         {"st": [dict(step_row(1, order=1), id="9"), step_row(2, order=2)]},
+         "step id mirror disagrees"),
+        ("non-integer Unique ID",
+         {"st": [dict(step_row(1, order=1), **{"Workshop Step Unique ID": "x1"}), step_row(2, order=2)]},
+         "'Workshop Step Unique ID' is not a positive integer"),
+        ("duplicate Unique ID", {"st": step_base() + [step_row(1, order=1)]},
+         "duplicate step"),
+        ("empty title", {"st": [dict(step_row(1, order=1), **{"Step Title": ""}), step_row(2, order=2)]},
+         "empty 'Step Title'"),
+        ("empty required field", {"st": [dict(step_row(1, order=1), **{"Do This Now": ""}), step_row(2, order=2)]},
+         "empty required field 'Do This Now'"),
+        ("empty Workshop mirror", {"st": [dict(step_row(1, order=1), Workshop=""), step_row(2, order=2)]},
+         "empty 'Workshop' mirror"),
+        ("non-integer Order", {"st": [dict(step_row(1), Order="x"), step_row(2, order=2)]},
+         "'Order' is not a positive integer"),
+        ("workshop list has non-id text",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1,2,foo"}]},
+         "step list has non-id text"),
+        ("id listed by two workshops",
+         {"wk": wk_step_base() + [{"Workshop Name": "Beta Workshop", "Workshop Steps": "2"}]},
+         "listed by two workshops"),
+        ("one workshop lists an id twice",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1,2,2"}]},
+         "lists step id 2 more than once"),
+        ("step no workshop lists",
+         {"st": step_base() + [step_row(3, order=3)]}, "disagree on which steps exist"),
+        ("owning workshop has no built individual",
+         {"ttl": P + "spf:workshop-other a spf:Workshop .\n"}, "no built spf:Workshop"),
+        ("membership mirror disagrees",
+         {"st": [dict(step_row(1, order=1), Workshop="Wrong Workshop"), step_row(2, order=2)]},
+         "membership mirror disagrees"),
+        ("order mirror disagrees",
+         {"st": [dict(step_row(1), Order="5"), step_row(2, order=2)]}, "order mirror disagrees"),
+        ("duplicate workshop name merges rows and would drop steps",
+         {"wk": [{"Workshop Name": "Alpha Workshop", "Workshop Steps": "1"},
+                 {"Workshop Name": "Alpha  Workshop", "Workshop Steps": "2"}],
+          "st": [step_row(1, order=1), step_row(2, workshop="Alpha  Workshop", order=1)]},
+         "duplicate workshop name"),
+        ("two workshop names collide to one slug",
+         {"wk": [{"Workshop Name": "Alpha Workshop!", "Workshop Steps": "1"},
+                 {"Workshop Name": "Alpha Workshop?", "Workshop Steps": "2"}],
+          "st": [step_row(1, workshop="Alpha Workshop!", order=1),
+                 step_row(2, workshop="Alpha Workshop?", order=1)]},
+         "collide to one slug"),
+        ("row with data but a blank Unique ID (would be dropped)",
+         {"st": [dict(step_row(1, order=1), **{"Workshop Step Unique ID": ""}), step_row(2, order=2)]},
+         "row has data but a blank"),
+        ("undecodable step file", {"raw_steps": b"Workshop Step Unique ID\n\x81\x81 bad bytes\n"},
+         "could not decode"),
+        ("workshop name slugs to empty",
+         {"wk": [{"Workshop Name": "!!!", "Workshop Steps": "1,2"}]}, "produces an empty slug"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("unparsable workshops.ttl", {"ttl": "@@@ not turtle @@@\n"}, "could not parse"),
+    ]:
+        rc, msg, wrote = step(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  7. tools/build_methodology_instances.py
+# =====================================================================
+print("build_methodology_instances.py")
+
+METH_GEN = REPO / "tools" / "build_methodology_instances.py"
+METH_COLS = ["Agile Method Name", "Data Type", "Resource to Learn More",
+             "When Is This Method Used?", "Who Created This Method?",
+             "How Does This Method Compare to to Other Agile Methods?",
+             "During While Kinds of Work Environments Is It Best to Use This Method?",
+             "Steps to Perform the Method"]
+METH_PROSE_DECL = ('spf:methodologyWhenUsed a owl:DatatypeProperty ; '
+                   'rdfs:label "methodology when used"')
+METH_DOMAIN = ('skos:definition "How this methodology compares to other agile methods."@en ; '
+               'rdfs:domain spf:Methodology .')
+
+
+def meth_row(name="Scrum Method"):
+    return {"Agile Method Name": name, "Data Type": "Methodology",
+            "Resource to Learn More": "https://example.com/" + slug_of(name),
+            "When Is This Method Used?": "when", "Who Created This Method?": "someone",
+            "How Does This Method Compare to to Other Agile Methods?": "compare",
+            "During While Kinds of Work Environments Is It Best to Use This Method?": "env",
+            "Steps to Perform the Method": "steps"}
+
+
+def meth_base():
+    return [meth_row("Scrum Method"), meth_row("Kanban Method")]
+
+
+def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "agile_methodologies.csv", [c for c in METH_COLS if c != drop],
+              meth_base() if rows is None else rows)
+    if raw is not None:
+        (src / "agile_methodologies.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([METH_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = meth(tmp)
+    check(rc == 0 and wrote, "CONTROL valid methodologies -> exit 0 + file", msg)
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "agile_methodologies.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:Methodology a owl:Class",
+                              "spf:Methodology a owl:Thing")},
+         "as an owl:Class"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, METH_PROSE_DECL,
+                              METH_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:methodologyWhenUsed as an owl:DatatypeProperty"),
+        ("schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, METH_DOMAIN,
+                              METH_DOMAIN.replace(" ; rdfs:domain spf:Methodology", ""))},
+         "must have rdfs:domain spf:Methodology"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Who Created This Method?"},
+         "is missing consumed column"),
+        ("Data Type not Methodology",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Data Type": "Workshop"}),
+                   meth_row("Kanban Method")]}, "expected 'Methodology'"),
+        ("blank required written field",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Steps to Perform the Method": ""}),
+                   meth_row("Kanban Method")]}, "a required written field"),
+        ("blank learn-more link",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Resource to Learn More": ""}),
+                   meth_row("Kanban Method")]}, "the learn-more link"),
+        ("malformed learn-more URL",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Resource to Learn More": "not a url"}),
+                   meth_row("Kanban Method")]}, "not a well-formed http(s) URL"),
+        ("name slugs to empty", {"rows": [meth_row("!!!"), meth_row("Kanban Method")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [meth_row("Scrum Method!"), meth_row("Scrum Method?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(meth_row("Scrum Method"), **{"Agile Method Name": ""}),
+                   meth_row("Kanban Method")]}, "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Agile Method Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = meth(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  8. tools/build_milestone_instances.py
+# =====================================================================
+print("build_milestone_instances.py")
+
+MILE_GEN = REPO / "tools" / "build_milestone_instances.py"
+MILE_COLS = ["Milestone Name", "Data Type", "Where Can I Learn More?",
+             "Milestone Description", "Why Is This Milestone Important?",
+             "When Should You Do This Milestone In Projects?",
+             "Milestone Order", "Should Be Done Before", "Should Be Done After"]
+MILE_PROSE_DECL = ('spf:milestoneImportance a owl:DatatypeProperty ; '
+                   'rdfs:label "milestone importance"')
+MILE_DOMAIN = ('skos:definition "When to do this milestone in a project."@en ; '
+               'rdfs:domain spf:Milestone .')
+# The exact ordering-property declaration line and the precedes super-property
+# declaration, for the ordering schema-shape mutations (swap guards drift).
+MILE_ORDER_DECL = ("spf:milestonePrecedesMilestone   rdfs:subPropertyOf spf:precedes ; "
+                   "rdfs:domain spf:Milestone ;   rdfs:range spf:Milestone ;")
+MILE_PRECEDES_DECL = "spf:precedes a owl:ObjectProperty, owl:TransitiveProperty"
+
+
+def mile_row(name="Intake", learn="Atlassian Agile Coach: https://www.atlassian.com/agile",
+             order="1", before="", after=""):
+    return {"Milestone Name": name, "Data Type": "Milestone",
+            "Where Can I Learn More?": learn, "Milestone Description": "desc",
+            "Why Is This Milestone Important?": "why",
+            "When Should You Do This Milestone In Projects?": "when",
+            "Milestone Order": order, "Should Be Done Before": before,
+            "Should Be Done After": after}
+
+
+def mile_base():
+    # a valid two-milestone sequence: Intake (1) -> Scope (2)
+    return [mile_row("Intake", order="1", before="Scope", after=""),
+            mile_row("Scope", order="2", before="", after="Intake")]
+
+
+def mile(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "milestones.csv", [c for c in MILE_COLS if c != drop],
+              mile_base() if rows is None else rows)
+    if raw is not None:
+        (src / "milestones.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([MILE_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = mile(tmp)
+    check(rc == 0 and wrote, "CONTROL valid milestones -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:milestone-intake spf:milestonePrecedesMilestone spf:milestone-scope ." in ctrl_out,
+          "CONTROL emits the milestonePrecedesMilestone edge", ctrl_out[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "milestones.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:Milestone a owl:Class",
+                              "spf:Milestone a owl:Thing")},
+         "as an owl:Class"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_PROSE_DECL,
+                              MILE_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:milestoneImportance as an owl:DatatypeProperty"),
+        ("schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_DOMAIN,
+                              MILE_DOMAIN.replace(" ; rdfs:domain spf:Milestone", ""))},
+         "must have rdfs:domain spf:Milestone"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Why Is This Milestone Important?"},
+         "is missing consumed column"),
+        ("Data Type not Milestone",
+         {"rows": [dict(mile_row("Intake"), **{"Data Type": "Workshop"}),
+                   mile_row("Scope")]}, "expected 'Milestone'"),
+        ("blank required written field",
+         {"rows": [dict(mile_row("Intake"), **{"Milestone Description": ""}),
+                   mile_row("Scope")]}, "a required written field"),
+        ("learn-more cell has no URL",
+         {"rows": [dict(mile_row("Intake"), **{"Where Can I Learn More?": "no link here"}),
+                   mile_row("Scope")]}, "has no http(s) URL"),
+        ("one URL labelled two ways",
+         {"rows": [mile_row("Intake", learn="Label One: https://ex.com/a"),
+                   mile_row("Scope", learn="Label Two: https://ex.com/a")]},
+         "labelled two ways"),
+        ("name slugs to empty", {"rows": [mile_row("!!!"), mile_row("Scope")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [mile_row("Intake!"), mile_row("Intake?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(mile_row("Intake"), **{"Milestone Name": ""}), mile_row("Scope")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Milestone Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+        # --- ordering gates (0.18.0) ---
+        ("ordering prop not a sub-property of precedes",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_ORDER_DECL,
+                              MILE_ORDER_DECL.replace("rdfs:subPropertyOf spf:precedes",
+                                                      "rdfs:subPropertyOf spf:comprises"))},
+         "as rdfs:subPropertyOf spf:precedes"),
+        ("precedes super-property not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_PRECEDES_DECL,
+                              "spf:precedes a owl:TransitiveProperty")},
+         "spf:precedes as an owl:ObjectProperty"),
+        ("ordering prop domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_ORDER_DECL,
+                              MILE_ORDER_DECL.replace(" rdfs:domain spf:Milestone ;", "", 1))},
+         "spf:milestonePrecedesMilestone must have rdfs:domain spf:Milestone"),
+        ("ordering prop range not the class",
+         {"schema_text": swap(SCHEMA_TEXT, MILE_ORDER_DECL,
+                              MILE_ORDER_DECL.replace("   rdfs:range spf:Milestone ;", "", 1))},
+         "spf:milestonePrecedesMilestone must have rdfs:range spf:Milestone"),
+        ("milestone order not an integer",
+         {"rows": [mile_row("Intake", order="two", before="Scope", after=""),
+                   mile_row("Scope", order="2", before="", after="Intake")]},
+         "not a non-negative integer"),
+        ("milestone order ranks tie",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="1", before="", after="Intake")]},
+         "not a clean 1..2 sequence"),
+        ("milestone order ranks gap",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="3", before="", after="Intake")]},
+         "not a clean 1..2 sequence"),
+        ("aggregate has a non-empty before/after",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="2", before="", after="Intake"),
+                   mile_row("All Milestones", order="0", before="Intake", after="")]},
+         "must sit outside the sequence"),
+        ("no sequenced milestones",
+         {"rows": [mile_row("Intake", order="0", before="", after=""),
+                   mile_row("Scope", order="0", before="", after="")]},
+         "no sequenced milestones"),
+        ("before/after names an unknown milestone",
+         {"rows": [mile_row("Intake", order="1", before="Ghost", after=""),
+                   mile_row("Scope", order="2", before="", after="Intake")]},
+         "is not a known milestone"),
+        ("'after' disagrees with the rank order",
+         {"rows": [mile_row("Intake", order="1", before="Scope", after=""),
+                   mile_row("Scope", order="2", before="Launch", after="Intake"),
+                   mile_row("Launch", order="3", before="", after="Intake")]},
+         "immediately before it"),
+        ("'before' disagrees with the rank order",
+         {"rows": [mile_row("Intake", order="1", before="Launch", after=""),
+                   mile_row("Scope", order="2", before="Launch", after="Intake"),
+                   mile_row("Launch", order="3", before="", after="Scope")]},
+         "immediately after it"),
+    ]:
+        rc, msg, wrote = mile(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  9. tools/build_projecttype_instances.py
+# =====================================================================
+print("build_projecttype_instances.py")
+
+PT_GEN = REPO / "tools" / "build_projecttype_instances.py"
+PT_COLS = ["Project Type", "Data Types", "Project Type Description"]
+
+
+def pt_row(name="Website Project", dtype="Project Type", desc="a kind of project"):
+    return {"Project Type": name, "Data Types": dtype,
+            "Project Type Description": desc}
+
+
+def pt_base():
+    # the export labels only the first row's "Data Types"; the rest are blank.
+    return [pt_row("Website Project", "Project Type", "desc one"),
+            pt_row("Mobile App Project", "", "desc two")]
+
+
+def pt(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "export - Project Types.csv", [c for c in PT_COLS if c != drop],
+              pt_base() if rows is None else rows)
+    if raw is not None:
+        (src / "export - Project Types.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([PT_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = pt(tmp)
+    # the base has a blank "Data Types" on the second row; passing proves the
+    # blank-is-accepted export quirk is handled.
+    check(rc == 0 and wrote, "CONTROL valid project types (blank 2nd Data Types) -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:project-type-website-project a spf:ProjectType" in ctrl_out,
+          "CONTROL emits a ProjectType individual", ctrl_out[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "export - Project Types.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:ProjectType a owl:Class",
+                              "spf:ProjectType a owl:Thing")},
+         "as an owl:Class"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Project Type Description"},
+         "is missing consumed column"),
+        ("Data Types a foreign type",
+         {"rows": [pt_row("Website Project", "Workshop", "d"),
+                   pt_row("Mobile App Project", "", "d")]},
+         "expected 'Project Type' or blank"),
+        ("no row carries the expected Data Type",
+         {"rows": [pt_row("Website Project", "", "d"),
+                   pt_row("Mobile App Project", "", "d")]},
+         "wrong source file?"),
+        ("blank description",
+         {"rows": [pt_row("Website Project", "Project Type", ""),
+                   pt_row("Mobile App Project", "", "d")]},
+         "a required written field"),
+        ("name slugs to empty",
+         {"rows": [pt_row("!!!", "Project Type", "d"), pt_row("Mobile App Project", "", "d")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [pt_row("Website Project!", "Project Type", "d"),
+                   pt_row("Website Project?", "", "d")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(pt_row("Website Project"), **{"Project Type": ""}),
+                   pt_row("Mobile App Project", "", "d")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Project Type\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = pt(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  10. tools/build_companytype_instances.py
+# =====================================================================
+print("build_companytype_instances.py")
+
+CT_GEN = REPO / "tools" / "build_companytype_instances.py"
+CT_COLS = ["Name", "Data Type"]
+
+
+def ct_row(name="In-house Company", dtype="Company Type"):
+    return {"Name": name, "Data Type": dtype}
+
+
+def ct_base():
+    return [ct_row("In-house Company"), ct_row("Agency")]
+
+
+def ct(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "company_type.csv", [c for c in CT_COLS if c != drop],
+              ct_base() if rows is None else rows)
+    if raw is not None:
+        (src / "company_type.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([CT_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = ct(tmp)
+    check(rc == 0 and wrote, "CONTROL valid company types -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:company-type-in-house-company a spf:CompanyType" in ctrl_out,
+          "CONTROL emits a CompanyType individual", ctrl_out[-400:])
+    ctrl_body = "\n".join(l for l in ctrl_out.splitlines() if not l.lstrip().startswith("#"))
+    check("rdfs:comment" not in ctrl_body,
+          "CONTROL emits label only, no rdfs:comment triple (source has no description)", ctrl_body[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "company_type.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:CompanyType a owl:Class",
+                              "spf:CompanyType a owl:Thing")},
+         "as an owl:Class"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Data Type"},
+         "is missing consumed column"),
+        ("Data Type not Company Type",
+         {"rows": [dict(ct_row("In-house Company"), **{"Data Type": "Workshop"}),
+                   ct_row("Agency")]}, "expected 'Company Type'"),
+        ("name slugs to empty", {"rows": [ct_row("!!!"), ct_row("Agency")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [ct_row("Agency!"), ct_row("Agency?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(ct_row("In-house Company"), **{"Name": ""}), ct_row("Agency")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = ct(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  11. tools/build_jobindustry_instances.py
+# =====================================================================
+print("build_jobindustry_instances.py")
+
+JI_GEN = REPO / "tools" / "build_jobindustry_instances.py"
+JI_COLS = ["Job Industry Name", "Data Type", "Common Job Titles Within This Industry"]
+JI_PROSE_DECL = ('spf:industryCommonJobTitles a owl:DatatypeProperty ; '
+                 'rdfs:label "industry common job titles"')
+JI_DOMAIN = ('skos:definition "The job titles commonly found in this industry, as a prose list."@en ;\n'
+             '    rdfs:domain spf:JobIndustry .')
+
+
+def ji_row(name="Academia", dtype="Job Industry", titles="1. Professor"):
+    return {"Job Industry Name": name, "Data Type": dtype,
+            "Common Job Titles Within This Industry": titles}
+
+
+def ji_base():
+    return [ji_row("Academia"), ji_row("Finance")]
+
+
+def ji(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "job_industry.csv", [c for c in JI_COLS if c != drop],
+              ji_base() if rows is None else rows)
+    if raw is not None:
+        (src / "job_industry.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([JI_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = ji(tmp)
+    check(rc == 0 and wrote, "CONTROL valid job industries -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:job-industry-academia a spf:JobIndustry" in ctrl_out
+          and "spf:industryCommonJobTitles" in ctrl_out,
+          "CONTROL emits a JobIndustry individual with its job titles", ctrl_out[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "job_industry.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:JobIndustry a owl:Class",
+                              "spf:JobIndustry a owl:Thing")},
+         "as an owl:Class"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, JI_PROSE_DECL,
+                              JI_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:industryCommonJobTitles as an owl:DatatypeProperty"),
+        ("schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, JI_DOMAIN,
+                              JI_DOMAIN.replace(" ;\n    rdfs:domain spf:JobIndustry", ""))},
+         "must have rdfs:domain spf:JobIndustry"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Common Job Titles Within This Industry"},
+         "is missing consumed column"),
+        ("Data Type not Job Industry",
+         {"rows": [dict(ji_row("Academia"), **{"Data Type": "Workshop"}),
+                   ji_row("Finance")]}, "expected 'Job Industry'"),
+        ("blank written field",
+         {"rows": [dict(ji_row("Academia"), **{"Common Job Titles Within This Industry": ""}),
+                   ji_row("Finance")]}, "a required written field"),
+        ("name slugs to empty", {"rows": [ji_row("!!!"), ji_row("Finance")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [ji_row("Finance!"), ji_row("Finance?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(ji_row("Academia"), **{"Job Industry Name": ""}), ji_row("Finance")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Job Industry Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = ji(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")

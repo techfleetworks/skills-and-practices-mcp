@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.13.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.21.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.13.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.21.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -77,13 +77,21 @@ spf:JobIndustry a owl:Class ; rdfs:label "Job Industry"@en ;
 spf:Workshop a owl:Class ; rdfs:label "Workshop"@en ;
     skos:definition "A facilitated group activity that accomplishes a shared goal."@en .
 
-# 3 kinds have NO description in the source — surfaced, not guessed.
-spf:WorkshopStep a owl:Class ; rdfs:label "Workshop Step"@en .
-    # PENDING description.
-spf:WorkshopTemplateSection a owl:Class ; rdfs:label "Workshop Template Section"@en .
-    # PENDING description.
+# This kind has NO description in the source — surfaced, not guessed.
 spf:ProjectType a owl:Class ; rdfs:label "Project Type"@en .
     # PENDING description.
+
+# Built 0.14.0. The source gives no class-level description; this definition
+# states the structural role the data shows (a named, ordered part of a
+# workshop's template), not invented intent.
+spf:WorkshopTemplateSection a owl:Class ; rdfs:label "Workshop Template Section"@en ;
+    skos:definition "A named part of a workshop's template, in a fixed order, saying what a team puts in that part."@en .
+
+# Built 0.15.0. The source gives no class-level description; this definition
+# states the structural role the data shows (a named, ordered step a team works
+# through when running a workshop), not invented intent.
+spf:WorkshopStep a owl:Class ; rdfs:label "Workshop Step"@en ;
+    skos:definition "A named step, in a fixed order, that a team works through when running a workshop."@en .
 
 #################################################################
 #  2. RELATIONSHIP VOCABULARY
@@ -807,6 +815,232 @@ spf:workshopBrief a owl:DatatypeProperty ; rdfs:label "workshop brief"@en ;
     skos:definition "A brief on the workshop's purpose and what it produces."@en ; rdfs:domain spf:Workshop .
 spf:workshopRawFigJamContent a owl:DatatypeProperty ; rdfs:label "workshop raw FigJam content"@en ;
     skos:definition "The unedited text of the workshop's FigJam board."@en ; rdfs:domain spf:Workshop .
+
+#################################################################
+#  WORKSHOP TEMPLATE SECTIONS                        (added 0.14.0)
+#
+#  A workshop's template is laid out as an ordered list of named sections.
+#  Each section says what a team puts there. The Workshop is the existing
+#  object, so it OWNS which sections it has and in what order: that order
+#  lives in the workshop's own ordered id-list in the source. In the built
+#  graph each section carries its single parent (spf:sectionOfWorkshop,
+#  functional) and its position (spf:sectionOrder, an integer); the workshop
+#  side (spf:workshopHasTemplateSection) is the free inverse, never stored.
+#  Order has one owner — spf:sectionOrder — and the workshop-to-section set is
+#  recovered through the inverse and sorted on it. Each section's name is its
+#  rdfs:label and what-goes-here note its rdfs:comment. Instances live in
+#  data/workshop-template-sections.ttl.
+#################################################################
+
+# OWNED, written once per section; the workshop side is free via owl:inverseOf.
+spf:sectionOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "section of workshop"@en ;
+    skos:definition "The one workshop whose template this section belongs to."@en ;
+    rdfs:domain spf:WorkshopTemplateSection ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopHasTemplateSection .
+spf:workshopHasTemplateSection a owl:ObjectProperty ; rdfs:label "workshop has template section"@en .
+
+# The single owner of order in the built graph: a section's one-based position
+# in its workshop's ordered list. The workshop-to-section set is unordered and
+# recovered by sorting on this.
+spf:sectionOrder a owl:DatatypeProperty ; rdfs:label "section order"@en ;
+    skos:definition "Where this section sits in its workshop's template, counting from one."@en ;
+    rdfs:domain spf:WorkshopTemplateSection ; rdfs:range xsd:integer .
+
+#################################################################
+#  WORKSHOP STEPS                                    (added 0.15.0)
+#
+#  Running a workshop is an ordered list of steps. Like template sections, the
+#  Workshop is the existing object and OWNS which steps it has and in what order,
+#  in its own ordered id-list in the source. Each step carries its single parent
+#  (spf:stepOfWorkshop, functional) and its position (spf:stepOrder, an integer);
+#  the workshop side (spf:workshopHasStep) is the free owl:inverseOf, never
+#  stored. Order has one owner — spf:stepOrder. Each step's title is its
+#  rdfs:label; the rest are written fields kept as the source wrote them. Three
+#  (do this now, done when, time box) are always present; three (prompts, output,
+#  tips and pitfalls) are optional and written only when the source has them.
+#  Instances live in data/workshop-steps.ttl.
+#################################################################
+
+# OWNED, written once per step; the workshop side is free via owl:inverseOf.
+spf:stepOfWorkshop a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "step of workshop"@en ;
+    skos:definition "The one workshop whose run this step belongs to."@en ;
+    rdfs:domain spf:WorkshopStep ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopHasStep .
+spf:workshopHasStep a owl:ObjectProperty ; rdfs:label "workshop has step"@en .
+
+# The single owner of order in the built graph: a step's one-based position in
+# its workshop's run.
+spf:stepOrder a owl:DatatypeProperty ; rdfs:label "step order"@en ;
+    skos:definition "Where this step sits in its workshop's run, counting from one."@en ;
+    rdfs:domain spf:WorkshopStep ; rdfs:range xsd:integer .
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed).
+spf:stepDoThisNow a owl:DatatypeProperty ; rdfs:label "step do this now"@en ;
+    skos:definition "What the team does in this step."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepDoneWhen a owl:DatatypeProperty ; rdfs:label "step done when"@en ;
+    skos:definition "How the team knows this step is finished."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepTimeBox a owl:DatatypeProperty ; rdfs:label "step time box"@en ;
+    skos:definition "Roughly how long this step takes, in the source's own words."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepPrompts a owl:DatatypeProperty ; rdfs:label "step prompts"@en ;
+    skos:definition "Prompts or questions that help the team work through this step."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepOutput a owl:DatatypeProperty ; rdfs:label "step output"@en ;
+    skos:definition "What this step produces."@en ; rdfs:domain spf:WorkshopStep .
+spf:stepTipsAndPitfalls a owl:DatatypeProperty ; rdfs:label "step tips and pitfalls"@en ;
+    skos:definition "Tips for this step and common pitfalls to avoid."@en ; rdfs:domain spf:WorkshopStep .
+
+#################################################################
+#  METHODOLOGY ATTRIBUTES                             (added 0.16.0)
+#
+#  A methodology is a named agile method (Scrum, Kanban, a Design Sprint).
+#  This pass models each methodology's OWN written facts: when to reach for it,
+#  who created it, how it compares to other methods, the work environments it
+#  suits, and a prose summary of its steps. Its name is its rdfs:label, and the
+#  "learn more" link is rdfs:seeAlso (the same place the Workshop class keeps its
+#  learn-more link). The steps field is a prose summary, NOT the structured
+#  WorkshopStep individuals; a methodology has no step objects of its own.
+#  Instances live in data/methodologies.ttl.
+#
+#  DEFERRED, by decision, to a later pass (see the roadmap note below):
+#   - The tasks a methodology involves (its source task columns resolve to
+#     existing spf:Activity individuals) and the job roles that use it (they
+#     resolve to existing spf:JobFunction individuals). These are cross-class
+#     links to objects other classes already own, and the source carries them
+#     per role as well as an "all tasks" roll-up that is NOT the union of the
+#     per-role lists, so the intended shape (per-role vs rolled-up, and which
+#     side owns the link) is a modeling decision, left for the maintainer.
+#   - "Other agile methods" (spf:methodologyBlendsWith exists for it) is a
+#     complete graph in the source: every method lists every other, so it
+#     carries no signal to store yet.
+#   - The splash image is presentation metadata the ontology models nowhere
+#     else; not stored.
+#################################################################
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed).
+spf:methodologyWhenUsed a owl:DatatypeProperty ; rdfs:label "methodology when used"@en ;
+    skos:definition "When to reach for this methodology."@en ; rdfs:domain spf:Methodology .
+spf:methodologyCreatedBy a owl:DatatypeProperty ; rdfs:label "methodology created by"@en ;
+    skos:definition "Who created this methodology, in the source's own words. This is a free-text note, not a link to a person or organisation."@en ; rdfs:domain spf:Methodology .
+spf:methodologyComparison a owl:DatatypeProperty ; rdfs:label "methodology comparison"@en ;
+    skos:definition "How this methodology compares to other agile methods."@en ; rdfs:domain spf:Methodology .
+spf:methodologyWorkEnvironments a owl:DatatypeProperty ; rdfs:label "methodology work environments"@en ;
+    skos:definition "The kinds of work environments this methodology suits best."@en ; rdfs:domain spf:Methodology .
+spf:methodologySteps a owl:DatatypeProperty ; rdfs:label "methodology steps"@en ;
+    skos:definition "The steps to perform this methodology, as a prose summary. This is written text, not the structured workshop-step individuals."@en ; rdfs:domain spf:Methodology .
+
+#################################################################
+#  MILESTONE ATTRIBUTES                   (added 0.17.0; ordering 0.18.0)
+#
+#  A milestone is a measured outcome of work progress (Intake, Scope, Vision,
+#  Requirements, Implement, Acceptance Testing, Launch, Continuous Discovery, and
+#  an "All Milestones" aggregate the source also types as a Milestone). This pass
+#  models each milestone's OWN written facts: its description (rdfs:comment), why
+#  it matters, and when to do it. Its name is its rdfs:label and the learn-more
+#  link is rdfs:seeAlso (the URL is labelled once, as the sibling classes do).
+#  Instances live in data/milestones.ttl.
+#
+#  ORDERING (0.18.0). The eight sequenced milestones are linked by
+#  spf:milestonePrecedesMilestone, ONE edge per adjacent pair only — the chain
+#  Intake -> Continuous Discovery -> Vision -> Scope -> Requirements -> Implement
+#  -> Acceptance Testing -> Launch. spf:precedes is transitive with a clean
+#  inverse (spf:follows), so the reasoner derives every non-adjacent pair and the
+#  reverse direction; only the immediate edges are stored (derive, don't store).
+#  The "All Milestones" aggregate (order 0) is outside the sequence and gets no
+#  edge. The order is taken from the source's "Milestone Order" rank, and the
+#  generator cross-checks the "Should Be Done Before"/"Should Be Done After"
+#  columns against it and FAILS CLOSED on any disagreement, so an inconsistent
+#  re-export cannot produce a wrong order silently. (The source's rank and
+#  before-column were corrected upstream in step with this pass; the "after"
+#  column — the only internally complete and consistent ordering signal in the
+#  source — placed Vision before Scope, which this chain follows.)
+#
+#  DEFERRED, by decision, to a later pass:
+#   - Cross-class links: the deliverables, skills, practices, and activities in the
+#     milestone (they resolve to existing individuals, and the skill/activity lists
+#     look like roll-ups), the RACI roles (named two ways — job functions AND team
+#     functions), and the projects, project phases, project types, and workshops a
+#     milestone appears in. Several target classes are not built yet (Project,
+#     ProjectType, Project Phase, Team Function), and the RACI shape repeats the
+#     Duty decision, so these are a modeling decision left for the maintainer.
+#   - The splash image is presentation metadata, not stored. The "affects other
+#     milestones" column is empty in the source.
+#################################################################
+
+# Written fields, kept as the source wrote them (line endings and trailing
+# spaces normalised; no visible text changed). The description is rdfs:comment.
+spf:milestoneImportance a owl:DatatypeProperty ; rdfs:label "milestone importance"@en ;
+    skos:definition "Why this milestone matters."@en ; rdfs:domain spf:Milestone .
+spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"@en ;
+    skos:definition "When to do this milestone in a project."@en ; rdfs:domain spf:Milestone .
+
+#################################################################
+#  PROJECT TYPE ATTRIBUTES                            (added 0.19.0)
+#
+#  A project type is a kind of initiative a team runs (Website Project, Web
+#  Application Project, Mobile App Project, Service Design Project, Discovery
+#  Project). This pass models each project type's OWN written facts only: its
+#  name (rdfs:label) and its description (rdfs:comment, from "Project Type
+#  Description"). Instances live in data/project-types.ttl; spf:ProjectType is
+#  already declared above. No new term is needed — the facts are rdfs built-ins.
+#
+#  PENDING: the class-level definition of spf:ProjectType. The data-types matrix
+#  leaves "Project Type" without a description, so the class carries only a label;
+#  a definition is NOT invented and waits for the maintainer's wording.
+#
+#  Source note: the export's "Data Types" column labels only the first row
+#  "Project Type" and is blank on the rest (a grouping artifact). The generator
+#  accepts a blank there but fails closed on any other type and if no row carries
+#  "Project Type" at all.
+#
+#  DEFERRED, by decision, to a later pass: every cross-class link — the key
+#  specializations and functions involved, the per-discipline deliverables a
+#  project type produces, and the product milestones it comprises. Several of
+#  those target classes are not built yet.
+#################################################################
+
+#################################################################
+#  COMPANY TYPE ATTRIBUTES                           (added 0.20.0)
+#
+#  A company type is the formation type of a company that shapes how work gets
+#  delivered (In-house Company, Agency, Freelance and Consulting, Startup). This
+#  pass models each company type's OWN written facts only: its name (rdfs:label).
+#  Instances live in data/company-types.ttl; spf:CompanyType is already declared
+#  above (with a source definition). No new term is needed.
+#
+#  No per-instance description: the source's "Work Type Description" column is
+#  empty for every row, so no rdfs:comment is written. The name is the only
+#  self-owned fact. (If that column is filled upstream later, add rdfs:comment.)
+#
+#  DEFERRED, by decision, to a later pass: every cross-class link — the key
+#  project deliverables for the environment ("Key Project Deliverables for This
+#  Environment") and the stakeholders a company type works with. The Stakeholder
+#  class is not built yet; the weak "company type shapes which X matters" family
+#  is still PENDING below.
+#################################################################
+
+#################################################################
+#  JOB INDUSTRY ATTRIBUTES                            (added 0.21.0)
+#
+#  A job industry is a category for companies that perform a certain type of work
+#  (Academia, Finance, Legal, Medical, Retail, ...). This pass models each job
+#  industry's OWN written facts only: its name (rdfs:label) and the job titles
+#  commonly found in it (spf:industryCommonJobTitles, always present in the
+#  source). Instances live in data/job-industries.ttl; spf:JobIndustry is already
+#  declared above (with a source definition).
+#
+#  The common job titles are stored as a prose list (the source's own numbered
+#  text), NOT as structured individuals — there is no JobTitle class, and these
+#  titles are not the modelled Job Functions.
+#
+#  DEFERRED, by decision, to a later pass: every cross-class link — the
+#  transferable technical and interpersonal skills coming from the industry (they
+#  are Skill individuals), and the weak "industry shapes which X matters" family
+#  still PENDING below. The "Transitioning into ... Roles/Jobs" columns carry only
+#  the industry's own name (a self-reference) and hold no signal, so they are not
+#  modelled.
+#################################################################
+spf:industryCommonJobTitles a owl:DatatypeProperty ; rdfs:label "industry common job titles"@en ;
+    skos:definition "The job titles commonly found in this industry, as a prose list."@en ;
+    rdfs:domain spf:JobIndustry .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
