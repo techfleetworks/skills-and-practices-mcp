@@ -2,6 +2,34 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.18.0] — DRAFT (unreleased)
+
+Milestone ordering modeled, in `data/milestones.ttl`. The eight sequenced
+milestones are linked by `spf:milestonePrecedesMilestone`, one edge per adjacent
+pair: Intake → Continuous Discovery → Vision → Scope → Requirements → Implement →
+Acceptance Testing → Launch.
+
+- Derive, don't store: `spf:precedes` is transitive with a clean inverse
+  (`spf:follows`), so every non-adjacent pair and the reverse direction are
+  derived by the reasoner. Only the seven immediate edges are stored, and only the
+  `precedes` direction (inverse once). The "All Milestones" aggregate (order 0)
+  sits outside the sequence and gets no edge.
+- One owner for the order: the generator reads the rank from the source's
+  "Milestone Order" column and cross-checks "Should Be Done Before"/"Should Be
+  Done After" against it, failing closed on any disagreement, so an inconsistent
+  re-export cannot silently produce a wrong order.
+- `spf:milestonePrecedesMilestone` already existed in the schema (declared in
+  0.17.0); this pass activates it. No new term, no gate rule change.
+- Source-data fix (upstream, in step with this pass): "Milestone Order" had a tie
+  (Scope and Vision both rank 3) and a gap, and "Should Be Done Before" named the
+  wrong successor in two rows; these were corrected so all three ordering columns
+  agree. The "Should Be Done After" column — the only internally complete and
+  consistent ordering signal in the source — places Vision before Scope, which the
+  chain follows. The same correction is still owed to the upstream Baserow source.
+- `tests/test_gates.py` now runs 231 cases, 13 of them new for the milestone
+  ordering (a positive control that the edge is emitted, plus a killing test for
+  every ordering gate and schema-shape check).
+
 ## [0.17.0] — DRAFT (unreleased)
 
 Milestone-class instance data (A-Box) added, in `data/milestones.ttl`. This pass
