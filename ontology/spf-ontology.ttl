@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.21.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.22.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.21.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.22.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -899,20 +899,42 @@ spf:stepTipsAndPitfalls a owl:DatatypeProperty ; rdfs:label "step tips and pitfa
 #  WorkshopStep individuals; a methodology has no step objects of its own.
 #  Instances live in data/methodologies.ttl.
 #
-#  DEFERRED, by decision, to a later pass (see the roadmap note below):
-#   - The tasks a methodology involves (its source task columns resolve to
-#     existing spf:Activity individuals) and the job roles that use it (they
-#     resolve to existing spf:JobFunction individuals). These are cross-class
-#     links to objects other classes already own, and the source carries them
-#     per role as well as an "all tasks" roll-up that is NOT the union of the
-#     per-role lists, so the intended shape (per-role vs rolled-up, and which
-#     side owns the link) is a modeling decision, left for the maintainer.
+#  TASKS LINK, added 0.22.0: the activities a methodology involves. The source's
+#  "All Tasks Involving the Methodology" column is the per-methodology list and is
+#  the SINGLE OWNER of this link; every entry resolves to an existing spf:Activity
+#  individual (34/15/36/39/34/15 across the six methods, all resolving). The four
+#  per-role task columns ("UX Research / UX Design / Product Owner / Agile Coach
+#  Tasks") are NOT used: measured across all six rows they are byte-identical from
+#  row to row (a generic role->task table duplicated onto every methodology), so
+#  they carry no per-methodology signal and are not a valid cross-check of "All
+#  Tasks" (the earlier note that "All Tasks" is not the union of the per-role lists
+#  is correct, but for this deeper reason). This link is therefore SINGLE-SOURCE:
+#  "All Tasks" has no mirror column to agree with, so the generator fails closed on
+#  an unresolved task instead. The reverse (spf:activityInvolvedInMethodology) is
+#  free via owl:inverseOf.
+#
+#  STILL DEFERRED:
+#   - The job roles that use a methodology ("Job Roles that Use the Method",
+#     resolving to spf:JobFunction) — a role->method link a later pass can own; and
+#     the generic per-role task columns above, which look like a role->activity
+#     table that belongs to a future role pass, not here.
 #   - "Other agile methods" (spf:methodologyBlendsWith exists for it) is a
 #     complete graph in the source: every method lists every other, so it
 #     carries no signal to store yet.
 #   - The splash image is presentation metadata the ontology models nowhere
 #     else; not stored.
 #################################################################
+
+# OWNED link: the activities a methodology involves. Written once from the
+# methodology side (source column "All Tasks Involving the Methodology"); the
+# reverse is free via owl:inverseOf. Single-source: there is no mirror column to
+# cross-check, so the generator fails closed if a task does not resolve to an
+# Activity.
+spf:methodologyRequiresActivity a owl:ObjectProperty ; rdfs:label "methodology requires activity"@en ;
+    skos:definition "An activity the methodology involves — a task teams carry out when they work this way."@en ;
+    rdfs:domain spf:Methodology ; rdfs:range spf:Activity ;
+    owl:inverseOf spf:activityInvolvedInMethodology .
+spf:activityInvolvedInMethodology a owl:ObjectProperty ; rdfs:label "activity involved in methodology"@en .
 
 # Written fields, kept as the source wrote them (line endings and trailing
 # spaces normalised; no visible text changed).

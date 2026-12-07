@@ -2,6 +2,43 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.22.0] — DRAFT (unreleased)
+
+Methodology → Activity cross-class link added. This is the first pass that wires a
+cross-class link onto an already-built class rather than adding a new class: each
+methodology now records the activities it involves.
+
+- One owned link per methodology: `spf:methodologyRequiresActivity`, written into
+  `data/methodologies.ttl` from the source's "All Tasks Involving the Methodology"
+  column (173 links across the 6 methodologies). Every entry resolves to an existing
+  `spf:Activity` individual in `data/activities.ttl`.
+- Two new terms: `spf:methodologyRequiresActivity` (`owl:ObjectProperty`,
+  `rdfs:domain spf:Methodology`, `rdfs:range spf:Activity`) and its inverse
+  `spf:activityInvolvedInMethodology`. The reverse direction is never written — it is
+  free via `owl:inverseOf` (inverse-once).
+- Single source: "All Tasks" is the sole owner of this link. The four per-role task
+  columns (UX Research / UX Design / Product Owner / Agile Coach) were measured to be
+  byte-identical from row to row — a generic role→task table duplicated onto every
+  methodology — so they carry no per-methodology signal and are not used, and they are
+  not a valid cross-check of "All Tasks". With no mirror column, the link is
+  single-source and the generator fails closed on a task that does not resolve.
+- `tools/build_methodology_instances.py` now loads the built activities, resolves each
+  task, and fails closed (in addition to its existing checks) on a missing activities
+  file, an activities file with no `spf:Activity`, a blank "All Tasks" cell, a task
+  that resolves to no Activity, a task listed twice in one cell, and a schema whose
+  `spf:methodologyRequiresActivity` is not an object property with domain Methodology,
+  range Activity, and the declared inverse.
+- The architecture gate (`tools/check_ontology.py`) covers the new link with no rule
+  change: it is range-checked to `spf:Activity`, domain-checked to `spf:Methodology`,
+  and confirmed stored in one direction only (inverse pairs 37 → 38; spf predicates in
+  data 78 → 79).
+- `tests/test_gates.py` now runs 287 cases, 11 new for this link (a control asserting
+  the link is emitted, plus a killing test for every new fail-closed check).
+- Still deferred (see the schema's METHODOLOGY ATTRIBUTES note): the job roles that use
+  a methodology (→ `spf:JobFunction`), the generic per-role task columns (a future
+  role→activity pass), "Other agile methods" (a complete graph in the source, no signal
+  to store), and the splash image (presentation metadata).
+
 ## [0.21.0] — DRAFT (unreleased)
 
 Job Industry-class instance data (A-Box) added, in `data/job-industries.ttl`. This

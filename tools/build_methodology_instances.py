@@ -17,14 +17,22 @@ methodology carries:
 All five written fields are always present in the source, so each fails closed on
 a blank.
 
-DEFERRED, by decision (see the schema's METHODOLOGY ATTRIBUTES note): the tasks a
-methodology involves (they resolve to existing spf:Activity individuals) and the
-job roles that use it (they resolve to existing spf:JobFunction individuals) are
-cross-class links other classes own, and the source carries them per role plus an
-"all tasks" roll-up that is NOT the union of the per-role lists, so the intended
-shape is a modeling decision left for the maintainer. "Other agile methods" is a
-complete graph in the source (every method lists every other), so it carries no
-signal to store. The splash image is presentation metadata, not stored.
+OWNED cross-class link (added 0.22.0): the activities a methodology involves, from
+the "All Tasks Involving the Methodology" column, each resolving to an existing
+spf:Activity individual in data/activities.ttl:
+  - spf:methodologyRequiresActivity <- "All Tasks Involving the Methodology"
+"All Tasks" is the SINGLE OWNER of this link. The four per-role task columns (UX
+Research / UX Design / Product Owner / Agile Coach) are byte-identical from row to
+row (a generic role->task table duplicated onto every method), so they carry no
+per-methodology signal and are not used; "All Tasks" has no mirror column, so this
+link is single-source and the generator fails closed on a task that does not
+resolve. The reverse (spf:activityInvolvedInMethodology) is free via owl:inverseOf.
+
+STILL DEFERRED (see the schema's METHODOLOGY ATTRIBUTES note): the job roles that
+use a methodology (they resolve to existing spf:JobFunction individuals), the
+generic per-role task columns, "Other agile methods" (a complete graph in the
+source — every method lists every other — so no signal to store), and the splash
+image (presentation metadata, not stored).
 
 Single source: nothing here is derived or mirrored; every triple is the
 methodology's own fact, written once.
@@ -52,6 +60,7 @@ REPO_ROOT = SCRIPT_DIR.parent
 SRC_DIR = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework")
 DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 DEFAULT_OUT = REPO_ROOT / "data" / "methodologies.ttl"
+DEFAULT_ACTIVITIES_TTL = REPO_ROOT / "data" / "activities.ttl"
 
 SRC_CSV = "agile_methodologies.csv"
 
@@ -59,8 +68,13 @@ NAMECOL = "Agile Method Name"
 DTYPE_COL = "Data Type"
 DTYPE_EXPECTED = "Methodology"
 SEEALSO_COL = "Resource to Learn More"
+TASKS_COL = "All Tasks Involving the Methodology"
 
 CLS = "Methodology"
+# The owned cross-class link: methodology -> activity, and its schema shape.
+TASKS_PROP = "methodologyRequiresActivity"
+TASKS_INVERSE = "activityInvolvedInMethodology"
+ACT_CLS = "Activity"
 
 # (csv column, schema property local name) for the written fields.
 PROSE = {
@@ -71,7 +85,7 @@ PROSE = {
     "Steps to Perform the Method": "methodologySteps",
 }
 
-CONSUMED = [NAMECOL, DTYPE_COL, SEEALSO_COL] + list(PROSE)
+CONSUMED = [NAMECOL, DTYPE_COL, SEEALSO_COL, TASKS_COL] + list(PROSE)
 
 URL_RE = re.compile(r"https?://[^\s<>\"{}|\\^`]+")
 
@@ -108,6 +122,28 @@ def ttl_str(text):
                 .replace("\n", "\\n").replace("\r", "").replace("\t", "\\t"))
 
 
+def split_list(cell):
+    """Comma-separated linked rows, as the source exports them (no task name
+    contains a comma). Order preserved, blanks dropped."""
+    return [p.strip() for p in (cell or "").split(",") if p.strip()]
+
+
+def load_activities(activities_ttl, ns):
+    """The valid Activity individuals ('activity-foo') from the BUILT A-Box file,
+    read with rdflib (not line-regex) so a reformat cannot silently shrink the
+    vocabulary. Fails closed if the file holds no Activity."""
+    g = Graph()
+    try:
+        g.parse(data=activities_ttl.read_text(encoding="utf-8"), format="turtle")
+    except Exception as e:
+        die(f"could not parse activities file {activities_ttl}: {e}")
+    NS = Namespace(ns)
+    locals_ = {str(s).rsplit("#", 1)[-1] for s in g.subjects(RDF.type, NS[ACT_CLS])}
+    if not locals_:
+        die(f"no spf:{ACT_CLS} individuals found in {activities_ttl}")
+    return locals_
+
+
 def read_csv_rows(path, namecol):
     for enc in ("utf-8-sig", "cp1252"):
         try:
@@ -141,6 +177,16 @@ def bind_schema(schema_path, ns):
             die(f"schema does not declare spf:{prop} as an owl:DatatypeProperty")
         if (NS[prop], RDFS.domain, NS[CLS]) not in g:
             die(f"spf:{prop} must have rdfs:domain spf:{CLS}")
+    # The owned tasks link must be an object property, methodology -> activity,
+    # with the inverse declared so the reverse is derived, never written here.
+    if (NS[TASKS_PROP], RDF.type, OWL.ObjectProperty) not in g:
+        die(f"schema does not declare spf:{TASKS_PROP} as an owl:ObjectProperty")
+    if (NS[TASKS_PROP], RDFS.domain, NS[CLS]) not in g:
+        die(f"spf:{TASKS_PROP} must have rdfs:domain spf:{CLS}")
+    if (NS[TASKS_PROP], RDFS.range, NS[ACT_CLS]) not in g:
+        die(f"spf:{TASKS_PROP} must have rdfs:range spf:{ACT_CLS}")
+    if (NS[TASKS_PROP], OWL.inverseOf, NS[TASKS_INVERSE]) not in g:
+        die(f"spf:{TASKS_PROP} must declare owl:inverseOf spf:{TASKS_INVERSE}")
 
 
 def main():
@@ -148,16 +194,19 @@ def main():
     ap.add_argument("--src-dir", type=Path, default=SRC_DIR,
                     help="folder holding agile_methodologies.csv")
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
+    ap.add_argument("--activities-ttl", type=Path, default=DEFAULT_ACTIVITIES_TTL,
+                    help="built Activity A-Box the tasks link resolves against")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
     src = args.src_dir / SRC_CSV
-    for p in (src, args.schema):
+    for p in (src, args.schema, args.activities_ttl):
         if not p.exists():
             die(f"input not found: {p}")
 
     ns = read_namespace(args.schema)
     bind_schema(args.schema, ns)
+    activity_locals = load_activities(args.activities_ttl, ns)
 
     rows, enc = read_csv_rows(src, NAMECOL)
     if not rows:
@@ -168,6 +217,7 @@ def main():
 
     # --- gates: run every check before writing anything ------------------------
     seen_slug = {}
+    tasks_by_row = {}  # row id() -> ordered list of resolved activity local names
     for r in rows:
         name = ws(r[NAMECOL])
         sl = slug(name)
@@ -189,6 +239,24 @@ def main():
             die(f"methodology '{name}': blank '{SEEALSO_COL}' (the learn-more link)")
         if not URL_RE.fullmatch(url):
             die(f"methodology '{name}': '{SEEALSO_COL}' is not a well-formed http(s) URL: '{url[:80]}'")
+        # OWNED tasks link: "All Tasks" is the single owner, always populated in the
+        # source; a blank would silently drop every edge, so fail closed. Every
+        # entry must resolve to a built Activity (no mirror column to cross-check),
+        # and duplicates within one cell are a source error.
+        tasks = split_list(r.get(TASKS_COL))
+        if not tasks:
+            die(f"methodology '{name}': blank '{TASKS_COL}' (the owned tasks link)")
+        resolved, seen_task = [], set()
+        for t in tasks:
+            al = "activity-" + slug(t)
+            if al not in activity_locals:
+                die(f"methodology '{name}': task '{t}' does not resolve to an Activity "
+                    f"(no spf:{al} in the built activities)")
+            if al in seen_task:
+                die(f"methodology '{name}': task '{t}' listed more than once in '{TASKS_COL}'")
+            seen_task.add(al)
+            resolved.append(al)
+        tasks_by_row[id(r)] = resolved
 
     # --- emit Turtle -----------------------------------------------------------
     out = []
@@ -199,10 +267,12 @@ def main():
     w("#   python tools/build_methodology_instances.py")
     w("# Source: agile_methodologies.csv (framework data). References the schema by namespace.")
     w("#")
-    w("# This pass stores each methodology's OWN written facts only. The tasks it")
-    w("# involves (spf:Activity) and the job roles that use it (spf:JobFunction) are")
-    w("# cross-class links DEFERRED to a later pass, with 'other agile methods' and the")
-    w("# splash image; see the schema's METHODOLOGY ATTRIBUTES note.")
+    w("# Each methodology carries its OWN written facts and ONE owned cross-class")
+    w("# link: the activities it involves (spf:methodologyRequiresActivity, from the")
+    w("# 'All Tasks' column; the reverse is free via owl:inverseOf). The job roles")
+    w("# that use it (spf:JobFunction), the generic per-role task columns, 'other")
+    w("# agile methods', and the splash image stay DEFERRED; see the schema's")
+    w("# METHODOLOGY ATTRIBUTES note.")
     w("")
     w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
@@ -212,6 +282,7 @@ def main():
     w(f"#  Methodologies ({len(rows)})")
     w("#################################################################")
     n_prose = 0
+    n_links = 0
     for r in rows:
         name = ws(r[NAMECOL])
         parts = ["a spf:Methodology", f'rdfs:label "{ttl_str(name)}"@en']
@@ -219,6 +290,9 @@ def main():
             text = prose(r.get(col))
             parts.append(f'spf:{prop} "{ttl_str(text)}"@en')
             n_prose += 1
+        acts = tasks_by_row[id(r)]
+        parts.append(f"spf:{TASKS_PROP} " + " , ".join(f"spf:{a}" for a in acts))
+        n_links += len(acts)
         url = (r.get(SEEALSO_COL) or "").strip()
         parts.append(f"rdfs:seeAlso <{url}>")
         w(f"spf:methodology-{slug(name)} " + " ;\n    ".join(parts) + " .")
@@ -230,6 +304,7 @@ def main():
     print("OK — wrote " + str(args.out) + f" (source read as {enc})")
     print(f"  methodologies:     {len(rows)}")
     print(f"  written fields:    {n_prose}")
+    print(f"  tasks links:       {n_links}")
     print(f"  learn-more links:  {len(rows)}")
 
 
