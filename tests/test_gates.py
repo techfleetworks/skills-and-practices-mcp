@@ -48,7 +48,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 260  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 276  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1345,6 +1345,98 @@ with tempfile.TemporaryDirectory() as tmp:
          {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),
     ]:
         rc, msg, wrote = ct(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  11. tools/build_jobindustry_instances.py
+# =====================================================================
+print("build_jobindustry_instances.py")
+
+JI_GEN = REPO / "tools" / "build_jobindustry_instances.py"
+JI_COLS = ["Job Industry Name", "Data Type", "Common Job Titles Within This Industry"]
+JI_PROSE_DECL = ('spf:industryCommonJobTitles a owl:DatatypeProperty ; '
+                 'rdfs:label "industry common job titles"')
+JI_DOMAIN = ('skos:definition "The job titles commonly found in this industry, as a prose list."@en ;\n'
+             '    rdfs:domain spf:JobIndustry .')
+
+
+def ji_row(name="Academia", dtype="Job Industry", titles="1. Professor"):
+    return {"Job Industry Name": name, "Data Type": dtype,
+            "Common Job Titles Within This Industry": titles}
+
+
+def ji_base():
+    return [ji_row("Academia"), ji_row("Finance")]
+
+
+def ji(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "job_industry.csv", [c for c in JI_COLS if c != drop],
+              ji_base() if rows is None else rows)
+    if raw is not None:
+        (src / "job_industry.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([JI_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = ji(tmp)
+    check(rc == 0 and wrote, "CONTROL valid job industries -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:job-industry-academia a spf:JobIndustry" in ctrl_out
+          and "spf:industryCommonJobTitles" in ctrl_out,
+          "CONTROL emits a JobIndustry individual with its job titles", ctrl_out[-400:])
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "job_industry.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:JobIndustry a owl:Class",
+                              "spf:JobIndustry a owl:Thing")},
+         "as an owl:Class"),
+        ("schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, JI_PROSE_DECL,
+                              JI_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:industryCommonJobTitles as an owl:DatatypeProperty"),
+        ("schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, JI_DOMAIN,
+                              JI_DOMAIN.replace(" ;\n    rdfs:domain spf:JobIndustry", ""))},
+         "must have rdfs:domain spf:JobIndustry"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Common Job Titles Within This Industry"},
+         "is missing consumed column"),
+        ("Data Type not Job Industry",
+         {"rows": [dict(ji_row("Academia"), **{"Data Type": "Workshop"}),
+                   ji_row("Finance")]}, "expected 'Job Industry'"),
+        ("blank written field",
+         {"rows": [dict(ji_row("Academia"), **{"Common Job Titles Within This Industry": ""}),
+                   ji_row("Finance")]}, "a required written field"),
+        ("name slugs to empty", {"rows": [ji_row("!!!"), ji_row("Finance")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [ji_row("Finance!"), ji_row("Finance?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(ji_row("Academia"), **{"Job Industry Name": ""}), ji_row("Finance")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Job Industry Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = ji(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")

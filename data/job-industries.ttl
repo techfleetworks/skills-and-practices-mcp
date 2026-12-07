@@ -1,0 +1,136 @@
+# Skills and Practices Framework — Job Industry-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_jobindustry_instances.py
+# Source: job_industry.csv (framework data). References the schema by namespace.
+#
+# This pass stores each job industry's OWN written facts only: its name
+# (rdfs:label) and its common job titles (spf:industryCommonJobTitles). Every
+# CROSS-CLASS link (transferable technical/interpersonal skills, the weak
+# industry-shapes-X family) is DEFERRED; the "Transitioning into ..." columns
+# are self-referential and hold no signal. See the schema's JOB INDUSTRY
+# ATTRIBUTES note.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Job industries (29)
+#################################################################
+spf:job-industry-academia a spf:JobIndustry ;
+    rdfs:label "Academia"@en ;
+    spf:industryCommonJobTitles "1. Professor\n2. Lecturer\n3. Research Assistant\n4. Teaching Assistant\n5. Postdoctoral Researcher\n6. Department Chair\n7. Academic Advisor"@en .
+
+spf:job-industry-accounting a spf:JobIndustry ;
+    rdfs:label "Accounting"@en ;
+    spf:industryCommonJobTitles "1. Accountant\n2. Auditor\n3. Bookkeeper\n4. Certified Public Accountant (CPA)\n5. Controller\n6. Tax Preparer\n7. Accounts Payable Specialist"@en .
+
+spf:job-industry-agriculture a spf:JobIndustry ;
+    rdfs:label "Agriculture"@en ;
+    spf:industryCommonJobTitles "1. Farmer\n2. Farm Manager\n3. Agronomist\n4. Agricultural Technician\n5. Crop Scientist\n6. Ranch Manager"@en .
+
+spf:job-industry-business a spf:JobIndustry ;
+    rdfs:label "Business"@en ;
+    spf:industryCommonJobTitles "1. Business Analyst\n2. Operations Manager\n3. Account Manager\n4. Business Development Representative\n5. Office Manager\n6. Administrative Assistant"@en .
+
+spf:job-industry-construction a spf:JobIndustry ;
+    rdfs:label "Construction"@en ;
+    spf:industryCommonJobTitles "1. Construction Project Manager\n2. Site Supervisor\n3. Estimator\n4. Foreman\n5. Civil Engineer\n6. General Contractor"@en .
+
+spf:job-industry-creative a spf:JobIndustry ;
+    rdfs:label "Creative"@en ;
+    spf:industryCommonJobTitles "1. Graphic Designer\n2. Art Director\n3. Illustrator\n4. Photographer\n5. Copywriter\n6. Creative Director"@en .
+
+spf:job-industry-finance a spf:JobIndustry ;
+    rdfs:label "Finance"@en ;
+    spf:industryCommonJobTitles "1. Financial Analyst\n2. Investment Banker\n3. Financial Advisor\n4. Loan Officer\n5. Portfolio Manager\n6. Risk Analyst"@en .
+
+spf:job-industry-government a spf:JobIndustry ;
+    rdfs:label "Government"@en ;
+    spf:industryCommonJobTitles "1. Policy Analyst\n2. Program Manager\n3. Administrative Officer\n4. Public Affairs Specialist\n5. Budget Analyst\n6. Case Worker"@en .
+
+spf:job-industry-hospitality a spf:JobIndustry ;
+    rdfs:label "Hospitality"@en ;
+    spf:industryCommonJobTitles "1. Hotel Manager\n2. Front Desk Agent\n3. Event Coordinator\n4. Concierge\n5. Restaurant Manager\n6. Guest Services Representative"@en .
+
+spf:job-industry-industrial-design a spf:JobIndustry ;
+    rdfs:label "Industrial Design"@en ;
+    spf:industryCommonJobTitles "1. Industrial Designer\n2. Product Designer\n3. Design Engineer\n4. CAD Designer\n5. Prototyping Specialist"@en .
+
+spf:job-industry-legal a spf:JobIndustry ;
+    rdfs:label "Legal"@en ;
+    spf:industryCommonJobTitles "1. Paralegal\n2. Attorney\n3. Legal Assistant\n4. Compliance Officer\n5. Contract Specialist\n6. Legal Secretary"@en .
+
+spf:job-industry-marketing a spf:JobIndustry ;
+    rdfs:label "Marketing"@en ;
+    spf:industryCommonJobTitles "1. Marketing Manager\n2. Brand Manager\n3. Content Marketer\n4. Social Media Manager\n5. Digital Marketing Specialist\n6. Marketing Coordinator"@en .
+
+spf:job-industry-medical a spf:JobIndustry ;
+    rdfs:label "Medical"@en ;
+    spf:industryCommonJobTitles "1. Registered Nurse\n2. Physician\n3. Medical Assistant\n4. Healthcare Administrator\n5. Clinical Coordinator\n6. Medical Technologist"@en .
+
+spf:job-industry-mental-health a spf:JobIndustry ;
+    rdfs:label "Mental Health"@en ;
+    spf:industryCommonJobTitles "1. Therapist\n2. Counselor\n3. Social Worker\n4. Psychologist\n5. Case Manager\n6. Behavioral Health Specialist"@en .
+
+spf:job-industry-nonprofit a spf:JobIndustry ;
+    rdfs:label "Nonprofit"@en ;
+    spf:industryCommonJobTitles "1. Program Coordinator\n2. Development Director\n3. Grant Writer\n4. Volunteer Coordinator\n5. Outreach Specialist\n6. Executive Director"@en .
+
+spf:job-industry-primary-and-secondary-education a spf:JobIndustry ;
+    rdfs:label "Primary and Secondary Education"@en ;
+    spf:industryCommonJobTitles "1. Teacher\n2. School Counselor\n3. Instructional Coordinator\n4. Principal\n5. Teaching Assistant\n6. Curriculum Specialist"@en .
+
+spf:job-industry-program-management a spf:JobIndustry ;
+    rdfs:label "Program Management"@en ;
+    spf:industryCommonJobTitles "1. Program Manager\n2. Project Coordinator\n3. Operations Manager\n4. Portfolio Manager\n5. PMO Analyst"@en .
+
+spf:job-industry-project-management a spf:JobIndustry ;
+    rdfs:label "Project Management"@en ;
+    spf:industryCommonJobTitles "1. Project Manager\n2. Project Coordinator\n3. Program Manager\n4. Scrum Master\n5. PMO Lead"@en .
+
+spf:job-industry-real-estate a spf:JobIndustry ;
+    rdfs:label "Real Estate"@en ;
+    spf:industryCommonJobTitles "1. Real Estate Agent\n2. Broker\n3. Property Manager\n4. Leasing Consultant\n5. Appraiser\n6. Real Estate Analyst"@en .
+
+spf:job-industry-retail a spf:JobIndustry ;
+    rdfs:label "Retail"@en ;
+    spf:industryCommonJobTitles "1. Store Manager\n2. Sales Associate\n3. Assistant Manager\n4. Merchandiser\n5. Buyer\n6. Cashier"@en .
+
+spf:job-industry-sales a spf:JobIndustry ;
+    rdfs:label "Sales"@en ;
+    spf:industryCommonJobTitles "1. Sales Representative\n2. Account Executive\n3. Sales Manager\n4. Business Development Representative\n5. Inside Sales Representative"@en .
+
+spf:job-industry-tourism a spf:JobIndustry ;
+    rdfs:label "Tourism"@en ;
+    spf:industryCommonJobTitles "1. Travel Agent\n2. Tour Guide\n3. Tourism Coordinator\n4. Destination Manager\n5. Travel Consultant"@en .
+
+spf:job-industry-transportation a spf:JobIndustry ;
+    rdfs:label "Transportation"@en ;
+    spf:industryCommonJobTitles "1. Logistics Coordinator\n2. Dispatcher\n3. Fleet Manager\n4. Supply Chain Analyst\n5. Operations Manager\n6. Driver"@en .
+
+spf:job-industry-development a spf:JobIndustry ;
+    rdfs:label "Development"@en ;
+    spf:industryCommonJobTitles "1. Software Developer\n2. Software Engineer\n3. Front-End Developer\n4. Back-End Developer\n5. Full Stack Developer\n6. DevOps Engineer"@en .
+
+spf:job-industry-product-management a spf:JobIndustry ;
+    rdfs:label "Product Management"@en ;
+    spf:industryCommonJobTitles "1. Product Manager\n2. Associate Product Manager\n3. Senior Product Manager\n4. Product Owner\n5. Group Product Manager"@en .
+
+spf:job-industry-user-experience-research a spf:JobIndustry ;
+    rdfs:label "User Experience Research"@en ;
+    spf:industryCommonJobTitles "1. UX Researcher\n2. User Researcher\n3. Design Researcher\n4. UX Research Lead\n5. Research Assistant"@en .
+
+spf:job-industry-user-experience-design a spf:JobIndustry ;
+    rdfs:label "User Experience Design"@en ;
+    spf:industryCommonJobTitles "1. UX Designer\n2. UI Designer\n3. Product Designer\n4. Interaction Designer\n5. Visual Designer"@en .
+
+spf:job-industry-film a spf:JobIndustry ;
+    rdfs:label "Film"@en ;
+    spf:industryCommonJobTitles "1. Director\n2. Producer\n3. Cinematographer\n4. Film Editor\n5. Screenwriter\n6. Production Assistant"@en .
+
+spf:job-industry-theatre a spf:JobIndustry ;
+    rdfs:label "Theatre"@en ;
+    spf:industryCommonJobTitles "1. Actor\n2. Stage Manager\n3. Director\n4. Set Designer\n5. Playwright\n6. Production Manager"@en .
+
