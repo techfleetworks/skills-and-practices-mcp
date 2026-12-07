@@ -28,11 +28,21 @@ per-methodology signal and are not used; "All Tasks" has no mirror column, so th
 link is single-source and the generator fails closed on a task that does not
 resolve. The reverse (spf:activityInvolvedInMethodology) is free via owl:inverseOf.
 
-STILL DEFERRED (see the schema's METHODOLOGY ATTRIBUTES note): the job roles that
-use a methodology (they resolve to existing spf:JobFunction individuals), the
-generic per-role task columns, "Other agile methods" (a complete graph in the
-source — every method lists every other — so no signal to store), and the splash
-image (presentation metadata, not stored).
+OWNED cross-class link (added 0.23.0): the job functions that use a methodology,
+from the "Job Roles that Use the Method" column:
+  - spf:methodologyUsedByJobFunction <- "Job Roles that Use the Method"
+The source names broad disciplines, not JobFunction labels, so a curated
+discipline->JobFunction map (ROLE_MAP) in this generator is the one owner of that
+correspondence; nine disciplines map to a built JobFunction. Two roles
+("Solutions Architecture", "Scrum Master") have no JobFunction individual and are
+KNOWN_UNMAPPED — not linked, flagged for a later pass. The generator fails closed
+on any other unrecognised role and on a known-unmapped role that no longer appears.
+job_functions.csv has no reverse column, so this link is single-source too.
+
+STILL DEFERRED (see the schema's METHODOLOGY ATTRIBUTES note): the generic per-role
+task columns, "Other agile methods" (a complete graph in the source — every method
+lists every other — so no signal to store), and the splash image (presentation
+metadata, not stored).
 
 Single source: nothing here is derived or mirrored; every triple is the
 methodology's own fact, written once.
@@ -61,6 +71,7 @@ SRC_DIR = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framewor
 DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 DEFAULT_OUT = REPO_ROOT / "data" / "methodologies.ttl"
 DEFAULT_ACTIVITIES_TTL = REPO_ROOT / "data" / "activities.ttl"
+DEFAULT_JOBFUNCTIONS_TTL = REPO_ROOT / "data" / "job-functions.ttl"
 
 SRC_CSV = "agile_methodologies.csv"
 
@@ -69,12 +80,40 @@ DTYPE_COL = "Data Type"
 DTYPE_EXPECTED = "Methodology"
 SEEALSO_COL = "Resource to Learn More"
 TASKS_COL = "All Tasks Involving the Methodology"
+ROLES_COL = "Job Roles that Use the Method"
 
 CLS = "Methodology"
 # The owned cross-class link: methodology -> activity, and its schema shape.
 TASKS_PROP = "methodologyRequiresActivity"
 TASKS_INVERSE = "activityInvolvedInMethodology"
 ACT_CLS = "Activity"
+# The owned cross-class link: methodology -> job function, and its schema shape.
+ROLE_PROP = "methodologyUsedByJobFunction"
+ROLE_INVERSE = "jobFunctionUsesMethodology"
+JF_CLS = "JobFunction"
+
+# Curated map from the source's broad discipline names ("Job Roles that Use the
+# Method") to the JobFunction individual each one is. This map is the one owner of
+# the discipline->JobFunction correspondence; the source names disciplines, which
+# do not string-match the JobFunction labels. Every target must exist in the built
+# job functions (checked below).
+ROLE_MAP = {
+    "UX (User Experience) Design": "job-function-ux-designer",
+    "UX (User Experience) Research": "job-function-ux-researcher",
+    "UX (User Experience) Writing": "job-function-ux-writer",
+    "Product Ownership": "job-function-product-owner",
+    "Product Management": "job-function-product-manager",
+    "Business Analysis": "job-function-business-analyst",
+    "Project Management": "job-function-project-manager",
+    "Development": "job-function-engineer",
+    "Agile Coaching": "job-function-agile-coach",
+}
+# Source roles that have NO JobFunction (nor JobSpecialization) individual: not
+# linked, flagged for a later pass. "Scrum Master" and "Agile Coaching" appear as
+# separate roles in the same Scrum cell, so they are distinct and not folded. The
+# generator fails closed on any role that is neither mapped nor known-unmapped, and
+# on a known-unmapped role that no longer appears in the source (a stale allowlist).
+KNOWN_UNMAPPED = {"Solutions Architecture", "Scrum Master"}
 
 # (csv column, schema property local name) for the written fields.
 PROSE = {
@@ -85,7 +124,7 @@ PROSE = {
     "Steps to Perform the Method": "methodologySteps",
 }
 
-CONSUMED = [NAMECOL, DTYPE_COL, SEEALSO_COL, TASKS_COL] + list(PROSE)
+CONSUMED = [NAMECOL, DTYPE_COL, SEEALSO_COL, TASKS_COL, ROLES_COL] + list(PROSE)
 
 URL_RE = re.compile(r"https?://[^\s<>\"{}|\\^`]+")
 
@@ -128,19 +167,19 @@ def split_list(cell):
     return [p.strip() for p in (cell or "").split(",") if p.strip()]
 
 
-def load_activities(activities_ttl, ns):
-    """The valid Activity individuals ('activity-foo') from the BUILT A-Box file,
-    read with rdflib (not line-regex) so a reformat cannot silently shrink the
-    vocabulary. Fails closed if the file holds no Activity."""
+def load_individuals(ttl, ns, cls):
+    """The local names of individuals typed spf:<cls> in a BUILT A-Box file, read
+    with rdflib (not line-regex) so a reformat cannot silently shrink the
+    vocabulary. Fails closed if the file holds none of that class."""
     g = Graph()
     try:
-        g.parse(data=activities_ttl.read_text(encoding="utf-8"), format="turtle")
+        g.parse(data=ttl.read_text(encoding="utf-8"), format="turtle")
     except Exception as e:
-        die(f"could not parse activities file {activities_ttl}: {e}")
+        die(f"could not parse {cls} file {ttl}: {e}")
     NS = Namespace(ns)
-    locals_ = {str(s).rsplit("#", 1)[-1] for s in g.subjects(RDF.type, NS[ACT_CLS])}
+    locals_ = {str(s).rsplit("#", 1)[-1] for s in g.subjects(RDF.type, NS[cls])}
     if not locals_:
-        die(f"no spf:{ACT_CLS} individuals found in {activities_ttl}")
+        die(f"no spf:{cls} individuals found in {ttl}")
     return locals_
 
 
@@ -187,6 +226,16 @@ def bind_schema(schema_path, ns):
         die(f"spf:{TASKS_PROP} must have rdfs:range spf:{ACT_CLS}")
     if (NS[TASKS_PROP], OWL.inverseOf, NS[TASKS_INVERSE]) not in g:
         die(f"spf:{TASKS_PROP} must declare owl:inverseOf spf:{TASKS_INVERSE}")
+    # The owned roles link must be an object property, methodology -> job function,
+    # with its inverse declared so the reverse is derived, never written here.
+    if (NS[ROLE_PROP], RDF.type, OWL.ObjectProperty) not in g:
+        die(f"schema does not declare spf:{ROLE_PROP} as an owl:ObjectProperty")
+    if (NS[ROLE_PROP], RDFS.domain, NS[CLS]) not in g:
+        die(f"spf:{ROLE_PROP} must have rdfs:domain spf:{CLS}")
+    if (NS[ROLE_PROP], RDFS.range, NS[JF_CLS]) not in g:
+        die(f"spf:{ROLE_PROP} must have rdfs:range spf:{JF_CLS}")
+    if (NS[ROLE_PROP], OWL.inverseOf, NS[ROLE_INVERSE]) not in g:
+        die(f"spf:{ROLE_PROP} must declare owl:inverseOf spf:{ROLE_INVERSE}")
 
 
 def main():
@@ -196,17 +245,24 @@ def main():
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--activities-ttl", type=Path, default=DEFAULT_ACTIVITIES_TTL,
                     help="built Activity A-Box the tasks link resolves against")
+    ap.add_argument("--jobfunctions-ttl", type=Path, default=DEFAULT_JOBFUNCTIONS_TTL,
+                    help="built JobFunction A-Box the roles link resolves against")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
     src = args.src_dir / SRC_CSV
-    for p in (src, args.schema, args.activities_ttl):
+    for p in (src, args.schema, args.activities_ttl, args.jobfunctions_ttl):
         if not p.exists():
             die(f"input not found: {p}")
 
     ns = read_namespace(args.schema)
     bind_schema(args.schema, ns)
-    activity_locals = load_activities(args.activities_ttl, ns)
+    activity_locals = load_individuals(args.activities_ttl, ns, ACT_CLS)
+    jobfunction_locals = load_individuals(args.jobfunctions_ttl, ns, JF_CLS)
+    # The curated map must point only at job functions that exist.
+    for role, target in sorted(ROLE_MAP.items()):
+        if target not in jobfunction_locals:
+            die(f"ROLE_MAP sends '{role}' to spf:{target}, which is not a built JobFunction")
 
     rows, enc = read_csv_rows(src, NAMECOL)
     if not rows:
@@ -218,6 +274,8 @@ def main():
     # --- gates: run every check before writing anything ------------------------
     seen_slug = {}
     tasks_by_row = {}  # row id() -> ordered list of resolved activity local names
+    roles_by_row = {}  # row id() -> ordered list of resolved job-function local names
+    seen_unmapped = set()  # which KNOWN_UNMAPPED roles actually appear in the source
     for r in rows:
         name = ws(r[NAMECOL])
         sl = slug(name)
@@ -257,6 +315,38 @@ def main():
             seen_task.add(al)
             resolved.append(al)
         tasks_by_row[id(r)] = resolved
+        # OWNED roles link: "Job Roles that Use the Method" is per-method. Each role
+        # is a broad discipline mapped to a JobFunction via ROLE_MAP; a role that is
+        # known to have no JobFunction is skipped; any other role fails closed.
+        roles = split_list(r.get(ROLES_COL))
+        if not roles:
+            die(f"methodology '{name}': blank '{ROLES_COL}' (the owned roles link)")
+        role_resolved, seen_role = [], set()
+        for role in roles:
+            if role in seen_role:
+                die(f"methodology '{name}': role '{role}' listed more than once in '{ROLES_COL}'")
+            seen_role.add(role)
+            if role in ROLE_MAP:
+                role_resolved.append(ROLE_MAP[role])
+            elif role in KNOWN_UNMAPPED:
+                seen_unmapped.add(role)
+            else:
+                die(f"methodology '{name}': role '{role}' is neither in the curated "
+                    f"discipline->JobFunction map nor the known-unmapped list "
+                    f"(a new source role needs a mapping decision)")
+        roles_by_row[id(r)] = role_resolved
+
+    stale = sorted(KNOWN_UNMAPPED - seen_unmapped)
+    if stale:
+        die(f"known-unmapped role(s) no longer appear in '{ROLES_COL}': "
+            + ", ".join(stale) + " (the KNOWN_UNMAPPED list is stale)")
+    # Corpus floor: at least one methodology must resolve at least one job function.
+    # A per-row roles cell can be all known-unmapped (so the per-row blank check
+    # passes with no link); if that were true of EVERY row the roles link would
+    # vanish silently. Fail closed — the curated map or the column has drifted.
+    if not any(roles_by_row.values()):
+        die(f"no methodology resolved any job function from '{ROLES_COL}' "
+            f"(the curated role map or the source column has drifted)")
 
     # --- emit Turtle -----------------------------------------------------------
     out = []
@@ -267,12 +357,14 @@ def main():
     w("#   python tools/build_methodology_instances.py")
     w("# Source: agile_methodologies.csv (framework data). References the schema by namespace.")
     w("#")
-    w("# Each methodology carries its OWN written facts and ONE owned cross-class")
-    w("# link: the activities it involves (spf:methodologyRequiresActivity, from the")
-    w("# 'All Tasks' column; the reverse is free via owl:inverseOf). The job roles")
-    w("# that use it (spf:JobFunction), the generic per-role task columns, 'other")
-    w("# agile methods', and the splash image stay DEFERRED; see the schema's")
-    w("# METHODOLOGY ATTRIBUTES note.")
+    w("# Each methodology carries its OWN written facts and two owned cross-class")
+    w("# links: the activities it involves (spf:methodologyRequiresActivity, from the")
+    w("# 'All Tasks' column) and the job functions that use it")
+    w("# (spf:methodologyUsedByJobFunction, from 'Job Roles that Use the Method' via a")
+    w("# curated discipline->JobFunction map; two roles with no JobFunction are left")
+    w("# unlinked). Both reverses are free via owl:inverseOf. The generic per-role")
+    w("# task columns, 'other agile methods', and the splash image stay DEFERRED; see")
+    w("# the schema's METHODOLOGY ATTRIBUTES note.")
     w("")
     w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
@@ -283,6 +375,7 @@ def main():
     w("#################################################################")
     n_prose = 0
     n_links = 0
+    n_roles = 0
     for r in rows:
         name = ws(r[NAMECOL])
         parts = ["a spf:Methodology", f'rdfs:label "{ttl_str(name)}"@en']
@@ -293,6 +386,10 @@ def main():
         acts = tasks_by_row[id(r)]
         parts.append(f"spf:{TASKS_PROP} " + " , ".join(f"spf:{a}" for a in acts))
         n_links += len(acts)
+        jfs = roles_by_row[id(r)]
+        if jfs:  # every method maps at least one role; guard an all-unmapped row
+            parts.append(f"spf:{ROLE_PROP} " + " , ".join(f"spf:{j}" for j in jfs))
+            n_roles += len(jfs)
         url = (r.get(SEEALSO_COL) or "").strip()
         parts.append(f"rdfs:seeAlso <{url}>")
         w(f"spf:methodology-{slug(name)} " + " ;\n    ".join(parts) + " .")
@@ -305,6 +402,7 @@ def main():
     print(f"  methodologies:     {len(rows)}")
     print(f"  written fields:    {n_prose}")
     print(f"  tasks links:       {n_links}")
+    print(f"  roles links:       {n_roles}")
     print(f"  learn-more links:  {len(rows)}")
 
 

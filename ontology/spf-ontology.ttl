@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.22.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.23.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.22.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.23.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -913,11 +913,25 @@ spf:stepTipsAndPitfalls a owl:DatatypeProperty ; rdfs:label "step tips and pitfa
 #  an unresolved task instead. The reverse (spf:activityInvolvedInMethodology) is
 #  free via owl:inverseOf.
 #
+#  ROLES LINK, added 0.23.0: the job functions that use a methodology, from the
+#  "Job Roles that Use the Method" column (per-method — four distinct role sets
+#  across the six methods). The source names BROAD DISCIPLINES ("UX Design",
+#  "Product Ownership", "Development") that do not string-match the spf:JobFunction
+#  labels, so a curated discipline->JobFunction map lives in the generator (its one
+#  owner); nine disciplines map to an existing JobFunction. Two source roles,
+#  "Solutions Architecture" and "Scrum Master", have no JobFunction (nor
+#  JobSpecialization) individual — the Scrum row lists "Scrum Master" and "Agile
+#  Coaching" as separate roles, so they are distinct and not folded together — so
+#  they are explicitly KNOWN-UNMAPPED, not linked, and flagged for a later pass; the
+#  generator fails closed on any OTHER unrecognised role and on a known-unmapped
+#  role that no longer appears (a stale allowlist). Single-source: job_functions.csv
+#  carries no reverse methodology column, so there is no mirror to cross-check. The
+#  reverse (spf:jobFunctionUsesMethodology) is free via owl:inverseOf.
+#
 #  STILL DEFERRED:
-#   - The job roles that use a methodology ("Job Roles that Use the Method",
-#     resolving to spf:JobFunction) — a role->method link a later pass can own; and
-#     the generic per-role task columns above, which look like a role->activity
-#     table that belongs to a future role pass, not here.
+#   - The generic per-role task columns ("UX Research / UX Design / Product Owner /
+#     Agile Coach Tasks") are byte-identical from row to row, a role->activity table
+#     that belongs to a future role pass, not here.
 #   - "Other agile methods" (spf:methodologyBlendsWith exists for it) is a
 #     complete graph in the source: every method lists every other, so it
 #     carries no signal to store yet.
@@ -935,6 +949,17 @@ spf:methodologyRequiresActivity a owl:ObjectProperty ; rdfs:label "methodology r
     rdfs:domain spf:Methodology ; rdfs:range spf:Activity ;
     owl:inverseOf spf:activityInvolvedInMethodology .
 spf:activityInvolvedInMethodology a owl:ObjectProperty ; rdfs:label "activity involved in methodology"@en .
+
+# OWNED link: the job functions that use a methodology. Written once from the
+# methodology side (source column "Job Roles that Use the Method", via a curated
+# discipline->JobFunction map in the generator); the reverse is free via
+# owl:inverseOf. Single-source: job_functions.csv has no reverse column, so the
+# generator fails closed on an unrecognised role instead of cross-checking.
+spf:methodologyUsedByJobFunction a owl:ObjectProperty ; rdfs:label "methodology used by job function"@en ;
+    skos:definition "A job function whose practitioners work in this methodology."@en ;
+    rdfs:domain spf:Methodology ; rdfs:range spf:JobFunction ;
+    owl:inverseOf spf:jobFunctionUsesMethodology .
+spf:jobFunctionUsesMethodology a owl:ObjectProperty ; rdfs:label "job function uses methodology"@en .
 
 # Written fields, kept as the source wrote them (line endings and trailing
 # spaces normalised; no visible text changed).
