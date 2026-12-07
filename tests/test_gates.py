@@ -13,7 +13,8 @@ Covers:
   * tools/build_workshop_instances.py (fail-closed gates, mirrors, schema-bound chains)
   * tools/build_workshop_section_instances.py (fail-closed gates, mirrors, order proof)
   * tools/build_workshop_step_instances.py (fail-closed gates, mirrors, required/optional fields)
-  * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields)
+  * tools/build_methodology_instances.py (fail-closed gates, schema-bound written fields,
+    owned methodology->activity tasks link resolved against the built activities)
   * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
   * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
   * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
@@ -48,7 +49,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 276  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 287  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -921,27 +922,36 @@ METH_COLS = ["Agile Method Name", "Data Type", "Resource to Learn More",
              "When Is This Method Used?", "Who Created This Method?",
              "How Does This Method Compare to to Other Agile Methods?",
              "During While Kinds of Work Environments Is It Best to Use This Method?",
-             "Steps to Perform the Method"]
+             "Steps to Perform the Method", "All Tasks Involving the Methodology"]
 METH_PROSE_DECL = ('spf:methodologyWhenUsed a owl:DatatypeProperty ; '
                    'rdfs:label "methodology when used"')
 METH_DOMAIN = ('skos:definition "How this methodology compares to other agile methods."@en ; '
                'rdfs:domain spf:Methodology .')
+# The owned tasks link's schema shape (methodology -> activity), for swap-based tests.
+METH_LINK_DECL = ('spf:methodologyRequiresActivity a owl:ObjectProperty ; '
+                  'rdfs:label "methodology requires activity"@en')
+METH_LINK_DR = ('rdfs:domain spf:Methodology ; rdfs:range spf:Activity ;\n'
+                '    owl:inverseOf spf:activityInvolvedInMethodology .')
+# The built Activity A-Box the tasks link resolves against.
+METH_ACT_TTL = P + "spf:activity-alpha a spf:Activity .\nspf:activity-beta a spf:Activity .\n"
 
 
-def meth_row(name="Scrum Method"):
+def meth_row(name="Scrum Method", tasks="Alpha"):
     return {"Agile Method Name": name, "Data Type": "Methodology",
             "Resource to Learn More": "https://example.com/" + slug_of(name),
             "When Is This Method Used?": "when", "Who Created This Method?": "someone",
             "How Does This Method Compare to to Other Agile Methods?": "compare",
             "During While Kinds of Work Environments Is It Best to Use This Method?": "env",
-            "Steps to Perform the Method": "steps"}
+            "Steps to Perform the Method": "steps",
+            "All Tasks Involving the Methodology": tasks}
 
 
 def meth_base():
-    return [meth_row("Scrum Method"), meth_row("Kanban Method")]
+    return [meth_row("Scrum Method"), meth_row("Kanban Method", tasks="Beta")]
 
 
-def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
+         act_ttl=METH_ACT_TTL, no_act=False):
     src = Path(tmp) / "src"
     shutil.rmtree(src, ignore_errors=True)
     src.mkdir()
@@ -951,21 +961,59 @@ def meth(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
         (src / "agile_methodologies.csv").write_bytes(raw)
     if remove:
         (src / remove).unlink()
+    act = Path(tmp) / "activities.ttl"
+    act.write_text(act_ttl, encoding="utf-8")
+    if no_act:
+        act.unlink()
     schema = SCHEMA
     if schema_text is not None:
         schema = Path(tmp) / "schema.ttl"
         schema.write_text(schema_text, encoding="utf-8")
     out = Path(tmp) / "out.ttl"
     out.unlink(missing_ok=True)
-    rc, msg = run([METH_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    rc, msg = run([METH_GEN, "--src-dir", src, "--schema", schema,
+                   "--activities-ttl", act, "--out", out])
     return rc, msg, out.exists()
 
 
 with tempfile.TemporaryDirectory() as tmp:
     rc, msg, wrote = meth(tmp)
     check(rc == 0 and wrote, "CONTROL valid methodologies -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:methodologyRequiresActivity spf:activity-alpha" in ctrl_out,
+          "CONTROL emits the methodology->activity link", ctrl_out[:200])
     for label, kw, needle in [
         ("source csv missing", {"remove": "agile_methodologies.csv"}, "input not found"),
+        ("activities file missing", {"no_act": True}, "input not found"),
+        ("activities file has no Activity", {"act_ttl": P + "spf:skill-x a spf:Skill .\n"},
+         "no spf:Activity individuals found"),
+        ("all-tasks column removed", {"drop": "All Tasks Involving the Methodology"},
+         "is missing consumed column"),
+        ("blank all-tasks link",
+         {"rows": [dict(meth_row("Scrum Method"), **{"All Tasks Involving the Methodology": ""}),
+                   meth_row("Kanban Method", tasks="Beta")]}, "the owned tasks link"),
+        ("task does not resolve to an activity",
+         {"rows": [meth_row("Scrum Method", tasks="Nope"), meth_row("Kanban Method", tasks="Beta")]},
+         "does not resolve to an Activity"),
+        ("task listed more than once in one cell",
+         {"rows": [meth_row("Scrum Method", tasks="Alpha,Alpha"), meth_row("Kanban Method", tasks="Beta")]},
+         "listed more than once"),
+        ("schema tasks link not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, METH_LINK_DECL,
+                              METH_LINK_DECL.replace("owl:ObjectProperty", "owl:DatatypeProperty"))},
+         "as an owl:ObjectProperty"),
+        ("schema tasks link domain removed",
+         {"schema_text": swap(SCHEMA_TEXT, METH_LINK_DR,
+                              "rdfs:range spf:Activity ;\n    owl:inverseOf spf:activityInvolvedInMethodology .")},
+         "must have rdfs:domain spf:Methodology"),
+        ("schema tasks link range removed",
+         {"schema_text": swap(SCHEMA_TEXT, METH_LINK_DR,
+                              "rdfs:domain spf:Methodology ;\n    owl:inverseOf spf:activityInvolvedInMethodology .")},
+         "must have rdfs:range spf:Activity"),
+        ("schema tasks link inverse removed",
+         {"schema_text": swap(SCHEMA_TEXT, METH_LINK_DR,
+                              "rdfs:domain spf:Methodology ; rdfs:range spf:Activity .")},
+         "must declare owl:inverseOf"),
         ("schema lacks the class",
          {"schema_text": swap(SCHEMA_TEXT, "spf:Methodology a owl:Class",
                               "spf:Methodology a owl:Thing")},
