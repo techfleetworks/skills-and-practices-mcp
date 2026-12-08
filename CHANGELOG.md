@@ -2,6 +2,42 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.24.0] — DRAFT (unreleased)
+
+Deliverable → Milestone cross-class link added — the project milestone each
+deliverable marks when it is delivered. First populated data for the already-declared
+`spf:deliverableMarksMilestone` property.
+
+- One owned link: `spf:deliverableMarksMilestone`, written into
+  `data/deliverables.ttl` from the source's "Project Milestone Where It's Delivered"
+  column (124 links across all 108 deliverables; every deliverable marks at least one
+  milestone). The property and its inverse `spf:milestoneMarkedBy` were already declared
+  in the schema (reaching/marking-a-milestone family); no schema term is added. The
+  reverse is never written — inverse-once, free via `owl:inverseOf`.
+- Single owner, chosen over the finer column. The source also has a "Project Milestones"
+  column (MVP/MMP-phase granularity) whose values are mostly not Milestone individuals;
+  "Project Milestone Where It's Delivered" is the column whose every value resolves to a
+  built `spf:Milestone` (0 unresolved), so it is the sole owner. The 9 deliverables
+  delivered across the whole project link the `spf:milestone-all-milestones` aggregate
+  (itself a first-class Milestone), faithfully to the source rather than being expanded.
+- **MILESTONE MIRROR gate.** The owned deliverable→milestone pairs must equal the
+  milestone side's "All Deliverables In the Milestone" column exactly (124 = 124 today);
+  a disagreement means the owned fact has two stories, so the build fails closed. This is
+  the same mirror discipline as the existing deliverable→activity link.
+- The architecture gate (`tools/check_ontology.py`) covers the link with no rule change:
+  range-checked to `spf:Milestone`, domain-checked to `spf:Deliverable`, stored one
+  direction only (the inverse `spf:milestoneMarkedBy` is confirmed not stored).
+- `tests/test_gates.py` now runs 311 cases, 9 new for this link: a control that the
+  owned milestone link is emitted, plus a killing test for every new fail-closed check —
+  an unknown milestone value, an empty milestone cell, both directions of a MILESTONE
+  MIRROR disagreement, a milestones file that types no `spf:Milestone`, and the two
+  missing-input guards. This is the deliverable generator's first dedicated test section;
+  its older activity-mirror and derivation gates remain a tracked (untested) backlog,
+  exercised only via the control path.
+- Still deferred (see the generated file's header): the remaining deliverable
+  cross-class links — workshop, owning duty, company/project type, and the hand-off
+  story arc — to be wired from those classes.
+
 ## [0.23.0] — DRAFT (unreleased)
 
 Methodology → Job Function cross-class link added — the job functions that use each

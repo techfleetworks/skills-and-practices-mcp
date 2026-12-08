@@ -63,6 +63,8 @@ DEFAULT_ACTIVITIES_CSV = SRC_DIR / "activities.csv"
 DEFAULT_ACTIVITIES_TTL = REPO_ROOT / "data" / "activities.ttl"
 DEFAULT_SKILLS_TTL = REPO_ROOT / "data" / "skills.ttl"
 DEFAULT_PRACTICES_TTL = REPO_ROOT / "data" / "practices.ttl"
+DEFAULT_MILESTONES_CSV = SRC_DIR / "milestones.csv"
+DEFAULT_MILESTONES_TTL = REPO_ROOT / "data" / "milestones.ttl"
 DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 DEFAULT_OUT = REPO_ROOT / "data" / "deliverables.ttl"
 
@@ -72,6 +74,14 @@ ACT_COL = "Required Activities"
 SKILLS_COL = "Required Skills for the Deliverable"
 PRACTICES_COL = "Required Practices for the Deliverable"
 LEARN_COL = "Where Can I Learn More?"
+# Cross-class link: deliverable -> milestone. The deliverable side OWNS the fact
+# ("Project Milestone Where It's Delivered"); the reverse (spf:milestoneMarkedBy)
+# is free via owl:inverseOf and is NOT stored. The milestone side of the source
+# ("All Deliverables In the Milestone" in milestones.csv) is used only to MIRROR-
+# check this owned link, never written.
+MILE_COL = "Project Milestone Where It's Delivered"
+MILE_NAMECOL = "Milestone Name"
+MILE_REV_COL = "All Deliverables In the Milestone"
 
 # (csv column, predicate) for the prose fields; description reuses rdfs:comment.
 PROSE = [
@@ -167,6 +177,21 @@ def load_links_and_vocab(activities_ttl, skills_ttl, practices_ttl, ns):
     return act_skills, act_pracs, activity_locals, skill_slugs, prac_slugs
 
 
+def load_milestones(milestones_ttl, ns):
+    """Valid link targets for deliverable -> milestone: the Milestone individuals
+    in the BUILT data/milestones.ttl (the owned truth), read by rdflib parse so a
+    reformat cannot silently shrink the set. Returns the local names
+    ('milestone-foo'), which includes the 'All Milestones' aggregate, itself a
+    first-class Milestone a deliverable may mark."""
+    g = Graph()
+    g.parse(str(milestones_ttl), format="turtle")
+    NS = Namespace(ns)
+    locals_ = {local(s) for s in g.subjects(RDF.type, NS.Milestone)}
+    if not locals_:
+        die(f"no spf:Milestone individuals found in {milestones_ttl}")
+    return locals_
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--deliverables-csv", type=Path, default=DEFAULT_DELIVERABLES)
@@ -174,12 +199,15 @@ def main():
     ap.add_argument("--activities-ttl", type=Path, default=DEFAULT_ACTIVITIES_TTL)
     ap.add_argument("--skills-ttl", type=Path, default=DEFAULT_SKILLS_TTL)
     ap.add_argument("--practices-ttl", type=Path, default=DEFAULT_PRACTICES_TTL)
+    ap.add_argument("--milestones-csv", type=Path, default=DEFAULT_MILESTONES_CSV)
+    ap.add_argument("--milestones-ttl", type=Path, default=DEFAULT_MILESTONES_TTL)
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
     for p in (args.deliverables_csv, args.activities_csv, args.activities_ttl,
-              args.skills_ttl, args.practices_ttl, args.schema):
+              args.skills_ttl, args.practices_ttl, args.milestones_csv,
+              args.milestones_ttl, args.schema):
         if not p.exists():
             die(f"input not found: {p}")
 
@@ -195,11 +223,16 @@ def main():
      skill_slugs, prac_slugs) = load_links_and_vocab(
         args.activities_ttl, args.skills_ttl, args.practices_ttl, ns)
 
+    # Valid milestone link targets (the owned truth in data/milestones.ttl).
+    milestone_locals = load_milestones(args.milestones_ttl, ns)
+    milestones_csv, _ = read_csv_rows(args.milestones_csv, MILE_NAMECOL)
+
     missing_prose, missing_url = [], []
     seen_slug = {}
     act_total = 0
+    mile_total = 0
 
-    # --- per-row validation: prose, learn-more, slug, activity resolution ---
+    # --- per-row validation: prose, learn-more, slug, activity + milestone resolution ---
     for d in deliverables:
         name = ws(d[NAMECOL])
         sl = slug(name)
@@ -219,6 +252,13 @@ def main():
             if f"activity-{slug(ws(an))}" not in activity_locals:
                 die(f"deliverable '{name}' requires unknown activity '{ws(an)}'")
             act_total += 1
+        miles = split_list(d.get(MILE_COL))
+        if not miles:
+            die(f"deliverable '{name}' has no Project Milestone Where It's Delivered")
+        for mn in miles:
+            if f"milestone-{slug(ws(mn))}" not in milestone_locals:
+                die(f"deliverable '{name}' marks unknown milestone '{ws(mn)}'")
+            mile_total += 1
         # referential integrity for the derivation inputs: an unresolvable source
         # skill/practice would be silently dropped from gate 6's comparison, so
         # reject it here instead (these columns are not emitted, but the gate's
@@ -246,6 +286,22 @@ def main():
         die(f"MIRROR mismatch: {len(only_d)} pair(s) only on the deliverable side, "
             f"{len(only_a)} only on the activity side. The owned link has two stories. "
             f"examples deliv-only={sorted(only_d)[:3]} act-only={sorted(only_a)[:3]}")
+
+    # --- gate 5b: MILESTONE MIRROR. deliverable<->milestone pairs agree on both sides. ---
+    # The owned deliverable->milestone link (from the deliverable's "Project
+    # Milestone Where It's Delivered") must match the milestone side's "All
+    # Deliverables In the Milestone" exactly; a disagreement means the owned fact
+    # has two stories, so we stop rather than write a half-sourced link.
+    mpairs_deliv = {(slug(ws(d[NAMECOL])), slug(ws(m)))
+                    for d in deliverables for m in split_list(d.get(MILE_COL))}
+    mpairs_mile = {(slug(ws(dn)), slug(ws(m[MILE_NAMECOL])))
+                   for m in milestones_csv for dn in split_list(m.get(MILE_REV_COL))}
+    only_md = mpairs_deliv - mpairs_mile
+    only_mm = mpairs_mile - mpairs_deliv
+    if only_md or only_mm:
+        die(f"MILESTONE MIRROR mismatch: {len(only_md)} pair(s) only on the deliverable side, "
+            f"{len(only_mm)} only on the milestone side. The owned link has two stories. "
+            f"examples deliv-only={sorted(only_md)[:3]} mile-only={sorted(only_mm)[:3]}")
 
     # --- gate 6: DERIVATION FAITHFULNESS. stored skills/practices == union from activities. ---
     mism = []
@@ -295,7 +351,10 @@ def main():
     w("# activities the deliverable requires, so there is no second copy to drift.")
     w("# (The build fails closed unless the source 'Required Skills'/'Required")
     w("# Practices' columns equal exactly that derived union.)")
-    w("# Cross-class links (milestone, workshop, owning duty, company/project type,")
+    w("# Cross-class link deliverable -> milestone (spf:deliverableMarksMilestone) is")
+    w("# OWNED here from the deliverable's 'Project Milestone Where It's Delivered';")
+    w("# the reverse (spf:milestoneMarkedBy) is free via owl:inverseOf and not stored.")
+    w("# The remaining cross-class links (workshop, owning duty, company/project type,")
     w("# hand-off story arc) are DEFERRED and will be wired from those classes.")
     w("")
     w(f"@prefix spf:  <{ns}> .")
@@ -321,12 +380,15 @@ def main():
         acts = [f"spf:activity-{slug(ws(a))}" for a in split_list(d.get(ACT_COL))]
         # de-dup while keeping a stable (sorted) order
         acts = sorted(dict.fromkeys(acts))
+        miles = sorted(dict.fromkeys(
+            f"spf:milestone-{slug(ws(m))}" for m in split_list(d.get(MILE_COL))))
 
         lines = [f"{iri} a spf:Deliverable ;",
                  f'    rdfs:label "{ttl_str(name)}"@en ;']
         for col, prop in PROSE:
             lines.append(f'    {prop} "{ttl_str(ws(d.get(col)))}"@en ;')
         lines.append(f"    spf:deliverableRequiresActivity {' , '.join(acts)} ;")
+        lines.append(f"    spf:deliverableMarksMilestone {' , '.join(miles)} ;")
         lines.append(f"    rdfs:seeAlso <{url}> .")
         out.extend(lines)
         w("")
@@ -337,7 +399,9 @@ def main():
     print("OK — wrote " + str(args.out) + f" (source read as {enc})")
     print(f"  deliverables:            {len(deliverables)}")
     print(f"  requires-activity links: {act_total} (deliverable -> activity, all resolve)")
-    print(f"  mirror check:            {len(pairs_deliv)} pairs agree on both sides")
+    print(f"  marks-milestone links:   {mile_total} (deliverable -> milestone, all resolve)")
+    print(f"  mirror check:            {len(pairs_deliv)} activity pairs agree on both sides")
+    print(f"  milestone mirror:        {len(mpairs_deliv)} milestone pairs agree on both sides")
     print(f"  derivation gate:         skills & practices == union from activities, 108/108")
     print(f"  learn-more sources:      {len(url_label)}")
     print(f"  prose fields:            {len(deliverables) * len(PROSE)} non-empty")

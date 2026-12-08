@@ -50,7 +50,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 302  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 311  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1553,6 +1553,94 @@ with tempfile.TemporaryDirectory() as tmp:
          {"raw": b"Job Industry Name\n\x81\x81 bad bytes\n"}, "could not decode"),
     ]:
         rc, msg, wrote = ji(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  11. tools/build_deliverable_instances.py
+#      Focus: the owned deliverable -> milestone cross-class link and its
+#      MILESTONE MIRROR gate (the new fail-closed checks added with it). The
+#      generator's older activity-mirror / derivation gates are exercised by the
+#      CONTROL path here; their own planted-violation cases are a separate backlog.
+# =====================================================================
+print("build_deliverable_instances.py")
+
+DELIV_GEN = REPO / "tools" / "build_deliverable_instances.py"
+DELIV_BASE = {
+    "Deliverable Name": "Test Deliverable",
+    "Deliverable Description": "d",
+    "Why Is This Deliverable Important?": "i",
+    "How Does This Deliverable Relate to Other Deliverables?": "r",
+    "Where Can I Learn More?": "ref https://example.com/x",
+    "Required Activities": "Alpha",
+    "Required Skills for the Deliverable": "One",
+    "Required Practices for the Deliverable": "P",
+    "Project Milestone Where It's Delivered": "M One",
+}
+DELIV_COLS = list(DELIV_BASE)
+DELIV_TTL = {
+    "activities.ttl": P + "spf:activity-alpha a spf:Activity ; "
+                          "spf:activityRequiresSkill spf:skill-one ; "
+                          "spf:activityInvolvesPractice spf:practice-p .\n",
+    "skills.ttl": P + "spf:skill-one a spf:Skill .\n",
+    "practices.ttl": P + "spf:practice-p a spf:Practice .\n",
+    "milestones.ttl": P + "spf:milestone-m-one a spf:Milestone .\n",
+}
+MILE_REV = [{"Milestone Name": "M One", "All Deliverables In the Milestone": "Test Deliverable"}]
+
+
+def deliverable(tmp, rows=None, drop=None, ttl=None, mile_rows=None, remove=None,
+                schema_text=None, **over):
+    d = Path(tmp)
+    for n, t in dict(DELIV_TTL, **(ttl or {})).items():
+        (d / n).write_text(t, encoding="utf-8")
+    if rows is None:
+        rows = [dict(DELIV_BASE, **over)]
+    write_csv(d / "deliverables.csv", [c for c in DELIV_COLS if c != drop], rows)
+    write_csv(d / "activities.csv", ["Activity Name", "Associated Deliverables"],
+              [{"Activity Name": "Alpha", "Associated Deliverables": "Test Deliverable"}])
+    write_csv(d / "milestones.csv", ["Milestone Name", "All Deliverables In the Milestone"],
+              MILE_REV if mile_rows is None else mile_rows)
+    if remove:
+        (d / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = d / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = d / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([DELIV_GEN, "--deliverables-csv", d / "deliverables.csv",
+                   "--activities-csv", d / "activities.csv", "--activities-ttl", d / "activities.ttl",
+                   "--skills-ttl", d / "skills.ttl", "--practices-ttl", d / "practices.ttl",
+                   "--milestones-csv", d / "milestones.csv", "--milestones-ttl", d / "milestones.ttl",
+                   "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = deliverable(tmp)
+    check(rc == 0 and wrote, "CONTROL valid deliverable -> exit 0 + file", msg)
+    ctrl = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:deliverable-test-deliverable a spf:Deliverable" in ctrl
+          and "spf:deliverableMarksMilestone spf:milestone-m-one" in ctrl,
+          "CONTROL emits a Deliverable with its owned milestone link", ctrl[-400:])
+    for label, kw, needle in [
+        ("marks unknown milestone", {"Project Milestone Where It's Delivered": "Nope"},
+         "unknown milestone"),
+        ("empty milestone cell", {"Project Milestone Where It's Delivered": ""},
+         "no Project Milestone Where It's Delivered"),
+        ("milestone mirror: pair only on deliverable side",
+         {"mile_rows": [{"Milestone Name": "M One", "All Deliverables In the Milestone": ""}]},
+         "MILESTONE MIRROR mismatch"),
+        ("milestone mirror: pair only on milestone side",
+         {"mile_rows": [{"Milestone Name": "M One",
+                         "All Deliverables In the Milestone": "Test Deliverable, Ghost Deliverable"}]},
+         "MILESTONE MIRROR mismatch"),
+        ("milestones.ttl types no Milestone", {"ttl": {"milestones.ttl": P}},
+         "no spf:Milestone individuals"),
+        ("milestones.csv missing", {"remove": "milestones.csv"}, "input not found"),
+        ("milestones.ttl missing", {"remove": "milestones.ttl"}, "input not found"),
+    ]:
+        rc, msg, wrote = deliverable(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")

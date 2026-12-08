@@ -11,7 +11,10 @@
 # activities the deliverable requires, so there is no second copy to drift.
 # (The build fails closed unless the source 'Required Skills'/'Required
 # Practices' columns equal exactly that derived union.)
-# Cross-class links (milestone, workshop, owning duty, company/project type,
+# Cross-class link deliverable -> milestone (spf:deliverableMarksMilestone) is
+# OWNED here from the deliverable's 'Project Milestone Where It's Delivered';
+# the reverse (spf:milestoneMarkedBy) is free via owl:inverseOf and not stored.
+# The remaining cross-class links (workshop, owning duty, company/project type,
 # hand-off story arc) are DEFERRED and will be wired from those classes.
 
 @prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
@@ -37,6 +40,7 @@ spf:deliverable-vision-boards a spf:Deliverable ;
     spf:deliverableImportance "It gives the team a shared thing to aim at, so day-to-day choices line up with the larger goal instead of drifting apart."@en ;
     spf:deliverableRelationToDeliverables "It takes shape during the Vision milestone and sets the direction that later work like the roadmap, epics, and scope grows out of. Teams often revisit it as they learn more."@en ;
     spf:deliverableRequiresActivity spf:activity-release-vision-definition ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-problem-statements a spf:Deliverable ;
@@ -45,6 +49,7 @@ spf:deliverable-problem-statements a spf:Deliverable ;
     spf:deliverableImportance "Teams that skip this often build something polished that solves the wrong problem. A sharp problem statement keeps the effort aimed at something that genuinely matters."@en ;
     spf:deliverableRelationToDeliverables "It emerges in Discovery and Requirements and feeds almost everything after it, from how-might-we statements to user stories and scope, and it gets sharper as the team learns."@en ;
     spf:deliverableRequiresActivity spf:activity-generating-problem-statements , spf:activity-requirements-gathering ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-problem-checklists a spf:Deliverable ;
@@ -53,6 +58,7 @@ spf:deliverable-problem-checklists a spf:Deliverable ;
     spf:deliverableImportance "It keeps real user problems from getting lost as the work speeds up, so the team can prioritize honestly instead of chasing whatever is loudest."@en ;
     spf:deliverableRelationToDeliverables "It grows in Discovery and Requirements alongside problem statements and helps shape what makes it into scope. The list keeps changing as new problems surface."@en ;
     spf:deliverableRequiresActivity spf:activity-generating-problem-statements , spf:activity-requirements-gathering ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-epics-and-features a spf:Deliverable ;
@@ -61,6 +67,7 @@ spf:deliverable-epics-and-features a spf:Deliverable ;
     spf:deliverableImportance "Breaking work this way lets an agile team deliver value in pieces instead of waiting to finish one giant thing, and it makes progress easy to see."@en ;
     spf:deliverableRelationToDeliverables "They come out of the Requirements and Scope milestones and sit between the high-level roadmap and the detailed user stories the team builds from."@en ;
     spf:deliverableRequiresActivity spf:activity-release-scope-definition ;
+    spf:deliverableMarksMilestone spf:milestone-requirements , spf:milestone-scope ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-release-level-scope a spf:Deliverable ;
@@ -69,6 +76,7 @@ spf:deliverable-release-level-scope a spf:Deliverable ;
     spf:deliverableImportance "Without it, a release can balloon and never ship. Defining scope keeps a release focused and sets honest expectations with everyone involved."@en ;
     spf:deliverableRelationToDeliverables "It is set during the Scope milestone, sits below the roadmap, and shapes the epics, features, and backlog the team pulls from. Teams re-scope as priorities shift."@en ;
     spf:deliverableRequiresActivity spf:activity-release-scope-definition ;
+    spf:deliverableMarksMilestone spf:milestone-scope ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-acceptance-criteria a spf:Deliverable ;
@@ -77,6 +85,7 @@ spf:deliverable-acceptance-criteria a spf:Deliverable ;
     spf:deliverableImportance "They stop the endless debate about whether something is finished, so designers, developers, and clients all share the same finish line."@en ;
     spf:deliverableRelationToDeliverables "They attach to user stories in the Requirements milestone and guide the QA test plans and acceptance testing that check the work later on."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-feature-scope-definition , spf:activity-feature-vision-definition , spf:activity-requirements-gathering , spf:activity-requirements-refinement , spf:activity-writing-requirements ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-user-story-statements a spf:Deliverable ;
@@ -85,6 +94,7 @@ spf:deliverable-user-story-statements a spf:Deliverable ;
     spf:deliverableImportance "Stories turn big requirements into small, buildable pieces the team can pick up one at a time, which is the heartbeat of agile delivery."@en ;
     spf:deliverableRelationToDeliverables "They come from the Requirements milestone, carry acceptance criteria, and fill the backlog the team works through sprint by sprint."@en ;
     spf:deliverableRequiresActivity spf:activity-requirements-gathering , spf:activity-requirements-refinement , spf:activity-user-story-generation , spf:activity-writing-requirements ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-behavior-driven-development-scenarios a spf:Deliverable ;
@@ -93,6 +103,7 @@ spf:deliverable-behavior-driven-development-scenarios a spf:Deliverable ;
     spf:deliverableImportance "They give developers and testers one shared, unambiguous description to build and check against, which cuts down on misread requirements."@en ;
     spf:deliverableRelationToDeliverables "They grow out of requirements and acceptance criteria and feed directly into QA test cases and acceptance testing near launch."@en ;
     spf:deliverableRequiresActivity spf:activity-writing-requirements ;
+    spf:deliverableMarksMilestone spf:milestone-launch , spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-qa-test-plan a spf:Deliverable ;
@@ -101,6 +112,7 @@ spf:deliverable-qa-test-plan a spf:Deliverable ;
     spf:deliverableImportance "A clear plan means testing is thorough and repeatable instead of a scramble at the end, which protects users from broken releases."@en ;
     spf:deliverableRelationToDeliverables "It builds on requirements and acceptance criteria, spins off into detailed test cases, and drives the acceptance testing milestone."@en ;
     spf:deliverableRequiresActivity spf:activity-qa-testing ;
+    spf:deliverableMarksMilestone spf:milestone-launch ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-system-architecture-diagram a spf:Deliverable ;
@@ -109,6 +121,7 @@ spf:deliverable-system-architecture-diagram a spf:Deliverable ;
     spf:deliverableImportance "It helps the team spot problems and plan how things will scale before a single line of code is locked in, saving painful rework later."@en ;
     spf:deliverableRelationToDeliverables "It is created in Requirements, guides the more detailed architecture specs and diagrams, and shapes how developers build in the Implement milestone."@en ;
     spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-task-flows a spf:Deliverable ;
@@ -117,6 +130,7 @@ spf:deliverable-task-flows a spf:Deliverable ;
     spf:deliverableImportance "Laying out the steps reveals confusing detours and missing pieces early, so the team can smooth the path before building it."@en ;
     spf:deliverableRelationToDeliverables "Task flows come together in Requirements, lean on user stories and acceptance criteria, and guide the wireframes and prototypes designers create."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-writing-requirements ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-use-case-scenarios a spf:Deliverable ;
@@ -125,6 +139,7 @@ spf:deliverable-use-case-scenarios a spf:Deliverable ;
     spf:deliverableImportance "It helps the team think through real situations, including the ones that are easy to forget, so fewer surprises show up during building."@en ;
     spf:deliverableRelationToDeliverables "Written in Requirements, use case scenarios build on user stories and inform use case diagrams, task flows, and acceptance criteria."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-writing-requirements ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-use-case-diagrams a spf:Deliverable ;
@@ -133,6 +148,7 @@ spf:deliverable-use-case-diagrams a spf:Deliverable ;
     spf:deliverableImportance "It helps everyone see the full set of interactions at a glance, which makes gaps and overlaps easy to catch early."@en ;
     spf:deliverableRelationToDeliverables "It comes from the Requirements milestone and summarizes the use case scenarios and user stories into one clear overview."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-competitive-analysis a spf:Deliverable ;
@@ -141,6 +157,7 @@ spf:deliverable-competitive-analysis a spf:Deliverable ;
     spf:deliverableImportance "Knowing the competition helps a team find gaps to fill and avoid repeating others' mistakes, so their product can stand out."@en ;
     spf:deliverableRelationToDeliverables "It is done during Discovery and feeds strategy work like positioning statements, the market research analysis, and the product vision."@en ;
     spf:deliverableRequiresActivity spf:activity-investigating-competitors ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-market-research-analysis a spf:Deliverable ;
@@ -149,6 +166,7 @@ spf:deliverable-market-research-analysis a spf:Deliverable ;
     spf:deliverableImportance "It grounds big decisions in evidence rather than hunches, so a team invests where there is real demand."@en ;
     spf:deliverableRelationToDeliverables "Created in Discovery, it informs the business plan, go-to-market plan, and positioning work, and it pairs with the competitive analysis."@en ;
     spf:deliverableRequiresActivity spf:activity-market-research ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-editorial-style-guide a spf:Deliverable ;
@@ -157,6 +175,7 @@ spf:deliverable-editorial-style-guide a spf:Deliverable ;
     spf:deliverableImportance "Consistent, clear language makes a product feel trustworthy and easy to use, and it saves writers from reinventing the rules each time."@en ;
     spf:deliverableRelationToDeliverables "It is built in the Implement milestone alongside brand identity, and it guides the copywriting, microcopy, and content the team produces."@en ;
     spf:deliverableRequiresActivity spf:activity-brand-identity-formation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-brand-identity a spf:Deliverable ;
@@ -165,6 +184,7 @@ spf:deliverable-brand-identity a spf:Deliverable ;
     spf:deliverableImportance "A strong, consistent identity builds trust and makes a product memorable, tying the whole experience together."@en ;
     spf:deliverableRelationToDeliverables "It comes together in Implement and shapes the logo and brand assets, editorial style guide, and archetypes that flow from it."@en ;
     spf:deliverableRequiresActivity spf:activity-brand-identity-formation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-user-journey-map a spf:Deliverable ;
@@ -173,6 +193,7 @@ spf:deliverable-user-journey-map a spf:Deliverable ;
     spf:deliverableImportance "It reveals the high and low points of an experience, so the team knows where to focus to make things better."@en ;
     spf:deliverableRelationToDeliverables "Built during Discovery from research, it connects to personas and empathy maps and guides design decisions across many milestones."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-experience-mapping , spf:activity-customer-segmentation , spf:activity-primary-research , spf:activity-secondary-research ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-user-personas a spf:Deliverable ;
@@ -181,6 +202,7 @@ spf:deliverable-user-personas a spf:Deliverable ;
     spf:deliverableImportance "Personas keep the team designing for real people instead of a vague 'user,' which leads to choices that actually fit someone's life."@en ;
     spf:deliverableRelationToDeliverables "Made in Discovery from research, they pair with journey maps and empathy maps and steer design and product decisions throughout the project."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-proto-personas a spf:Deliverable ;
@@ -189,6 +211,7 @@ spf:deliverable-proto-personas a spf:Deliverable ;
     spf:deliverableImportance "It gives a team something concrete to align around early, as long as everyone remembers it is a hypothesis to test."@en ;
     spf:deliverableRelationToDeliverables "Created early in Discovery, proto personas are the rough draft that real research later turns into full user personas."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-buyer-personas a spf:Deliverable ;
@@ -197,6 +220,7 @@ spf:deliverable-buyer-personas a spf:Deliverable ;
     spf:deliverableImportance "It helps the team and business speak to the people who actually pay, shaping pricing, messaging, and sales."@en ;
     spf:deliverableRelationToDeliverables "Built in Discovery, it complements user personas and feeds the marketing plan, positioning, and go-to-market work."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-business-plan a spf:Deliverable ;
@@ -205,6 +229,7 @@ spf:deliverable-business-plan a spf:Deliverable ;
     spf:deliverableImportance "It forces a team to think past the idea to whether it can actually work and last, which protects everyone from building something unsustainable."@en ;
     spf:deliverableRelationToDeliverables "Shaped in Discovery, it draws on market research and strategy and sets the frame for the marketing, release, and go-to-market plans."@en ;
     spf:deliverableRequiresActivity spf:activity-market-research , spf:activity-price-testing , spf:activity-strategy-definition ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-marketing-plan a spf:Deliverable ;
@@ -213,6 +238,7 @@ spf:deliverable-marketing-plan a spf:Deliverable ;
     spf:deliverableImportance "Even a great product needs people to find it. A clear plan makes sure the work actually reaches the audience it was built for."@en ;
     spf:deliverableRelationToDeliverables "It runs across the whole project, builds on positioning and personas, and works hand in hand with the go-to-market and release plans."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-release-plan a spf:Deliverable ;
@@ -221,6 +247,7 @@ spf:deliverable-release-plan a spf:Deliverable ;
     spf:deliverableImportance "It keeps the team and stakeholders aligned on what is coming next, and it supports shipping in steady pieces rather than one risky drop."@en ;
     spf:deliverableRelationToDeliverables "It connects the roadmap and scope to the go-to-market plan, and in agile work it is expected to shift as the team learns."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning , spf:activity-release-scope-definition , spf:activity-release-vision-definition ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery , spf:milestone-launch ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-go-to-market-plan a spf:Deliverable ;
@@ -229,6 +256,7 @@ spf:deliverable-go-to-market-plan a spf:Deliverable ;
     spf:deliverableImportance "A strong product can still flop with a weak launch. This plan gives the release the best shot at landing with its audience."@en ;
     spf:deliverableRelationToDeliverables "Built in Discovery and refined toward launch, it pulls together positioning, personas, pricing, and the release and marketing plans."@en ;
     spf:deliverableRequiresActivity spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-price-testing , spf:activity-strategy-definition ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-project-hand-off a spf:Deliverable ;
@@ -237,6 +265,7 @@ spf:deliverable-project-hand-off a spf:Deliverable ;
     spf:deliverableImportance "Good hand-offs prevent knowledge from walking out the door, so momentum and understanding are not lost at the finish line."@en ;
     spf:deliverableRelationToDeliverables "Delivered around Launch, it gathers up the artifacts made across the whole project into one clear, usable summary."@en ;
     spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    spf:deliverableMarksMilestone spf:milestone-launch ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-statement-of-work a spf:Deliverable ;
@@ -245,6 +274,7 @@ spf:deliverable-statement-of-work a spf:Deliverable ;
     spf:deliverableImportance "It prevents misunderstandings later by getting everyone to agree, in writing, on what success looks like before the work begins."@en ;
     spf:deliverableRelationToDeliverables "Created during Intake, it anchors the project plan, goals, and KPIs, and it is the reference point the team returns to when scope questions arise."@en ;
     spf:deliverableRequiresActivity spf:activity-kickoff-intake , spf:activity-maintaining-the-client-relationship ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-prioritized-backlog-tasks a spf:Deliverable ;
@@ -253,6 +283,7 @@ spf:deliverable-prioritized-backlog-tasks a spf:Deliverable ;
     spf:deliverableImportance "A clear order means the team always knows what to pull next, so effort goes to what matters most instead of what is nearest."@en ;
     spf:deliverableRelationToDeliverables "Shaped in Requirements from user stories and priorities, the backlog feeds sprint planning and gets re-ordered constantly as things change."@en ;
     spf:deliverableRequiresActivity spf:activity-identifying-priorities ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-how-might-we-hmw-statements a spf:Deliverable ;
@@ -261,6 +292,7 @@ spf:deliverable-how-might-we-hmw-statements a spf:Deliverable ;
     spf:deliverableImportance "Framing problems this way opens up creative thinking instead of locking the team into the first fix that comes to mind."@en ;
     spf:deliverableRelationToDeliverables "They come out of Discovery from problem statements and research, and they kick off ideation that leads toward scope and design."@en ;
     spf:deliverableRequiresActivity spf:activity-generating-problem-statements ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-key-performance-indicators-kpi-s a spf:Deliverable ;
@@ -269,6 +301,7 @@ spf:deliverable-key-performance-indicators-kpi-s a spf:Deliverable ;
     spf:deliverableImportance "Clear KPIs keep a team honest about progress and help everyone agree on what winning actually looks like."@en ;
     spf:deliverableRelationToDeliverables "Set during Intake alongside goals and OKRs, they guide decisions across the whole project and show up again in analytics and testing."@en ;
     spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-objectives-and-key-results-okr-s a spf:Deliverable ;
@@ -277,6 +310,7 @@ spf:deliverable-objectives-and-key-results-okr-s a spf:Deliverable ;
     spf:deliverableImportance "They keep a team aligned on what matters and make it obvious whether the work is moving the needle or just staying busy."@en ;
     spf:deliverableRelationToDeliverables "Defined in Intake next to KPIs and project goals, they frame priorities that ripple into the roadmap and backlog."@en ;
     spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-gantt-chart a spf:Deliverable ;
@@ -285,6 +319,7 @@ spf:deliverable-gantt-chart a spf:Deliverable ;
     spf:deliverableImportance "It helps a team see how work fits together over time and spot crunches early, though in agile work it stays a living guide, not a fixed promise."@en ;
     spf:deliverableRelationToDeliverables "Created around Intake, it works with the project plan and roadmap and gets updated as milestones progress and plans shift."@en ;
     spf:deliverableRequiresActivity spf:activity-kickoff-intake , spf:activity-tracking-milestone-progress ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-burn-down-chart a spf:Deliverable ;
@@ -293,6 +328,7 @@ spf:deliverable-burn-down-chart a spf:Deliverable ;
     spf:deliverableImportance "It gives the team a quick, honest read on whether they are on pace, so they can adjust before the sprint runs out."@en ;
     spf:deliverableRelationToDeliverables "Used across all milestones during sprints, it draws on the sprint plan and goals and feeds retrospective conversations."@en ;
     spf:deliverableRequiresActivity spf:activity-tracking-sprint-progress ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-roadmap a spf:Deliverable ;
@@ -301,6 +337,7 @@ spf:deliverable-roadmap a spf:Deliverable ;
     spf:deliverableImportance "It keeps everyone pointed the same way and helps stakeholders see the plan, while leaving room to adjust as the team learns."@en ;
     spf:deliverableRelationToDeliverables "Shaped in the Vision milestone, it sits above scope, epics, and the release plan and gets revisited as priorities evolve."@en ;
     spf:deliverableRequiresActivity spf:activity-product-roadmap-maintenance , spf:activity-tracking-epic-progress , spf:activity-tracking-milestone-progress ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-refined-backlog a spf:Deliverable ;
@@ -309,6 +346,7 @@ spf:deliverable-refined-backlog a spf:Deliverable ;
     spf:deliverableImportance "A tidy backlog means sprint planning goes smoothly and the team is never left guessing what an item really means."@en ;
     spf:deliverableRelationToDeliverables "It evolves through Discovery and Requirements, building on the prioritized backlog and feeding the sprint plan every cycle."@en ;
     spf:deliverableRequiresActivity spf:activity-identifying-priorities , spf:activity-level-of-effort-estimation , spf:activity-product-backlog-maintenance , spf:activity-requirements-refinement , spf:activity-tracking-sprint-progress ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-sprint-plan a spf:Deliverable ;
@@ -317,6 +355,7 @@ spf:deliverable-sprint-plan a spf:Deliverable ;
     spf:deliverableImportance "It gives the team a clear, achievable target for the sprint, which keeps agile work steady and predictable."@en ;
     spf:deliverableRelationToDeliverables "Made from the refined backlog and sprint goals, it drives the burn down chart and the demo and retro that close the sprint."@en ;
     spf:deliverableRequiresActivity spf:activity-sprint-planning , spf:activity-tracking-sprint-progress , spf:activity-velocity-calculation ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-wireframes a spf:Deliverable ;
@@ -325,6 +364,7 @@ spf:deliverable-wireframes a spf:Deliverable ;
     spf:deliverableImportance "Starting rough lets a team test and change ideas cheaply, before anyone invests in a finished-looking design."@en ;
     spf:deliverableRelationToDeliverables "Created in the Implement milestone from task flows and requirements, they are the first step toward low- and high-fidelity prototypes."@en ;
     spf:deliverableRequiresActivity spf:activity-a-b-prototype-test-creation , spf:activity-clickable-prototype-creation , spf:activity-prototype-creation , spf:activity-wireframing ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-low-fidelity-prototypes a spf:Deliverable ;
@@ -333,6 +373,7 @@ spf:deliverable-low-fidelity-prototypes a spf:Deliverable ;
     spf:deliverableImportance "It lets a team put a rough experience in front of people early and learn from real reactions before building the real thing."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement from wireframes, it feeds usability testing and grows into high-fidelity prototypes as ideas hold up."@en ;
     spf:deliverableRequiresActivity spf:activity-a-b-prototype-test-creation , spf:activity-clickable-prototype-creation , spf:activity-developing-information-architecture , spf:activity-prototype-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-high-fidelity-prototypes a spf:Deliverable ;
@@ -341,6 +382,7 @@ spf:deliverable-high-fidelity-prototypes a spf:Deliverable ;
     spf:deliverableImportance "It gives testers and stakeholders a true feel for the product, catching issues while they are still easy and cheap to fix."@en ;
     spf:deliverableRelationToDeliverables "It builds on low-fidelity prototypes in Implement and hands developers a clear target, backed by UI specs and the design system."@en ;
     spf:deliverableRequiresActivity spf:activity-a-b-prototype-test-creation , spf:activity-clickable-prototype-creation , spf:activity-developing-information-architecture , spf:activity-prototype-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-ui-development-specifications a spf:Deliverable ;
@@ -349,6 +391,7 @@ spf:deliverable-ui-development-specifications a spf:Deliverable ;
     spf:deliverableImportance "Clear specs prevent guesswork and mismatches between what was designed and what gets built, saving rounds of back-and-forth."@en ;
     spf:deliverableRelationToDeliverables "Created in Implement from high-fidelity prototypes, they pair with design annotations and the design system to guide developers."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-annotations ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-design-annotation a spf:Deliverable ;
@@ -357,6 +400,7 @@ spf:deliverable-design-annotation a spf:Deliverable ;
     spf:deliverableImportance "They make sure the intent behind a design survives the handoff to developers, so nothing important gets lost in translation."@en ;
     spf:deliverableRelationToDeliverables "Added in Implement to prototypes and UI specs, they support the developers building the design into working software."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-annotations ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-ux-audit-report a spf:Deliverable ;
@@ -365,6 +409,7 @@ spf:deliverable-ux-audit-report a spf:Deliverable ;
     spf:deliverableImportance "It gives a team an evidence-based list of problems to fix, so improvements target real issues rather than guesses."@en ;
     spf:deliverableRelationToDeliverables "Produced in Requirements or Implement from heuristics analysis and analytics, it points toward design changes and research follow-ups."@en ;
     spf:deliverableRequiresActivity spf:activity-collecting-analytics , spf:activity-ux-heuristics-analysis ;
+    spf:deliverableMarksMilestone spf:milestone-implement , spf:milestone-requirements ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-empathy-map a spf:Deliverable ;
@@ -373,6 +418,7 @@ spf:deliverable-empathy-map a spf:Deliverable ;
     spf:deliverableImportance "It helps a team build real understanding of users, which leads to designs that fit how people actually experience things."@en ;
     spf:deliverableRelationToDeliverables "Made in Discovery from research, it works alongside personas and journey maps to shape design decisions."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-primary-research , spf:activity-secondary-research ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-storyboard a spf:Deliverable ;
@@ -381,6 +427,7 @@ spf:deliverable-storyboard a spf:Deliverable ;
     spf:deliverableImportance "It helps a team imagine the real-world situation around a product, not just the screens, which sparks more human design ideas."@en ;
     spf:deliverableRelationToDeliverables "Created in Discovery, it builds on journey maps and personas and feeds early design and ideation work."@en ;
     spf:deliverableRequiresActivity spf:activity-storyboarding ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-sketches a spf:Deliverable ;
@@ -389,6 +436,7 @@ spf:deliverable-sketches a spf:Deliverable ;
     spf:deliverableImportance "Sketching lets a team generate and compare many ideas before committing, which keeps early design open and creative."@en ;
     spf:deliverableRelationToDeliverables "Done in Implement during rapid ideation, they are the loose starting point that firms up into wireframes and prototypes."@en ;
     spf:deliverableRequiresActivity spf:activity-rapid-ideation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-task-analysis a spf:Deliverable ;
@@ -397,6 +445,7 @@ spf:deliverable-task-analysis a spf:Deliverable ;
     spf:deliverableImportance "Understanding each step reveals where users struggle, so the team can simplify the hardest parts."@en ;
     spf:deliverableRelationToDeliverables "Created in Discovery from research planning, it informs task flows, journey maps, and the designs that follow."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-research-plans ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-research-report a spf:Deliverable ;
@@ -405,6 +454,7 @@ spf:deliverable-research-report a spf:Deliverable ;
     spf:deliverableImportance "It makes research usable by the whole team, so hard-won learning drives decisions instead of sitting in someone's notes."@en ;
     spf:deliverableRelationToDeliverables "Produced in Discovery from many research activities, it feeds personas, journey maps, and the priorities the team sets next."@en ;
     spf:deliverableRequiresActivity spf:activity-analyzing-research-findings , spf:activity-contextual-inquiries , spf:activity-diary-studies , spf:activity-interviewing , spf:activity-moderating-ux-research , spf:activity-observing-ethnography , spf:activity-presenting-research-results , spf:activity-primary-research , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-site-map-testing , spf:activity-surveys , spf:activity-usability-testing , spf:activity-user-acceptance-testing ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-rainbow-table a spf:Deliverable ;
@@ -413,6 +463,7 @@ spf:deliverable-rainbow-table a spf:Deliverable ;
     spf:deliverableImportance "It helps a team spot which findings are common and which are one-offs, so they weigh evidence fairly."@en ;
     spf:deliverableRelationToDeliverables "Built in Discovery while analyzing findings, it supports the research report and the affinity mapping that surfaces themes."@en ;
     spf:deliverableRequiresActivity spf:activity-analyzing-research-findings ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-affinity-map a spf:Deliverable ;
@@ -421,6 +472,7 @@ spf:deliverable-affinity-map a spf:Deliverable ;
     spf:deliverableImportance "Clustering turns scattered observations into clear themes, which is what makes a mountain of research actually useful."@en ;
     spf:deliverableRelationToDeliverables "Created in Discovery from research, it feeds the research report and helps shape priorities and problem statements."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-research-plans , spf:activity-primary-research , spf:activity-secondary-research ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-customer-experience-diagram a spf:Deliverable ;
@@ -429,6 +481,7 @@ spf:deliverable-customer-experience-diagram a spf:Deliverable ;
     spf:deliverableImportance "It helps a team see the experience as a connected whole, so improvements in one place do not create problems in another."@en ;
     spf:deliverableRelationToDeliverables "Made in Discovery or Implement, it builds on journey maps and personas and guides strategy across many milestones."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-experience-mapping ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery , spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-research-plan a spf:Deliverable ;
@@ -437,6 +490,7 @@ spf:deliverable-research-plan a spf:Deliverable ;
     spf:deliverableImportance "Planning first keeps research focused and trustworthy, so the team gets clear answers instead of a muddle."@en ;
     spf:deliverableRelationToDeliverables "Created early in Discovery, it sets up the research activities that lead to reports, personas, and other findings."@en ;
     spf:deliverableRequiresActivity spf:activity-card-sorting , spf:activity-choosing-research-methods , spf:activity-creating-research-plans , spf:activity-experiment-design , spf:activity-observing-ethnography , spf:activity-primary-research , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-surveys , spf:activity-usability-testing , spf:activity-user-acceptance-testing ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-sprint-demo-presentation a spf:Deliverable ;
@@ -445,6 +499,7 @@ spf:deliverable-sprint-demo-presentation a spf:Deliverable ;
     spf:deliverableImportance "Demos make progress visible and invite input early, which keeps the team and stakeholders aligned and builds trust."@en ;
     spf:deliverableRelationToDeliverables "Given across all milestones at each sprint's end, it draws on the sprint plan and goals and feeds the next round of priorities."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-presentations , spf:activity-sprint-demo-facilitation ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-design-system a spf:Deliverable ;
@@ -453,6 +508,7 @@ spf:deliverable-design-system a spf:Deliverable ;
     spf:deliverableImportance "It lets designers and developers build faster and more consistently, since they reuse trusted parts instead of remaking them."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement from UI kit work, it underpins the component library, wireframes, and prototypes across the product."@en ;
     spf:deliverableRequiresActivity spf:activity-ui-kit-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-sitemap a spf:Deliverable ;
@@ -461,6 +517,7 @@ spf:deliverable-sitemap a spf:Deliverable ;
     spf:deliverableImportance "A clear structure helps users find their way, and it helps the team see the whole product before building the pieces."@en ;
     spf:deliverableRelationToDeliverables "Created in Implement while developing information architecture, it guides navigation, taxonomy, and the designs that follow."@en ;
     spf:deliverableRequiresActivity spf:activity-developing-information-architecture , spf:activity-site-map-testing ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-copywriting-document a spf:Deliverable ;
@@ -469,6 +526,7 @@ spf:deliverable-copywriting-document a spf:Deliverable ;
     spf:deliverableImportance "Good copy guides and persuades users, and keeping it in one document keeps the voice consistent and easy to review."@en ;
     spf:deliverableRelationToDeliverables "Produced in Implement from the editorial style guide, it feeds the microcopy and content that appear throughout the product."@en ;
     spf:deliverableRequiresActivity spf:activity-copywriting ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-analytics-audit a spf:Deliverable ;
@@ -477,6 +535,7 @@ spf:deliverable-analytics-audit a spf:Deliverable ;
     spf:deliverableImportance "Trustworthy data is the basis for good decisions, so an audit keeps the team from acting on numbers that quietly mislead."@en ;
     spf:deliverableRelationToDeliverables "Done in Discovery or Acceptance Testing, it supports the research analysis and the KPIs the team tracks."@en ;
     spf:deliverableRequiresActivity spf:activity-calculating-statistics , spf:activity-collecting-analytics ;
+    spf:deliverableMarksMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-taxonomy a spf:Deliverable ;
@@ -485,6 +544,7 @@ spf:deliverable-taxonomy a spf:Deliverable ;
     spf:deliverableImportance "Consistent, sensible categories help users and the product itself find and connect the right things."@en ;
     spf:deliverableRelationToDeliverables "Created in Implement alongside the sitemap while shaping information architecture, it supports search, navigation, and content."@en ;
     spf:deliverableRequiresActivity spf:activity-developing-information-architecture ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-positioning-statement a spf:Deliverable ;
@@ -493,6 +553,7 @@ spf:deliverable-positioning-statement a spf:Deliverable ;
     spf:deliverableImportance "A clear position helps everyone tell a consistent story and helps customers instantly grasp why the product is for them."@en ;
     spf:deliverableRelationToDeliverables "Shaped in Discovery from research and competitive analysis, it feeds the unique value proposition, marketing, and go-to-market work."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-unique-value-proposition a spf:Deliverable ;
@@ -501,6 +562,7 @@ spf:deliverable-unique-value-proposition a spf:Deliverable ;
     spf:deliverableImportance "It focuses the whole team and message on the one thing that matters most to customers, cutting through the noise."@en ;
     spf:deliverableRelationToDeliverables "Built in Discovery from positioning and market research, it anchors the marketing plan and go-to-market strategy."@en ;
     spf:deliverableRequiresActivity spf:activity-market-research , spf:activity-product-positioning ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-microcopy a spf:Deliverable ;
@@ -509,6 +571,7 @@ spf:deliverable-microcopy a spf:Deliverable ;
     spf:deliverableImportance "The right microcopy can make a confusing moment feel simple, while the wrong words leave people stuck. It quietly shapes the whole experience."@en ;
     spf:deliverableRelationToDeliverables "Written in Implement from the copywriting document and style guide, it works alongside the designs and content it lives inside."@en ;
     spf:deliverableRequiresActivity spf:activity-copywriting ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-usability-test-report a spf:Deliverable ;
@@ -517,6 +580,7 @@ spf:deliverable-usability-test-report a spf:Deliverable ;
     spf:deliverableImportance "It gives the team hard evidence about what works, so design changes fix real problems instead of imagined ones."@en ;
     spf:deliverableRelationToDeliverables "Produced in Discovery from usability testing, it feeds design revisions and joins the broader research analysis."@en ;
     spf:deliverableRequiresActivity spf:activity-analyzing-research-findings , spf:activity-creating-research-plans , spf:activity-presenting-research-results , spf:activity-usability-testing ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-microservices-architecture a spf:Deliverable ;
@@ -525,6 +589,7 @@ spf:deliverable-microservices-architecture a spf:Deliverable ;
     spf:deliverableImportance "Splitting a system this way lets teams build, update, and scale parts independently, which suits fast, parallel agile work."@en ;
     spf:deliverableRelationToDeliverables "Designed in Implement, it is a form of the system and technical architecture and shapes how developers build and deploy."@en ;
     spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-network-architecture a spf:Deliverable ;
@@ -533,6 +598,7 @@ spf:deliverable-network-architecture a spf:Deliverable ;
     spf:deliverableImportance "A sound network design keeps a product fast, reliable, and secure, and it is where many security decisions are made."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement by architecture and security work, it connects to the system architecture and security-related deliverables."@en ;
     spf:deliverableRequiresActivity spf:activity-firewall-configuration , spf:activity-information-security-audit , spf:activity-penetration-testing , spf:activity-security-protocol-definition , spf:activity-technical-architecture-creation , spf:activity-threat-modeling ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-qa-test-cases a spf:Deliverable ;
@@ -541,6 +607,7 @@ spf:deliverable-qa-test-cases a spf:Deliverable ;
     spf:deliverableImportance "Written-out cases make testing thorough and repeatable, so the same checks catch problems every release."@en ;
     spf:deliverableRelationToDeliverables "Created near Launch from the QA test plan and acceptance criteria, they drive the acceptance testing milestone."@en ;
     spf:deliverableRequiresActivity spf:activity-autotest-creation , spf:activity-qa-testing ;
+    spf:deliverableMarksMilestone spf:milestone-launch ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-component-library a spf:Deliverable ;
@@ -549,6 +616,7 @@ spf:deliverable-component-library a spf:Deliverable ;
     spf:deliverableImportance "Reusing tested components speeds up building and keeps a product looking and behaving consistently."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement from design component work, it is a core part of the design system and feeds every screen the team makes."@en ;
     spf:deliverableRequiresActivity spf:activity-design-component-creation , spf:activity-ui-kit-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-research-analysis a spf:Deliverable ;
@@ -557,6 +625,7 @@ spf:deliverable-research-analysis a spf:Deliverable ;
     spf:deliverableImportance "Careful analysis keeps a team from jumping to conclusions, so decisions rest on what the data actually shows."@en ;
     spf:deliverableRelationToDeliverables "Done in Discovery and Acceptance Testing across many activities, it feeds research reports, personas, and the team's priorities."@en ;
     spf:deliverableRequiresActivity spf:activity-analyzing-research-findings , spf:activity-calculating-statistics , spf:activity-card-sorting , spf:activity-identifying-research-patterns , spf:activity-moderating-ux-research , spf:activity-observing-ethnography , spf:activity-primary-research , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-site-map-testing , spf:activity-surveys , spf:activity-usability-testing , spf:activity-user-acceptance-testing ;
+    spf:deliverableMarksMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-working-agreements a spf:Deliverable ;
@@ -565,6 +634,7 @@ spf:deliverable-working-agreements a spf:Deliverable ;
     spf:deliverableImportance "Agreed norms head off friction and confusion, so the team spends energy on the work instead of on avoidable conflict."@en ;
     spf:deliverableRelationToDeliverables "Created during Intake, they pair with the team charter and RACI chart to set up healthy collaboration from the start."@en ;
     spf:deliverableRequiresActivity spf:activity-defining-team-working-agreements ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-raci-charts a spf:Deliverable ;
@@ -573,6 +643,7 @@ spf:deliverable-raci-charts a spf:Deliverable ;
     spf:deliverableImportance "It prevents the twin problems of everyone assuming someone else has it and two people redoing the same work."@en ;
     spf:deliverableRelationToDeliverables "Built in Intake, it works with working agreements and the team process map to clarify roles across the project."@en ;
     spf:deliverableRequiresActivity spf:activity-leading-agile-transformation , spf:activity-team-role-and-responsibility-definition ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-product-market-fit-analysis a spf:Deliverable ;
@@ -581,6 +652,7 @@ spf:deliverable-product-market-fit-analysis a spf:Deliverable ;
     spf:deliverableImportance "Finding fit is often the difference between a product that grows and one that stalls, so this analysis guides big strategic calls."@en ;
     spf:deliverableRelationToDeliverables "Done in Discovery from positioning and market research, it informs the business, marketing, and go-to-market plans."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-technical-architecture-specifications a spf:Deliverable ;
@@ -589,6 +661,7 @@ spf:deliverable-technical-architecture-specifications a spf:Deliverable ;
     spf:deliverableImportance "Clear specs keep developers building consistently and prevent shaky technical foundations that cause trouble later."@en ;
     spf:deliverableRelationToDeliverables "Created in Requirements from the system architecture diagram, they guide the Implement milestone and the diagrams that support it."@en ;
     spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-architecture-diagrams a spf:Deliverable ;
@@ -597,6 +670,7 @@ spf:deliverable-architecture-diagrams a spf:Deliverable ;
     spf:deliverableImportance "Shared diagrams help the whole team understand and improve the technical design without getting lost in words."@en ;
     spf:deliverableRelationToDeliverables "Made in Implement, they extend the system architecture diagram and specs and guide how developers build."@en ;
     spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-sprint-retro-action-items a spf:Deliverable ;
@@ -605,6 +679,7 @@ spf:deliverable-sprint-retro-action-items a spf:Deliverable ;
     spf:deliverableImportance "They are how continuous improvement actually happens, so a team gets a little better each cycle instead of repeating mistakes."@en ;
     spf:deliverableRelationToDeliverables "Captured across all milestones during retrospectives, they build on the sprint's demo and shape how the next sprint runs."@en ;
     spf:deliverableRequiresActivity spf:activity-sprint-retrospective-facilitation ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-brand-archetypes a spf:Deliverable ;
@@ -613,6 +688,7 @@ spf:deliverable-brand-archetypes a spf:Deliverable ;
     spf:deliverableImportance "Choosing an archetype helps a team make the brand feel human and coherent across everything it says and shows."@en ;
     spf:deliverableRelationToDeliverables "Defined in Implement as part of brand identity, they guide the voice, copy, and visuals the team creates."@en ;
     spf:deliverableRequiresActivity spf:activity-brand-identity-formation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-task-level-scope a spf:Deliverable ;
@@ -621,6 +697,7 @@ spf:deliverable-task-level-scope a spf:Deliverable ;
     spf:deliverableImportance "Clear boundaries at the task level keep work from creeping and help the team estimate and finish reliably."@en ;
     spf:deliverableRelationToDeliverables "Set in Requirements from writing requirements and acceptance criteria, it rolls up into the larger release-level scope."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-acceptance-criteria , spf:activity-writing-requirements ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-project-plan a spf:Deliverable ;
@@ -629,6 +706,7 @@ spf:deliverable-project-plan a spf:Deliverable ;
     spf:deliverableImportance "It gives everyone a shared understanding of how the work will unfold, while staying flexible as agile teams learn."@en ;
     spf:deliverableRelationToDeliverables "Created in Intake, it works with the statement of work, Gantt chart, and risk analysis to steer the whole project."@en ;
     spf:deliverableRequiresActivity spf:activity-analyzing-project-risk , spf:activity-kickoff-intake ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-sprint-goals a spf:Deliverable ;
@@ -637,6 +715,7 @@ spf:deliverable-sprint-goals a spf:Deliverable ;
     spf:deliverableImportance "A clear goal keeps a sprint focused, so the team can make smart trade-offs and know whether the sprint succeeded."@en ;
     spf:deliverableRelationToDeliverables "Set across all milestones during sprint planning, it shapes the sprint plan and is checked at the demo and retro."@en ;
     spf:deliverableRequiresActivity spf:activity-level-of-effort-estimation , spf:activity-sprint-planning , spf:activity-velocity-calculation ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-code a spf:Deliverable ;
@@ -645,6 +724,7 @@ spf:deliverable-code a spf:Deliverable ;
     spf:deliverableImportance "It is where designs and plans finally become a working product, so its quality shows up directly in how well things function."@en ;
     spf:deliverableRelationToDeliverables "Written in Implement, it is guided by requirements, prototypes, and specs, and it is supported by coding documentation and tests."@en ;
     spf:deliverableRequiresActivity spf:activity-blockchain-coding , spf:activity-creating-rest-apis , spf:activity-deploying-code , spf:activity-documenting-code , spf:activity-front-end-coding , spf:activity-server-side-coding ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-entity-relationship-diagrams a spf:Deliverable ;
@@ -653,6 +733,7 @@ spf:deliverable-entity-relationship-diagrams a spf:Deliverable ;
     spf:deliverableImportance "Getting the data structure right early prevents tangled, error-prone databases that are painful to fix later."@en ;
     spf:deliverableRelationToDeliverables "Created in Requirements, it guides the database architecture and the developers who build the data layer."@en ;
     spf:deliverableRequiresActivity spf:activity-database-creation , spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-requirements ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-hosting-infrastructure a spf:Deliverable ;
@@ -661,6 +742,7 @@ spf:deliverable-hosting-infrastructure a spf:Deliverable ;
     spf:deliverableImportance "Reliable infrastructure keeps a product fast and available, and planning it well controls cost and headaches at scale."@en ;
     spf:deliverableRelationToDeliverables "Set up in Implement from the architecture work, it supports the code and databases the team deploys."@en ;
     spf:deliverableRequiresActivity spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-stakeholder-feedback a spf:Deliverable ;
@@ -669,6 +751,7 @@ spf:deliverable-stakeholder-feedback a spf:Deliverable ;
     spf:deliverableImportance "Listening to stakeholders keeps the work aligned with real needs and expectations, and it builds the trust a project runs on."@en ;
     spf:deliverableRelationToDeliverables "Collected across Discovery, Implement, Launch, and Acceptance Testing, it shapes priorities and feeds research and design decisions."@en ;
     spf:deliverableRequiresActivity spf:activity-user-acceptance-testing ;
+    spf:deliverableMarksMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery , spf:milestone-implement , spf:milestone-launch ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-content-inventory a spf:Deliverable ;
@@ -677,6 +760,7 @@ spf:deliverable-content-inventory a spf:Deliverable ;
     spf:deliverableImportance "Knowing what content exists helps a team spot gaps and duplicates, so nothing important is missing or repeated."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement, it pairs with the content outline and guides the copy and content the team produces."@en ;
     spf:deliverableRequiresActivity spf:activity-inventorying-content ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-personal-growth-roadmap a spf:Deliverable ;
@@ -685,6 +769,7 @@ spf:deliverable-personal-growth-roadmap a spf:Deliverable ;
     spf:deliverableImportance "It helps people grow with intention, which strengthens both the person and the team they work on."@en ;
     spf:deliverableRelationToDeliverables "Created in Intake through coaching, it supports the agile coaching work and the team's broader development."@en ;
     spf:deliverableRequiresActivity spf:activity-coaching-team-mates ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-qa-analysis a spf:Deliverable ;
@@ -693,6 +778,7 @@ spf:deliverable-qa-analysis a spf:Deliverable ;
     spf:deliverableImportance "It gives the team a clear, honest verdict on quality, so they launch with confidence instead of crossed fingers."@en ;
     spf:deliverableRelationToDeliverables "Done in Launch and Acceptance Testing from QA testing, it builds on test plans and cases and informs the go or no-go call."@en ;
     spf:deliverableRequiresActivity spf:activity-qa-testing ;
+    spf:deliverableMarksMilestone spf:milestone-acceptance-testing , spf:milestone-launch ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-project-goals-definition a spf:Deliverable ;
@@ -701,6 +787,7 @@ spf:deliverable-project-goals-definition a spf:Deliverable ;
     spf:deliverableImportance "Agreed goals keep everyone rowing the same way and give the team a way to judge whether they are on track."@en ;
     spf:deliverableRelationToDeliverables "Set in Intake, it anchors the statement of work, KPIs, and OKRs and guides decisions across the whole project."@en ;
     spf:deliverableRequiresActivity spf:activity-kickoff-intake ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-coding-documentation a spf:Deliverable ;
@@ -709,6 +796,7 @@ spf:deliverable-coding-documentation a spf:Deliverable ;
     spf:deliverableImportance "Good documentation lets new developers get up to speed and keeps knowledge from vanishing when someone leaves."@en ;
     spf:deliverableRelationToDeliverables "Written in Implement alongside the code, it supports the API library and everyone who builds on the codebase."@en ;
     spf:deliverableRequiresActivity spf:activity-documenting-code , spf:activity-front-end-coding ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-database-architecture a spf:Deliverable ;
@@ -717,6 +805,7 @@ spf:deliverable-database-architecture a spf:Deliverable ;
     spf:deliverableImportance "A well-designed database keeps a product fast and reliable and prevents messy data problems that are costly to untangle."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement from entity relationship diagrams, it underpins the code and the wider system architecture."@en ;
     spf:deliverableRequiresActivity spf:activity-database-creation , spf:activity-entity-relationship-creation , spf:activity-technical-architecture-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-content-outline a spf:Deliverable ;
@@ -725,6 +814,7 @@ spf:deliverable-content-outline a spf:Deliverable ;
     spf:deliverableImportance "Outlining first keeps content organized and complete, so writers are not staring at a blank page or missing key points."@en ;
     spf:deliverableRelationToDeliverables "Created in Implement from the content inventory, it guides the copywriting and microcopy that follow."@en ;
     spf:deliverableRequiresActivity spf:activity-inventorying-content ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-pitch-deck a spf:Deliverable ;
@@ -733,6 +823,7 @@ spf:deliverable-pitch-deck a spf:Deliverable ;
     spf:deliverableImportance "A strong pitch can win the support, funding, or buy-in a product needs to move forward."@en ;
     spf:deliverableRelationToDeliverables "Built in the Vision milestone from positioning and market work, it draws on the vision, personas, and value proposition."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-market-research , spf:activity-product-positioning , spf:activity-release-vision-definition ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-kanban-board-statuses a spf:Deliverable ;
@@ -741,6 +832,7 @@ spf:deliverable-kanban-board-statuses a spf:Deliverable ;
     spf:deliverableImportance "Clear statuses make a team's flow visible, so bottlenecks are easy to spot and nothing quietly stalls."@en ;
     spf:deliverableRelationToDeliverables "Defined in Intake while setting up the team's process, they support how the team tracks work across every sprint."@en ;
     spf:deliverableRequiresActivity spf:activity-defining-team-process ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-api-library a spf:Deliverable ;
@@ -749,6 +841,7 @@ spf:deliverable-api-library a spf:Deliverable ;
     spf:deliverableImportance "Reusable APIs speed up building and keep how systems communicate consistent and reliable."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement through coding, it is part of the codebase and supported by the coding documentation."@en ;
     spf:deliverableRequiresActivity spf:activity-front-end-coding , spf:activity-server-side-coding ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-customer-segmentation a spf:Deliverable ;
@@ -757,6 +850,7 @@ spf:deliverable-customer-segmentation a spf:Deliverable ;
     spf:deliverableImportance "Knowing the segments lets a team tailor a product and its message instead of trying to please everyone at once."@en ;
     spf:deliverableRelationToDeliverables "Done in Discovery, it feeds personas, positioning, and the marketing and go-to-market plans."@en ;
     spf:deliverableRequiresActivity spf:activity-customer-segmentation ;
+    spf:deliverableMarksMilestone spf:milestone-continuous-discovery ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:deliverable-ai-prompt a spf:Deliverable ;
@@ -765,6 +859,7 @@ spf:deliverable-ai-prompt a spf:Deliverable ;
     spf:deliverableImportance "A clear prompt is the difference between an AI that helps and one that wastes time, so this is a shared, practical skill."@en ;
     spf:deliverableRelationToDeliverables "Used across all milestones by anyone on the team, it supports many activities rather than belonging to one role."@en ;
     spf:deliverableRequiresActivity spf:activity-creating-ai-prompts ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-logo-and-brand-assets a spf:Deliverable ;
@@ -773,6 +868,7 @@ spf:deliverable-logo-and-brand-assets a spf:Deliverable ;
     spf:deliverableImportance "Strong, consistent visuals make a brand recognizable and trustworthy wherever it shows up."@en ;
     spf:deliverableRelationToDeliverables "Created in Implement from brand identity work, they extend the brand identity and support marketing and the product's look."@en ;
     spf:deliverableRequiresActivity spf:activity-brand-identity-formation , spf:activity-creating-illustrations , spf:activity-icon-and-logo-creation ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-accessibility-analysis a spf:Deliverable ;
@@ -781,6 +877,7 @@ spf:deliverable-accessibility-analysis a spf:Deliverable ;
     spf:deliverableImportance "Building for everyone is both the right thing to do and often required, and catching issues early is far easier than retrofitting."@en ;
     spf:deliverableRelationToDeliverables "Done across Implement, Launch, and Acceptance Testing, it guides design fixes and feeds the quality checks before release."@en ;
     spf:deliverableRequiresActivity spf:activity-measuring-accessibility ;
+    spf:deliverableMarksMilestone spf:milestone-acceptance-testing , spf:milestone-implement , spf:milestone-launch ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-smart-contracts a spf:Deliverable ;
@@ -789,6 +886,7 @@ spf:deliverable-smart-contracts a spf:Deliverable ;
     spf:deliverableImportance "They can make certain transactions faster and more trustworthy, since the code enforces the deal directly."@en ;
     spf:deliverableRelationToDeliverables "Written in Implement through blockchain coding, they are a specialized part of the product's code."@en ;
     spf:deliverableRequiresActivity spf:activity-blockchain-coding ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:deliverable-risk-analysis a spf:Deliverable ;
@@ -797,6 +895,7 @@ spf:deliverable-risk-analysis a spf:Deliverable ;
     spf:deliverableImportance "Spotting risks ahead of time lets a team prevent or soften problems instead of scrambling when they hit."@en ;
     spf:deliverableRelationToDeliverables "Done across all milestones, it feeds the project plan and helps the team steer around obstacles as they arise."@en ;
     spf:deliverableRequiresActivity spf:activity-analyzing-project-risk ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-agile-maturity-measurements a spf:Deliverable ;
@@ -805,6 +904,7 @@ spf:deliverable-agile-maturity-measurements a spf:Deliverable ;
     spf:deliverableImportance "Knowing where a team stands helps it improve deliberately rather than assuming things are fine."@en ;
     spf:deliverableRelationToDeliverables "Taken across all milestones during retrospectives, they support the team's continuous improvement work."@en ;
     spf:deliverableRequiresActivity spf:activity-sprint-retrospective-facilitation ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-team-process-map a spf:Deliverable ;
@@ -813,6 +913,7 @@ spf:deliverable-team-process-map a spf:Deliverable ;
     spf:deliverableImportance "Seeing the process helps a team find and remove friction, so work flows more smoothly."@en ;
     spf:deliverableRelationToDeliverables "Created in Intake, it pairs with working agreements and the RACI chart to set up how the team operates."@en ;
     spf:deliverableRequiresActivity spf:activity-defining-research-operations , spf:activity-defining-team-process , spf:activity-defining-ux-design-operations , spf:activity-leading-agile-transformation ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-psychological-safety-plan a spf:Deliverable ;
@@ -821,6 +922,7 @@ spf:deliverable-psychological-safety-plan a spf:Deliverable ;
     spf:deliverableImportance "Research ties psychological safety to how well teams perform, so planning for it directly strengthens the whole team."@en ;
     spf:deliverableRelationToDeliverables "Created in Intake alongside working agreements, it supports the trust and openness the rest of the team's work depends on."@en ;
     spf:deliverableRequiresActivity spf:activity-defining-team-working-agreements ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-seo-strategy a spf:Deliverable ;
@@ -829,6 +931,7 @@ spf:deliverable-seo-strategy a spf:Deliverable ;
     spf:deliverableImportance "Even great content helps no one if it cannot be found, so this strategy connects the product to the people looking for it."@en ;
     spf:deliverableRelationToDeliverables "Built in Implement through SEO design and optimization, it works with content, taxonomy, and the marketing plan."@en ;
     spf:deliverableRequiresActivity spf:activity-optimizing-seo , spf:activity-search-engine-optimization-seo-design ;
+    spf:deliverableMarksMilestone spf:milestone-implement ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-meeting-agendas a spf:Deliverable ;
@@ -837,6 +940,7 @@ spf:deliverable-meeting-agendas a spf:Deliverable ;
     spf:deliverableImportance "Agendas keep meetings focused and respectful of people's time, so gatherings actually accomplish something."@en ;
     spf:deliverableRelationToDeliverables "Used across all milestones when scheduling meetings, they support the project management work that keeps things moving."@en ;
     spf:deliverableRequiresActivity spf:activity-scheduling-meetings ;
+    spf:deliverableMarksMilestone spf:milestone-all-milestones ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:deliverable-agile-method a spf:Deliverable ;
@@ -845,6 +949,7 @@ spf:deliverable-agile-method a spf:Deliverable ;
     spf:deliverableImportance "Picking a method that fits the team gives everyone a shared, proven way to plan, build, and improve together."@en ;
     spf:deliverableRelationToDeliverables "Chosen in Intake, it shapes the team's process, ceremonies, and many of the other deliverables the team produces."@en ;
     spf:deliverableRequiresActivity spf:activity-choosing-an-agile-method , spf:activity-leading-agile-transformation ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-team-charter a spf:Deliverable ;
@@ -853,6 +958,7 @@ spf:deliverable-team-charter a spf:Deliverable ;
     spf:deliverableImportance "It aligns a new team on why they exist and how they will operate, giving them a shared foundation from day one."@en ;
     spf:deliverableRelationToDeliverables "Created in Intake, it sits alongside working agreements and the process map to launch the team well."@en ;
     spf:deliverableRequiresActivity spf:activity-leading-agile-transformation ;
+    spf:deliverableMarksMilestone spf:milestone-intake ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:deliverable-strategy-definition a spf:Deliverable ;
@@ -861,6 +967,7 @@ spf:deliverable-strategy-definition a spf:Deliverable ;
     spf:deliverableImportance "A clear strategy focuses effort on what will actually move things forward, instead of scattering energy."@en ;
     spf:deliverableRelationToDeliverables "Shaped in the Vision milestone through ideation, it guides the roadmap, scope, and many decisions that follow."@en ;
     spf:deliverableRequiresActivity spf:activity-rapid-ideation ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:deliverable-mission-statement a spf:Deliverable ;
@@ -869,6 +976,7 @@ spf:deliverable-mission-statement a spf:Deliverable ;
     spf:deliverableImportance "A clear mission is the central reason a nonprofit deserves to exist as more than any other business, and it anchors every later decision."@en ;
     spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
     spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://techfleet.org> .
 
 spf:deliverable-vision-statement a spf:Deliverable ;
@@ -877,6 +985,7 @@ spf:deliverable-vision-statement a spf:Deliverable ;
     spf:deliverableImportance "The vision gives the organization something concrete to move toward, so month-to-month and year-to-year plans line up behind one future."@en ;
     spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
     spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://techfleet.org> .
 
 spf:deliverable-organizational-values a spf:Deliverable ;
@@ -885,6 +994,7 @@ spf:deliverable-organizational-values a spf:Deliverable ;
     spf:deliverableImportance "Agreed values keep a growing organization and its members pointed the same way when choices get hard."@en ;
     spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
     spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://techfleet.org> .
 
 spf:deliverable-commitment-statement a spf:Deliverable ;
@@ -893,5 +1003,6 @@ spf:deliverable-commitment-statement a spf:Deliverable ;
     spf:deliverableImportance "A ten-year commitment turns the vision into a promise the organization can plan the next one, two, and five years against."@en ;
     spf:deliverableRelationToDeliverables "Shaped in the Vision milestone during the Nonprofit Strategy Definition workshop, alongside the positioning statement and overall strategy definition."@en ;
     spf:deliverableRequiresActivity spf:activity-strategy-definition ;
+    spf:deliverableMarksMilestone spf:milestone-vision ;
     rdfs:seeAlso <https://techfleet.org> .
 
