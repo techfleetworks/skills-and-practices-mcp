@@ -10,12 +10,17 @@ framework source CSV (upstream: techfleetworks/skills-and-practices-framework):
 References the schema (ontology/spf-ontology.ttl) by namespace (read_namespace).
 
 Single-source discipline is enforced here, not trusted:
-  * activity -> skill ("requires") and activity -> practice ("involves") links
-    are written ONCE, from the activity side; the inverses (skillRequiredBy,
-    practiceInvolvedInActivity) are left to owl:inverseOf.
-  * Cross-class links to classes without instances yet (deliverable, milestone,
-    tool, duty/RACI, job specialization, methodology, workshop) are DEFERRED and
-    will be wired from those classes.
+  * activity -> skill ("requires"), activity -> practice ("involves"), and
+    activity -> milestone ("reaches") links are written ONCE, from the activity
+    side; the inverses (skillRequiredBy, practiceInvolvedInActivity,
+    milestoneReachedThrough) are left to owl:inverseOf.
+  * The activity -> milestone link is OWNED from the activity's "Milestones" column.
+    The milestone side keeps a second manual copy ("Activities" in milestones.csv)
+    that has drifted on a few acknowledged edges; a drift gate pins those and fails
+    on any new disagreement. The "UNIQUE ..." columns are Baserow rollups of the
+    owner, not independent, so they are not used as a check.
+  * Remaining cross-class links to classes/links wired elsewhere (deliverable, tool,
+    duty/RACI, job specialization, methodology, workshop) are DEFERRED.
 
 Fail-closed checks run before anything is written (exit non-zero, write nothing):
   1. required prose: name, description, and the three explainer fields non-empty.
@@ -40,6 +45,8 @@ REPO_ROOT = SCRIPT_DIR.parent
 DEFAULT_ACTIVITIES = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework/activities.csv")
 DEFAULT_SKILLS_TTL = REPO_ROOT / "data" / "skills.ttl"
 DEFAULT_PRACTICES_TTL = REPO_ROOT / "data" / "practices.ttl"
+DEFAULT_MILESTONES_TTL = REPO_ROOT / "data" / "milestones.ttl"
+DEFAULT_MILESTONES_CSV = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework/milestones.csv")
 DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 DEFAULT_OUT = REPO_ROOT / "data" / "activities.ttl"
 
@@ -53,6 +60,36 @@ PROSE = [
     ("How Does the Activity Relate to Milestones and Deliverables and Workshops?", "spf:activityRelationToWork"),
     ("How To Complete the Activity", "spf:activityHowTo"),
 ]
+
+# Cross-class link activity -> milestone (spf:activityReachesMilestone). The ACTIVITY
+# side OWNS the fact (the activity's own "Milestones" column); the reverse
+# (spf:milestoneReachedThrough) is free via owl:inverseOf and is NOT stored. A blank
+# "Milestones" cell is legitimate (an activity may reach no milestone), so there is no
+# non-empty requirement here, only referential integrity.
+#
+# The milestone side's own manual "Activities" column is a SECOND, independent
+# human-entered copy of the same fact. The two were maintained separately upstream and
+# have drifted on a small set of edges. The data owner chose activity.Milestones as
+# authoritative (2026-12-08) and will reconcile Baserow; those known disagreements are
+# listed in ACCEPTED_DRIFT. The DRIFT gate below fails the build on ANY other
+# disagreement, so new drift cannot slip in silently. The milestone-side "UNIQUE
+# Activities" column is a Baserow rollup of the owner and so is NOT an independent
+# check (it cannot disagree); it is deliberately not used.
+MILE_COL = "Milestones"        # activity-side owner of activity -> milestone
+MILE_NAMECOL = "Milestone Name"
+MILE_REV_COL = "Activities"    # milestone-side independent copy (drift check only)
+
+# (activity-slug, milestone-slug) edges where activity.Milestones and
+# milestone.Activities disagree, acknowledged 2026-12-08 by the data owner (owner is
+# authoritative; to be reconciled upstream). Exactly these are tolerated; any other
+# disagreement fails the build. See the drift gate in main().
+ACCEPTED_DRIFT = {
+    ("rapid-ideation", "implement"),                        # only in owner (activity side)
+    ("card-sorting", "acceptance-testing"),                 # only in milestone side
+    ("card-sorting", "continuous-discovery"),               # only in milestone side
+    ("prototype-concept-testing", "acceptance-testing"),    # only in milestone side
+    ("prototype-concept-testing", "continuous-discovery"),  # only in milestone side
+}
 
 
 def die(msg):
@@ -107,14 +144,25 @@ def parse_learn_more(cell):
     return (label or url, url)
 
 
-def read_csv_rows(path):
+def read_csv_rows(path, namecol="Activity Name"):
     for enc in ("utf-8-sig", "cp1252"):
         try:
             with open(path, encoding=enc, newline="") as f:
-                return [r for r in csv.DictReader(f) if (r.get("Activity Name") or "").strip()], enc
+                return [r for r in csv.DictReader(f) if (r.get(namecol) or "").strip()], enc
         except UnicodeDecodeError:
             continue
     die(f"could not decode {path} as utf-8 or cp1252")
+
+
+def load_milestone_slugs(milestones_ttl):
+    """Valid activity -> milestone link targets: the Milestone individuals in the
+    BUILT data/milestones.ttl (the owned truth), read the same way skill and practice
+    slugs are. Returns bare slugs (e.g. 'implement', 'all-milestones')."""
+    slugs = set(re.findall(r"spf:milestone-([a-z0-9-]+)\s+a\s+spf:Milestone",
+                           milestones_ttl.read_text(encoding="utf-8")))
+    if not slugs:
+        die(f"no spf:Milestone individuals found in {milestones_ttl}")
+    return slugs
 
 
 def check_faithful(text, source_cell, where, violations):
@@ -129,11 +177,14 @@ def main():
     ap.add_argument("--activities-csv", type=Path, default=DEFAULT_ACTIVITIES)
     ap.add_argument("--skills-ttl", type=Path, default=DEFAULT_SKILLS_TTL)
     ap.add_argument("--practices-ttl", type=Path, default=DEFAULT_PRACTICES_TTL)
+    ap.add_argument("--milestones-ttl", type=Path, default=DEFAULT_MILESTONES_TTL)
+    ap.add_argument("--milestones-csv", type=Path, default=DEFAULT_MILESTONES_CSV)
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
-    for p in (args.activities_csv, args.skills_ttl, args.practices_ttl, args.schema):
+    for p in (args.activities_csv, args.skills_ttl, args.practices_ttl,
+              args.milestones_ttl, args.milestones_csv, args.schema):
         if not p.exists():
             die(f"input not found: {p}")
 
@@ -141,6 +192,8 @@ def main():
     activities, enc = read_csv_rows(args.activities_csv)
     if not activities:
         die("no activities found in source")
+    milestone_slugs = load_milestone_slugs(args.milestones_ttl)
+    milestones_csv, _ = read_csv_rows(args.milestones_csv, MILE_NAMECOL)
 
     skill_slugs = set(re.findall(r"spf:skill-([a-z0-9-]+)\s+a\s+spf:Skill",
                                  args.skills_ttl.read_text(encoding="utf-8")))
@@ -153,7 +206,7 @@ def main():
 
     violations, missing_prose, missing_url = [], [], []
     seen_slug = {}
-    req_total, inv_total = 0, 0
+    req_total, inv_total, mile_total = 0, 0, 0
 
     # --- validate every row before emitting anything ---
     for a in activities:
@@ -176,6 +229,11 @@ def main():
             if slug(ws(pn)) not in prac_slugs:
                 die(f"activity '{name}' involves unknown practice '{ws(pn)}'")
             inv_total += 1
+        # activity -> milestone (owned). A blank cell is legitimate; only resolve what is there.
+        for mn in split_list(a.get(MILE_COL)):
+            if slug(ws(mn)) not in milestone_slugs:
+                die(f"activity '{name}' reaches unknown milestone '{ws(mn)}'")
+            mile_total += 1
         for col, _prop in PROSE:
             check_faithful(ws(a.get(col)), a.get(col), f"{name} {col}", violations)
 
@@ -188,6 +246,28 @@ def main():
         for v in violations:
             print("  - " + v, file=sys.stderr)
         die(f"{len(violations)} prose/source mismatch(es)")
+
+    # --- drift gate: the owned link vs the milestone side's independent copy ---
+    # activity.Milestones (owned) and milestone.Activities (a second manual copy of the
+    # same fact) must agree except for the acknowledged ACCEPTED_DRIFT edges. Any other
+    # disagreement means a new, unacknowledged conflict entered the source: fail closed.
+    owner_pairs = {(slug(ws(a["Activity Name"])), slug(ws(m)))
+                   for a in activities for m in split_list(a.get(MILE_COL))}
+    mile_pairs = {(slug(ws(an)), slug(ws(m[MILE_NAMECOL])))
+                  for m in milestones_csv for an in split_list(m.get(MILE_REV_COL))}
+    drift = owner_pairs ^ mile_pairs
+    unexpected = drift - ACCEPTED_DRIFT
+    if unexpected:
+        die("activity<->milestone DRIFT beyond the acknowledged set: "
+            f"{len(unexpected)} edge(s) where activity.{MILE_COL!r} and "
+            f"milestone.{MILE_REV_COL!r} disagree and are not in ACCEPTED_DRIFT: "
+            + ", ".join(f"{a}->{m}" for a, m in sorted(unexpected))
+            + ". Reconcile the two columns in Baserow, or add to ACCEPTED_DRIFT if intended.")
+    resolved = ACCEPTED_DRIFT - drift
+    if resolved:
+        print("WARNING: ACCEPTED_DRIFT entries no longer disagree (reconciled upstream?); "
+              "remove them from ACCEPTED_DRIFT: "
+              + ", ".join(f"{a}->{m}" for a, m in sorted(resolved)), file=sys.stderr)
 
     # --- learn-more sources (one label per URL) ---
     url_label = {}
@@ -205,11 +285,13 @@ def main():
     w("#   python tools/build_activity_instances.py")
     w("# Source: activities.csv (framework data). References the schema by namespace.")
     w("#")
-    w("# Single source: activity -> skill ('requires') and activity -> practice")
-    w("# ('involves') links are written once here; the inverses are free via")
-    w("# owl:inverseOf. Cross-class links (activity -> deliverable / milestone / tool /")
-    w("# duty / job specialization / methodology / workshop) are DEFERRED and will be")
-    w("# wired from those classes.")
+    w("# Single source: activity -> skill ('requires'), activity -> practice")
+    w("# ('involves'), and activity -> milestone ('reaches') links are written once here;")
+    w("# the inverses (skillRequiredBy, practiceInvolvedInActivity, milestoneReachedThrough)")
+    w("# are free via owl:inverseOf. The activity -> milestone link is OWNED from the")
+    w("# activity's 'Milestones' column; a drift gate checks it against the milestone side.")
+    w("# Remaining cross-class links (activity -> deliverable / tool / duty / job")
+    w("# specialization / methodology / workshop) are DEFERRED and wired from those classes.")
     w("")
     w(f"@prefix spf:  <{ns}> .")
     w("@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .")
@@ -233,6 +315,8 @@ def main():
         _lab, url = parse_learn_more(a.get("Where Can I Learn More?"))
         req = [f"spf:skill-{slug(ws(sk))}" for sk in split_list(a.get("Required Hard Skills"))]
         inv = [f"spf:practice-{slug(ws(pn))}" for pn in split_list(a.get("Practices"))]
+        mil = sorted(dict.fromkeys(f"spf:milestone-{slug(ws(m))}"
+                                   for m in split_list(a.get(MILE_COL))))
 
         lines = [f"{iri} a spf:Activity ;",
                  f'    rdfs:label "{ttl_str(name)}"@en ;']
@@ -242,6 +326,8 @@ def main():
             lines.append(f"    spf:activityRequiresSkill {' , '.join(req)} ;")
         if inv:
             lines.append(f"    spf:activityInvolvesPractice {' , '.join(inv)} ;")
+        if mil:
+            lines.append(f"    spf:activityReachesMilestone {' , '.join(mil)} ;")
         lines.append(f"    rdfs:seeAlso <{url}> .")
         out.extend(lines)
         w("")
@@ -253,6 +339,8 @@ def main():
     print(f"  activities:          {len(activities)}")
     print(f"  requires-skill links: {req_total} (activity -> skill, all resolve)")
     print(f"  involves-practice:    {inv_total} (activity -> practice, all resolve)")
+    print(f"  reaches-milestone:    {mile_total} (activity -> milestone, all resolve)")
+    print(f"  milestone drift:      {len(ACCEPTED_DRIFT)} acknowledged edge(s), no others")
     print(f"  learn-more sources:   {len(url_label)}")
     print(f"  prose fields:         {len(activities) * len(PROSE)} non-empty, self-consistent")
 

@@ -2,6 +2,42 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.25.0] — DRAFT (unreleased)
+
+Activity → Milestone cross-class link added — the project milestones each activity
+reaches. First populated data for the already-declared `spf:activityReachesMilestone`
+property.
+
+- One owned link: `spf:activityReachesMilestone`, written into `data/activities.ttl`
+  from the activity's own "Milestones" column (142 links across 85 of 100 activities; a
+  blank cell is legitimate, so no non-empty requirement — only referential integrity).
+  The property and its inverse `spf:milestoneReachedThrough` were already declared in the
+  schema; no schema term is added. The reverse is never written — inverse-once, free via
+  `owl:inverseOf`.
+- Owner chosen deliberately, and a real upstream conflict surfaced. The same fact lives
+  in two independent, hand-entered columns that have drifted: the activity's "Milestones"
+  (142 edges) and the milestone's "Activities" (145 edges), disagreeing on 5 edges across
+  3 activities. The data owner chose activity."Milestones" as authoritative (2026-12-08);
+  the milestone side is to be reconciled in Baserow. The "UNIQUE …" columns are Baserow
+  rollups of the owner (they cannot disagree), so they are not used as a check.
+- **Drift gate, not a mirror gate.** Because the two manual columns genuinely disagree, a
+  hard mirror would be impossible to pass honestly (and mirroring the rollup would be
+  vacuous). Instead the build compares the owner against the milestone side's "Activities"
+  column and fails closed on any disagreement outside an explicit `ACCEPTED_DRIFT` set of
+  exactly those 5 acknowledged edges; it warns if a known edge is later reconciled
+  upstream. New, unacknowledged drift cannot slip in silently.
+- The architecture gate (`tools/check_ontology.py`) covers the link with no rule change:
+  range-checked to `spf:Milestone`, domain-checked to `spf:Activity`, stored one direction
+  only (the inverse `spf:milestoneReachedThrough` is confirmed not stored).
+- `tests/test_gates.py` gains the activity generator's first dedicated test section: a
+  control that the owned milestone link is emitted, plus a killing test for every new
+  fail-closed check — an unknown milestone value, a milestones file that types no
+  `spf:Milestone`, a new drift edge beyond `ACCEPTED_DRIFT`, and the two missing-input
+  guards. The generator's older skill/practice referential checks remain a tracked
+  (untested) backlog, exercised only via the control path.
+- Still deferred (see the generated file's header): the remaining activity cross-class
+  links — deliverable, tool, duty/RACI, job specialization, methodology, workshop.
+
 ## [0.24.0] — DRAFT (unreleased)
 
 Deliverable → Milestone cross-class link added — the project milestone each

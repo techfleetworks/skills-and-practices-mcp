@@ -19,6 +19,8 @@ Covers:
   * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
   * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
   * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
+  * tools/build_deliverable_instances.py (owned deliverable->milestone link, mirror gate)
+  * tools/build_activity_instances.py (owned activity->milestone link, drift gate)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -50,7 +52,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 311  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 319  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1556,7 +1558,7 @@ with tempfile.TemporaryDirectory() as tmp:
         must_fail(label, rc, msg, needle, wrote)
 
 # =====================================================================
-#  11. tools/build_deliverable_instances.py
+#  12. tools/build_deliverable_instances.py
 #      Focus: the owned deliverable -> milestone cross-class link and its
 #      MILESTONE MIRROR gate (the new fail-closed checks added with it). The
 #      generator's older activity-mirror / derivation gates are exercised by the
@@ -1641,6 +1643,91 @@ with tempfile.TemporaryDirectory() as tmp:
         ("milestones.ttl missing", {"remove": "milestones.ttl"}, "input not found"),
     ]:
         rc, msg, wrote = deliverable(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  13. tools/build_activity_instances.py
+#      Focus: the owned activity -> milestone cross-class link and its DRIFT gate
+#      (the activity's "Milestones" column vs the milestone side's independent
+#      "Activities" column, with an explicit ACCEPTED_DRIFT allowlist). A blank
+#      "Milestones" cell is legitimate, so that is asserted too. The generator's
+#      older skill/practice referential checks are exercised by the CONTROL path;
+#      their own planted-violation cases are a separate backlog.
+# =====================================================================
+print("build_activity_instances.py")
+
+ACT_GEN = REPO / "tools" / "build_activity_instances.py"
+ACT_BASE = {
+    "Activity Name": "Test Activity",
+    "Activity Description": "d",
+    "Why Is This Activity Important?": "i",
+    "How Does the Activity Relate to Milestones and Deliverables and Workshops?": "r",
+    "How To Complete the Activity": "h",
+    "Where Can I Learn More?": "ref https://example.com/x",
+    "Required Hard Skills": "One",
+    "Practices": "P",
+    "Milestones": "M One",
+}
+ACT_COLS = list(ACT_BASE)
+ACT_TTL = {
+    "skills.ttl": P + "spf:skill-one a spf:Skill .\n",
+    "practices.ttl": P + "spf:practice-p a spf:Practice .\n",
+    "milestones.ttl": P + "spf:milestone-m-one a spf:Milestone .\n",
+}
+ACT_MILE_REV = [{"Milestone Name": "M One", "Activities": "Test Activity"}]
+
+
+def activity(tmp, rows=None, drop=None, ttl=None, mile_rows=None, remove=None,
+             schema_text=None, **over):
+    d = Path(tmp)
+    for n, t in dict(ACT_TTL, **(ttl or {})).items():
+        (d / n).write_text(t, encoding="utf-8")
+    if rows is None:
+        rows = [dict(ACT_BASE, **over)]
+    write_csv(d / "activities.csv", [c for c in ACT_COLS if c != drop], rows)
+    write_csv(d / "milestones.csv", ["Milestone Name", "Activities"],
+              ACT_MILE_REV if mile_rows is None else mile_rows)
+    if remove:
+        (d / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = d / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = d / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([ACT_GEN, "--activities-csv", d / "activities.csv",
+                   "--skills-ttl", d / "skills.ttl", "--practices-ttl", d / "practices.ttl",
+                   "--milestones-ttl", d / "milestones.ttl", "--milestones-csv", d / "milestones.csv",
+                   "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = activity(tmp)
+    check(rc == 0 and wrote, "CONTROL valid activity -> exit 0 + file", msg)
+    ctrl = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:activity-test-activity a spf:Activity" in ctrl
+          and "spf:activityReachesMilestone spf:milestone-m-one" in ctrl,
+          "CONTROL emits an Activity with its owned milestone link", ctrl[-400:])
+    # A blank "Milestones" cell is legitimate (an activity may reach no milestone):
+    # exit 0, and no reaches link is emitted. Milestone side cleared so no drift.
+    rc, msg, wrote = activity(tmp, Milestones="",
+                              mile_rows=[{"Milestone Name": "M One", "Activities": ""}])
+    blank = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else "activityReachesMilestone"
+    check(rc == 0 and wrote and "spf:activityReachesMilestone" not in blank,
+          "blank Milestones allowed -> exit 0, no reaches link", msg)
+    for label, kw, needle in [
+        ("reaches unknown milestone", {"Milestones": "Nope"}, "unknown milestone"),
+        ("drift beyond accepted set",
+         {"mile_rows": [{"Milestone Name": "M One",
+                         "Activities": "Test Activity, Ghost Activity"}]},
+         "DRIFT beyond the acknowledged set"),
+        ("milestones.ttl types no Milestone", {"ttl": {"milestones.ttl": P}},
+         "no spf:Milestone individuals"),
+        ("milestones.csv missing", {"remove": "milestones.csv"}, "input not found"),
+        ("milestones.ttl missing", {"remove": "milestones.ttl"}, "input not found"),
+    ]:
+        rc, msg, wrote = activity(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
