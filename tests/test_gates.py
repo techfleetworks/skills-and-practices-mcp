@@ -1651,7 +1651,8 @@ with tempfile.TemporaryDirectory() as tmp:
 #  13. tools/build_activity_instances.py
 #      Focus: the owned activity -> milestone cross-class link and its DRIFT gate
 #      (the activity's "Milestones" column vs the milestone side's independent
-#      "Activities" column, with an explicit ACCEPTED_DRIFT allowlist). A blank
+#      "Activities" column; the two were reconciled upstream 2026-12-09 and must now
+#      agree EXACTLY, so any disagreement fails the build). A blank
 #      "Milestones" cell is legitimate, so that is asserted too. The generator's
 #      older skill/practice referential checks are exercised by the CONTROL path;
 #      their own planted-violation cases are a separate backlog.
@@ -1720,10 +1721,10 @@ with tempfile.TemporaryDirectory() as tmp:
           "blank Milestones allowed -> exit 0, no reaches link", msg)
     for label, kw, needle in [
         ("reaches unknown milestone", {"Milestones": "Nope"}, "unknown milestone"),
-        ("drift beyond accepted set",
+        ("any activity<->milestone drift fails (no allowlist)",
          {"mile_rows": [{"Milestone Name": "M One",
                          "Activities": "Test Activity, Ghost Activity"}]},
-         "DRIFT beyond the acknowledged set"),
+         "activity<->milestone DRIFT"),
         ("milestones.ttl types no Milestone", {"ttl": {"milestones.ttl": P}},
          "no spf:Milestone individuals"),
         ("milestones.csv missing", {"remove": "milestones.csv"}, "input not found"),

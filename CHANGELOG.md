@@ -2,6 +2,31 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.27.0] — DRAFT (unreleased)
+
+Activity ↔ Milestone drift reconciled upstream; the drift gate is now strict. No data
+rows or schema terms changed — this is a build-integrity cleanup following the Baserow
+reconciliation.
+
+- The activity → milestone link (`spf:activityReachesMilestone`, added in 0.25.0) is
+  owned by the activity's own `Milestones` column; the milestone side keeps a second
+  manual copy (`Activities` in `milestones.csv`). In 0.25.0 the two disagreed on 5
+  acknowledged edges, tolerated by an `ACCEPTED_DRIFT` allowlist.
+- Those 5 edges were reconciled in Baserow on 2026-12-09 (the milestone side was
+  conformed to the authoritative activity side): Implement +Rapid Ideation; Acceptance
+  Testing and Continuous Discovery each −Card Sorting and −Prototype Concept Testing.
+  Both columns now hold the same 142 edges.
+- `tools/build_activity_instances.py`: the `ACCEPTED_DRIFT` allowlist (and its
+  "reconciled upstream" warning branch) is **removed**. The drift gate now fails the
+  build on **any** disagreement between `activity.Milestones` and `milestone.Activities`,
+  so the two copies cannot silently diverge again.
+- `data/activities.ttl` is unchanged (it was already built from the authoritative
+  `activity.Milestones` column, 142 edges). `tests/test_gates.py` section 13 updated to
+  match the stricter gate (the planted-drift killing test still fails closed).
+- Note: this strict gate enforces two manual columns staying in exact sync, which is a
+  single-source smell; the clean long-term fix is to derive `milestone.Activities` from
+  `activity.Milestones` upstream and drop the manual copy.
+
 ## [0.26.0] — DRAFT (unreleased)
 
 Job Specialization class instance data added — the 23 job specializations, each with
