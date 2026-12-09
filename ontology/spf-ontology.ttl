@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.25.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.26.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.25.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.26.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -1088,6 +1088,35 @@ spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"
 spf:industryCommonJobTitles a owl:DatatypeProperty ; rdfs:label "industry common job titles"@en ;
     skos:definition "The job titles commonly found in this industry, as a prose list."@en ;
     rdfs:domain spf:JobIndustry .
+
+#################################################################
+#  JOB SPECIALIZATION ATTRIBUTES (added 0.26.0)
+#  A job specialization is a focused subject-matter area of expertise. This pass
+#  models each specialization's OWN written facts only: its name (rdfs:label),
+#  what makes it unique (rdfs:comment, present for 20 of the 23 rows), and the
+#  broad tech job category it sits in (spf:specializationTechJobCategory).
+#  Instances live in data/job-specializations.ttl; spf:JobSpecialization is
+#  already declared above (with a source definition).
+#
+#  The tech job category is stored as a short literal tag (User Experience,
+#  Engineering, Product Management, ...), NOT as structured individuals — the
+#  category vocabulary is not yet settled. A source cell that names two
+#  categories ("Operations, Product Management") is split into two values, so the
+#  property is multi-valued; 3 rows leave it blank.
+#
+#  DEFERRED, by decision, to later cross-class link passes: every cross-class
+#  link. The source carries roles/positions in THREE disagreeing columns
+#  ("Roles", "Roles 2", "Related Tech Fleet Positions"), the specialization tasks
+#  (Activity individuals), and the project types (ProjectType individuals). The
+#  schema already declares the specialization cross-class properties
+#  (specializationBuiltOnSkill, specializationComprisesDuty,
+#  specializationProducesDeliverable, specializationUsesTool, specializationWithin,
+#  specializationAdjacentTo); they stay unpopulated until a later pass settles the
+#  role modeling.
+#################################################################
+spf:specializationTechJobCategory a owl:DatatypeProperty ; rdfs:label "specialization tech job category"@en ;
+    skos:definition "The broad tech job category a specialization sits in, as a short label; a specialization that spans two categories carries two values."@en ;
+    rdfs:domain spf:JobSpecialization .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
