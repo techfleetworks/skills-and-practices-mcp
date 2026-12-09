@@ -21,6 +21,8 @@ Covers:
   * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
   * tools/build_deliverable_instances.py (owned deliverable->milestone link, mirror gate)
   * tools/build_activity_instances.py (owned activity->milestone link, drift gate)
+  * tools/build_jobspecialization_instances.py (self-owned facts, optional comment,
+    optional multi-valued tech job category)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -52,7 +54,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 319  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 337  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1728,6 +1730,132 @@ with tempfile.TemporaryDirectory() as tmp:
         ("milestones.ttl missing", {"remove": "milestones.ttl"}, "input not found"),
     ]:
         rc, msg, wrote = activity(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  14. tools/build_jobspecialization_instances.py
+#      Self-owned facts only: label (required), description (OPTIONAL ->
+#      rdfs:comment), tech job category (OPTIONAL, multi-valued -> split on
+#      comma). Controls prove the optional/multi behaviour; killing tests prove
+#      every fail-closed guard fires.
+# =====================================================================
+print("build_jobspecialization_instances.py")
+
+JS_GEN = REPO / "tools" / "build_jobspecialization_instances.py"
+JS_COLS = ["Specialization Name", "Data Type",
+           "What Makes This Specialization Unique?", "Tech Job Category"]
+JS_PROSE_DECL = ('spf:specializationTechJobCategory a owl:DatatypeProperty ; '
+                 'rdfs:label "specialization tech job category"')
+JS_DOMAIN = ('skos:definition "The broad tech job category a specialization sits in, '
+             'as a short label; a specialization that spans two categories carries two values."@en ;\n'
+             '    rdfs:domain spf:JobSpecialization .')
+
+
+def js_row(name="Qualitative UX Research", dtype="Job Specialization",
+           desc="what makes it unique", cat="User Experience"):
+    return {"Specialization Name": name, "Data Type": dtype,
+            "What Makes This Specialization Unique?": desc, "Tech Job Category": cat}
+
+
+def js_base():
+    return [js_row("Qualitative UX Research"), js_row("Interaction Design")]
+
+
+def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "job_specializations.csv", [c for c in JS_COLS if c != drop],
+              js_base() if rows is None else rows)
+    if raw is not None:
+        (src / "job_specializations.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([JS_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = js(tmp)
+    check(rc == 0 and wrote, "CONTROL valid job specializations -> exit 0 + file", msg)
+    # Read the DATA BODY only (the generated header comment names these predicates,
+    # so a whole-file substring check would false-match the banner, not the triples).
+    def body_of(path):
+        text = Path(path).read_text(encoding="utf-8")
+        return "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
+
+    ctrl_body = body_of(Path(tmp) / "out.ttl") if wrote else ""
+    check("spf:job-specialization-qualitative-ux-research a spf:JobSpecialization" in ctrl_body
+          and 'rdfs:comment' in ctrl_body
+          and 'spf:specializationTechJobCategory "User Experience"@en' in ctrl_body,
+          "CONTROL emits a JobSpecialization with label, comment, category", ctrl_body[-400:])
+
+    # OPTIONAL description: blank is legitimate -> exit 0, no rdfs:comment emitted.
+    rc, msg, wrote = js(tmp, rows=[js_row("Qualitative UX Research", desc=""),
+                                   js_row("Interaction Design", desc="")])
+    blank_desc = body_of(Path(tmp) / "out.ttl") if wrote else "rdfs:comment"
+    check(rc == 0 and wrote and "rdfs:comment" not in blank_desc
+          and "spf:job-specialization-qualitative-ux-research" in blank_desc,
+          "blank unique-description -> exit 0, no rdfs:comment emitted", msg)
+
+    # OPTIONAL category: blank is legitimate -> exit 0, no category triple
+    rc, msg, wrote = js(tmp, rows=[js_row("Qualitative UX Research", cat=""),
+                                   js_row("Interaction Design", cat="")])
+    blank_cat = body_of(Path(tmp) / "out.ttl") if wrote else "specializationTechJobCategory"
+    check(rc == 0 and wrote and "specializationTechJobCategory" not in blank_cat,
+          "blank tech job category -> exit 0, no category triple emitted", msg)
+
+    # multi-valued category: a comma-joined cell is split into two values
+    rc, msg, wrote = js(tmp, rows=[js_row("Product Operations", cat="Operations, Product Management"),
+                                   js_row("Interaction Design")])
+    multi = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check(rc == 0 and wrote
+          and 'spf:specializationTechJobCategory "Operations"@en , "Product Management"@en' in multi,
+          "multi-valued category split on comma into two values", multi[-400:])
+
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "job_specializations.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:JobSpecialization a owl:Class",
+                              "spf:JobSpecialization a owl:Thing")},
+         "as an owl:Class"),
+        ("schema category field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, JS_PROSE_DECL,
+                              JS_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:specializationTechJobCategory as an owl:DatatypeProperty"),
+        ("schema category field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, JS_DOMAIN,
+                              JS_DOMAIN.replace(" ;\n    rdfs:domain spf:JobSpecialization", ""))},
+         "must have rdfs:domain spf:JobSpecialization"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed", {"drop": "Tech Job Category"},
+         "is missing consumed column"),
+        ("Data Type not Job Specialization",
+         {"rows": [dict(js_row("Qualitative UX Research"), **{"Data Type": "Workshop"}),
+                   js_row("Interaction Design")]}, "expected 'Job Specialization'"),
+        ("name slugs to empty", {"rows": [js_row("!!!"), js_row("Interaction Design")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [js_row("UX!"), js_row("UX?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(js_row("Qualitative UX Research"), **{"Specialization Name": ""}),
+                   js_row("Interaction Design")]}, "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Specialization Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = js(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
