@@ -4,11 +4,16 @@
 #   python tools/build_companytype_instances.py
 # Source: company_type.csv (framework data). References the schema by namespace.
 #
-# This pass stores each company type's OWN written facts only: its name
-# (rdfs:label). The source's "Work Type Description" column is blank for every
-# row, so no rdfs:comment is written (the class-level definition is in the
-# schema). Every CROSS-CLASS link (key project deliverables, stakeholders) is
-# DEFERRED; see the schema's COMPANY TYPE ATTRIBUTES note.
+# Each company type stores its name (rdfs:label) and two context links it OWNS:
+#   spf:companyTypeKeyDeliverable       (-> Deliverable, from the source's
+#                                        "Key Project Deliverables for This
+#                                        Environment")
+#   spf:companyTypeWorksWithStakeholder (-> Stakeholder, from "Stakeholders")
+# Both reverses are free via owl:inverseOf and are NOT stored. The source's
+# "Work Type Description" column is blank for every row, so no rdfs:comment is
+# written. Each link's second source copy (deliverables.csv "Company Type",
+# stakeholders.csv "Relevant Company Types") is used only to mirror-check the
+# owned link, never written.
 
 @prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -18,14 +23,22 @@
 #  Company types (4)
 #################################################################
 spf:company-type-in-house-company a spf:CompanyType ;
-    rdfs:label "In-house Company"@en .
+    rdfs:label "In-house Company"@en ;
+    spf:companyTypeKeyDeliverable spf:deliverable-business-plan , spf:deliverable-go-to-market-plan ;
+    spf:companyTypeWorksWithStakeholder spf:stakeholder-cross-functional-stakeholder , spf:stakeholder-customer , spf:stakeholder-end-user , spf:stakeholder-internal-teammate .
 
 spf:company-type-agency a spf:CompanyType ;
-    rdfs:label "Agency"@en .
+    rdfs:label "Agency"@en ;
+    spf:companyTypeKeyDeliverable spf:deliverable-project-hand-off , spf:deliverable-statement-of-work ;
+    spf:companyTypeWorksWithStakeholder spf:stakeholder-client , spf:stakeholder-cross-functional-stakeholder , spf:stakeholder-customer , spf:stakeholder-end-user , spf:stakeholder-internal-teammate .
 
 spf:company-type-freelance-and-consulting a spf:CompanyType ;
-    rdfs:label "Freelance and Consulting"@en .
+    rdfs:label "Freelance and Consulting"@en ;
+    spf:companyTypeKeyDeliverable spf:deliverable-project-hand-off , spf:deliverable-statement-of-work ;
+    spf:companyTypeWorksWithStakeholder spf:stakeholder-client , spf:stakeholder-customer , spf:stakeholder-end-user .
 
 spf:company-type-startup a spf:CompanyType ;
-    rdfs:label "Startup"@en .
+    rdfs:label "Startup"@en ;
+    spf:companyTypeKeyDeliverable spf:deliverable-pitch-deck ;
+    spf:companyTypeWorksWithStakeholder spf:stakeholder-cross-functional-stakeholder , spf:stakeholder-customer , spf:stakeholder-end-user , spf:stakeholder-internal-teammate .
 

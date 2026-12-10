@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.28.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.29.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.28.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.29.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -1057,13 +1057,35 @@ spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"
 #  empty for every row, so no rdfs:comment is written. The name is the only
 #  self-owned fact. (If that column is filled upstream later, add rdfs:comment.)
 #
-#  DEFERRED, by decision, to a later pass: every cross-class link — the key
-#  project deliverables for the environment ("Key Project Deliverables for This
-#  Environment") and the stakeholders a company type works with. The Stakeholder
-#  class is built (data/stakeholders.ttl, 0.28.0), but the company-type<->stakeholder
-#  link has two disagreeing source copies to reconcile first, so it stays DEFERRED;
-#  the weak "company type shapes which X matters" family is still PENDING below.
+#  CROSS-CLASS LINKS (added 0.29.0): two context links are now built from
+#  company_type.csv, which OWNS both:
+#    - spf:companyTypeKeyDeliverable (CompanyType -> Deliverable), from "Key
+#      Project Deliverables for This Environment" (7 edges). The reverse
+#      spf:deliverableKeyForCompanyType is free via owl:inverseOf, not stored.
+#    - spf:companyTypeWorksWithStakeholder (CompanyType -> Stakeholder), from
+#      "Stakeholders" (16 edges). The reverse spf:stakeholderRelevantToCompanyType
+#      is free via owl:inverseOf, not stored.
+#  Each link has a SECOND source copy that AGREES exactly today, used only to
+#  MIRROR-check the owned link, never written: deliverables.csv "Company Type"
+#  mirrors the deliverable link, and stakeholders.csv "Relevant Company Types"
+#  mirrors the stakeholder link. The generator fails closed on any disagreement
+#  (the two copies cannot silently diverge) and on any name that does not resolve
+#  to a built Deliverable / Stakeholder individual.
+#
+#  Still DEFERRED: the weak "company type shapes which X matters" family is PENDING
+#  below.
 #################################################################
+spf:companyTypeKeyDeliverable a owl:ObjectProperty ; rdfs:label "key deliverable"@en ;
+    skos:definition "The key project deliverables typically produced in this type of company's environment."@en ;
+    rdfs:domain spf:CompanyType ; rdfs:range spf:Deliverable ;
+    owl:inverseOf spf:deliverableKeyForCompanyType .
+spf:deliverableKeyForCompanyType a owl:ObjectProperty ; rdfs:label "key deliverable for company type"@en .
+
+spf:companyTypeWorksWithStakeholder a owl:ObjectProperty ; rdfs:label "works with stakeholder"@en ;
+    skos:definition "The stakeholders this type of company's environment typically works with."@en ;
+    rdfs:domain spf:CompanyType ; rdfs:range spf:Stakeholder ;
+    owl:inverseOf spf:stakeholderRelevantToCompanyType .
+spf:stakeholderRelevantToCompanyType a owl:ObjectProperty ; rdfs:label "relevant to company type"@en .
 
 #################################################################
 #  JOB INDUSTRY ATTRIBUTES                            (added 0.21.0)

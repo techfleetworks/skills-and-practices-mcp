@@ -2,6 +2,33 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.29.0] — DRAFT (unreleased)
+
+Company-type context links added — the first cross-class step of the deep-reasoning
+serving layer's company-type axis. `company_type.csv` owns both links; each has a
+second source copy that agrees exactly today and is used only to mirror-check.
+
+- Two new object-property pairs in the schema:
+  - `spf:companyTypeKeyDeliverable` (CompanyType → Deliverable), inverse
+    `spf:deliverableKeyForCompanyType`. Populated from "Key Project Deliverables for
+    This Environment" (7 edges). Reverse free via `owl:inverseOf`, not stored.
+  - `spf:companyTypeWorksWithStakeholder` (CompanyType → Stakeholder), inverse
+    `spf:stakeholderRelevantToCompanyType`. Populated from "Stakeholders" (16 edges).
+    Reverse free via `owl:inverseOf`, not stored.
+- `tools/build_companytype_instances.py` extended to populate both links into
+  `data/company-types.ttl` and to enforce, fail-closed before any write: referential
+  integrity (every named deliverable/stakeholder resolves to a built individual) and
+  **two exact MIRROR gates** — the company-type side must equal `deliverables.csv`
+  "Company Type" (7=7) and `stakeholders.csv` "Relevant Company Types" (16=16)
+  respectively. A disagreement (the owned fact having two stories) stops the build.
+  Both copies agree today, so a hard mirror is honest; this is the Deliverable →
+  Milestone pattern, not the Activity → Milestone drift-allowlist (which is only for
+  copies that cannot be reconciled).
+- Schema: `COMPANY TYPE ATTRIBUTES` note updated (the two links are now built; the
+  earlier note that the stakeholder copies "disagree" was wrong — they agree exactly).
+  `tests/test_gates.py` section 10 extended (schema-shape, referential, and both
+  mirror-gate killing tests); `FLOOR` raised.
+
 ## [0.28.0] — DRAFT (unreleased)
 
 Stakeholder class instance data (A-Box) added — the first step toward the company-type
