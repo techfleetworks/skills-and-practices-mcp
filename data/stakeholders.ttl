@@ -1,0 +1,35 @@
+# Skills and Practices Framework — Stakeholder-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_stakeholder_instances.py
+# Source: stakeholders.csv (framework data). References the schema by namespace.
+#
+# This pass stores each stakeholder's OWN written facts only: its name
+# (rdfs:label) and, when present, its description (rdfs:comment; blank for all
+# 5 rows today, so none is written yet). Every CROSS-CLASS link (relevant
+# company types, deliverables, workshops) is DEFERRED; the company-type link
+# has two disagreeing source copies to reconcile. See the schema's STAKEHOLDER
+# ATTRIBUTES note.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Stakeholders (5)
+#################################################################
+spf:stakeholder-client a spf:Stakeholder ;
+    rdfs:label "Client"@en .
+
+spf:stakeholder-end-user a spf:Stakeholder ;
+    rdfs:label "End-user"@en .
+
+spf:stakeholder-internal-teammate a spf:Stakeholder ;
+    rdfs:label "Internal Teammate"@en .
+
+spf:stakeholder-cross-functional-stakeholder a spf:Stakeholder ;
+    rdfs:label "Cross-functional Stakeholder"@en .
+
+spf:stakeholder-customer a spf:Stakeholder ;
+    rdfs:label "Customer"@en .
+
