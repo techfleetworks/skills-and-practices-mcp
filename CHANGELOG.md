@@ -2,6 +2,32 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.28.0] — DRAFT (unreleased)
+
+Stakeholder class instance data (A-Box) added — the first step toward the company-type
+context layer (a stakeholder is a party the work serves or answers to).
+
+- New `tools/build_stakeholder_instances.py` builds `data/stakeholders.ttl` from the
+  framework source `stakeholders.csv`: 5 stakeholders (Client, End-user, Internal
+  Teammate, Cross-functional Stakeholder, Customer), each with its own name
+  (`rdfs:label`) only. `spf:Stakeholder` was already declared in the schema (it is the
+  range of `spf:serves` / `spf:servedBy` and `spf:stakeholderBalancedAgainst`), so no
+  new term is added.
+- Label-only today: the source's `Stakeholder Description` column is blank for all 5
+  rows, so no `rdfs:comment` is written. The generator reads that column, so a later
+  upstream fill is captured on the next rebuild with no code change.
+- This source has no `Data Type` column (unlike company-type and job-specialization),
+  so file identity is guarded by requiring the stakeholder-specific `Stakeholder
+  Description` column instead of a Data Type value.
+- DEFERRED to later cross-class link passes: every cross-class link — relevant company
+  types, deliverables, and workshops. The company-type ↔ stakeholder link has **two
+  disagreeing source copies** (`stakeholders."Relevant Company Types"` vs
+  `company_type."Stakeholders"`); that pass will pick one owner and drift-gate the
+  other, exactly as activity ↔ milestone was settled in 0.27.0.
+- Schema: added a `STAKEHOLDER ATTRIBUTES` note; updated the `COMPANY TYPE ATTRIBUTES`
+  note (the Stakeholder class is now built). `tests/test_gates.py`: added a generator
+  test section (fail-closed gates, label-only, no `rdfs:comment`).
+
 ## [0.27.0] — DRAFT (unreleased)
 
 Activity ↔ Milestone drift reconciled upstream; the drift gate is now strict. No data

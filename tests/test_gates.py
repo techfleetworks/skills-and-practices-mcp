@@ -23,6 +23,8 @@ Covers:
   * tools/build_activity_instances.py (owned activity->milestone link, drift gate)
   * tools/build_jobspecialization_instances.py (self-owned facts, optional comment,
     optional multi-valued tech job category)
+  * tools/build_stakeholder_instances.py (self-owned facts, label-only, optional
+    comment, no Data Type column -> description column is the file-identity guard)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -54,7 +56,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 337  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 350  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1858,6 +1860,99 @@ with tempfile.TemporaryDirectory() as tmp:
     ]:
         rc, msg, wrote = js(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  15. tools/build_stakeholder_instances.py
+#      Self-owned facts only: label (required), description (OPTIONAL ->
+#      rdfs:comment; blank for all 5 real rows today). No "Data Type" column in
+#      this source, so file identity is guarded by requiring the stakeholder-
+#      specific "Stakeholder Description" column (the consumed-column test proves
+#      that guard fires). Killing tests prove every fail-closed guard.
+# =====================================================================
+print("build_stakeholder_instances.py")
+
+SH_GEN = REPO / "tools" / "build_stakeholder_instances.py"
+SH_COLS = ["Name", "Stakeholder Description"]
+
+
+def sh_row(name="Client", desc="a party the work serves or answers to"):
+    return {"Name": name, "Stakeholder Description": desc}
+
+
+def sh_base():
+    return [sh_row("Client"), sh_row("End-user")]
+
+
+def sh(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "stakeholders.csv", [c for c in SH_COLS if c != drop],
+              sh_base() if rows is None else rows)
+    if raw is not None:
+        (src / "stakeholders.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([SH_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    # The generated header comment names the class, so read the DATA BODY only for
+    # substring checks (a whole-file check would false-match the banner).
+    def sh_body(path):
+        text = Path(path).read_text(encoding="utf-8")
+        return "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
+
+    rc, msg, wrote = sh(tmp)
+    check(rc == 0 and wrote, "CONTROL valid stakeholders -> exit 0 + file", msg)
+    ctrl_body = sh_body(Path(tmp) / "out.ttl") if wrote else ""
+    check("spf:stakeholder-client a spf:Stakeholder" in ctrl_body
+          and 'rdfs:comment' in ctrl_body,
+          "CONTROL (desc present) emits a Stakeholder with label and rdfs:comment",
+          ctrl_body[-400:])
+
+    # OPTIONAL description: blank is legitimate (the real case) -> exit 0, no comment.
+    rc, msg, wrote = sh(tmp, rows=[sh_row("Client", desc=""), sh_row("End-user", desc="")])
+    blank_desc = sh_body(Path(tmp) / "out.ttl") if wrote else "rdfs:comment"
+    check(rc == 0 and wrote and "rdfs:comment" not in blank_desc
+          and "spf:stakeholder-client a spf:Stakeholder" in blank_desc,
+          "blank description -> exit 0, label only, no rdfs:comment emitted", msg)
+
+    for label, kw, needle in [
+        ("source csv missing", {"remove": "stakeholders.csv"}, "input not found"),
+        ("schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:Stakeholder a owl:Class",
+                              "spf:Stakeholder a owl:Thing")},
+         "as an owl:Class"),
+        ("schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("header-only file", {"rows": []}, "has no rows"),
+        ("consumed column removed (file-identity guard)", {"drop": "Stakeholder Description"},
+         "is missing consumed column"),
+        ("name slugs to empty", {"rows": [sh_row("!!!"), sh_row("End-user")]},
+         "produces an empty slug"),
+        ("two names collide to one slug",
+         {"rows": [sh_row("Client!"), sh_row("Client?")]}, "collide to one slug"),
+        ("row with data but a blank name",
+         {"rows": [dict(sh_row("Client"), **{"Name": ""}), sh_row("End-user")]},
+         "row has data but a blank"),
+        ("undecodable file",
+         {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+    ]:
+        rc, msg, wrote = sh(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
 if ran < FLOOR:  # fail closed: a harness that silently ran few cases is not a pass
