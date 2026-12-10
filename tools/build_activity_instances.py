@@ -15,9 +15,10 @@ Single-source discipline is enforced here, not trusted:
     side; the inverses (skillRequiredBy, practiceInvolvedInActivity,
     milestoneReachedThrough) are left to owl:inverseOf.
   * The activity -> milestone link is OWNED from the activity's "Milestones" column.
-    The milestone side keeps a second manual copy ("Activities" in milestones.csv)
-    that has drifted on a few acknowledged edges; a drift gate pins those and fails
-    on any new disagreement. The "UNIQUE ..." columns are Baserow rollups of the
+    The milestone side keeps a second manual copy ("Activities" in milestones.csv);
+    the two were reconciled upstream (2026-12-09) and a drift gate now fails the build
+    on ANY disagreement between them, so they cannot silently diverge again. The
+    "UNIQUE ..." columns are Baserow rollups of the
     owner, not independent, so they are not used as a check.
   * Remaining cross-class links to classes/links wired elsewhere (deliverable, tool,
     duty/RACI, job specialization, methodology, workshop) are DEFERRED.
@@ -69,27 +70,16 @@ PROSE = [
 #
 # The milestone side's own manual "Activities" column is a SECOND, independent
 # human-entered copy of the same fact. The two were maintained separately upstream and
-# have drifted on a small set of edges. The data owner chose activity.Milestones as
-# authoritative (2026-12-08) and will reconcile Baserow; those known disagreements are
-# listed in ACCEPTED_DRIFT. The DRIFT gate below fails the build on ANY other
-# disagreement, so new drift cannot slip in silently. The milestone-side "UNIQUE
-# Activities" column is a Baserow rollup of the owner and so is NOT an independent
-# check (it cannot disagree); it is deliberately not used.
+# had drifted on a small set of edges. The data owner chose activity.Milestones as
+# authoritative (2026-12-08) and reconciled the milestone side to it in Baserow
+# (2026-12-09), so the two columns now agree exactly. The DRIFT gate below therefore
+# fails the build on ANY disagreement (no edges are tolerated), so a future divergence
+# cannot slip in silently. The milestone-side "UNIQUE Activities" column is a Baserow
+# rollup of the owner and so is NOT an independent check (it cannot disagree); it is
+# deliberately not used.
 MILE_COL = "Milestones"        # activity-side owner of activity -> milestone
 MILE_NAMECOL = "Milestone Name"
 MILE_REV_COL = "Activities"    # milestone-side independent copy (drift check only)
-
-# (activity-slug, milestone-slug) edges where activity.Milestones and
-# milestone.Activities disagree, acknowledged 2026-12-08 by the data owner (owner is
-# authoritative; to be reconciled upstream). Exactly these are tolerated; any other
-# disagreement fails the build. See the drift gate in main().
-ACCEPTED_DRIFT = {
-    ("rapid-ideation", "implement"),                        # only in owner (activity side)
-    ("card-sorting", "acceptance-testing"),                 # only in milestone side
-    ("card-sorting", "continuous-discovery"),               # only in milestone side
-    ("prototype-concept-testing", "acceptance-testing"),    # only in milestone side
-    ("prototype-concept-testing", "continuous-discovery"),  # only in milestone side
-}
 
 
 def die(msg):
@@ -249,25 +239,19 @@ def main():
 
     # --- drift gate: the owned link vs the milestone side's independent copy ---
     # activity.Milestones (owned) and milestone.Activities (a second manual copy of the
-    # same fact) must agree except for the acknowledged ACCEPTED_DRIFT edges. Any other
-    # disagreement means a new, unacknowledged conflict entered the source: fail closed.
+    # same fact) were reconciled upstream (2026-12-09) and must now agree EXACTLY. Any
+    # disagreement means a new conflict entered the source: fail closed.
     owner_pairs = {(slug(ws(a["Activity Name"])), slug(ws(m)))
                    for a in activities for m in split_list(a.get(MILE_COL))}
     mile_pairs = {(slug(ws(an)), slug(ws(m[MILE_NAMECOL])))
                   for m in milestones_csv for an in split_list(m.get(MILE_REV_COL))}
     drift = owner_pairs ^ mile_pairs
-    unexpected = drift - ACCEPTED_DRIFT
-    if unexpected:
-        die("activity<->milestone DRIFT beyond the acknowledged set: "
-            f"{len(unexpected)} edge(s) where activity.{MILE_COL!r} and "
-            f"milestone.{MILE_REV_COL!r} disagree and are not in ACCEPTED_DRIFT: "
-            + ", ".join(f"{a}->{m}" for a, m in sorted(unexpected))
-            + ". Reconcile the two columns in Baserow, or add to ACCEPTED_DRIFT if intended.")
-    resolved = ACCEPTED_DRIFT - drift
-    if resolved:
-        print("WARNING: ACCEPTED_DRIFT entries no longer disagree (reconciled upstream?); "
-              "remove them from ACCEPTED_DRIFT: "
-              + ", ".join(f"{a}->{m}" for a, m in sorted(resolved)), file=sys.stderr)
+    if drift:
+        die("activity<->milestone DRIFT: "
+            f"{len(drift)} edge(s) where activity.{MILE_COL!r} and "
+            f"milestone.{MILE_REV_COL!r} disagree: "
+            + ", ".join(f"{a}->{m}" for a, m in sorted(drift))
+            + ". Reconcile the two columns in Baserow so they match exactly.")
 
     # --- learn-more sources (one label per URL) ---
     url_label = {}
@@ -340,7 +324,7 @@ def main():
     print(f"  requires-skill links: {req_total} (activity -> skill, all resolve)")
     print(f"  involves-practice:    {inv_total} (activity -> practice, all resolve)")
     print(f"  reaches-milestone:    {mile_total} (activity -> milestone, all resolve)")
-    print(f"  milestone drift:      {len(ACCEPTED_DRIFT)} acknowledged edge(s), no others")
+    print("  milestone drift:      0 (activity.Milestones == milestone.Activities exactly)")
     print(f"  learn-more sources:   {len(url_label)}")
     print(f"  prose fields:         {len(activities) * len(PROSE)} non-empty, self-consistent")
 
