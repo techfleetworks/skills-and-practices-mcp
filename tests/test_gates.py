@@ -18,7 +18,8 @@ Covers:
     methodology->jobfunction roles link via a curated map + known-unmapped allowlist)
   * tools/build_milestone_instances.py (fail-closed gates, learn-more parsing, ordering)
   * tools/build_projecttype_instances.py (fail-closed gates, blank-type export quirk)
-  * tools/build_companytype_instances.py (fail-closed gates, label-only, no description)
+  * tools/build_companytype_instances.py (label + owned deliverable/stakeholder
+    context links, each mirror-gated against its second source copy)
   * tools/build_deliverable_instances.py (owned deliverable->milestone link, mirror gate)
   * tools/build_activity_instances.py (owned activity->milestone link, drift gate)
   * tools/build_jobspecialization_instances.py (self-owned facts, optional comment,
@@ -56,7 +57,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 350  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 368  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1394,38 +1395,83 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # =====================================================================
 #  10. tools/build_companytype_instances.py
+#      Self-owned label + two OWNED context links (companyTypeKeyDeliverable ->
+#      Deliverable, companyTypeWorksWithStakeholder -> Stakeholder, added 0.29.0),
+#      each MIRROR-gated against its second source copy (deliverables.csv "Company
+#      Type", stakeholders.csv "Relevant Company Types"). Killing tests prove the
+#      schema shape checks, referential integrity, and both mirror gates fire.
 # =====================================================================
 print("build_companytype_instances.py")
 
 CT_GEN = REPO / "tools" / "build_companytype_instances.py"
-CT_COLS = ["Name", "Data Type"]
+CT_COLS = ["Name", "Data Type",
+           "Key Project Deliverables for This Environment", "Stakeholders"]
+CT_DELIV_DECL = ('spf:companyTypeKeyDeliverable a owl:ObjectProperty ; '
+                 'rdfs:label "key deliverable"')
+CT_STAKE_RANGE = "rdfs:domain spf:CompanyType ; rdfs:range spf:Stakeholder"
+# fixture sibling A-Box files: the valid Deliverable / Stakeholder link targets.
+CT_DELIV_TTL = (P + "spf:deliverable-business-plan a spf:Deliverable .\n"
+                    "spf:deliverable-project-hand-off a spf:Deliverable .\n")
+CT_STAKE_TTL = (P + "spf:stakeholder-end-user a spf:Stakeholder .\n"
+                    "spf:stakeholder-client a spf:Stakeholder .\n")
 
 
-def ct_row(name="In-house Company", dtype="Company Type"):
-    return {"Name": name, "Data Type": dtype}
+def ct_row(name="In-house Company", dtype="Company Type",
+           delivs="Business Plan", stakes="End-user"):
+    return {"Name": name, "Data Type": dtype,
+            "Key Project Deliverables for This Environment": delivs,
+            "Stakeholders": stakes}
 
 
 def ct_base():
-    return [ct_row("In-house Company"), ct_row("Agency")]
+    return [ct_row("In-house Company", delivs="Business Plan", stakes="End-user"),
+            ct_row("Agency", delivs="Project Hand-off", stakes="Client,End-user")]
 
 
-def ct(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+def ct_deliv_base():
+    # deliverables.csv mirror: agrees with ct_base's deliverable links exactly.
+    return [{"Deliverable Name": "Business Plan", "Company Type": "In-house Company"},
+            {"Deliverable Name": "Project Hand-off", "Company Type": "Agency"}]
+
+
+def ct_stake_base():
+    # stakeholders.csv mirror: agrees with ct_base's stakeholder links exactly.
+    return [{"Name": "End-user", "Relevant Company Types": "In-house Company,Agency"},
+            {"Name": "Client", "Relevant Company Types": "Agency"}]
+
+
+def ct(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
+       deliv_rows=None, stake_rows=None, deliv_ttl=None, stake_ttl=None,
+       deliv_drop=None, stake_drop=None, rm_ttl=None):
     src = Path(tmp) / "src"
     shutil.rmtree(src, ignore_errors=True)
     src.mkdir()
     write_csv(src / "company_type.csv", [c for c in CT_COLS if c != drop],
               ct_base() if rows is None else rows)
+    write_csv(src / "deliverables.csv",
+              [c for c in ["Deliverable Name", "Company Type"] if c != deliv_drop],
+              ct_deliv_base() if deliv_rows is None else deliv_rows)
+    write_csv(src / "stakeholders.csv",
+              [c for c in ["Name", "Relevant Company Types"] if c != stake_drop],
+              ct_stake_base() if stake_rows is None else stake_rows)
+    dttl = Path(tmp) / "deliverables.ttl"
+    dttl.write_text(CT_DELIV_TTL if deliv_ttl is None else deliv_ttl, encoding="utf-8")
+    sttl = Path(tmp) / "stakeholders.ttl"
+    sttl.write_text(CT_STAKE_TTL if stake_ttl is None else stake_ttl, encoding="utf-8")
     if raw is not None:
         (src / "company_type.csv").write_bytes(raw)
     if remove:
         (src / remove).unlink()
+    for n in (rm_ttl or []):
+        (Path(tmp) / n).unlink()
     schema = SCHEMA
     if schema_text is not None:
         schema = Path(tmp) / "schema.ttl"
         schema.write_text(schema_text, encoding="utf-8")
     out = Path(tmp) / "out.ttl"
     out.unlink(missing_ok=True)
-    rc, msg = run([CT_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    rc, msg = run([CT_GEN, "--src-dir", src, "--schema", schema, "--out", out,
+                   "--deliverables-ttl", dttl, "--stakeholders-ttl", sttl])
     return rc, msg, out.exists()
 
 
@@ -1433,17 +1479,31 @@ with tempfile.TemporaryDirectory() as tmp:
     rc, msg, wrote = ct(tmp)
     check(rc == 0 and wrote, "CONTROL valid company types -> exit 0 + file", msg)
     ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
-    check("spf:company-type-in-house-company a spf:CompanyType" in ctrl_out,
-          "CONTROL emits a CompanyType individual", ctrl_out[-400:])
+    check("spf:company-type-in-house-company a spf:CompanyType" in ctrl_out
+          and "spf:companyTypeKeyDeliverable spf:deliverable-business-plan" in ctrl_out
+          and "spf:companyTypeWorksWithStakeholder" in ctrl_out,
+          "CONTROL emits a CompanyType with its owned deliverable + stakeholder links", ctrl_out[-500:])
     ctrl_body = "\n".join(l for l in ctrl_out.splitlines() if not l.lstrip().startswith("#"))
     check("rdfs:comment" not in ctrl_body,
-          "CONTROL emits label only, no rdfs:comment triple (source has no description)", ctrl_body[-400:])
+          "CONTROL emits no rdfs:comment triple (source has no description)", ctrl_body[-400:])
     for label, kw, needle in [
         ("source csv missing", {"remove": "company_type.csv"}, "input not found"),
+        ("deliverables.csv missing", {"remove": "deliverables.csv"}, "input not found"),
+        ("stakeholders.csv missing", {"remove": "stakeholders.csv"}, "input not found"),
+        ("deliverables.ttl missing", {"rm_ttl": ["deliverables.ttl"]}, "input not found"),
+        ("stakeholders.ttl missing", {"rm_ttl": ["stakeholders.ttl"]}, "input not found"),
         ("schema lacks the class",
          {"schema_text": swap(SCHEMA_TEXT, "spf:CompanyType a owl:Class",
                               "spf:CompanyType a owl:Thing")},
          "as an owl:Class"),
+        ("link property not an ObjectProperty",
+         {"schema_text": swap(SCHEMA_TEXT, CT_DELIV_DECL,
+                              CT_DELIV_DECL.replace("owl:ObjectProperty", "owl:DatatypeProperty"))},
+         "as an owl:ObjectProperty"),
+        ("link property range not the class",
+         {"schema_text": swap(SCHEMA_TEXT, CT_STAKE_RANGE,
+                              CT_STAKE_RANGE.replace("spf:Stakeholder", "spf:Thing"))},
+         "must have rdfs:range spf:Stakeholder"),
         ("schema with no spf prefix",
          {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
          "no '@prefix spf:' line found"),
@@ -1451,18 +1511,53 @@ with tempfile.TemporaryDirectory() as tmp:
          {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
          "could not parse schema"),
         ("header-only file", {"rows": []}, "has no rows"),
-        ("consumed column removed", {"drop": "Data Type"},
+        ("consumed column removed", {"drop": "Stakeholders"},
          "is missing consumed column"),
         ("Data Type not Company Type",
-         {"rows": [dict(ct_row("In-house Company"), **{"Data Type": "Workshop"}),
-                   ct_row("Agency")]}, "expected 'Company Type'"),
-        ("name slugs to empty", {"rows": [ct_row("!!!"), ct_row("Agency")]},
+         {"rows": [dict(ct_row("In-house Company"), **{"Data Type": "Workshop"})]},
+         "expected 'Company Type'"),
+        ("name slugs to empty",
+         {"rows": [ct_row("!!!", delivs="Business Plan", stakes="End-user")]},
          "produces an empty slug"),
         ("two names collide to one slug",
-         {"rows": [ct_row("Agency!"), ct_row("Agency?")]}, "collide to one slug"),
+         {"rows": [ct_row("Agency!", delivs="Project Hand-off", stakes="Client"),
+                   ct_row("Agency?", delivs="Project Hand-off", stakes="Client")]},
+         "collide to one slug"),
         ("row with data but a blank name",
-         {"rows": [dict(ct_row("In-house Company"), **{"Name": ""}), ct_row("Agency")]},
+         {"rows": [dict(ct_row("In-house Company"), **{"Name": ""})]},
          "row has data but a blank"),
+        ("lists unknown deliverable",
+         {"rows": [ct_row("In-house Company", delivs="Ghost Deliverable", stakes="End-user")]},
+         "unknown deliverable"),
+        ("lists unknown stakeholder",
+         {"rows": [ct_row("In-house Company", delivs="Business Plan", stakes="Ghost")]},
+         "unknown stakeholder"),
+        ("deliverable mirror: pair only on company-type side",
+         {"deliv_rows": [{"Deliverable Name": "Business Plan", "Company Type": "In-house Company"}]},
+         "DELIVERABLE MIRROR mismatch"),
+        ("deliverable mirror: pair only on deliverable side",
+         {"deliv_rows": ct_deliv_base() + [{"Deliverable Name": "Business Plan", "Company Type": "Agency"}]},
+         "DELIVERABLE MIRROR mismatch"),
+        ("stakeholder mirror: pair only on company-type side",
+         {"stake_rows": [{"Name": "End-user", "Relevant Company Types": "In-house Company,Agency"}]},
+         "STAKEHOLDER MIRROR mismatch"),
+        ("stakeholder mirror: pair only on stakeholder side",
+         {"stake_rows": [{"Name": "End-user", "Relevant Company Types": "In-house Company,Agency"},
+                         {"Name": "Client", "Relevant Company Types": "In-house Company,Agency"}]},
+         "STAKEHOLDER MIRROR mismatch"),
+        ("deliverables.csv names unknown company type",
+         {"deliv_rows": ct_deliv_base() + [{"Deliverable Name": "Business Plan", "Company Type": "Zzz Corp"}]},
+         "names unknown company type"),
+        ("deliverable mirror column missing", {"deliv_drop": "Company Type"},
+         "missing the mirror column"),
+        ("stakeholder mirror column missing", {"stake_drop": "Relevant Company Types"},
+         "missing the mirror column"),
+        ("deliverables.ttl types no Deliverable", {"deliv_ttl": P},
+         "no spf:Deliverable individuals"),
+        ("deliverables.ttl unparsable", {"deliv_ttl": P + "this is not turtle\n"},
+         "could not parse"),
+        ("stakeholders.ttl types no Stakeholder", {"stake_ttl": P},
+         "no spf:Stakeholder individuals"),
         ("undecodable file",
          {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),
     ]:
