@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.27.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.28.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.27.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.28.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -1060,8 +1060,9 @@ spf:milestoneWhenToDo a owl:DatatypeProperty ; rdfs:label "milestone when to do"
 #  DEFERRED, by decision, to a later pass: every cross-class link — the key
 #  project deliverables for the environment ("Key Project Deliverables for This
 #  Environment") and the stakeholders a company type works with. The Stakeholder
-#  class is not built yet; the weak "company type shapes which X matters" family
-#  is still PENDING below.
+#  class is built (data/stakeholders.ttl, 0.28.0), but the company-type<->stakeholder
+#  link has two disagreeing source copies to reconcile first, so it stays DEFERRED;
+#  the weak "company type shapes which X matters" family is still PENDING below.
 #################################################################
 
 #################################################################
@@ -1117,6 +1118,33 @@ spf:industryCommonJobTitles a owl:DatatypeProperty ; rdfs:label "industry common
 spf:specializationTechJobCategory a owl:DatatypeProperty ; rdfs:label "specialization tech job category"@en ;
     skos:definition "The broad tech job category a specialization sits in, as a short label; a specialization that spans two categories carries two values."@en ;
     rdfs:domain spf:JobSpecialization .
+
+#################################################################
+#  STAKEHOLDER ATTRIBUTES (added 0.28.0)
+#
+#  A stakeholder is a party the work serves or must answer to (Client, End-user,
+#  Internal Teammate, Cross-functional Stakeholder, Customer). This pass models each
+#  stakeholder's OWN written facts only: its name (rdfs:label) and, when present, a
+#  description (rdfs:comment). Instances live in data/stakeholders.ttl; spf:Stakeholder
+#  is already declared above (used as the range of spf:serves and friends). No new
+#  term is needed.
+#
+#  No per-instance description yet: the source's "Stakeholder Description" column is
+#  blank for every row, so no rdfs:comment is written. The name is the only self-owned
+#  fact today. The generator reads that column, so a later upstream fill is captured
+#  on the next rebuild with no code change. (The source has no "Data Type" column, so
+#  file identity is guarded by requiring the stakeholder-specific description column.)
+#
+#  DEFERRED, by decision, to later cross-class link passes: every cross-class link —
+#  the relevant company types ("Relevant Company Types"), the deliverables handed to
+#  the stakeholder ("Deliverables"), and the workshops the stakeholder takes part in
+#  ("Workshops"). The company-type link has TWO disagreeing source copies
+#  (stakeholders."Relevant Company Types" vs company_type."Stakeholders"); that pass
+#  picks one owner and drift-gates the other, as activity<->milestone was settled. The
+#  schema already declares spf:servedBy / spf:serves (Deliverable, Project, Duty ->
+#  Stakeholder) and spf:stakeholderBalancedAgainst; they stay as-is. The weak
+#  "stakeholder drives demand for skill" family is still PENDING below.
+#################################################################
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
