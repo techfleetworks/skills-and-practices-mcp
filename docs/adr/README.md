@@ -1,0 +1,26 @@
+# Architecture Decision Records
+
+This directory holds the Architecture Decision Records (ADRs) for the SPF ontology repo:
+one short file per architecturally significant decision, capturing the context, the options
+considered, the option chosen, and the consequences accepted.
+
+Until now this repo recorded its per-class build decisions inline (schema `ATTRIBUTES` notes
++ `CHANGELOG` + the test suite), which suited data-shaped choices with one obvious owner. The
+deep-reasoning serving layer (`docs/design/deep-reasoning-serving-layer.md`) introduces
+genuine design choices with real trade-offs — weight semantics, context modelling, closed-world
+contracts — that warrant their own records. That design doc anticipated this: "Each decision
+below becomes its own ADR when it is built."
+
+## Format
+
+- Markdown ADRs (MADR), one decision per file, named `NNNN-short-title.md` with a
+  zero-padded four-digit id assigned sequentially and never reused.
+- Status is one of `proposed`, `accepted`, `superseded by ADR-NNNN`, `deprecated`.
+- ADRs are immutable once accepted. A reversal does not edit the old record; it adds a new
+  ADR and marks the old one `superseded`, linked both ways.
+
+## Index
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-g2-weight-semantics-computed-centrality.md) | G2 importance weights = computed centrality | proposed |
