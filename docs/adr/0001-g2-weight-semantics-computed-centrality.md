@@ -6,8 +6,10 @@
 
 ## Status
 
-**proposed** — awaiting the data owner's ratification before the build. Ratifying this ADR
-authorises the build pass that adds the weights and the gates that hold them (see Confirmation).
+**accepted** (2026-12-11, ratified by the data owner). The milestone-scoped dependency-count measure
+is the agreed semantics for G2 weights. The build pass that adds the weights and their gates (see
+Confirmation) is authorised, but its scheduling relative to the connectivity backlog (building the
+`Project` and `Tool` classes and the remaining cross-class link passes) is the owner's call.
 
 ## Context and problem statement
 

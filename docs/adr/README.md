@@ -23,4 +23,5 @@ below becomes its own ADR when it is built."
 
 | ADR | Title | Status |
 |---|---|---|
-| [0001](0001-g2-weight-semantics-computed-centrality.md) | G2 importance weights = computed centrality | proposed |
+| [0001](0001-g2-weight-semantics-computed-centrality.md) | G2 importance weights = computed centrality | accepted |
+| [0002](0002-milestone-contribution-weight-carrier.md) | Milestone-contribution weight carrier = reified node | accepted |
