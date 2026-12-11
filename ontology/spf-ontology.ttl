@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.29.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.30.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.29.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.30.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -252,6 +252,12 @@ spf:serves a owl:ObjectProperty ; rdfs:label "serves"@en ;
     rdfs:range spf:Stakeholder ; owl:inverseOf spf:servedBy .
 spf:servedBy a owl:ObjectProperty ; rdfs:label "served by"@en ; rdfs:domain spf:Stakeholder .
 
+# Populated as of 0.30.0 from the stakeholder side (stakeholders."Deliverables",
+# "stakeholders receive and judge the deliverables a team produces" — the same
+# Stakeholder<->Deliverable relationship this property's definition names from the
+# other direction). The deliverable<->stakeholder edge has ONE owner (this
+# property); there is no second deliverables.csv copy to mirror, so it is
+# single-source. The reverse spf:servedBy stays free via owl:inverseOf, not stored.
 spf:deliverableServesStakeholder rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Deliverable ;
     skos:definition "Deliverables are handed to stakeholders as the value of the work."@en .
 spf:projectServesStakeholder     rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Project ;
@@ -269,6 +275,16 @@ spf:participatesInWorkshop a owl:ObjectProperty ; rdfs:label "participates in wo
     skos:definition "Different job functions lead or take part in different workshops."@en ;
     rdfs:domain spf:JobFunction ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopInvolves .
 spf:workshopInvolves a owl:ObjectProperty ; rdfs:label "workshop involves"@en .
+
+# A stakeholder taking part in a workshop is a DISTINCT participation from a job
+# function's (different domain), so it is its own property, parallel to the one
+# above. Owned on the stakeholder side (stakeholders."Workshops"); the reverse
+# spf:workshopInvolvesStakeholder is free via owl:inverseOf and is NOT stored.
+# (added 0.30.0)
+spf:stakeholderParticipatesInWorkshop a owl:ObjectProperty ; rdfs:label "stakeholder participates in workshop"@en ;
+    skos:definition "Stakeholders often join workshops to share their needs and build alignment."@en ;
+    rdfs:domain spf:Stakeholder ; rdfs:range spf:Workshop ; owl:inverseOf spf:workshopInvolvesStakeholder .
+spf:workshopInvolvesStakeholder a owl:ObjectProperty ; rdfs:label "workshop involves stakeholder"@en .
 
 ### Distinct Skill relationships (one-offs) ------------------------------
 spf:toolExtendsSkill a owl:ObjectProperty ; rdfs:label "tool extends skill"@en ;
@@ -1157,14 +1173,26 @@ spf:specializationTechJobCategory a owl:DatatypeProperty ; rdfs:label "specializ
 #  on the next rebuild with no code change. (The source has no "Data Type" column, so
 #  file identity is guarded by requiring the stakeholder-specific description column.)
 #
-#  DEFERRED, by decision, to later cross-class link passes: every cross-class link —
-#  the relevant company types ("Relevant Company Types"), the deliverables handed to
-#  the stakeholder ("Deliverables"), and the workshops the stakeholder takes part in
-#  ("Workshops"). The company-type link has TWO disagreeing source copies
-#  (stakeholders."Relevant Company Types" vs company_type."Stakeholders"); that pass
-#  picks one owner and drift-gates the other, as activity<->milestone was settled. The
-#  schema already declares spf:servedBy / spf:serves (Deliverable, Project, Duty ->
-#  Stakeholder) and spf:stakeholderBalancedAgainst; they stay as-is. The weak
+#  CROSS-CLASS LINKS (added 0.30.0): two of the stakeholder's cross-class links are
+#  now built, both OWNED on the stakeholder side (the source lists them on the
+#  stakeholder row):
+#    - the deliverables the stakeholder receives and judges ("Deliverables", 7 edges)
+#      REUSE the existing spf:deliverableServesStakeholder (serves family); this is
+#      the same Stakeholder<->Deliverable relationship, so no new property is minted.
+#      Stored deliverable -> stakeholder (the property's declared direction); the
+#      reverse spf:servedBy is free. Single-source: deliverables.csv has no
+#      stakeholder column, so there is nothing to mirror.
+#    - the workshops the stakeholder takes part in ("Workshops", 57 edges) use the
+#      NEW spf:stakeholderParticipatesInWorkshop (stakeholder -> workshop). A second
+#      source copy, workshops."Who Takes Part", AGREES exactly today and is used only
+#      to mirror-check the owned link, never written.
+#
+#  STILL DEFERRED: the company-type link ("Relevant Company Types"). Note its other
+#  copy is company_type."Stakeholders", which — as of 0.29.0 — company_type.csv now
+#  OWNS via spf:companyTypeWorksWithStakeholder; the two copies were measured to AGREE
+#  (16 edges), so the earlier "disagreeing copies" worry does not hold. A later pass
+#  may add the inverse-facing link or leave it derived from the company-type side. The
+#  schema already declares spf:stakeholderBalancedAgainst; it stays as-is. The weak
 #  "stakeholder drives demand for skill" family is still PENDING below.
 #################################################################
 
