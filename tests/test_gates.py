@@ -24,8 +24,10 @@ Covers:
   * tools/build_activity_instances.py (owned activity->milestone link, drift gate)
   * tools/build_jobspecialization_instances.py (self-owned facts, optional comment,
     optional multi-valued tech job category)
-  * tools/build_stakeholder_instances.py (self-owned facts, label-only, optional
-    comment, no Data Type column -> description column is the file-identity guard)
+  * tools/build_stakeholder_instances.py (self-owned facts + optional comment, no
+    Data Type column -> description column is the file-identity guard; owned
+    deliverable link reusing the serves family and owned workshop link, the latter
+    mirror-gated against workshops."Who Takes Part")
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -57,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 368  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 392  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1958,43 +1960,79 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # =====================================================================
 #  15. tools/build_stakeholder_instances.py
-#      Self-owned facts only: label (required), description (OPTIONAL ->
-#      rdfs:comment; blank for all 5 real rows today). No "Data Type" column in
-#      this source, so file identity is guarded by requiring the stakeholder-
-#      specific "Stakeholder Description" column (the consumed-column test proves
-#      that guard fires). Killing tests prove every fail-closed guard.
+#      Self-owned facts: label (required), description (OPTIONAL -> rdfs:comment;
+#      blank for all 5 real rows today). No "Data Type" column in this source, so
+#      file identity is guarded by requiring the stakeholder-specific "Stakeholder
+#      Description" column (the consumed-column test proves that guard fires). Plus
+#      two owned cross-class links (0.30.0): the deliverable link REUSES the serves
+#      family (spf:deliverableServesStakeholder, stored deliverable->stakeholder,
+#      single-source) and the workshop link is new (spf:stakeholderParticipatesIn-
+#      Workshop, stakeholder->workshop) and mirror-gated against workshops."Who Takes
+#      Part". Killing tests prove every fail-closed guard, both mirror directions,
+#      and the inner-CSV cell split for a comma-bearing workshop name.
 # =====================================================================
 print("build_stakeholder_instances.py")
 
 SH_GEN = REPO / "tools" / "build_stakeholder_instances.py"
-SH_COLS = ["Name", "Stakeholder Description"]
+SH_COLS = ["Name", "Stakeholder Description", "Deliverables", "Workshops"]
+# fixture sibling A-Box files: the valid Deliverable / Workshop link targets.
+# "Demo, Deck Workshop" carries a comma, so in the source list it is quoted; it
+# proves the generator's inner-CSV cell split, not a naive comma split.
+SH_DELIV_TTL = (P + "spf:deliverable-acceptance-criteria a spf:Deliverable .\n"
+                    "spf:deliverable-affinity-map a spf:Deliverable .\n")
+SH_WS_TTL = (P + "spf:workshop-kickoff-workshop a spf:Workshop .\n"
+                 "spf:workshop-demo-deck-workshop a spf:Workshop .\n")
 
 
-def sh_row(name="Client", desc="a party the work serves or answers to"):
-    return {"Name": name, "Stakeholder Description": desc}
+def sh_row(name="Client", desc="a party the work serves or answers to",
+           delivs="Acceptance Criteria", workshops="Kickoff Workshop"):
+    return {"Name": name, "Stakeholder Description": desc,
+            "Deliverables": delivs, "Workshops": workshops}
 
 
 def sh_base():
-    return [sh_row("Client"), sh_row("End-user")]
+    # Client: one deliverable, one workshop. End-user: two deliverables, and two
+    # workshops one of which has a comma in its name (quoted inside the cell).
+    return [sh_row("Client", delivs="Acceptance Criteria", workshops="Kickoff Workshop"),
+            sh_row("End-user", desc="", delivs="Acceptance Criteria,Affinity Map",
+                   workshops='Kickoff Workshop,"Demo, Deck Workshop"')]
 
 
-def sh(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+def sh_ws_base():
+    # workshops.csv mirror ("Who Takes Part"): agrees with sh_base's workshop links
+    # exactly (Kickoff -> Client + End-user; Demo, Deck -> End-user).
+    return [{"Workshop Name": "Kickoff Workshop", "Who Takes Part": "Client,End-user"},
+            {"Workshop Name": "Demo, Deck Workshop", "Who Takes Part": "End-user"}]
+
+
+def sh(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
+       ws_rows=None, ws_drop=None, deliv_ttl=None, ws_ttl=None, rm_ttl=None):
     src = Path(tmp) / "src"
     shutil.rmtree(src, ignore_errors=True)
     src.mkdir()
     write_csv(src / "stakeholders.csv", [c for c in SH_COLS if c != drop],
               sh_base() if rows is None else rows)
+    write_csv(src / "workshops.csv",
+              [c for c in ["Workshop Name", "Who Takes Part"] if c != ws_drop],
+              sh_ws_base() if ws_rows is None else ws_rows)
+    dttl = Path(tmp) / "deliverables.ttl"
+    dttl.write_text(SH_DELIV_TTL if deliv_ttl is None else deliv_ttl, encoding="utf-8")
+    wttl = Path(tmp) / "workshops.ttl"
+    wttl.write_text(SH_WS_TTL if ws_ttl is None else ws_ttl, encoding="utf-8")
     if raw is not None:
         (src / "stakeholders.csv").write_bytes(raw)
     if remove:
         (src / remove).unlink()
+    for n in (rm_ttl or []):
+        (Path(tmp) / n).unlink()
     schema = SCHEMA
     if schema_text is not None:
         schema = Path(tmp) / "schema.ttl"
         schema.write_text(schema_text, encoding="utf-8")
     out = Path(tmp) / "out.ttl"
     out.unlink(missing_ok=True)
-    rc, msg = run([SH_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    rc, msg = run([SH_GEN, "--src-dir", src, "--schema", schema, "--out", out,
+                   "--deliverables-ttl", dttl, "--workshops-ttl", wttl])
     return rc, msg, out.exists()
 
 
@@ -2012,16 +2050,46 @@ with tempfile.TemporaryDirectory() as tmp:
           and 'rdfs:comment' in ctrl_body,
           "CONTROL (desc present) emits a Stakeholder with label and rdfs:comment",
           ctrl_body[-400:])
+    # both owned links present, in the right directions.
+    check("spf:stakeholderParticipatesInWorkshop" in ctrl_body
+          and "spf:workshop-kickoff-workshop" in ctrl_body
+          and "spf:deliverable-acceptance-criteria spf:deliverableServesStakeholder" in ctrl_body,
+          "CONTROL emits workshop link (stakeholder->workshop) and deliverable link "
+          "(deliverable->stakeholder)", ctrl_body[-500:])
+    # the comma-bearing workshop name resolved -> the inner-CSV cell split works
+    # (a naive comma split would have shattered it into two unknown names).
+    check("spf:workshop-demo-deck-workshop" in ctrl_body,
+          "CONTROL resolves a quoted comma-bearing workshop name (inner cell split)",
+          ctrl_body[-500:])
+    # inverse-once: neither reverse is materialised.
+    check("spf:servedBy" not in ctrl_body and "spf:workshopInvolvesStakeholder" not in ctrl_body,
+          "CONTROL stores neither reverse (servedBy / workshopInvolvesStakeholder)",
+          ctrl_body[-500:])
 
     # OPTIONAL description: blank is legitimate (the real case) -> exit 0, no comment.
-    rc, msg, wrote = sh(tmp, rows=[sh_row("Client", desc=""), sh_row("End-user", desc="")])
+    # Derive from sh_base so the workshop links still match the default mirror; blank
+    # the one row that carries a description (End-user is already blank in the base).
+    bd_rows = sh_base()
+    bd_rows[0] = dict(bd_rows[0], **{"Stakeholder Description": ""})
+    rc, msg, wrote = sh(tmp, rows=bd_rows)
     blank_desc = sh_body(Path(tmp) / "out.ttl") if wrote else "rdfs:comment"
     check(rc == 0 and wrote and "rdfs:comment" not in blank_desc
           and "spf:stakeholder-client a spf:Stakeholder" in blank_desc,
           "blank description -> exit 0, label only, no rdfs:comment emitted", msg)
 
+    # a stakeholder with no workshops is legitimate (no workshop-link triple).
+    rc, msg, wrote = sh(tmp, rows=[sh_row("Client", workshops=""),
+                                   sh_row("End-user", desc="", workshops="")],
+                        ws_rows=[{"Workshop Name": "Kickoff Workshop", "Who Takes Part": ""}])
+    no_ws = sh_body(Path(tmp) / "out.ttl") if wrote else "x"
+    check(rc == 0 and wrote and "spf:stakeholderParticipatesInWorkshop" not in no_ws,
+          "stakeholder with no workshops -> exit 0, no workshop-link triple", msg)
+
     for label, kw, needle in [
         ("source csv missing", {"remove": "stakeholders.csv"}, "input not found"),
+        ("workshops.csv missing", {"remove": "workshops.csv"}, "input not found"),
+        ("deliverables.ttl missing", {"rm_ttl": ["deliverables.ttl"]}, "input not found"),
+        ("workshops.ttl missing", {"rm_ttl": ["workshops.ttl"]}, "input not found"),
         ("schema lacks the class",
          {"schema_text": swap(SCHEMA_TEXT, "spf:Stakeholder a owl:Class",
                               "spf:Stakeholder a owl:Thing")},
@@ -2032,15 +2100,82 @@ with tempfile.TemporaryDirectory() as tmp:
         ("unparsable schema",
          {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
          "could not parse schema"),
+        # --- schema shape: deliverable link (reused serves family) ---
+        ("deliverable link not a sub-property of serves",
+         {"schema_text": swap(SCHEMA_TEXT,
+             "spf:deliverableServesStakeholder rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Deliverable",
+             "spf:deliverableServesStakeholder rdfs:domain spf:Deliverable")},
+         "must be rdfs:subPropertyOf spf:serves"),
+        ("serves is not an object property",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:serves a owl:ObjectProperty",
+                              "spf:serves a owl:Thing")},
+         "spf:serves as an owl:ObjectProperty"),
+        ("deliverable link wrong domain",
+         {"schema_text": swap(SCHEMA_TEXT,
+             "rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Deliverable",
+             "rdfs:subPropertyOf spf:serves ; rdfs:domain spf:Thing")},
+         "must have rdfs:domain spf:Deliverable"),
+        ("serves wrong range",
+         {"schema_text": swap(SCHEMA_TEXT,
+             "rdfs:range spf:Stakeholder ; owl:inverseOf spf:servedBy",
+             "rdfs:range spf:Thing ; owl:inverseOf spf:servedBy")},
+         "spf:serves must have rdfs:range spf:Stakeholder"),
+        # --- schema shape: workshop link (new property) ---
+        ("workshop link not an object property",
+         {"schema_text": swap(SCHEMA_TEXT,
+             "spf:stakeholderParticipatesInWorkshop a owl:ObjectProperty",
+             "spf:stakeholderParticipatesInWorkshop a owl:Thing")},
+         "as an owl:ObjectProperty"),
+        ("workshop link wrong domain",
+         {"schema_text": swap(SCHEMA_TEXT,
+             "rdfs:domain spf:Stakeholder ; rdfs:range spf:Workshop",
+             "rdfs:domain spf:Thing ; rdfs:range spf:Workshop")},
+         "must have rdfs:domain spf:Stakeholder"),
+        ("workshop link wrong range",
+         {"schema_text": swap(SCHEMA_TEXT,
+             "rdfs:range spf:Workshop ; owl:inverseOf spf:workshopInvolvesStakeholder",
+             "rdfs:range spf:Thing ; owl:inverseOf spf:workshopInvolvesStakeholder")},
+         "must have rdfs:range spf:Workshop"),
+        # --- referential integrity ---
+        ("lists unknown deliverable",
+         {"rows": [sh_row("Client", delivs="No Such Deliverable"), sh_row("End-user", desc="")]},
+         "unknown deliverable"),
+        ("lists unknown workshop",
+         {"rows": [sh_row("Client", workshops="No Such Workshop"), sh_row("End-user", desc="")]},
+         "unknown workshop"),
+        ("deliverables.ttl types no Deliverable", {"deliv_ttl": P},
+         "no spf:Deliverable individuals"),
+        ("workshops.ttl types no Workshop", {"ws_ttl": P},
+         "no spf:Workshop individuals"),
+        ("deliverables.ttl unparsable",
+         {"deliv_ttl": "@prefix spf: <https://x/ns#> .\nnot turtle\n"}, "could not parse"),
+        ("workshops.ttl unparsable",
+         {"ws_ttl": "@prefix spf: <https://x/ns#> .\nnot turtle\n"}, "could not parse"),
+        # --- workshop MIRROR gate, both directions ---
+        ("workshop mirror: pair only on stakeholder side",
+         {"ws_rows": [{"Workshop Name": "Kickoff Workshop", "Who Takes Part": "End-user"},
+                      {"Workshop Name": "Demo, Deck Workshop", "Who Takes Part": "End-user"}]},
+         "WORKSHOP MIRROR mismatch"),
+        ("workshop mirror: pair only on workshop side",
+         {"ws_rows": [{"Workshop Name": "Kickoff Workshop", "Who Takes Part": "Client,End-user"},
+                      {"Workshop Name": "Demo, Deck Workshop", "Who Takes Part": "Client,End-user"}]},
+         "WORKSHOP MIRROR mismatch"),
+        ("workshop mirror column missing", {"ws_drop": "Who Takes Part"},
+         "missing the mirror column"),
+        ("Who Takes Part names unknown stakeholder",
+         {"ws_rows": [{"Workshop Name": "Kickoff Workshop", "Who Takes Part": "Client,End-user"},
+                      {"Workshop Name": "Demo, Deck Workshop", "Who Takes Part": "End-user,Ghost"}]},
+         "names unknown stakeholder"),
+        # --- generic file-identity / slug / decode guards ---
         ("header-only file", {"rows": []}, "has no rows"),
         ("consumed column removed (file-identity guard)", {"drop": "Stakeholder Description"},
          "is missing consumed column"),
-        ("name slugs to empty", {"rows": [sh_row("!!!"), sh_row("End-user")]},
+        ("name slugs to empty", {"rows": [sh_row("!!!"), sh_row("End-user", desc="")]},
          "produces an empty slug"),
         ("two names collide to one slug",
          {"rows": [sh_row("Client!"), sh_row("Client?")]}, "collide to one slug"),
         ("row with data but a blank name",
-         {"rows": [dict(sh_row("Client"), **{"Name": ""}), sh_row("End-user")]},
+         {"rows": [dict(sh_row("Client"), **{"Name": ""}), sh_row("End-user", desc="")]},
          "row has data but a blank"),
         ("undecodable file",
          {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),

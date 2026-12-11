@@ -2,6 +2,41 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.30.0] — DRAFT (unreleased)
+
+Stakeholder context links added — the serving layer's company-type axis continues.
+Both links are OWNED on the stakeholder side (`stakeholders.csv` lists them on the
+stakeholder row) and written once; every reverse is free via `owl:inverseOf`.
+
+- **Deliverables** (`stakeholders."Deliverables"`, 7 edges) **reuse** the existing
+  serves-family property `spf:deliverableServesStakeholder` (Deliverable → Stakeholder)
+  rather than minting a new one: the source matrix's two Stakeholder↔Deliverable
+  sentences ("stakeholders receive and judge the deliverables" / "deliverables are
+  handed to stakeholders as the value of the work" — the latter is this property's
+  verbatim definition) are the two directions of one relationship, which already has
+  an owner. Stored in the property's declared direction (deliverable → stakeholder);
+  the reverse `spf:servedBy` is not stored. **Single-source**: `deliverables.csv` has
+  no stakeholder column, so there is nothing to mirror.
+- **Workshops** (`stakeholders."Workshops"`, 57 edges) use a **new** property
+  `spf:stakeholderParticipatesInWorkshop` (Stakeholder → Workshop), inverse
+  `spf:workshopInvolvesStakeholder` (not stored) — a sibling to the existing
+  `spf:participatesInWorkshop` (which is JobFunction-domain, so it does not fit). A
+  second source copy, `workshops."Who Takes Part"`, **agrees exactly today** (57=57)
+  and is used only as an exact **MIRROR gate**, never written.
+- `tools/build_stakeholder_instances.py` extended to populate both links into
+  `data/stakeholders.ttl` and to enforce, fail-closed before any write: schema-shape
+  of both written properties, referential integrity (every named deliverable/workshop
+  resolves to a built individual, read from `data/deliverables.ttl` / `data/workshops.ttl`
+  via rdflib), the workshop mirror gate (both directions), and an unknown-stakeholder
+  guard on "Who Takes Part". The source wraps comma-bearing list items in quotes, so
+  the generator splits each list cell as one CSV record, not on bare commas.
+- Schema: new `spf:stakeholderParticipatesInWorkshop` / `spf:workshopInvolvesStakeholder`
+  pair; a note on `spf:deliverableServesStakeholder` that it is now populated from the
+  stakeholder side; `STAKEHOLDER ATTRIBUTES` note updated (two links built, company-type
+  link still deferred). `tests/test_gates.py` section 15 extended (schema-shape for both
+  the reused and new properties, referential, both mirror directions, sibling-TTL
+  failures, and the inner-CSV-split case); `FLOOR` raised.
+
 ## [0.29.0] — DRAFT (unreleased)
 
 Company-type context links added — the first cross-class step of the deep-reasoning

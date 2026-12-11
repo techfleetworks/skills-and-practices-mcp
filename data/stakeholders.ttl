@@ -4,12 +4,20 @@
 #   python tools/build_stakeholder_instances.py
 # Source: stakeholders.csv (framework data). References the schema by namespace.
 #
-# This pass stores each stakeholder's OWN written facts only: its name
-# (rdfs:label) and, when present, its description (rdfs:comment; blank for all
-# 5 rows today, so none is written yet). Every CROSS-CLASS link (relevant
-# company types, deliverables, workshops) is DEFERRED; the company-type link
-# has two disagreeing source copies to reconcile. See the schema's STAKEHOLDER
-# ATTRIBUTES note.
+# Each stakeholder stores its name (rdfs:label) and, when present, its
+# description (rdfs:comment; blank for all 5 rows today, so none is written).
+# Two cross-class links it OWNS are also built:
+#   spf:deliverableServesStakeholder (Deliverable -> Stakeholder, reused serves
+#                                     family) from the source's "Deliverables".
+#                                     Stored deliverable-subject, written once;
+#                                     single-source (no deliverables.csv copy).
+#   spf:stakeholderParticipatesInWorkshop (Stakeholder -> Workshop) from
+#                                     "Workshops". Both reverses are free via
+#                                     owl:inverseOf and are NOT stored. The
+#                                     workshop link's second copy (workshops.csv
+#                                     "Who Takes Part") is used only to
+#                                     mirror-check it, never written.
+# The company-type link is still DEFERRED (see the schema's STAKEHOLDER note).
 
 @prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -19,17 +27,29 @@
 #  Stakeholders (5)
 #################################################################
 spf:stakeholder-client a spf:Stakeholder ;
-    rdfs:label "Client"@en .
+    rdfs:label "Client"@en ;
+    spf:stakeholderParticipatesInWorkshop spf:workshop-brand-strategy-and-identity-workshop-template , spf:workshop-client-kickoff-workshop-template , spf:workshop-customer-experience-strategy-workshop-template , spf:workshop-nonprofit-strategy-definition-workshop , spf:workshop-tech-fleet-sprint-demo-slide-deck-template .
 
 spf:stakeholder-end-user a spf:Stakeholder ;
     rdfs:label "End-user"@en .
 
 spf:stakeholder-internal-teammate a spf:Stakeholder ;
-    rdfs:label "Internal Teammate"@en .
+    rdfs:label "Internal Teammate"@en ;
+    spf:stakeholderParticipatesInWorkshop spf:workshop-agile-and-service-leadership-workshop-template , spf:workshop-agile-team-maturity-measurements-workshop-template , spf:workshop-audience-persona-definition-workshop-template , spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template , spf:workshop-backlog-management-workshop-template , spf:workshop-brand-strategy-and-identity-workshop-template , spf:workshop-case-study-creation-workshop-template , spf:workshop-client-kickoff-workshop-template , spf:workshop-conflict-resolution-workshop-template , spf:workshop-customer-experience-map-workshop-template , spf:workshop-customer-experience-strategy-workshop-template , spf:workshop-discovery-backlog-workshop-template , spf:workshop-empathy-map-workshop-template , spf:workshop-kpi-success-measurements-definition-workshop-template , spf:workshop-market-research-and-competitive-analysis-workshop-template , spf:workshop-nonprofit-strategy-definition-workshop , spf:workshop-personal-growth-vision-scope-and-roadmap-workshop-template , spf:workshop-product-and-service-development-milestones-for-different-types-of-projects-workshop-template , spf:workshop-project-plan-workshop-template , spf:workshop-raci-hats-workshop-template , spf:workshop-rapid-ideation-workshop-template , spf:workshop-research-analysis-presentation-slide-template , spf:workshop-research-plan-workshop-template , spf:workshop-scenario-based-problem-statement-generation-workshop-template , spf:workshop-sprint-goals-workshop-template , spf:workshop-sprint-retro-workshop-template , spf:workshop-storyboarding-workshop-template , spf:workshop-team-ice-breakers-workshop-template , spf:workshop-team-process-mapping-workshop-template , spf:workshop-tech-fleet-sprint-demo-slide-deck-template , spf:workshop-user-journey-map-workshop-template , spf:workshop-ux-research-analysis-workshop-template , spf:workshop-vision-and-scope-workshop-template , spf:workshop-working-agreements-workshop-template .
 
 spf:stakeholder-cross-functional-stakeholder a spf:Stakeholder ;
-    rdfs:label "Cross-functional Stakeholder"@en .
+    rdfs:label "Cross-functional Stakeholder"@en ;
+    spf:stakeholderParticipatesInWorkshop spf:workshop-audience-persona-definition-workshop-template , spf:workshop-audience-segmentation-goals-motivations-and-use-cases-workshop-template , spf:workshop-brand-strategy-and-identity-workshop-template , spf:workshop-client-kickoff-workshop-template , spf:workshop-customer-experience-map-workshop-template , spf:workshop-customer-experience-strategy-workshop-template , spf:workshop-discovery-backlog-workshop-template , spf:workshop-empathy-map-workshop-template , spf:workshop-kpi-success-measurements-definition-workshop-template , spf:workshop-market-research-and-competitive-analysis-workshop-template , spf:workshop-nonprofit-strategy-definition-workshop , spf:workshop-rapid-ideation-workshop-template , spf:workshop-research-analysis-presentation-slide-template , spf:workshop-research-plan-workshop-template , spf:workshop-storyboarding-workshop-template , spf:workshop-tech-fleet-sprint-demo-slide-deck-template , spf:workshop-user-journey-map-workshop-template , spf:workshop-ux-research-analysis-workshop-template .
 
 spf:stakeholder-customer a spf:Stakeholder ;
     rdfs:label "Customer"@en .
+
+#################################################################
+#  Deliverable -> Stakeholder  (spf:deliverableServesStakeholder, 7 edges)
+#  Owned by the stakeholder source (stakeholders."Deliverables"); stored in
+#  the property's declared direction. The reverse spf:servedBy is not stored.
+#################################################################
+spf:deliverable-acceptance-criteria spf:deliverableServesStakeholder spf:stakeholder-client , spf:stakeholder-cross-functional-stakeholder , spf:stakeholder-customer , spf:stakeholder-end-user , spf:stakeholder-internal-teammate .
+
+spf:deliverable-affinity-map spf:deliverableServesStakeholder spf:stakeholder-end-user , spf:stakeholder-internal-teammate .
 
