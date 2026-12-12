@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.32.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.33.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.32.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.33.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -350,6 +350,15 @@ spf:specializationFocusesOnActivity a owl:ObjectProperty ; rdfs:label "specializ
     owl:inverseOf spf:activityCallsForSpecialization .
 spf:activityCallsForSpecialization a owl:ObjectProperty ; rdfs:label "activity calls for specialization"@en ;
     skos:definition "Some activities call for a particular specialization."@en .
+# Specialization <-> Project Type (added 0.33.0). Owned on the specialization side
+# (job_specializations."Project Types"); the project-type side
+# (project_types."Key Specializations Involved") agrees exactly and is mirror-checked.
+spf:specializationInvolvedInProjectType a owl:ObjectProperty ; rdfs:label "specialization involved in project type"@en ;
+    skos:definition "A specialization brings its focused expertise to the project types that call for it."@en ;
+    rdfs:domain spf:JobSpecialization ; rdfs:range spf:ProjectType ;
+    owl:inverseOf spf:projectTypeInvolvesSpecialization .
+spf:projectTypeInvolvesSpecialization a owl:ObjectProperty ; rdfs:label "project type involves specialization"@en ;
+    skos:definition "A project type involves a range of specializations to cover all of its work."@en .
 spf:stakeholderBalancedAgainst a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "balanced against"@en ;
     skos:definition "Different stakeholders often have needs that must be balanced against each other."@en ;
     rdfs:domain spf:Stakeholder ; rdfs:range spf:Stakeholder .
@@ -1152,20 +1161,23 @@ spf:industryCommonJobTitles a owl:DatatypeProperty ; rdfs:label "industry common
 #  categories ("Operations, Product Management") is split into two values, so the
 #  property is multi-valued; 3 rows leave it blank.
 #
-#  CROSS-CLASS LINK (added 0.32.0): the specialization -> activity link is now
-#  built, connecting this previously isolated class into the activity spine. It is
-#  OWNED on the specialization side (job_specializations."Specialization Tasks", 146
-#  edges) via the NEW spf:specializationFocusesOnActivity (JobSpecialization ->
-#  Activity); the reverse spf:activityCallsForSpecialization is free via
-#  owl:inverseOf and is NOT stored. A second source copy,
-#  activities."Associated Job Specializations", AGREES exactly today (146=146) and
-#  is used only as a MIRROR gate, never written.
+#  CROSS-CLASS LINKS: two are now built, connecting this previously isolated class
+#  into the central spine. Both are OWNED on the specialization side and each has a
+#  second source copy that AGREES exactly today and is used only as a MIRROR gate,
+#  never written:
+#    - ACTIVITY (added 0.32.0): NEW spf:specializationFocusesOnActivity
+#      (JobSpecialization -> Activity) from "Specialization Tasks" (146 edges);
+#      reverse spf:activityCallsForSpecialization free via owl:inverseOf, not stored;
+#      mirror activities."Associated Job Specializations" (146=146).
+#    - PROJECT TYPE (added 0.33.0): NEW spf:specializationInvolvedInProjectType
+#      (JobSpecialization -> ProjectType) from "Project Types" (59 edges); reverse
+#      spf:projectTypeInvolvesSpecialization free via owl:inverseOf, not stored;
+#      mirror project_types."Key Specializations Involved" (59=59).
 #
 #  STILL DEFERRED, by decision: the remaining cross-class links. The source carries
 #  roles/positions in THREE disagreeing columns ("Roles", "Roles 2", "Related Tech
-#  Fleet Positions") and the project types (ProjectType individuals). The schema
-#  already declares the other specialization cross-class properties
-#  (specializationBuiltOnSkill, specializationComprisesDuty,
+#  Fleet Positions"). The schema already declares the other specialization
+#  cross-class properties (specializationBuiltOnSkill, specializationComprisesDuty,
 #  specializationProducesDeliverable, specializationUsesTool, specializationWithin,
 #  specializationAdjacentTo); they stay unpopulated until a later pass settles the
 #  role modeling.
