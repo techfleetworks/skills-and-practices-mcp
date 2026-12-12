@@ -2,6 +2,46 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.31.0] — DRAFT (unreleased)
+
+Milestone-contribution weights — the first increment (G2a, activities) of the
+deep-reasoning serving layer's computed-centrality weights. Decisions recorded in
+`docs/adr/0001` (the measure) and `docs/adr/0002` (the reified-node carrier); this is
+the repo's first ADR directory.
+
+- **New reified class `spf:MilestoneContribution`** carrying a derived, milestone-scoped
+  weight on the `(activity, milestone)` pair, with `spf:contributionFromActivity`
+  (→ Activity), `spf:contributionToMilestone` (→ Milestone), and `spf:contributionWeight`
+  (→ `xsd:integer`), all functional. The weight is `weight(A, M)` = how many of milestone
+  `M`'s deliverables require activity `A`, derived purely from the already-owned edges
+  `spf:deliverableMarksMilestone` and `spf:deliverableRequiresActivity`. It ranks
+  importance **within** a milestone; it is not comparable across milestones.
+- **No new source column.** The weight is **derived**, not a new fact; it is materialized
+  at build time into `data/milestone-contributions.ttl` by
+  `tools/build_milestone_contributions.py` (146 nodes, 8 milestones, 94 activities,
+  weights 1–9). The `spf:milestone-all-milestones` aggregate is **excluded**, as milestone
+  ordering (0.18.0) excluded it.
+- **Recompute-and-diff gate.** The generator is byte-deterministic; the test suite
+  rebuilds the file and diffs it, and independently recomputes every weight and compares,
+  so a hand-edited or stale weight fails CI. This is how the materialized weight stays a
+  pure function of the owned deliverable edges and cannot drift — the deliverable edges
+  remain the sole owner.
+- **Carrier = reified node**, not an edge annotation, because the weighted pairs do not
+  coincide with the existing `spf:activityReachesMilestone` edges and a datatype property
+  cannot carry a per-pair value. Later increments add sibling
+  `spf:contributionFrom{Skill,Practice,Duty}` on the same node shape (Q4's second clause).
+- `tools/build_milestone_contributions.py` fails closed before any write on: a missing
+  input, a schema missing the class or any of the three properties with the required
+  shape, a built graph with zero marks or zero requires edges (drained/drifted input), an
+  edge whose target is not a typed individual, an ambiguous aggregate (more than one
+  "All Milestones"), or an IRI collision.
+- `tests/test_gates.py` section 16 (17 new cases: CONTROL weight correctness, aggregate
+  exclusion, the recompute-and-diff + independent-recompute gate, and fail-closed killing
+  tests for schema shape, referential integrity, drained input, ambiguous aggregate, and
+  an IRI collision). `FLOOR` 392 → 409.
+- Schema version 0.30.0 → 0.31.0. `docs/design/deep-reasoning-serving-layer.md` is brought
+  under version control with ADR links.
+
 ## [0.30.0] — DRAFT (unreleased)
 
 Stakeholder context links added — the serving layer's company-type axis continues.

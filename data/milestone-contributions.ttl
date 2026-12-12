@@ -1,0 +1,752 @@
+# Skills and Practices Framework — milestone-contribution weights (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_milestone_contributions.py
+#
+# DERIVED, materialized at build time (see docs/adr/0001 and docs/adr/0002).
+# Each node measures how much one activity contributes to one milestone:
+#   weight(A, M) = # of M's deliverables that require A
+# computed purely from spf:deliverableMarksMilestone and
+# spf:deliverableRequiresActivity (owned in deliverables.ttl). The weight
+# ranks importance WITHIN a milestone; it is not comparable across milestones.
+# The "All Milestones" aggregate milestone is excluded. This increment covers
+# activities; skills/practices/duties are later increments on the same shape.
+#
+# A recompute-and-diff gate (the test suite rebuilds this file and diffs it)
+# holds every weight equal to the recomputed count, so it cannot drift.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+
+#################################################################
+#  Activity -> Milestone contributions (146 nodes, weights 1..9)
+#################################################################
+spf:contribution-a-b-prototype-test-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-a-b-prototype-test-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-analyzing-project-risk-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-analyzing-project-risk ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-analyzing-research-findings-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-analyzing-research-findings ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-analyzing-research-findings-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-analyzing-research-findings ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-autotest-creation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-autotest-creation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-blockchain-coding-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-blockchain-coding ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-brand-identity-formation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-brand-identity-formation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-calculating-statistics-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-calculating-statistics ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 2 .
+
+spf:contribution-calculating-statistics-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-calculating-statistics ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-card-sorting-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-card-sorting ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-card-sorting-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-card-sorting ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-choosing-an-agile-method-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-choosing-an-agile-method ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-choosing-research-methods-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-choosing-research-methods ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-clickable-prototype-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-clickable-prototype-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-coaching-team-mates-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-coaching-team-mates ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-collecting-analytics-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-collecting-analytics ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-collecting-analytics-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-collecting-analytics ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-collecting-analytics-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-collecting-analytics ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-collecting-analytics-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-collecting-analytics ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-contextual-inquiries-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-contextual-inquiries ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-copywriting-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-copywriting ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-creating-acceptance-criteria-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-creating-acceptance-criteria ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 5 .
+
+spf:contribution-creating-annotations-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-creating-annotations ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-creating-illustrations-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-creating-illustrations ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-creating-research-plans-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-creating-research-plans ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-creating-rest-apis-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-creating-rest-apis ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-customer-experience-mapping-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-customer-experience-mapping ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-customer-experience-mapping-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-customer-experience-mapping ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-customer-segmentation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-customer-segmentation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 9 .
+
+spf:contribution-customer-segmentation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-customer-segmentation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-customer-segmentation-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-customer-segmentation ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-database-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-database-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-database-creation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-database-creation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-defining-research-operations-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-defining-research-operations ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-defining-team-process-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-defining-team-process ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 2 .
+
+spf:contribution-defining-team-working-agreements-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-defining-team-working-agreements ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 2 .
+
+spf:contribution-defining-ux-design-operations-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-defining-ux-design-operations ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-deploying-code-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-deploying-code ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-design-component-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-design-component-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-developing-go-to-market-strategy-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-developing-go-to-market-strategy ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-developing-go-to-market-strategy-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-developing-go-to-market-strategy ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-developing-go-to-market-strategy-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-developing-go-to-market-strategy ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-developing-information-architecture-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-developing-information-architecture ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-diary-studies-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-diary-studies ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-documenting-code-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-documenting-code ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-entity-relationship-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-entity-relationship-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-experiment-design-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-experiment-design ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-feature-scope-definition-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-feature-scope-definition ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-feature-vision-definition-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-feature-vision-definition ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-firewall-configuration-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-firewall-configuration ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-front-end-coding-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-front-end-coding ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-generating-problem-statements-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-generating-problem-statements ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-generating-problem-statements-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-generating-problem-statements ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 2 .
+
+spf:contribution-icon-and-logo-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-icon-and-logo-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-identifying-priorities-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-identifying-priorities ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-identifying-priorities-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-identifying-priorities ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 2 .
+
+spf:contribution-identifying-research-patterns-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-identifying-research-patterns ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-identifying-research-patterns-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-identifying-research-patterns ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-information-security-audit-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-information-security-audit ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-interviewing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-interviewing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-inventorying-content-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-inventorying-content ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-investigating-competitors-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-investigating-competitors ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-kickoff-intake-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-kickoff-intake ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 6 .
+
+spf:contribution-kickoff-intake-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-kickoff-intake ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-leading-agile-transformation-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-leading-agile-transformation ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 4 .
+
+spf:contribution-level-of-effort-estimation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-level-of-effort-estimation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-level-of-effort-estimation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-level-of-effort-estimation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-maintaining-the-client-relationship-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-maintaining-the-client-relationship ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-market-research-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-market-research ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 7 .
+
+spf:contribution-market-research-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-market-research ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-market-research-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-market-research ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-measuring-accessibility-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-measuring-accessibility ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-measuring-accessibility-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-measuring-accessibility ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-measuring-accessibility-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-measuring-accessibility ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-moderating-ux-research-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-moderating-ux-research ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-moderating-ux-research-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-moderating-ux-research ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-observing-ethnography-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-observing-ethnography ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-observing-ethnography-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-observing-ethnography ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-optimizing-seo-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-optimizing-seo ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-penetration-testing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-penetration-testing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-presenting-research-results-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-presenting-research-results ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-price-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-price-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-primary-research-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-primary-research ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-primary-research-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-primary-research ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-product-backlog-maintenance-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-product-backlog-maintenance ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-product-backlog-maintenance-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-product-backlog-maintenance ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-product-positioning-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-product-positioning ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-product-positioning-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-product-positioning ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-product-positioning-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-product-positioning ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-product-roadmap-maintenance-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-product-roadmap-maintenance ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-prototype-concept-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-prototype-concept-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-prototype-concept-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-prototype-concept-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-prototype-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-prototype-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-qa-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-qa-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-qa-testing-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-qa-testing ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 3 .
+
+spf:contribution-rapid-ideation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-rapid-ideation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-rapid-ideation-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-rapid-ideation ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-release-scope-definition-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-scope-definition ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-release-scope-definition-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-scope-definition ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-release-scope-definition-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-scope-definition ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-release-scope-definition-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-scope-definition ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-release-vision-definition-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-vision-definition ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-release-vision-definition-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-vision-definition ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-release-vision-definition-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-release-vision-definition ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 2 .
+
+spf:contribution-requirements-gathering-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-requirements-gathering ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-requirements-gathering-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-requirements-gathering ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 4 .
+
+spf:contribution-requirements-refinement-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-requirements-refinement ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-requirements-refinement-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-requirements-refinement ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 3 .
+
+spf:contribution-search-engine-optimization-seo-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-search-engine-optimization-seo-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-secondary-research-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-secondary-research ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-secondary-research-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-secondary-research ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-security-protocol-definition-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-security-protocol-definition ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-server-side-coding-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-server-side-coding ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-site-map-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-site-map-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-site-map-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-site-map-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-site-map-testing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-site-map-testing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-sprint-planning-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-sprint-planning ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-storyboarding-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-storyboarding ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-strategy-definition-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-strategy-definition ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-strategy-definition-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-strategy-definition ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 4 .
+
+spf:contribution-surveys-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-surveys ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-surveys-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-surveys ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-team-role-and-responsibility-definition-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-team-role-and-responsibility-definition ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-technical-architecture-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-technical-architecture-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-technical-architecture-creation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-technical-architecture-creation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 3 .
+
+spf:contribution-threat-modeling-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-threat-modeling ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-tracking-epic-progress-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-tracking-epic-progress ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-tracking-milestone-progress-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-tracking-milestone-progress ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-tracking-milestone-progress-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-tracking-milestone-progress ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-tracking-sprint-progress-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-tracking-sprint-progress ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-tracking-sprint-progress-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-tracking-sprint-progress ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-tracking-sprint-progress-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-tracking-sprint-progress ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-ui-kit-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-ui-kit-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-usability-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-usability-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-usability-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-usability-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-user-acceptance-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-user-acceptance-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 2 .
+
+spf:contribution-user-acceptance-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-user-acceptance-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-user-acceptance-testing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-user-acceptance-testing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-user-acceptance-testing-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-user-acceptance-testing ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-user-story-generation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-user-story-generation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-ux-heuristics-analysis-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-ux-heuristics-analysis ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-ux-heuristics-analysis-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-ux-heuristics-analysis ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-velocity-calculation-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-velocity-calculation ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-wireframing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-wireframing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-writing-requirements-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-writing-requirements ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-writing-requirements-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromActivity spf:activity-writing-requirements ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 6 .
+

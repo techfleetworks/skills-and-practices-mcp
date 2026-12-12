@@ -59,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 392  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 409  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -2181,6 +2181,174 @@ with tempfile.TemporaryDirectory() as tmp:
          {"raw": b"Name\n\x81\x81 bad bytes\n"}, "could not decode"),
     ]:
         rc, msg, wrote = sh(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+# =====================================================================
+#  16. tools/build_milestone_contributions.py
+#      The G2 serving-layer increment (activity -> milestone weights, docs/adr/0001
+#      and 0002). Focus: the computed weight is CORRECT and byte-reproducible (the
+#      recompute-and-diff gate that keeps the materialized weight a pure function of
+#      the owned deliverable edges and so unable to drift), the All Milestones
+#      aggregate is excluded, and every fail-closed path (schema shape, referential
+#      integrity, drained input, ambiguous aggregate) stops before any write.
+# =====================================================================
+print("build_milestone_contributions.py")
+
+from rdflib import RDFS, URIRef  # noqa: E402  (used only in this section)
+
+MC_GEN = REPO / "tools" / "build_milestone_contributions.py"
+RDFS_P = "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
+MC_ACT = P + "spf:activity-alpha a spf:Activity .\nspf:activity-beta a spf:Activity .\n"
+MC_MILE = (P + RDFS_P +
+           'spf:milestone-one a spf:Milestone ; rdfs:label "One"@en .\n'
+           'spf:milestone-two a spf:Milestone ; rdfs:label "Two"@en .\n'
+           'spf:milestone-all a spf:Milestone ; rdfs:label "All Milestones"@en .\n')
+# weights (aggregate excluded): (alpha,one)=2 [d1,d2], (beta,one)=1 [d2], (alpha,two)=1 [d3];
+# d4 marks only the aggregate and must yield NO node.
+MC_DELIV = (P +
+            "spf:deliverable-d1 a spf:Deliverable ; "
+            "spf:deliverableMarksMilestone spf:milestone-one ; "
+            "spf:deliverableRequiresActivity spf:activity-alpha .\n"
+            "spf:deliverable-d2 a spf:Deliverable ; "
+            "spf:deliverableMarksMilestone spf:milestone-one ; "
+            "spf:deliverableRequiresActivity spf:activity-alpha , spf:activity-beta .\n"
+            "spf:deliverable-d3 a spf:Deliverable ; "
+            "spf:deliverableMarksMilestone spf:milestone-two ; "
+            "spf:deliverableRequiresActivity spf:activity-alpha .\n"
+            "spf:deliverable-d4 a spf:Deliverable ; "
+            "spf:deliverableMarksMilestone spf:milestone-all ; "
+            "spf:deliverableRequiresActivity spf:activity-alpha .\n")
+
+
+def mc(tmp, deliv=MC_DELIV, act=MC_ACT, mile=MC_MILE, schema_text=None, remove=None):
+    d = Path(tmp)
+    (d / "activities.ttl").write_text(act, encoding="utf-8")
+    (d / "milestones.ttl").write_text(mile, encoding="utf-8")
+    (d / "deliverables.ttl").write_text(deliv, encoding="utf-8")
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = d / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    if remove:
+        (d / remove).unlink()
+    out = d / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([MC_GEN, "--schema", schema,
+                   "--deliverables-ttl", d / "deliverables.ttl",
+                   "--activities-ttl", d / "activities.ttl",
+                   "--milestones-ttl", d / "milestones.ttl", "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = mc(tmp)
+    check(rc == 0 and wrote, "MC CONTROL valid graph -> exit 0 + file", msg)
+    ctrl = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    weighted_block = ("spf:contribution-alpha-for-one a spf:MilestoneContribution ;\n"
+                      "    spf:contributionFromActivity spf:activity-alpha ;\n"
+                      "    spf:contributionToMilestone spf:milestone-one ;\n"
+                      "    spf:contributionWeight 2 .")
+    check(weighted_block in ctrl,
+          "MC CONTROL weight(alpha,one)=2 counted from two deliverables", ctrl[-500:])
+    check("for-all" not in ctrl and "milestone-all" not in ctrl,
+          "MC CONTROL excludes the All Milestones aggregate (no aggregate node)", ctrl[-500:])
+
+# recompute-and-diff against the REAL repo data: the committed file must equal a
+# fresh rebuild (byte-for-byte), and an INDEPENDENT recomputation of the weights
+# must match it. A hand-edited weight breaks both.
+with tempfile.TemporaryDirectory() as tmp:
+    out = Path(tmp) / "rebuilt.ttl"
+    rc, msg = run([MC_GEN, "--out", out])
+    committed = (REPO / "data" / "milestone-contributions.ttl").read_text(encoding="utf-8")
+    check(rc == 0 and out.exists() and out.read_text(encoding="utf-8") == committed,
+          "MC recompute-and-diff: rebuild equals the committed file byte-for-byte", msg)
+
+    def u(n):
+        return URIRef(NS + n)
+    dg = Graph(); dg.parse(str(REPO / "data" / "deliverables.ttl"), format="turtle")
+    mg = Graph(); mg.parse(str(REPO / "data" / "milestones.ttl"), format="turtle")
+    agg = {m for m in mg.subjects(RDF.type, u("Milestone"))
+           if "All Milestones" in {str(o) for o in mg.objects(m, RDFS.label)}}
+    marks, req = {}, {}
+    for s, _, o in dg.triples((None, u("deliverableMarksMilestone"), None)):
+        marks.setdefault(s, set()).add(o)
+    for s, _, o in dg.triples((None, u("deliverableRequiresActivity"), None)):
+        req.setdefault(s, set()).add(o)
+    exp = {}
+    for dd, ms in marks.items():
+        for m in ms:
+            if m in agg:
+                continue
+            for a in req.get(dd, set()):
+                exp[(a, m)] = exp.get((a, m), 0) + 1
+    cg = Graph(); cg.parse(str(out), format="turtle")
+    got = {}
+    for node in cg.subjects(RDF.type, u("MilestoneContribution")):
+        a = next(cg.objects(node, u("contributionFromActivity")))
+        m = next(cg.objects(node, u("contributionToMilestone")))
+        got[(a, m)] = int(next(cg.objects(node, u("contributionWeight"))))
+    check(got == exp and len(got) > 0,
+          "MC independent recompute equals the committed weights",
+          f"expected {len(exp)} pairs, got {len(got)}")
+
+    MC_CLS = URIRef(NS + "MilestoneContribution")
+    MC_W = URIRef(NS + "contributionWeight")
+    for label, kw, needle in [
+        ("MC schema missing the class",
+         {"schema_text": schema_without(RDF.type, subject=MC_CLS)},
+         "does not declare spf:MilestoneContribution"),
+        ("MC weight not a datatype property",
+         {"schema_text": schema_without(RDF.type, subject=MC_W)},
+         "does not declare spf:contributionWeight"),
+        ("MC edge points at an untyped activity",
+         {"deliv": P + "spf:deliverable-d1 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-one ; "
+          "spf:deliverableRequiresActivity spf:activity-ghost .\n"},
+         "not a typed activity"),
+        ("MC edge points at an untyped milestone",
+         {"deliv": P + "spf:deliverable-d1 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-ghost ; "
+          "spf:deliverableRequiresActivity spf:activity-alpha .\n"},
+         "not a typed milestone"),
+        ("MC no marks edges (drained input)",
+         {"deliv": P + "spf:deliverable-d1 a spf:Deliverable ; "
+          "spf:deliverableRequiresActivity spf:activity-alpha .\n"},
+         "no spf:deliverableMarksMilestone edges"),
+        ("MC no requires edges (drained input)",
+         {"deliv": P + "spf:deliverable-d1 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-one .\n"},
+         "no spf:deliverableRequiresActivity edges"),
+        ("MC ambiguous aggregate (two 'All Milestones')",
+         {"mile": P + RDFS_P +
+          'spf:milestone-one a spf:Milestone ; rdfs:label "All Milestones"@en .\n'
+          'spf:milestone-two a spf:Milestone ; rdfs:label "All Milestones"@en .\n'},
+         "more than one milestone is labelled"),
+        ("MC only the aggregate -> no contributions",
+         {"deliv": P + "spf:deliverable-d4 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-all ; "
+          "spf:deliverableRequiresActivity spf:activity-alpha .\n"},
+         "no (activity, milestone) contributions computed"),
+        ("MC activities.ttl types no Activity", {"act": P}, "no spf:Activity individuals"),
+        ("MC milestones.ttl types no Milestone", {"mile": P}, "no spf:Milestone individuals"),
+        ("MC deliverables.ttl missing", {"remove": "deliverables.ttl"}, "input not found"),
+        # two distinct (activity, milestone) pairs whose names straddle the "-for-"
+        # separator collide to one contribution IRI
+        # ("foo-for-bar", "baz") and ("foo", "bar-for-baz") both -> contribution-foo-for-bar-for-baz
+        ("MC two pairs collide to one contribution IRI",
+         {"act": P + "spf:activity-foo-for-bar a spf:Activity .\n"
+                     "spf:activity-foo a spf:Activity .\n",
+          "mile": P + RDFS_P +
+          'spf:milestone-baz a spf:Milestone ; rdfs:label "Baz"@en .\n'
+          'spf:milestone-bar-for-baz a spf:Milestone ; rdfs:label "Bar Baz"@en .\n',
+          "deliv": P + "spf:deliverable-d1 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-baz ; "
+          "spf:deliverableRequiresActivity spf:activity-foo-for-bar .\n"
+          "spf:deliverable-d2 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-bar-for-baz ; "
+          "spf:deliverableRequiresActivity spf:activity-foo .\n"},
+         "collide to one contribution IRI"),
+    ]:
+        rc, msg, wrote = mc(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 
