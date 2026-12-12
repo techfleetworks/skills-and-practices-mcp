@@ -59,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 409  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 418  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1834,39 +1834,60 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # =====================================================================
 #  14. tools/build_jobspecialization_instances.py
-#      Self-owned facts only: label (required), description (OPTIONAL ->
-#      rdfs:comment), tech job category (OPTIONAL, multi-valued -> split on
-#      comma). Controls prove the optional/multi behaviour; killing tests prove
-#      every fail-closed guard fires.
+#      Self-owned facts: label (required), description (OPTIONAL -> rdfs:comment),
+#      tech job category (OPTIONAL, multi-valued -> split on comma). Plus the owned
+#      cross-class link (0.32.0) spf:specializationFocusesOnActivity (JobSpecial-
+#      ization -> Activity) from "Specialization Tasks", mirror-gated against
+#      activities."Associated Job Specializations". Controls prove the optional/multi
+#      behaviour and the link; killing tests prove every fail-closed guard, the
+#      referential check, and both mirror directions.
 # =====================================================================
 print("build_jobspecialization_instances.py")
 
 JS_GEN = REPO / "tools" / "build_jobspecialization_instances.py"
 JS_COLS = ["Specialization Name", "Data Type",
-           "What Makes This Specialization Unique?", "Tech Job Category"]
+           "What Makes This Specialization Unique?", "Tech Job Category",
+           "Specialization Tasks"]
 JS_PROSE_DECL = ('spf:specializationTechJobCategory a owl:DatatypeProperty ; '
                  'rdfs:label "specialization tech job category"')
 JS_DOMAIN = ('skos:definition "The broad tech job category a specialization sits in, '
              'as a short label; a specialization that spans two categories carries two values."@en ;\n'
              '    rdfs:domain spf:JobSpecialization .')
+# the new specialization -> activity object property declaration (for schema-shape tests)
+JS_ACT_DECL = ('spf:specializationFocusesOnActivity a owl:ObjectProperty ; '
+               'rdfs:label "specialization focuses on activity"@en')
+# fixture sibling A-Box: the valid Activity link targets, and the mirror CSV.
+JS_ACT_TTL = (P + "spf:activity-user-research a spf:Activity .\n"
+                  "spf:activity-wireframing a spf:Activity .\n")
+JS_ACT_MIRROR = [{"Activity Name": "User Research",
+                  "Associated Job Specializations": "Qualitative UX Research"},
+                 {"Activity Name": "Wireframing",
+                  "Associated Job Specializations": "Interaction Design"}]
+JS_ACT_COLS = ["Activity Name", "Associated Job Specializations"]
 
 
 def js_row(name="Qualitative UX Research", dtype="Job Specialization",
-           desc="what makes it unique", cat="User Experience"):
+           desc="what makes it unique", cat="User Experience", tasks="User Research"):
     return {"Specialization Name": name, "Data Type": dtype,
-            "What Makes This Specialization Unique?": desc, "Tech Job Category": cat}
+            "What Makes This Specialization Unique?": desc, "Tech Job Category": cat,
+            "Specialization Tasks": tasks}
 
 
 def js_base():
-    return [js_row("Qualitative UX Research"), js_row("Interaction Design")]
+    return [js_row("Qualitative UX Research", tasks="User Research"),
+            js_row("Interaction Design", tasks="Wireframing")]
 
 
-def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
+       act_rows=None, act_drop=None, ttl=None):
     src = Path(tmp) / "src"
     shutil.rmtree(src, ignore_errors=True)
     src.mkdir()
     write_csv(src / "job_specializations.csv", [c for c in JS_COLS if c != drop],
               js_base() if rows is None else rows)
+    write_csv(src / "activities.csv", [c for c in JS_ACT_COLS if c != act_drop],
+              JS_ACT_MIRROR if act_rows is None else act_rows)
+    (src / "activities.ttl").write_text(JS_ACT_TTL if ttl is None else ttl, encoding="utf-8")
     if raw is not None:
         (src / "job_specializations.csv").write_bytes(raw)
     if remove:
@@ -1877,7 +1898,8 @@ def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
         schema.write_text(schema_text, encoding="utf-8")
     out = Path(tmp) / "out.ttl"
     out.unlink(missing_ok=True)
-    rc, msg = run([JS_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    rc, msg = run([JS_GEN, "--src-dir", src, "--schema", schema, "--out", out,
+                   "--activities-ttl", src / "activities.ttl"])
     return rc, msg, out.exists()
 
 
@@ -1895,10 +1917,13 @@ with tempfile.TemporaryDirectory() as tmp:
           and 'rdfs:comment' in ctrl_body
           and 'spf:specializationTechJobCategory "User Experience"@en' in ctrl_body,
           "CONTROL emits a JobSpecialization with label, comment, category", ctrl_body[-400:])
+    check("spf:specializationFocusesOnActivity spf:activity-user-research" in ctrl_body,
+          "CONTROL emits the owned specialization -> activity link", ctrl_body[-400:])
 
     # OPTIONAL description: blank is legitimate -> exit 0, no rdfs:comment emitted.
+    # (Interaction Design keeps its mirror-matching task, so the activity mirror holds.)
     rc, msg, wrote = js(tmp, rows=[js_row("Qualitative UX Research", desc=""),
-                                   js_row("Interaction Design", desc="")])
+                                   js_row("Interaction Design", desc="", tasks="Wireframing")])
     blank_desc = body_of(Path(tmp) / "out.ttl") if wrote else "rdfs:comment"
     check(rc == 0 and wrote and "rdfs:comment" not in blank_desc
           and "spf:job-specialization-qualitative-ux-research" in blank_desc,
@@ -1906,14 +1931,14 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # OPTIONAL category: blank is legitimate -> exit 0, no category triple
     rc, msg, wrote = js(tmp, rows=[js_row("Qualitative UX Research", cat=""),
-                                   js_row("Interaction Design", cat="")])
+                                   js_row("Interaction Design", cat="", tasks="Wireframing")])
     blank_cat = body_of(Path(tmp) / "out.ttl") if wrote else "specializationTechJobCategory"
     check(rc == 0 and wrote and "specializationTechJobCategory" not in blank_cat,
           "blank tech job category -> exit 0, no category triple emitted", msg)
 
     # multi-valued category: a comma-joined cell is split into two values
-    rc, msg, wrote = js(tmp, rows=[js_row("Product Operations", cat="Operations, Product Management"),
-                                   js_row("Interaction Design")])
+    rc, msg, wrote = js(tmp, rows=[js_row("Qualitative UX Research", cat="Operations, Product Management"),
+                                   js_row("Interaction Design", tasks="Wireframing")])
     multi = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
     check(rc == 0 and wrote
           and 'spf:specializationTechJobCategory "Operations"@en , "Product Management"@en' in multi,
@@ -1954,6 +1979,35 @@ with tempfile.TemporaryDirectory() as tmp:
                    js_row("Interaction Design")]}, "row has data but a blank"),
         ("undecodable file",
          {"raw": b"Specialization Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+        # --- the owned specialization -> activity link (0.32.0) ---
+        ("schema activity link not an object property",
+         {"schema_text": swap(SCHEMA_TEXT, JS_ACT_DECL,
+                              JS_ACT_DECL.replace("owl:ObjectProperty", "owl:DatatypeProperty"))},
+         "spf:specializationFocusesOnActivity as an owl:ObjectProperty"),
+        ("lists an unknown activity",
+         {"rows": [js_row("Qualitative UX Research", tasks="Ghost Activity"),
+                   js_row("Interaction Design", tasks="Wireframing")]},
+         "unknown activity"),
+        ("activities.ttl types no Activity", {"ttl": P}, "no spf:Activity individuals"),
+        ("activities.ttl missing", {"remove": "activities.ttl"}, "input not found"),
+        ("activity mirror column missing", {"act_drop": "Associated Job Specializations"},
+         "missing the mirror column"),
+        ("activity mirror: pair only on specialization side",
+         {"act_rows": [{"Activity Name": "User Research",
+                        "Associated Job Specializations": "Qualitative UX Research"}]},
+         "ACTIVITY MIRROR mismatch"),
+        ("activity mirror: pair only on activity side",
+         {"act_rows": [{"Activity Name": "User Research",
+                        "Associated Job Specializations": "Qualitative UX Research"},
+                       {"Activity Name": "Wireframing",
+                        "Associated Job Specializations": "Interaction Design, Qualitative UX Research"}]},
+         "ACTIVITY MIRROR mismatch"),
+        ("activity mirror names an unknown specialization",
+         {"act_rows": [{"Activity Name": "User Research",
+                        "Associated Job Specializations": "Qualitative UX Research"},
+                       {"Activity Name": "Wireframing",
+                        "Associated Job Specializations": "Ghost Specialization"}]},
+         "names unknown specialization"),
     ]:
         rc, msg, wrote = js(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)

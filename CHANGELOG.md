@@ -2,6 +2,32 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.32.0] — DRAFT (unreleased)
+
+JobSpecialization → Activity link — the first **connectivity** pass, pulling the
+previously isolated JobSpecialization class into the central Activity spine.
+
+- **New `spf:specializationFocusesOnActivity`** (JobSpecialization → Activity),
+  inverse `spf:activityCallsForSpecialization` (not stored). **Owned** on the
+  specialization side (`job_specializations."Specialization Tasks"`, 146 edges);
+  definitions taken verbatim from the data-types matrix ("A specialization focuses a
+  person on a specific set of activities." / "Some activities call for a particular
+  specialization."). A second source copy, `activities."Associated Job
+  Specializations"`, **agrees exactly today** (146 = 146) and is used only as a hard
+  bidirectional **MIRROR gate**, never written.
+- `tools/build_jobspecialization_instances.py` extended to populate the link into
+  `data/job-specializations.ttl` and to enforce, fail-closed before any write:
+  schema-shape of the new property, referential integrity (every named activity
+  resolves to a built individual in `data/activities.ttl`, read via rdflib), the
+  activity mirror gate (both directions), and an unknown-specialization guard on the
+  activity-side column. Byte-reproducible.
+- `tests/test_gates.py` section 14 extended (9 new cases: the owned-link CONTROL plus
+  killing tests for schema shape, unknown activity, both mirror directions, a missing
+  mirror column, an unknown specialization, and a missing / empty activities A-Box).
+  `FLOOR` 409 → 418.
+- Schema version 0.31.0 → 0.32.0. The remaining JobSpecialization links (roles in
+  three disagreeing source columns, project types) stay deferred.
+
 ## [0.31.0] — DRAFT (unreleased)
 
 Milestone-contribution weights — the first increment (G2a, activities) of the

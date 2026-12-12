@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.31.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.32.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.31.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.32.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -341,6 +341,15 @@ spf:toolUsedWith a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "tool 
 spf:specializationAdjacentTo a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "specialization adjacent to"@en ;
     skos:definition "Specializations sit near each other, and people often blend two into their own focus."@en ;
     rdfs:domain spf:JobSpecialization ; rdfs:range spf:JobSpecialization .
+# Specialization <-> Activity (added 0.32.0). Owned on the specialization side
+# (job_specializations."Specialization Tasks"); the activity side
+# (activities."Associated Job Specializations") agrees exactly and is mirror-checked.
+spf:specializationFocusesOnActivity a owl:ObjectProperty ; rdfs:label "specialization focuses on activity"@en ;
+    skos:definition "A specialization focuses a person on a specific set of activities."@en ;
+    rdfs:domain spf:JobSpecialization ; rdfs:range spf:Activity ;
+    owl:inverseOf spf:activityCallsForSpecialization .
+spf:activityCallsForSpecialization a owl:ObjectProperty ; rdfs:label "activity calls for specialization"@en ;
+    skos:definition "Some activities call for a particular specialization."@en .
 spf:stakeholderBalancedAgainst a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "balanced against"@en ;
     skos:definition "Different stakeholders often have needs that must be balanced against each other."@en ;
     rdfs:domain spf:Stakeholder ; rdfs:range spf:Stakeholder .
@@ -1143,11 +1152,19 @@ spf:industryCommonJobTitles a owl:DatatypeProperty ; rdfs:label "industry common
 #  categories ("Operations, Product Management") is split into two values, so the
 #  property is multi-valued; 3 rows leave it blank.
 #
-#  DEFERRED, by decision, to later cross-class link passes: every cross-class
-#  link. The source carries roles/positions in THREE disagreeing columns
-#  ("Roles", "Roles 2", "Related Tech Fleet Positions"), the specialization tasks
-#  (Activity individuals), and the project types (ProjectType individuals). The
-#  schema already declares the specialization cross-class properties
+#  CROSS-CLASS LINK (added 0.32.0): the specialization -> activity link is now
+#  built, connecting this previously isolated class into the activity spine. It is
+#  OWNED on the specialization side (job_specializations."Specialization Tasks", 146
+#  edges) via the NEW spf:specializationFocusesOnActivity (JobSpecialization ->
+#  Activity); the reverse spf:activityCallsForSpecialization is free via
+#  owl:inverseOf and is NOT stored. A second source copy,
+#  activities."Associated Job Specializations", AGREES exactly today (146=146) and
+#  is used only as a MIRROR gate, never written.
+#
+#  STILL DEFERRED, by decision: the remaining cross-class links. The source carries
+#  roles/positions in THREE disagreeing columns ("Roles", "Roles 2", "Related Tech
+#  Fleet Positions") and the project types (ProjectType individuals). The schema
+#  already declares the other specialization cross-class properties
 #  (specializationBuiltOnSkill, specializationComprisesDuty,
 #  specializationProducesDeliverable, specializationUsesTool, specializationWithin,
 #  specializationAdjacentTo); they stay unpopulated until a later pass settles the
