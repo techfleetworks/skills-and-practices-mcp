@@ -4,13 +4,16 @@
 #   python tools/build_jobspecialization_instances.py
 # Source: job_specializations.csv (framework data). References the schema by namespace.
 #
-# This pass stores each specialization's OWN written facts only: its name
-# (rdfs:label), what makes it unique (rdfs:comment, present for 20 of 23), and
-# its broad tech job category (spf:specializationTechJobCategory, a short tag,
-# multi-valued where a specialization spans two; 3 rows carry none). Every
-# CROSS-CLASS link (roles/positions in three disagreeing source columns,
-# specialization tasks, project types) is DEFERRED. See the schema's JOB
-# SPECIALIZATION ATTRIBUTES note.
+# This stores each specialization's OWN written facts: its name (rdfs:label),
+# what makes it unique (rdfs:comment, present for 20 of 23), and its broad tech
+# job category (spf:specializationTechJobCategory, a short tag, multi-valued
+# where a specialization spans two; 3 rows carry none). It also OWNS one
+# cross-class link, spf:specializationFocusesOnActivity (JobSpecialization ->
+# Activity) from "Specialization Tasks" (146 edges); the reverse is free via
+# owl:inverseOf and is NOT stored, and the activity-side copy (activities.csv
+# "Associated Job Specializations") is used only to mirror-check it, never
+# written. The remaining cross-class links (roles/positions in three disagreeing
+# columns, project types) stay DEFERRED. See the schema's JOB SPECIALIZATION note.
 
 @prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -22,108 +25,129 @@
 spf:job-specialization-qualitative-ux-research a spf:JobSpecialization ;
     rdfs:label "Qualitative UX Research"@en ;
     rdfs:comment "What makes this specialization unique is its focus on understanding people's emotions and experiences, rather than just numbers and data. Unlike other research roles that might focus on statistics, Qualitative UX Research is all about the stories and feelings behind user interactions. It's like being a storyteller who helps design better products by understanding what users truly need and want."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-a-b-prototype-test-creation , spf:activity-analyzing-research-findings , spf:activity-card-sorting , spf:activity-choosing-research-methods , spf:activity-contextual-inquiries , spf:activity-creating-research-plans , spf:activity-diary-studies , spf:activity-experiment-design , spf:activity-facilitating-agile-workshops , spf:activity-identifying-research-patterns , spf:activity-interviewing , spf:activity-moderating-ux-research , spf:activity-observing-ethnography , spf:activity-presenting-research-results , spf:activity-prototype-concept-testing , spf:activity-secondary-research , spf:activity-usability-testing , spf:activity-user-acceptance-testing .
 
 spf:job-specialization-interaction-design a spf:JobSpecialization ;
     rdfs:label "Interaction Design"@en ;
     rdfs:comment "What makes Interaction Design special is its focus on how people interact with technology. Unlike other design fields that might focus more on how things look, Interaction Design is all about making sure things are easy and fun to use. It's like being a detective, figuring out what users need and how to make their experience as smooth as possible. You'll be the bridge between technology and people, ensuring that digital products are not just functional but also enjoyable."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-clickable-prototype-creation , spf:activity-facilitating-agile-workshops , spf:activity-prototype-creation , spf:activity-storyboarding , spf:activity-wireframing .
 
 spf:job-specialization-information-architecture a spf:JobSpecialization ;
     rdfs:label "Information Architecture"@en ;
     rdfs:comment "What makes Information Architecture unique is its focus on making information easy to find and use, unlike other specializations that might focus more on how things look or function. It's like being the mastermind behind a treasure map, ensuring everyone can find the treasure (or information) they're looking for without getting lost."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-card-sorting , spf:activity-facilitating-agile-workshops , spf:activity-inventorying-content , spf:activity-site-map-testing .
 
 spf:job-specialization-content-strategy a spf:JobSpecialization ;
     rdfs:label "Content Strategy"@en ;
     rdfs:comment "What makes content strategy special is that it's not just about creating content; it's about making sure the content connects with the right people and serves a purpose. Unlike other roles that might focus only on writing or design, content strategists look at the big picture. They figure out what the audience needs and how to deliver it in the best way possible, making sure every piece of content has a clear goal and fits into a larger plan."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-card-sorting , spf:activity-copywriting , spf:activity-facilitating-agile-workshops , spf:activity-inventorying-content , spf:activity-strategy-definition .
 
 spf:job-specialization-service-design a spf:JobSpecialization ;
     rdfs:label "Service Design"@en ;
     rdfs:comment "What makes Service Design unique is its focus on the big picture. Unlike other specializations that might focus on just one part of a service, Service Design looks at the entire journey a customer takes. It's like being a director of a movie, making sure every scene fits together to tell a great story. You'll work with different teams and use your imagination to create services that people love and find easy to use."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-customer-experience-mapping , spf:activity-customer-segmentation , spf:activity-storyboarding , spf:activity-strategy-definition .
 
 spf:job-specialization-customer-experience-design a spf:JobSpecialization ;
     rdfs:label "Customer Experience Design"@en ;
     rdfs:comment "What makes Customer Experience Design special is that it's all about understanding people and making their experiences enjoyable and memorable. Unlike other specializations that might focus more on the technical side of things, this one is all about empathy and creativity. You'll be the one making sure that every interaction a customer has with a product or service is as smooth and delightful as possible!"@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-customer-experience-mapping , spf:activity-facilitating-agile-workshops , spf:activity-storyboarding , spf:activity-strategy-definition .
 
 spf:job-specialization-quantitative-ux-research a spf:JobSpecialization ;
     rdfs:label "Quantitative UX Research"@en ;
     rdfs:comment "What makes Quantitative UX Research unique is its focus on numbers and data to understand user behavior, unlike other UX specializations that might focus more on design or direct user interaction. You'll be like a scientist in the UX world, using data to uncover insights and improve user experiences. It's perfect for those who love puzzles and finding patterns in data!"@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-a-b-prototype-test-creation , spf:activity-analyzing-research-findings , spf:activity-calculating-statistics , spf:activity-choosing-research-methods , spf:activity-collecting-analytics , spf:activity-creating-research-plans , spf:activity-facilitating-agile-workshops , spf:activity-identifying-research-patterns , spf:activity-presenting-research-results , spf:activity-surveys , spf:activity-usability-testing .
 
 spf:job-specialization-product-operations a spf:JobSpecialization ;
     rdfs:label "Product Operations"@en ;
     rdfs:comment "What makes Product Operations unique is its focus on the big picture and the details. Unlike other roles that might focus solely on creating a product or marketing it, Product Operations ensures that every part of the process is efficient and effective. It's about making sure everyone is on the same page and working towards the same goals, which is crucial for the success of any project."@en ;
-    spf:specializationTechJobCategory "Operations"@en , "Product Management"@en .
+    spf:specializationTechJobCategory "Operations"@en , "Product Management"@en ;
+    spf:specializationFocusesOnActivity spf:activity-analyzing-project-risk , spf:activity-choosing-an-agile-method , spf:activity-coaching-team-mates , spf:activity-defining-research-operations , spf:activity-defining-team-process , spf:activity-defining-team-working-agreements , spf:activity-defining-ux-design-operations , spf:activity-identifying-priorities , spf:activity-leading-agile-transformation , spf:activity-sprint-demo-facilitation , spf:activity-sprint-planning , spf:activity-sprint-retrospective-facilitation , spf:activity-strategy-definition , spf:activity-team-role-and-responsibility-definition , spf:activity-tracking-epic-progress , spf:activity-tracking-milestone-progress , spf:activity-tracking-sprint-progress , spf:activity-velocity-calculation .
 
 spf:job-specialization-branding a spf:JobSpecialization ;
     rdfs:label "Branding"@en ;
     rdfs:comment "What makes Branding unique is its focus on storytelling and visual creativity. Unlike other specializations that might focus more on numbers or technical details, Branding is all about creating a memorable image and feeling. It's about making sure a brand stands out and connects with people on an emotional level. So, if you love mixing art with strategy and enjoy making things look and sound awesome, Branding could be your perfect fit!"@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-brand-identity-formation , spf:activity-copywriting , spf:activity-customer-segmentation , spf:activity-entity-relationship-creation , spf:activity-icon-and-logo-creation .
 
 spf:job-specialization-search-engine-optimization a spf:JobSpecialization ;
     rdfs:label "Search Engine Optimization"@en ;
     rdfs:comment "What makes SEO unique is its focus on making websites stand out in search results, which is different from other digital marketing specializations that might focus more on social media or email marketing. SEO requires a mix of technical know-how and creativity to improve a website's ranking, making it a dynamic and ever-evolving field. You'll be constantly learning and adapting to new trends and technologies, which keeps the work exciting and challenging."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-inventorying-content , spf:activity-measuring-accessibility , spf:activity-search-engine-optimization-seo-design .
 
 spf:job-specialization-ux-strategy a spf:JobSpecialization ;
     rdfs:label "UX Strategy"@en ;
     rdfs:comment "What makes UX Strategy unique is its focus on the big picture. Unlike other roles that might focus on just designing or coding, UX Strategy is all about understanding the whole user journey and making sure every part of a product fits together perfectly. It's like being the director of a movie, where you make sure every scene works together to tell a great story."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-facilitating-agile-workshops , spf:activity-feature-vision-definition , spf:activity-rapid-ideation , spf:activity-storyboarding , spf:activity-strategy-definition , spf:activity-user-acceptance-testing , spf:activity-ux-heuristics-analysis .
 
 spf:job-specialization-ui-design a spf:JobSpecialization ;
     rdfs:label "UI Design"@en ;
     rdfs:comment "What makes UI Design unique is its focus on how things look and how users interact with them. Unlike other design fields that might focus more on the technical side or the overall user experience, UI Design is all about making sure the interface is visually appealing and easy to use. It's like being an artist and a problem-solver at the same time, ensuring that every button and icon is both beautiful and functional."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-creating-illustrations , spf:activity-design-component-creation , spf:activity-facilitating-agile-workshops , spf:activity-icon-and-logo-creation , spf:activity-prototype-creation , spf:activity-ui-kit-creation .
 
 spf:job-specialization-accessibility-specialist a spf:JobSpecialization ;
     rdfs:label "Accessibility Specialist"@en ;
     rdfs:comment "What makes an Accessibility Specialist unique is the focus on inclusivity. Unlike other roles in tech that might focus solely on design or functionality, this specialization is all about ensuring that digital spaces are welcoming and usable for everyone, regardless of their abilities. It's like being a digital architect who builds ramps and elevators in the online world, making sure no one is left out."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-facilitating-agile-workshops , spf:activity-measuring-accessibility , spf:activity-optimizing-seo , spf:activity-search-engine-optimization-seo-design , spf:activity-ux-heuristics-analysis .
 
 spf:job-specialization-front-end-developer a spf:JobSpecialization ;
     rdfs:label "Front-End Developer"@en ;
     rdfs:comment "What makes being a Front-End Developer unique is that you get to combine creativity with technology. Unlike other tech roles that might focus more on the behind-the-scenes stuff, you'll be working on the parts of websites that people see and use every day. It's like being an artist and a problem-solver at the same time, making sure that websites are not only beautiful but also easy to use."@en ;
-    spf:specializationTechJobCategory "Engineering"@en .
+    spf:specializationTechJobCategory "Engineering"@en ;
+    spf:specializationFocusesOnActivity spf:activity-creating-rest-apis , spf:activity-deploying-code , spf:activity-documenting-code , spf:activity-front-end-coding , spf:activity-generating-problem-statements , spf:activity-technical-architecture-creation .
 
 spf:job-specialization-back-end-developer a spf:JobSpecialization ;
     rdfs:label "Back-end Developer"@en ;
     rdfs:comment "What makes back-end development unique is that, unlike front-end developers who focus on what users see and interact with, back-end developers ensure everything works perfectly behind the curtain. It's like being the wizard who makes sure the magic happens without anyone noticing the hard work involved."@en ;
-    spf:specializationTechJobCategory "Engineering"@en .
+    spf:specializationTechJobCategory "Engineering"@en ;
+    spf:specializationFocusesOnActivity spf:activity-database-creation , spf:activity-deploying-code , spf:activity-documenting-code , spf:activity-server-side-coding , spf:activity-technical-architecture-creation .
 
 spf:job-specialization-full-stack-developer a spf:JobSpecialization ;
     rdfs:label "Full Stack Developer"@en ;
     rdfs:comment "What makes a Full Stack Developer unique is their ability to handle both the visual and technical sides of a project. Unlike specialists who focus only on front-end or back-end development, Full Stack Developers can switch between both, making them versatile and highly valuable in tech teams. They can see the big picture and understand how different parts of a project connect, which helps them create more cohesive and efficient solutions."@en ;
-    spf:specializationTechJobCategory "Engineering"@en .
+    spf:specializationTechJobCategory "Engineering"@en ;
+    spf:specializationFocusesOnActivity spf:activity-creating-rest-apis , spf:activity-database-creation , spf:activity-deploying-code , spf:activity-documenting-code , spf:activity-entity-relationship-creation , spf:activity-front-end-coding , spf:activity-server-side-coding , spf:activity-technical-architecture-creation .
 
 spf:job-specialization-web3-developer a spf:JobSpecialization ;
     rdfs:label "Web3 Developer"@en ;
     rdfs:comment "What makes a Web3 Developer unique is the focus on blockchain, which is like a digital ledger that keeps everything secure and transparent. Unlike other developers who might work on regular websites or apps, you'll be building the future of the internet, where everything is decentralized. This means no single company controls the data, making it a fairer and more open space for everyone. It's a bit like being a digital pioneer, exploring new frontiers in technology!"@en ;
-    spf:specializationTechJobCategory "Engineering"@en .
+    spf:specializationTechJobCategory "Engineering"@en ;
+    spf:specializationFocusesOnActivity spf:activity-blockchain-coding , spf:activity-front-end-coding , spf:activity-server-side-coding .
 
 spf:job-specialization-information-security a spf:JobSpecialization ;
     rdfs:label "Information Security"@en ;
     rdfs:comment "What makes Information Security unique is its focus on keeping data safe from hackers, unlike other tech roles that might focus on building or maintaining systems. You'll be on the front lines, ensuring that sensitive information stays protected, which is crucial in our digital world. It's like being a superhero for the internet, using your skills to keep everyone safe online!"@en ;
-    spf:specializationTechJobCategory "Information Technology"@en .
+    spf:specializationTechJobCategory "Information Technology"@en ;
+    spf:specializationFocusesOnActivity spf:activity-firewall-configuration , spf:activity-information-security-audit , spf:activity-penetration-testing , spf:activity-security-protocol-definition , spf:activity-threat-modeling .
 
 spf:job-specialization-ai-user-experience a spf:JobSpecialization ;
     rdfs:label "AI User Experience"@en ;
     rdfs:comment "What makes AI User Experience unique is its focus on blending technology with human needs. Unlike other tech roles that might focus solely on coding or data, this specialization is all about making sure the technology feels natural and intuitive for people to use. It's like being a bridge between the tech world and everyday users, ensuring that AI tools are not just smart but also user-friendly and enjoyable."@en ;
-    spf:specializationTechJobCategory "User Experience"@en .
+    spf:specializationTechJobCategory "User Experience"@en ;
+    spf:specializationFocusesOnActivity spf:activity-copywriting , spf:activity-creating-ai-prompts , spf:activity-customer-experience-mapping , spf:activity-developing-information-architecture , spf:activity-prototype-creation , spf:activity-storyboarding , spf:activity-strategy-definition , spf:activity-wireframing .
 
 spf:job-specialization-growth-product-management a spf:JobSpecialization ;
     rdfs:label "Growth Product Management"@en ;
     rdfs:comment "What makes Growth Product Management unique is its focus on growing a product's reach and success. Unlike other product management roles that might focus more on developing the product itself, this specialization is all about making sure the product finds its audience and thrives in the market. It's like being the coach of a sports team, where your job is to make sure the team wins by reaching more fans and playing the best game possible!"@en ;
-    spf:specializationTechJobCategory "Product Management"@en .
+    spf:specializationTechJobCategory "Product Management"@en ;
+    spf:specializationFocusesOnActivity spf:activity-creating-presentations , spf:activity-customer-segmentation , spf:activity-developing-go-to-market-strategy , spf:activity-feature-scope-definition , spf:activity-investigating-competitors , spf:activity-market-research , spf:activity-price-testing , spf:activity-product-backlog-maintenance , spf:activity-product-positioning , spf:activity-product-roadmap-maintenance , spf:activity-release-scope-definition , spf:activity-release-vision-definition , spf:activity-requirements-gathering , spf:activity-requirements-refinement , spf:activity-strategy-definition .
 
 spf:job-specialization-mobile-native-development a spf:JobSpecialization ;
     rdfs:label "Mobile Native Development"@en .
 
 spf:job-specialization-devops a spf:JobSpecialization ;
-    rdfs:label "DevOps"@en .
+    rdfs:label "DevOps"@en ;
+    spf:specializationFocusesOnActivity spf:activity-autotest-creation .
 
 spf:job-specialization-sprint-master a spf:JobSpecialization ;
     rdfs:label "Sprint Master"@en .
