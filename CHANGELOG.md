@@ -2,6 +2,31 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.33.0] — DRAFT (unreleased)
+
+JobSpecialization → ProjectType link — the second **connectivity** pass, giving the
+specialization class a second edge into the central spine.
+
+- **New `spf:specializationInvolvedInProjectType`** (JobSpecialization → ProjectType),
+  inverse `spf:projectTypeInvolvesSpecialization` (not stored). **Owned** on the
+  specialization side (`job_specializations."Project Types"`, 59 edges). A second
+  source copy, `project_types."Key Specializations Involved"`, **agrees exactly today**
+  (59 = 59) and is used only as a hard bidirectional **MIRROR gate**, never written.
+- `tools/build_jobspecialization_instances.py` refactored so the mirror-gated link
+  logic lives in one place (a `LINKS` table plus `owner_edges` / `mirror_edges` /
+  `check_mirror` helpers) instead of being duplicated per link. The activity link
+  (0.32.0) now flows through the same path; its 146 output triples are byte-identical
+  to before the refactor (only statement terminators shift where a project-type clause
+  follows). The new link enforces, fail-closed before any write: schema shape,
+  referential integrity (project types loaded from the built `data/project-types.ttl`),
+  the mirror gate (both directions), and an unknown-specialization guard.
+- `tests/test_gates.py` section 14 extended (9 new cases: the owned-link CONTROL plus
+  killing tests for schema shape, unknown project type, both mirror directions, a
+  missing mirror column, an unknown specialization, and a missing / empty ProjectType
+  A-Box). `FLOOR` 418 → 427.
+- Schema version 0.32.0 → 0.33.0. The remaining JobSpecialization links (roles in
+  three disagreeing source columns) stay deferred.
+
 ## [0.32.0] — DRAFT (unreleased)
 
 JobSpecialization → Activity link — the first **connectivity** pass, pulling the

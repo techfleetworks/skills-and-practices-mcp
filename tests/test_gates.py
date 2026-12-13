@@ -59,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 418  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 427  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -1835,19 +1835,21 @@ with tempfile.TemporaryDirectory() as tmp:
 # =====================================================================
 #  14. tools/build_jobspecialization_instances.py
 #      Self-owned facts: label (required), description (OPTIONAL -> rdfs:comment),
-#      tech job category (OPTIONAL, multi-valued -> split on comma). Plus the owned
-#      cross-class link (0.32.0) spf:specializationFocusesOnActivity (JobSpecial-
-#      ization -> Activity) from "Specialization Tasks", mirror-gated against
-#      activities."Associated Job Specializations". Controls prove the optional/multi
-#      behaviour and the link; killing tests prove every fail-closed guard, the
-#      referential check, and both mirror directions.
+#      tech job category (OPTIONAL, multi-valued -> split on comma). Plus TWO owned
+#      cross-class links, each mirror-gated against the target's own column:
+#      spf:specializationFocusesOnActivity (-> Activity, 0.32.0) from "Specialization
+#      Tasks" vs activities."Associated Job Specializations"; and
+#      spf:specializationInvolvedInProjectType (-> ProjectType, 0.33.0) from "Project
+#      Types" vs project_types."Key Specializations Involved". Controls prove the
+#      optional/multi behaviour and both links; killing tests prove every fail-closed
+#      guard, the referential check, and both mirror directions on each link.
 # =====================================================================
 print("build_jobspecialization_instances.py")
 
 JS_GEN = REPO / "tools" / "build_jobspecialization_instances.py"
 JS_COLS = ["Specialization Name", "Data Type",
            "What Makes This Specialization Unique?", "Tech Job Category",
-           "Specialization Tasks"]
+           "Specialization Tasks", "Project Types"]
 JS_PROSE_DECL = ('spf:specializationTechJobCategory a owl:DatatypeProperty ; '
                  'rdfs:label "specialization tech job category"')
 JS_DOMAIN = ('skos:definition "The broad tech job category a specialization sits in, '
@@ -1856,30 +1858,45 @@ JS_DOMAIN = ('skos:definition "The broad tech job category a specialization sits
 # the new specialization -> activity object property declaration (for schema-shape tests)
 JS_ACT_DECL = ('spf:specializationFocusesOnActivity a owl:ObjectProperty ; '
                'rdfs:label "specialization focuses on activity"@en')
-# fixture sibling A-Box: the valid Activity link targets, and the mirror CSV.
+# the new specialization -> project type object property declaration
+JS_PT_DECL = ('spf:specializationInvolvedInProjectType a owl:ObjectProperty ; '
+              'rdfs:label "specialization involved in project type"@en')
+# fixture sibling A-Boxes: the valid link targets, and the mirror CSVs. Each base
+# specialization is mapped to a task and a project type so both mirrors agree.
 JS_ACT_TTL = (P + "spf:activity-user-research a spf:Activity .\n"
                   "spf:activity-wireframing a spf:Activity .\n")
+JS_PT_TTL = (P + "spf:project-type-website-project a spf:ProjectType .\n"
+                 "spf:project-type-mobile-app-project a spf:ProjectType .\n")
 JS_ACT_MIRROR = [{"Activity Name": "User Research",
                   "Associated Job Specializations": "Qualitative UX Research"},
                  {"Activity Name": "Wireframing",
                   "Associated Job Specializations": "Interaction Design"}]
+JS_PT_MIRROR = [{"Project Type": "Website Project",
+                 "Key Specializations Involved": "Qualitative UX Research"},
+                {"Project Type": "Mobile App Project",
+                 "Key Specializations Involved": "Interaction Design"}]
 JS_ACT_COLS = ["Activity Name", "Associated Job Specializations"]
+JS_PT_COLS = ["Project Type", "Key Specializations Involved"]
+# name-keyed defaults so js_row("<base name>") always matches BOTH mirrors.
+_JS_TASKS = {"Qualitative UX Research": "User Research", "Interaction Design": "Wireframing"}
+_JS_PTYPES = {"Qualitative UX Research": "Website Project", "Interaction Design": "Mobile App Project"}
 
 
 def js_row(name="Qualitative UX Research", dtype="Job Specialization",
-           desc="what makes it unique", cat="User Experience", tasks="User Research"):
+           desc="what makes it unique", cat="User Experience", tasks=None, ptypes=None):
     return {"Specialization Name": name, "Data Type": dtype,
             "What Makes This Specialization Unique?": desc, "Tech Job Category": cat,
-            "Specialization Tasks": tasks}
+            "Specialization Tasks": _JS_TASKS.get(name, "User Research") if tasks is None else tasks,
+            "Project Types": _JS_PTYPES.get(name, "Website Project") if ptypes is None else ptypes}
 
 
 def js_base():
-    return [js_row("Qualitative UX Research", tasks="User Research"),
-            js_row("Interaction Design", tasks="Wireframing")]
+    return [js_row("Qualitative UX Research"), js_row("Interaction Design")]
 
 
 def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
-       act_rows=None, act_drop=None, ttl=None):
+       act_rows=None, act_drop=None, ttl=None,
+       pt_rows=None, pt_drop=None, pt_ttl=None):
     src = Path(tmp) / "src"
     shutil.rmtree(src, ignore_errors=True)
     src.mkdir()
@@ -1887,7 +1904,10 @@ def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
               js_base() if rows is None else rows)
     write_csv(src / "activities.csv", [c for c in JS_ACT_COLS if c != act_drop],
               JS_ACT_MIRROR if act_rows is None else act_rows)
+    write_csv(src / "export - Project Types.csv", [c for c in JS_PT_COLS if c != pt_drop],
+              JS_PT_MIRROR if pt_rows is None else pt_rows)
     (src / "activities.ttl").write_text(JS_ACT_TTL if ttl is None else ttl, encoding="utf-8")
+    (src / "project-types.ttl").write_text(JS_PT_TTL if pt_ttl is None else pt_ttl, encoding="utf-8")
     if raw is not None:
         (src / "job_specializations.csv").write_bytes(raw)
     if remove:
@@ -1899,7 +1919,8 @@ def js(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None,
     out = Path(tmp) / "out.ttl"
     out.unlink(missing_ok=True)
     rc, msg = run([JS_GEN, "--src-dir", src, "--schema", schema, "--out", out,
-                   "--activities-ttl", src / "activities.ttl"])
+                   "--activities-ttl", src / "activities.ttl",
+                   "--project-types-ttl", src / "project-types.ttl"])
     return rc, msg, out.exists()
 
 
@@ -1919,6 +1940,8 @@ with tempfile.TemporaryDirectory() as tmp:
           "CONTROL emits a JobSpecialization with label, comment, category", ctrl_body[-400:])
     check("spf:specializationFocusesOnActivity spf:activity-user-research" in ctrl_body,
           "CONTROL emits the owned specialization -> activity link", ctrl_body[-400:])
+    check("spf:specializationInvolvedInProjectType spf:project-type-website-project" in ctrl_body,
+          "CONTROL emits the owned specialization -> project type link", ctrl_body[-400:])
 
     # OPTIONAL description: blank is legitimate -> exit 0, no rdfs:comment emitted.
     # (Interaction Design keeps its mirror-matching task, so the activity mirror holds.)
@@ -2007,6 +2030,36 @@ with tempfile.TemporaryDirectory() as tmp:
                         "Associated Job Specializations": "Qualitative UX Research"},
                        {"Activity Name": "Wireframing",
                         "Associated Job Specializations": "Ghost Specialization"}]},
+         "names unknown specialization"),
+        # --- the owned specialization -> project type link (0.33.0) ---
+        ("schema project-type link not an object property",
+         {"schema_text": swap(SCHEMA_TEXT, JS_PT_DECL,
+                              JS_PT_DECL.replace("owl:ObjectProperty", "owl:DatatypeProperty"))},
+         "spf:specializationInvolvedInProjectType as an owl:ObjectProperty"),
+        ("lists an unknown project type",
+         {"rows": [js_row("Qualitative UX Research", ptypes="Ghost Project"),
+                   js_row("Interaction Design")]},
+         "unknown project type"),
+        ("project-types.ttl types no ProjectType", {"pt_ttl": P},
+         "no spf:ProjectType individuals"),
+        ("project-types.ttl missing", {"remove": "project-types.ttl"}, "input not found"),
+        ("project-type mirror column missing", {"pt_drop": "Key Specializations Involved"},
+         "missing the mirror column"),
+        ("project-type mirror: pair only on specialization side",
+         {"pt_rows": [{"Project Type": "Website Project",
+                       "Key Specializations Involved": "Qualitative UX Research"}]},
+         "PROJECT TYPE MIRROR mismatch"),
+        ("project-type mirror: pair only on project-type side",
+         {"pt_rows": [{"Project Type": "Website Project",
+                       "Key Specializations Involved": "Qualitative UX Research"},
+                      {"Project Type": "Mobile App Project",
+                       "Key Specializations Involved": "Interaction Design, Qualitative UX Research"}]},
+         "PROJECT TYPE MIRROR mismatch"),
+        ("project-type mirror names an unknown specialization",
+         {"pt_rows": [{"Project Type": "Website Project",
+                       "Key Specializations Involved": "Qualitative UX Research"},
+                      {"Project Type": "Mobile App Project",
+                       "Key Specializations Involved": "Ghost Specialization"}]},
          "names unknown specialization"),
     ]:
         rc, msg, wrote = js(tmp, **kw)
