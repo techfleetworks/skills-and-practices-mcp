@@ -2,6 +2,39 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.35.0] — DRAFT (unreleased)
+
+Source-of-truth governance layer. No T-Box terms and no A-Box data change; this
+release adds the machinery that makes cross-source drift structurally impossible.
+See [ADR-0004](docs/adr/0004-source-of-truth-registry.md).
+
+- **New `ontology/source-of-truth.json`** — a committed registry of every stored
+  entity-link predicate (45 today), each classified (`source` / `controlled` /
+  `computed` / `internal`) with its one owner column and any known duplicate columns.
+  It is the single place that records which source column owns which fact, replacing
+  knowledge that was scattered across fourteen generators' ad-hoc mirror checks.
+- **`tools/check_ontology.py` keystone rule (CI, repo files only).** Every stored
+  entity-link predicate in the data must be registered exactly once; every registered
+  predicate must be declared in the schema; and the set of owner columns and the set of
+  declared-duplicate columns must be **disjoint** — so a column known to be a duplicate
+  of one fact can never be registered as another fact's owner, and a new stored link
+  cannot be committed without declaring its single owner.
+- **New `tools/check_source_fidelity.py` (build-time, needs the framework CSVs).** For
+  every declared duplicate it reads the owner and the duplicate column from the CSVs and
+  fails closed on undeclared drift. The role→activity duplicate found this session (the
+  `agile_methodologies.csv` per-role "<Role> Tasks" columns duplicate
+  `job_functions.csv` "Required Activities") is registered with its 21 drifting edges
+  recorded in an explicit allowlist; a 22nd drift edge fails the check, and a reconciled
+  edge is reported so the allowlist can shrink.
+- `tests/test_gates.py` section 17 added (14 cases: the keystone's control plus killing
+  tests for an unregistered stored link, a column that is both owner and duplicate, a
+  double-registered predicate, a registered-but-unstored predicate, and a dropped fact;
+  and the fidelity check's control, allowlisted-drift pass, new-drift fail, non-generic
+  duplicate, and two missing/unmatched-column failures). `FLOOR` 441 → 455.
+- New ADR-0004 (accepted) records the decision, the two-tier enforcement, and the
+  honest limits (the deepest fix is upstream in Baserow; the registry makes the ontology
+  immune and surfaces the drift). Schema version 0.34.0 → 0.35.0 (version marker only).
+
 ## [0.34.0] — DRAFT (unreleased)
 
 G2b — milestone-contribution weights for **skills, practices, and duties** (extends

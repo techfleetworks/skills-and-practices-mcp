@@ -26,3 +26,4 @@ below becomes its own ADR when it is built."
 | [0001](0001-g2-weight-semantics-computed-centrality.md) | G2 importance weights = computed centrality | accepted |
 | [0002](0002-milestone-contribution-weight-carrier.md) | Milestone-contribution weight carrier = reified node | accepted |
 | [0003](0003-g2b-skill-practice-duty-milestone-contributions.md) | G2b: skill / practice / duty milestone contributions | accepted |
+| [0004](0004-source-of-truth-registry.md) | Source-of-truth registry makes cross-source drift structurally impossible | accepted |

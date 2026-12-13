@@ -34,6 +34,7 @@ error, never a pass. On success it prints what it inspected.
 Run:  python tools/check_ontology.py
 """
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -61,6 +62,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--schema", type=Path, default=REPO_ROOT / "ontology" / "spf-ontology.ttl")
     ap.add_argument("--data-dir", type=Path, default=REPO_ROOT / "data")
+    ap.add_argument("--registry", type=Path,
+                    default=REPO_ROOT / "ontology" / "source-of-truth.json")
     args = ap.parse_args()
 
     if not args.schema.exists():
@@ -216,6 +219,73 @@ def main():
                 problems.append(f"spf:{loc(fp)} is declared functional but spf:{loc(subj)} has "
                                 f"{len(objs)} values ({', '.join(sorted(loc(o) for o in objs))})")
 
+    # --- 7. source-of-truth registry: one owner per fact, every stored link known --
+    # The structural anti-drift keystone (ADR-0004). It needs only repo files, so it
+    # runs in CI. It does NOT read the framework CSVs; the owner-vs-duplicate column
+    # cross-check that needs them lives in tools/check_source_fidelity.py.
+    #   a. every STORED entity-link predicate in the data is registered;
+    #   b. each predicate is registered exactly once;
+    #   c. every registered predicate is declared in the schema;
+    #   d. owner columns and declared-duplicate columns are disjoint, so a column known
+    #      to be a duplicate of one fact can never be registered as another's owner.
+    if not args.registry.exists():
+        die(f"source-of-truth registry not found: {args.registry}")
+    try:
+        registry = json.loads(args.registry.read_text(encoding="utf-8"))
+    except Exception as e:
+        die(f"could not parse registry {args.registry}: {e}")
+    facts = registry.get("facts")
+    if not facts:
+        die(f"registry {args.registry} declares no facts")
+
+    # STORED entity-link predicates: an object property asserted in the data between two
+    # spf: individuals, that the schema does not derive (chain, inverse-of-derived, or a
+    # rollup on a parent) and that is not a datatype property.
+    derived = set(chains)
+    for pr in chains:
+        derived |= partners.get(pr, set())
+        for parent in set(schema.transitive_objects(pr, RDFS.subPropertyOf)) - {pr}:
+            derived |= {parent} | partners.get(parent, set())
+    stored_links = set()
+    for s, p, o in data:
+        if p == RDF.type or not in_ns(p) or p in datatype_props or p in derived:
+            continue
+        if isinstance(o, Literal) or not in_ns(o):
+            continue
+        stored_links.add(loc(p))
+
+    reg_preds = [f.get("predicate") for f in facts]
+    seen_pred = set()
+    for rp in reg_preds:
+        if rp in seen_pred:
+            problems.append(f"registry declares spf:{rp} more than once (a fact has one owner)")
+        seen_pred.add(rp)
+    for rp in sorted(seen_pred):
+        if URIRef(ns + rp) not in declared:
+            problems.append(f"registry declares spf:{rp}, which the schema does not declare")
+    for lp in sorted(stored_links - seen_pred):
+        problems.append(f"data stores spf:{lp}, which the source-of-truth registry does not "
+                        f"register (declare its single owner in {args.registry.name})")
+    for rp in sorted(seen_pred - stored_links):
+        problems.append(f"registry registers spf:{rp}, but no data file stores it "
+                        f"(a stale or wrong registry entry)")
+    owner_cols, dup_cols = {}, {}
+    for f in facts:
+        own = f.get("owner")
+        if own:
+            owner_cols.setdefault((own["file"], own["column"]), []).append(f.get("predicate"))
+        for d in f.get("duplicates", []):
+            for c in d.get("columns", []):
+                dup_cols.setdefault((d["file"], c), []).append(f.get("predicate"))
+    for (fl, col), preds in sorted(owner_cols.items()):
+        if len(preds) > 1:
+            problems.append(f"column '{fl}:{col}' is the owner of more than one fact "
+                            f"({', '.join('spf:' + p for p in preds)}); a column owns one fact")
+    for key in sorted(set(owner_cols) & set(dup_cols)):
+        fl, col = key
+        problems.append(f"column '{fl}:{col}' is both an owner and a declared duplicate "
+                        f"(a known duplicate can never be registered as an owner)")
+
     if problems:
         print(f"FAIL: {len(problems)} problem(s)", file=sys.stderr)
         for m in problems:
@@ -235,6 +305,8 @@ def main():
           f"({sum(1 for p in used if domains[p])} predicates domain-checked, "
           f"{sum(1 for p in used if ranges[p])} range-checked)")
     print(f"  functional properties:  {len(functional)}, each <= 1 value per subject")
+    print(f"  source-of-truth:        {len(facts)} facts, {len(stored_links)} stored links all "
+          f"registered, owners and duplicates disjoint")
 
 
 if __name__ == "__main__":
