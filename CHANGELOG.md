@@ -2,6 +2,37 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.34.0] — DRAFT (unreleased)
+
+G2b — milestone-contribution weights for **skills, practices, and duties** (extends
+the activity weights from G2a / 0.31.0). See [ADR-0003](docs/adr/0003-g2b-skill-practice-duty-milestone-contributions.md).
+
+- **New `spf:contributionFromSkill` / `spf:contributionFromPractice` /
+  `spf:contributionFromDuty`** (each `owl:FunctionalProperty`, domain
+  `spf:MilestoneContribution`, range the kind's class) — sibling properties on the
+  same reified node shape as `spf:contributionFromActivity` (ADR-0002). The
+  `spf:contributionWeight` definition is generalised to all four kinds.
+- Weights follow ADR-0001's measure (count of a milestone's deliverables that depend
+  on the thing), computed as a pure function of **stored owned edges**:
+  - **Skill** — through `deliverableRequiresActivity ∘ activityRequiresSkill`.
+  - **Practice** — through `deliverableRequiresActivity ∘ activityInvolvesPractice`.
+  - **Duty** — through `dutyResponsibleForDeliverable`.
+  A deliverable reaching a skill/practice through several activities counts once
+  (the measure is distinct deliverables). Totals from the real data: 146 activity +
+  370 skill + 56 practice + 39 duty = 611 contribution nodes; the `All Milestones`
+  aggregate stays excluded for every kind.
+- `tools/build_milestone_contributions.py` refactored to a kind-table computing all
+  four kinds through one path. **The 146 activity nodes are byte-identical** to
+  0.31.0 (verified by comparing the weight set before/after); new kinds carry a kind
+  tag in their IRI (`contribution-skill-…`, `-practice-…`, `-duty-…`) so IRIs stay
+  distinct across kinds, while activity IRIs are unchanged (ADR-0003).
+- `tests/test_gates.py` section 16 extended (13 new cases: a hand-worked control
+  weight per new kind, the independent recompute widened to all four kinds, and
+  killing tests for schema shape, a drained composing edge per kind, a dangling
+  target per kind, and empty target A-Boxes). `FLOOR` 427 → 440.
+- New ADR-0003 (accepted) records the composing edges, the scope (skill/practice/duty,
+  not stakeholder), and the IRI-tagging choice. Schema version 0.33.0 → 0.34.0.
+
 ## [0.33.0] — DRAFT (unreleased)
 
 JobSpecialization → ProjectType link — the second **connectivity** pass, giving the
