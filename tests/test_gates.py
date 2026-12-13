@@ -59,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 427  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 441  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -2292,12 +2292,14 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # =====================================================================
 #  16. tools/build_milestone_contributions.py
-#      The G2 serving-layer increment (activity -> milestone weights, docs/adr/0001
-#      and 0002). Focus: the computed weight is CORRECT and byte-reproducible (the
-#      recompute-and-diff gate that keeps the materialized weight a pure function of
-#      the owned deliverable edges and so unable to drift), the All Milestones
-#      aggregate is excluded, and every fail-closed path (schema shape, referential
-#      integrity, drained input, ambiguous aggregate) stops before any write.
+#      The G2 serving-layer weights (activity/skill/practice/duty -> milestone,
+#      docs/adr/0001, 0002, 0003). Focus: every kind's computed weight is CORRECT and
+#      byte-reproducible (the recompute-and-diff gate that keeps the materialized
+#      weight a pure function of the owned edges and so unable to drift), the All
+#      Milestones aggregate is excluded, and every fail-closed path (schema shape,
+#      referential integrity, drained input, ambiguous aggregate, IRI collision)
+#      stops before any write. Controls assert a hand-worked weight for each kind;
+#      the independent recompute covers all four kinds.
 # =====================================================================
 print("build_milestone_contributions.py")
 
@@ -2305,13 +2307,26 @@ from rdflib import RDFS, URIRef  # noqa: E402  (used only in this section)
 
 MC_GEN = REPO / "tools" / "build_milestone_contributions.py"
 RDFS_P = "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
-MC_ACT = P + "spf:activity-alpha a spf:Activity .\nspf:activity-beta a spf:Activity .\n"
+# alpha applies skill sx and practice px; beta applies skill sy (no practice). The
+# skill/practice weights compose deliverable->activity with these activity edges.
+MC_ACT = (P + "spf:activity-alpha a spf:Activity ; "
+              "spf:activityRequiresSkill spf:skill-sx ; "
+              "spf:activityInvolvesPractice spf:practice-px .\n"
+              "spf:activity-beta a spf:Activity ; "
+              "spf:activityRequiresSkill spf:skill-sy .\n")
+MC_SKILL = P + "spf:skill-sx a spf:Skill .\nspf:skill-sy a spf:Skill .\n"
+MC_PRACTICE = P + "spf:practice-px a spf:Practice .\n"
+# duty dx is responsible for d1 and d2 (both mark milestone one).
+MC_DUTY = (P + "spf:duty-dx a spf:Duty ; "
+               "spf:dutyResponsibleForDeliverable spf:deliverable-d1 , spf:deliverable-d2 .\n")
 MC_MILE = (P + RDFS_P +
            'spf:milestone-one a spf:Milestone ; rdfs:label "One"@en .\n'
            'spf:milestone-two a spf:Milestone ; rdfs:label "Two"@en .\n'
            'spf:milestone-all a spf:Milestone ; rdfs:label "All Milestones"@en .\n')
-# weights (aggregate excluded): (alpha,one)=2 [d1,d2], (beta,one)=1 [d2], (alpha,two)=1 [d3];
-# d4 marks only the aggregate and must yield NO node.
+# Hand-worked weights (aggregate excluded). ACTIVITY: (alpha,one)=2 [d1,d2],
+# (beta,one)=1 [d2], (alpha,two)=1 [d3]. SKILL (via activity): (sx,one)=2 [d1,d2],
+# (sy,one)=1 [d2], (sx,two)=1 [d3]. PRACTICE: (px,one)=2 [d1,d2], (px,two)=1 [d3].
+# DUTY: (dx,one)=2 [d1,d2]. d4 marks only the aggregate and must yield NO node.
 MC_DELIV = (P +
             "spf:deliverable-d1 a spf:Deliverable ; "
             "spf:deliverableMarksMilestone spf:milestone-one ; "
@@ -2327,11 +2342,15 @@ MC_DELIV = (P +
             "spf:deliverableRequiresActivity spf:activity-alpha .\n")
 
 
-def mc(tmp, deliv=MC_DELIV, act=MC_ACT, mile=MC_MILE, schema_text=None, remove=None):
+def mc(tmp, deliv=MC_DELIV, act=MC_ACT, mile=MC_MILE, skill=MC_SKILL,
+       practice=MC_PRACTICE, duty=MC_DUTY, schema_text=None, remove=None):
     d = Path(tmp)
     (d / "activities.ttl").write_text(act, encoding="utf-8")
     (d / "milestones.ttl").write_text(mile, encoding="utf-8")
     (d / "deliverables.ttl").write_text(deliv, encoding="utf-8")
+    (d / "skills.ttl").write_text(skill, encoding="utf-8")
+    (d / "practices.ttl").write_text(practice, encoding="utf-8")
+    (d / "duties.ttl").write_text(duty, encoding="utf-8")
     schema = SCHEMA
     if schema_text is not None:
         schema = d / "schema.ttl"
@@ -2343,7 +2362,10 @@ def mc(tmp, deliv=MC_DELIV, act=MC_ACT, mile=MC_MILE, schema_text=None, remove=N
     rc, msg = run([MC_GEN, "--schema", schema,
                    "--deliverables-ttl", d / "deliverables.ttl",
                    "--activities-ttl", d / "activities.ttl",
-                   "--milestones-ttl", d / "milestones.ttl", "--out", out])
+                   "--milestones-ttl", d / "milestones.ttl",
+                   "--skills-ttl", d / "skills.ttl",
+                   "--practices-ttl", d / "practices.ttl",
+                   "--duties-ttl", d / "duties.ttl", "--out", out])
     return rc, msg, out.exists()
 
 
@@ -2359,6 +2381,25 @@ with tempfile.TemporaryDirectory() as tmp:
           "MC CONTROL weight(alpha,one)=2 counted from two deliverables", ctrl[-500:])
     check("for-all" not in ctrl and "milestone-all" not in ctrl,
           "MC CONTROL excludes the All Milestones aggregate (no aggregate node)", ctrl[-500:])
+    # the three new kinds (G2b): skill/practice/duty, tagged IRIs, same node shape.
+    skill_block = ("spf:contribution-skill-sx-for-one a spf:MilestoneContribution ;\n"
+                   "    spf:contributionFromSkill spf:skill-sx ;\n"
+                   "    spf:contributionToMilestone spf:milestone-one ;\n"
+                   "    spf:contributionWeight 2 .")
+    check(skill_block in ctrl,
+          "MC CONTROL weight(sx,one)=2 via activity->skill composition", ctrl[-900:])
+    practice_block = ("spf:contribution-practice-px-for-one a spf:MilestoneContribution ;\n"
+                      "    spf:contributionFromPractice spf:practice-px ;\n"
+                      "    spf:contributionToMilestone spf:milestone-one ;\n"
+                      "    spf:contributionWeight 2 .")
+    check(practice_block in ctrl,
+          "MC CONTROL weight(px,one)=2 via activity->practice composition", ctrl[-900:])
+    duty_block = ("spf:contribution-duty-dx-for-one a spf:MilestoneContribution ;\n"
+                  "    spf:contributionFromDuty spf:duty-dx ;\n"
+                  "    spf:contributionToMilestone spf:milestone-one ;\n"
+                  "    spf:contributionWeight 2 .")
+    check(duty_block in ctrl,
+          "MC CONTROL weight(dx,one)=2 from duty-owned deliverables", ctrl[-900:])
 
 # recompute-and-diff against the REAL repo data: the committed file must equal a
 # fresh rebuild (byte-for-byte), and an INDEPENDENT recomputation of the weights
@@ -2372,31 +2413,56 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def u(n):
         return URIRef(NS + n)
+
+    def emap(g, pred):
+        m = {}
+        for s, _, o in g.triples((None, u(pred), None)):
+            m.setdefault(s, set()).add(o)
+        return m
     dg = Graph(); dg.parse(str(REPO / "data" / "deliverables.ttl"), format="turtle")
     mg = Graph(); mg.parse(str(REPO / "data" / "milestones.ttl"), format="turtle")
+    ag = Graph(); ag.parse(str(REPO / "data" / "activities.ttl"), format="turtle")
+    ug = Graph(); ug.parse(str(REPO / "data" / "duties.ttl"), format="turtle")
     agg = {m for m in mg.subjects(RDF.type, u("Milestone"))
            if "All Milestones" in {str(o) for o in mg.objects(m, RDFS.label)}}
-    marks, req = {}, {}
-    for s, _, o in dg.triples((None, u("deliverableMarksMilestone"), None)):
-        marks.setdefault(s, set()).add(o)
-    for s, _, o in dg.triples((None, u("deliverableRequiresActivity"), None)):
-        req.setdefault(s, set()).add(o)
+    marks = emap(dg, "deliverableMarksMilestone")
+    req = emap(dg, "deliverableRequiresActivity")
+    act_skill = emap(ag, "activityRequiresSkill")
+    act_practice = emap(ag, "activityInvolvesPractice")
+    duty_deliv = emap(ug, "dutyResponsibleForDeliverable")
+    deliv_duty = {}
+    for dt, delivs in duty_deliv.items():
+        for d_ in delivs:
+            deliv_duty.setdefault(d_, set()).add(dt)
+    # INDEPENDENT recompute of all four kinds, keyed by (prop, entity, milestone).
     exp = {}
     for dd, ms in marks.items():
-        for m in ms:
-            if m in agg:
-                continue
-            for a in req.get(dd, set()):
-                exp[(a, m)] = exp.get((a, m), 0) + 1
+        nonagg = [m for m in ms if m not in agg]
+        if not nonagg:
+            continue
+        acts = req.get(dd, set())
+        kinds = {
+            "contributionFromActivity": acts,
+            "contributionFromSkill": set().union(*(act_skill.get(a, set()) for a in acts)) if acts else set(),
+            "contributionFromPractice": set().union(*(act_practice.get(a, set()) for a in acts)) if acts else set(),
+            "contributionFromDuty": deliv_duty.get(dd, set()),
+        }
+        for prop, ents in kinds.items():
+            for e in ents:
+                for m in nonagg:
+                    exp[(prop, e, m)] = exp.get((prop, e, m), 0) + 1
     cg = Graph(); cg.parse(str(out), format="turtle")
     got = {}
     for node in cg.subjects(RDF.type, u("MilestoneContribution")):
-        a = next(cg.objects(node, u("contributionFromActivity")))
         m = next(cg.objects(node, u("contributionToMilestone")))
-        got[(a, m)] = int(next(cg.objects(node, u("contributionWeight"))))
+        wt = int(next(cg.objects(node, u("contributionWeight"))))
+        for prop in ("contributionFromActivity", "contributionFromSkill",
+                     "contributionFromPractice", "contributionFromDuty"):
+            for e in cg.objects(node, u(prop)):
+                got[(prop, e, m)] = wt
     check(got == exp and len(got) > 0,
-          "MC independent recompute equals the committed weights",
-          f"expected {len(exp)} pairs, got {len(got)}")
+          "MC independent recompute equals the committed weights (all four kinds)",
+          f"expected {len(exp)} triples, got {len(got)}")
 
     MC_CLS = URIRef(NS + "MilestoneContribution")
     MC_W = URIRef(NS + "contributionWeight")
@@ -2433,7 +2499,11 @@ with tempfile.TemporaryDirectory() as tmp:
         ("MC only the aggregate -> no contributions",
          {"deliv": P + "spf:deliverable-d4 a spf:Deliverable ; "
           "spf:deliverableMarksMilestone spf:milestone-all ; "
-          "spf:deliverableRequiresActivity spf:activity-alpha .\n"},
+          "spf:deliverableRequiresActivity spf:activity-alpha .\n",
+          # dx must point at a deliverable that EXISTS here, or the duty referential
+          # check would fire before the no-contributions check we are exercising.
+          "duty": P + "spf:duty-dx a spf:Duty ; "
+          "spf:dutyResponsibleForDeliverable spf:deliverable-d4 .\n"},
          "no (activity, milestone) contributions computed"),
         ("MC activities.ttl types no Activity", {"act": P}, "no spf:Activity individuals"),
         ("MC milestones.ttl types no Milestone", {"mile": P}, "no spf:Milestone individuals"),
@@ -2442,7 +2512,9 @@ with tempfile.TemporaryDirectory() as tmp:
         # separator collide to one contribution IRI
         # ("foo-for-bar", "baz") and ("foo", "bar-for-baz") both -> contribution-foo-for-bar-for-baz
         ("MC two pairs collide to one contribution IRI",
-         {"act": P + "spf:activity-foo-for-bar a spf:Activity .\n"
+         {"act": P + "spf:activity-foo-for-bar a spf:Activity ; "
+                     "spf:activityRequiresSkill spf:skill-sx ; "
+                     "spf:activityInvolvesPractice spf:practice-px .\n"
                      "spf:activity-foo a spf:Activity .\n",
           "mile": P + RDFS_P +
           'spf:milestone-baz a spf:Milestone ; rdfs:label "Baz"@en .\n'
@@ -2452,8 +2524,61 @@ with tempfile.TemporaryDirectory() as tmp:
           "spf:deliverableRequiresActivity spf:activity-foo-for-bar .\n"
           "spf:deliverable-d2 a spf:Deliverable ; "
           "spf:deliverableMarksMilestone spf:milestone-bar-for-baz ; "
-          "spf:deliverableRequiresActivity spf:activity-foo .\n"},
+          "spf:deliverableRequiresActivity spf:activity-foo .\n",
+          # dx points at d1/d2 which exist here, so the duty edge stays referential-valid.
+          "duty": P + "spf:duty-dx a spf:Duty ; "
+          "spf:dutyResponsibleForDeliverable spf:deliverable-d1 , spf:deliverable-d2 .\n"},
          "collide to one contribution IRI"),
+        # --- the skill / practice / duty increment (0.34.0, ADR-0003) ---
+        ("MC schema missing contributionFromSkill",
+         {"schema_text": schema_without(RDF.type, subject=URIRef(NS + "contributionFromSkill"))},
+         "does not declare spf:contributionFromSkill"),
+        ("MC no activityRequiresSkill edges (drained input)",
+         {"act": P + "spf:activity-alpha a spf:Activity .\n"
+                     "spf:activity-beta a spf:Activity .\n"},
+         "no spf:activityRequiresSkill edges"),
+        ("MC no activityInvolvesPractice edges (drained input)",
+         {"act": P + "spf:activity-alpha a spf:Activity ; "
+                     "spf:activityRequiresSkill spf:skill-sx .\n"
+                     "spf:activity-beta a spf:Activity ; "
+                     "spf:activityRequiresSkill spf:skill-sy .\n"},
+         "no spf:activityInvolvesPractice edges"),
+        ("MC no dutyResponsibleForDeliverable edges (drained input)",
+         {"duty": P + "spf:duty-dx a spf:Duty .\n"},
+         "no spf:dutyResponsibleForDeliverable edges"),
+        ("MC activity->skill points at an untyped skill",
+         {"act": P + "spf:activity-alpha a spf:Activity ; "
+                     "spf:activityRequiresSkill spf:skill-ghost .\n"
+                     "spf:activity-beta a spf:Activity ; "
+                     "spf:activityInvolvesPractice spf:practice-px .\n"},
+         "not a typed skill"),
+        ("MC activity->practice points at an untyped practice",
+         {"act": P + "spf:activity-alpha a spf:Activity ; "
+                     "spf:activityRequiresSkill spf:skill-sx ; "
+                     "spf:activityInvolvesPractice spf:practice-ghost .\n"
+                     "spf:activity-beta a spf:Activity .\n"},
+         "not a typed practice"),
+        ("MC duty->deliverable points at an untyped deliverable",
+         {"duty": P + "spf:duty-dx a spf:Duty ; "
+                      "spf:dutyResponsibleForDeliverable spf:deliverable-ghost .\n"},
+         "not a typed deliverable"),
+        # pins the per-kind zero-contribution message for a NON-activity kind: alpha
+        # (the only required activity) has no skill, so skill weights are empty while
+        # gamma keeps activityRequiresSkill non-empty (past the drained-edge guard).
+        ("MC a kind computes zero contributions (skill)",
+         {"act": P + "spf:activity-alpha a spf:Activity .\n"
+                     "spf:activity-gamma a spf:Activity ; "
+                     "spf:activityRequiresSkill spf:skill-sx ; "
+                     "spf:activityInvolvesPractice spf:practice-px .\n",
+          "deliv": P + "spf:deliverable-d1 a spf:Deliverable ; "
+          "spf:deliverableMarksMilestone spf:milestone-one ; "
+          "spf:deliverableRequiresActivity spf:activity-alpha .\n",
+          "duty": P + "spf:duty-dx a spf:Duty ; "
+          "spf:dutyResponsibleForDeliverable spf:deliverable-d1 .\n"},
+         "no (skill, milestone) contributions computed"),
+        ("MC skills.ttl types no Skill", {"skill": P}, "no spf:Skill individuals"),
+        ("MC practices.ttl types no Practice", {"practice": P}, "no spf:Practice individuals"),
+        ("MC duties.ttl types no Duty", {"duty": P}, "no spf:Duty individuals"),
     ]:
         rc, msg, wrote = mc(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)

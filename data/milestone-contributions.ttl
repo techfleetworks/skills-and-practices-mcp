@@ -3,14 +3,14 @@
 # GENERATED FILE. Do not edit by hand. Rebuild with:
 #   python tools/build_milestone_contributions.py
 #
-# DERIVED, materialized at build time (see docs/adr/0001 and docs/adr/0002).
-# Each node measures how much one activity contributes to one milestone:
-#   weight(A, M) = # of M's deliverables that require A
-# computed purely from spf:deliverableMarksMilestone and
-# spf:deliverableRequiresActivity (owned in deliverables.ttl). The weight
+# DERIVED, materialized at build time (see docs/adr/0001, 0002, 0003).
+# Each node measures how much one thing contributes to one milestone:
+#   weight(E, M) = # of M's deliverables that depend on E
+# for an activity (D requires it), a skill or practice (through D's activities),
+# or a duty (the deliverables of M it is responsible for) — all computed purely
+# from owned edges (deliverables.ttl, activities.ttl, duties.ttl). The weight
 # ranks importance WITHIN a milestone; it is not comparable across milestones.
-# The "All Milestones" aggregate milestone is excluded. This increment covers
-# activities; skills/practices/duties are later increments on the same shape.
+# The "All Milestones" aggregate milestone is excluded.
 #
 # A recompute-and-diff gate (the test suite rebuilds this file and diffs it)
 # holds every weight equal to the recomputed count, so it cannot drift.
@@ -749,4 +749,2338 @@ spf:contribution-writing-requirements-for-requirements a spf:MilestoneContributi
     spf:contributionFromActivity spf:activity-writing-requirements ;
     spf:contributionToMilestone spf:milestone-requirements ;
     spf:contributionWeight 6 .
+
+#################################################################
+#  Skill -> Milestone contributions (370 nodes, weights 1..30)
+#################################################################
+spf:contribution-skill-a-b-prototype-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-a-b-prototype-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-a-b-prototype-testing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-a-b-prototype-testing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-acceptance-criteria-creation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-acceptance-criteria-creation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-acceptance-criteria-creation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-acceptance-criteria-creation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-acceptance-criteria-creation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-acceptance-criteria-creation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-accessibility-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-accessibility ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-accessibility-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-accessibility ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-advocacy-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-advocacy-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-advocacy-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-advocacy-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-advocacy-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 12 .
+
+spf:contribution-skill-advocacy-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-advocacy-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-advocacy ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-affinity-mapping-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-affinity-mapping ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-affinity-mapping-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-affinity-mapping ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-agile-coaching-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-agile-coaching ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-agile-method-selection-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-agile-method-selection ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-agile-ux-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-agile-ux ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-agile-ux-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-agile-ux ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-ai-prompting-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-ai-prompting-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 18 .
+
+spf:contribution-skill-ai-prompting-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-ai-prompting-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-ai-prompting-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-ai-prompting-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-ai-prompting-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ai-prompting ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-algorithm-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-algorithm-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-api-s-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-api-s ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-assumption-formation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-assumption-formation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-assumption-formation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-assumption-formation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-attention-to-detail-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-attention-to-detail-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-attention-to-detail-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-attention-to-detail-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-attention-to-detail-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-attention-to-detail-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-attention-to-detail-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-attention-to-detail-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-attention-to-detail ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-backlog-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-backlog-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-backlog-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-backlog-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-backlog-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-backlog-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-backlog-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-backlog-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-behavior-driven-development-bdd-scenarios-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-behavior-driven-development-bdd-scenarios ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-behavior-driven-development-bdd-scenarios-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-behavior-driven-development-bdd-scenarios ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-behavior-driven-development-bdd-scenarios-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-behavior-driven-development-bdd-scenarios ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-behavior-driven-development-bdd-scenarios-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-behavior-driven-development-bdd-scenarios ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-behavior-driven-development-bdd-scenarios-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-behavior-driven-development-bdd-scenarios ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-blockchain-programming-languages-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-blockchain-programming-languages ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-branding-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-branding ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-building-influence-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-building-influence-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-building-influence-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-building-influence-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-building-influence-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 12 .
+
+spf:contribution-skill-building-influence-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-building-influence-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-building-influence ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-business-acumen-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-business-acumen ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-business-acumen-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-business-acumen ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-business-acumen-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-business-acumen ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-business-acumen-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-business-acumen ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 12 .
+
+spf:contribution-skill-business-acumen-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-business-acumen ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-business-acumen-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-business-acumen ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-buy-in-generation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-buy-in-generation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-buy-in-generation-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-buy-in-generation ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-buy-in-generation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-buy-in-generation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-buy-in-generation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-buy-in-generation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 12 .
+
+spf:contribution-skill-buy-in-generation-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-buy-in-generation ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-buy-in-generation-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-buy-in-generation ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-click-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-click-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-coaching-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-coaching ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-cognitive-based-accessibility-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-cognitive-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-cognitive-based-accessibility-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-cognitive-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-cognitive-based-accessibility-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-cognitive-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-cognitive-based-accessibility-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-cognitive-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-collaboration-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-collaboration-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-collaboration-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-collaboration-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-collaboration-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-collaboration-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-collaboration-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-collaboration-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-collaboration ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-command-line-scripting-languages-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-command-line-scripting-languages ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-commitment-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-commitment-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-commitment-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-commitment-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-commitment-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-commitment-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-commitment-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-commitment-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-commitment ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-concept-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-concept-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-concept-testing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-concept-testing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-conflict-resolution-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-conflict-resolution ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-contextual-inquiries-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-contextual-inquiries ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-contextual-inquiries-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-contextual-inquiries ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-creativity-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-creativity ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-creativity-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-creativity ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 10 .
+
+spf:contribution-skill-critical-thinking-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-critical-thinking-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-critical-thinking-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-critical-thinking-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-critical-thinking-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-critical-thinking-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-critical-thinking-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-critical-thinking-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-critical-thinking ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-customer-experience-strategy-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-customer-experience-strategy ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-customer-experience-strategy-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-customer-experience-strategy ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-data-analysis-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-data-analysis ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-data-analysis-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-data-analysis ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 13 .
+
+spf:contribution-skill-data-analysis-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-data-analysis ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-data-analysis-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-data-analysis ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-data-analysis-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-data-analysis ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-data-analysis-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-data-analysis ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-database-architecture-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-database-architecture ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-database-architecture-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-database-architecture ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-database-management-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-database-management ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-database-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-database-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-database-queries-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-database-queries ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-database-queries-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-database-queries ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-decision-making-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-decision-making-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-decision-making-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-decision-making-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-decision-making-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-decision-making-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-decision-making-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-decision-making-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-decision-making ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-delivering-feedback-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-delivering-feedback ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-delivering-feedback-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-delivering-feedback ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-delivering-feedback-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-delivering-feedback ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-design-patterns-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-design-patterns ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-design-systems-management-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-design-systems-management ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-design-thinking-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-design-thinking ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-design-thinking-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-design-thinking ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-design-thinking-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-design-thinking ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-epic-and-feature-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-epic-and-feature-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-epic-and-feature-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-epic-and-feature-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-epic-and-feature-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-epic-and-feature-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-epic-and-feature-management-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-epic-and-feature-management ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-epic-and-feature-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-epic-and-feature-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-ethnography-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ethnography ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-ethnography-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ethnography ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-executive-summaries-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-executive-summaries ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-executive-summaries-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-executive-summaries ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-executive-summaries-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-executive-summaries ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-expectation-setting-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-expectation-setting ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-expectation-setting-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-expectation-setting ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-expectation-setting-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-expectation-setting ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-expectation-setting-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-expectation-setting ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-expectation-setting-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-expectation-setting ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-experiment-design-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-experiment-design ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-gestalt-principles-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-gestalt-principles ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-go-to-market-strategy-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-go-to-market-strategy ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-go-to-market-strategy-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-go-to-market-strategy ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-go-to-market-strategy-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-go-to-market-strategy ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-graphic-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-graphic-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-heuristics-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-heuristics ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-heuristics-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-heuristics ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-icon-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-icon-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-information-architecture-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-architecture ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-information-architecture-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-architecture ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-information-architecture-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-architecture ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-information-hierarchy-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-hierarchy ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-information-hierarchy-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-hierarchy ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-information-hierarchy-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-hierarchy ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-information-security-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-security ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-information-visualization-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-information-visualization ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-initiative-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-initiative-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-initiative-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-initiative-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-initiative-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-initiative-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-initiative-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-initiative-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-initiative ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-interaction-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-interaction-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-interviewing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-interviewing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-interviewing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-interviewing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-interviewing-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-interviewing ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-interviewing-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-interviewing ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-interviewing-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-interviewing ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-kanban-board-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-kanban-board-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-kanban-board-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-kanban-board-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-logical-thinking-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-logical-thinking-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-logical-thinking-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-logical-thinking-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-logical-thinking-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-logical-thinking-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-logical-thinking-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-logical-thinking-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-logical-thinking ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-making-wireframes-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-making-wireframes ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-meeting-facilitation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-meeting-facilitation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-meeting-facilitation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-meeting-facilitation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-meeting-facilitation-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-meeting-facilitation ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-meeting-facilitation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-meeting-facilitation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-meeting-facilitation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-meeting-facilitation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-meeting-facilitation-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-meeting-facilitation ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-mental-models-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-mental-models ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-mental-models-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-mental-models ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-mental-models-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-mental-models ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-motor-based-accessibility-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-motor-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-motor-based-accessibility-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-motor-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-motor-based-accessibility-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-motor-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-motor-based-accessibility-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-motor-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-negotiation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-negotiation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-negotiation-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 14 .
+
+spf:contribution-skill-negotiation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-negotiation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-negotiation-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-negotiation-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-negotiation ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-network-architecture-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-network-architecture ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-object-oriented-programming-languages-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-object-oriented-programming-languages ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-organization-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-organization-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-organization-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-organization-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-organization-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-organization-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-organization-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-organization-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-organization ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-perceptual-based-accessibility-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perceptual-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-perceptual-based-accessibility-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perceptual-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-perceptual-based-accessibility-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perceptual-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-perceptual-based-accessibility-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perceptual-based-accessibility ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-perserverence-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-perserverence-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-perserverence-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-perserverence-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-perserverence-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-perserverence-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-perserverence-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-perserverence-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-perserverence ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-presentation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-presentation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-prioritization-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-prioritization ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-prioritization-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-prioritization ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-prioritization-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-prioritization ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-problem-solving-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-problem-solving-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-problem-solving-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-problem-solving-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-problem-solving-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-problem-solving-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-problem-solving-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-problem-solving-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-solving ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-problem-statements-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-statements ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-problem-statements-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-problem-statements ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-process-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-process-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-product-market-fit-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-product-market-fit ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-product-market-fit-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-product-market-fit ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-product-market-fit-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-product-market-fit ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-project-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-project-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-project-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-project-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-project-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-project-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-project-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-project-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-project-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-project-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-prototyping-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-prototyping ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-public-speaking-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-public-speaking ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-public-speaking-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-public-speaking ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-public-speaking-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-public-speaking ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-qa-test-plan-creation-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-qa-test-plan-creation ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-qa-test-plan-creation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-qa-test-plan-creation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-qa-test-plan-creation-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-qa-test-plan-creation ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-qa-test-plan-creation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-qa-test-plan-creation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-receiving-feedback-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-receiving-feedback ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-receiving-feedback-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-receiving-feedback ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-receiving-feedback-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-receiving-feedback ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-receiving-feedback-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-receiving-feedback ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-receiving-feedback-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-receiving-feedback ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-receiving-feedback-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-receiving-feedback ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-relationship-building-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-relationship-building ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-release-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-release-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-release-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-release-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-release-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-release-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-release-management-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-release-management ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-release-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-release-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-requirements-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-requirements-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-requirements-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-requirements-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-requirements-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-requirements-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-research-analysis-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-research-analysis ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-research-analysis-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-research-analysis ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-research-facilitation-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-research-facilitation ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-research-facilitation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-research-facilitation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-responsive-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-responsive-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-scrum-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-scrum-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-scrum-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-scrum-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-scrum-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-scrum-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-server-side-scripting-languages-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-server-side-scripting-languages ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-service-design-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-service-design ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-service-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-service-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-signifiers-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-signifiers ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-stakeholder-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-stakeholder-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-stakeholder-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-stakeholder-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-stakeholder-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-stakeholder-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-stakeholder-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-stakeholder-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-statistics-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-statistics ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-statistics-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-statistics ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-statistics-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-statistics ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-statistics-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-statistics ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-storytelling-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-storytelling ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-storytelling-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-storytelling ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-strategic-thinking-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-strategic-thinking ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 10 .
+
+spf:contribution-skill-strategic-thinking-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-strategic-thinking ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-strategic-thinking-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-strategic-thinking ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-strategic-thinking-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-strategic-thinking ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-strategic-thinking-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-strategic-thinking ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-strategic-thinking-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-strategic-thinking ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-survey-design-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-survey-design ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-systems-thinking-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-systems-thinking ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-systems-thinking-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-systems-thinking ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-teamwork-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-teamwork-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-teamwork-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-teamwork-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-teamwork-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-teamwork-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-teamwork-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-teamwork-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-teamwork ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-time-management-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-time-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-time-management-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-time-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-time-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-time-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-time-management-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-time-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-time-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-tree-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-tree-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-tree-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-tree-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-typography-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-typography ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-ui-specifications-for-development-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ui-specifications-for-development ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-usability-testing-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-usability-testing ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-usability-testing-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-usability-testing ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-use-case-scenarios-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-use-case-scenarios ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-use-case-scenarios-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-use-case-scenarios ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-use-case-scenarios-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-use-case-scenarios ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-use-case-scenarios-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-use-case-scenarios ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-use-case-scenarios-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-use-case-scenarios ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 9 .
+
+spf:contribution-skill-user-interface-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-user-interface-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-user-stories-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-user-stories ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-user-stories-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-user-stories ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-user-stories-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-user-stories ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-ux-research-method-selection-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-ux-research-method-selection ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-skill-velocity-measurement-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-velocity-measurement ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-velocity-measurement-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-velocity-measurement ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-verbal-communication-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-verbal-communication-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-verbal-communication-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-verbal-communication-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-verbal-communication-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-verbal-communication-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-verbal-communication-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-verbal-communication-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-verbal-communication ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-skill-vision-formation-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-vision-formation ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-vision-formation-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-vision-formation ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-vision-formation-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-vision-formation ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-skill-vision-formation-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-vision-formation ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 6 .
+
+spf:contribution-skill-visual-signifiers-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-visual-signifiers ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-web-scripting-languages-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-web-scripting-languages ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-working-agreements-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-working-agreements ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 3 .
+
+spf:contribution-skill-written-communication-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-skill-written-communication-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-skill-written-communication-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 30 .
+
+spf:contribution-skill-written-communication-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-skill-written-communication-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-skill-written-communication-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-skill-written-communication-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-skill-written-communication-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromSkill spf:skill-written-communication ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+#################################################################
+#  Practice -> Milestone contributions (56 nodes, weights 2..32)
+#################################################################
+spf:contribution-practice-agility-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 4 .
+
+spf:contribution-practice-agility-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-agility-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 23 .
+
+spf:contribution-practice-agility-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-agility-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-agility-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 13 .
+
+spf:contribution-practice-agility-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-agility-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-agility ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-collective-decision-making-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-collective-decision-making-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-collective-decision-making-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 32 .
+
+spf:contribution-practice-collective-decision-making-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-collective-decision-making-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-collective-decision-making-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-practice-collective-decision-making-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-collective-decision-making-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-collective-decision-making ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-continuous-improvement-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-continuous-improvement-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-continuous-improvement-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 32 .
+
+spf:contribution-practice-continuous-improvement-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-continuous-improvement-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-continuous-improvement-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-practice-continuous-improvement-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-continuous-improvement-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-continuous-improvement ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-empowerment-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-empowerment-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-empowerment-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 32 .
+
+spf:contribution-practice-empowerment-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-empowerment-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-empowerment-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-practice-empowerment-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-empowerment-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-empowerment ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-psychological-safety-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-psychological-safety-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-psychological-safety-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 32 .
+
+spf:contribution-practice-psychological-safety-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-psychological-safety-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-psychological-safety-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-practice-psychological-safety-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-psychological-safety-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-psychological-safety ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-shared-leadership-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-shared-leadership-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-shared-leadership-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 32 .
+
+spf:contribution-practice-shared-leadership-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-shared-leadership-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-shared-leadership-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-practice-shared-leadership-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-shared-leadership-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-leadership ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-shared-ownership-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 5 .
+
+spf:contribution-practice-shared-ownership-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 29 .
+
+spf:contribution-practice-shared-ownership-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 32 .
+
+spf:contribution-practice-shared-ownership-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 15 .
+
+spf:contribution-practice-shared-ownership-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 8 .
+
+spf:contribution-practice-shared-ownership-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 16 .
+
+spf:contribution-practice-shared-ownership-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-practice-shared-ownership-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromPractice spf:practice-shared-ownership ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 8 .
+
+#################################################################
+#  Duty -> Milestone contributions (39 nodes, weights 1..14)
+#################################################################
+spf:contribution-duty-account-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-account-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-agile-coaching-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-agile-coaching ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-business-analysis-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-business-analysis ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 4 .
+
+spf:contribution-duty-business-analysis-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-business-analysis ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 6 .
+
+spf:contribution-duty-business-analysis-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-business-analysis ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-duty-business-analysis-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-business-analysis ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 10 .
+
+spf:contribution-duty-development-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-development ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-duty-development-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-development ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-graphic-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-graphic-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-information-security-analysis-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-information-security-analysis ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-product-management-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-management ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 14 .
+
+spf:contribution-duty-product-management-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-management ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-product-management-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-management ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-product-management-for-scope a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-management ;
+    spf:contributionToMilestone spf:milestone-scope ;
+    spf:contributionWeight 2 .
+
+spf:contribution-duty-product-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 7 .
+
+spf:contribution-duty-product-operations-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-operations ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 7 .
+
+spf:contribution-duty-product-ownership-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-ownership ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 2 .
+
+spf:contribution-duty-product-ownership-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-ownership ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-product-ownership-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-ownership ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 3 .
+
+spf:contribution-duty-product-ownership-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-product-ownership ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-project-management-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-project-management ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 2 .
+
+spf:contribution-duty-project-management-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-project-management ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-qa-analysis-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-qa-analysis ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-qa-analysis-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-qa-analysis ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 3 .
+
+spf:contribution-duty-scrum-master-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-scrum-master ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-scrum-master-for-intake a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-scrum-master ;
+    spf:contributionToMilestone spf:milestone-intake ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-scrum-master-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-scrum-master ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-solutions-architecture-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-solutions-architecture ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 5 .
+
+spf:contribution-duty-solutions-architecture-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-solutions-architecture ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 3 .
+
+spf:contribution-duty-ux-user-experience-design-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-design ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 10 .
+
+spf:contribution-duty-ux-user-experience-research-for-acceptance-testing a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-research ;
+    spf:contributionToMilestone spf:milestone-acceptance-testing ;
+    spf:contributionWeight 4 .
+
+spf:contribution-duty-ux-user-experience-research-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-research ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 12 .
+
+spf:contribution-duty-ux-user-experience-research-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-research ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 7 .
+
+spf:contribution-duty-ux-user-experience-research-for-launch a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-research ;
+    spf:contributionToMilestone spf:milestone-launch ;
+    spf:contributionWeight 2 .
+
+spf:contribution-duty-ux-user-experience-research-for-requirements a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-research ;
+    spf:contributionToMilestone spf:milestone-requirements ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-ux-user-experience-strategy-for-continuous-discovery a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-strategy ;
+    spf:contributionToMilestone spf:milestone-continuous-discovery ;
+    spf:contributionWeight 3 .
+
+spf:contribution-duty-ux-user-experience-strategy-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-strategy ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 3 .
+
+spf:contribution-duty-ux-user-experience-strategy-for-vision a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-strategy ;
+    spf:contributionToMilestone spf:milestone-vision ;
+    spf:contributionWeight 1 .
+
+spf:contribution-duty-ux-user-experience-writing-for-implement a spf:MilestoneContribution ;
+    spf:contributionFromDuty spf:duty-ux-user-experience-writing ;
+    spf:contributionToMilestone spf:milestone-implement ;
+    spf:contributionWeight 8 .
 
