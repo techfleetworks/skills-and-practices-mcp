@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.33.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.34.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.33.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.34.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -1240,9 +1240,9 @@ spf:specializationTechJobCategory a owl:DatatypeProperty ; rdfs:label "specializ
 #  The weight is carried on a reified node, not on an edge, because a
 #  weight belongs to the (activity, milestone) pair and the weighted
 #  pairs do not coincide with any existing activity-to-milestone edge.
-#  This increment covers activities; later increments add sibling
-#  contributionFrom* properties for skills, practices, and duties on
-#  the same node shape. The all-milestones aggregate is excluded.
+#  Covers activities (0.31.0) and skills, practices, and duties
+#  (0.34.0), each a sibling contributionFrom* property on the same
+#  node shape (see ADR-0003). The all-milestones aggregate is excluded.
 #################################################################
 
 spf:MilestoneContribution a owl:Class ; rdfs:label "milestone contribution"@en ;
@@ -1251,12 +1251,21 @@ spf:MilestoneContribution a owl:Class ; rdfs:label "milestone contribution"@en ;
 spf:contributionFromActivity a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "contribution from activity"@en ;
     rdfs:domain spf:MilestoneContribution ; rdfs:range spf:Activity ;
     skos:definition "The activity whose contribution to a milestone this node measures."@en .
+spf:contributionFromSkill a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "contribution from skill"@en ;
+    rdfs:domain spf:MilestoneContribution ; rdfs:range spf:Skill ;
+    skos:definition "The skill whose contribution to a milestone this node measures."@en .
+spf:contributionFromPractice a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "contribution from practice"@en ;
+    rdfs:domain spf:MilestoneContribution ; rdfs:range spf:Practice ;
+    skos:definition "The practice whose contribution to a milestone this node measures."@en .
+spf:contributionFromDuty a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "contribution from duty"@en ;
+    rdfs:domain spf:MilestoneContribution ; rdfs:range spf:Duty ;
+    skos:definition "The duty whose contribution to a milestone this node measures."@en .
 spf:contributionToMilestone a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:label "contribution to milestone"@en ;
     rdfs:domain spf:MilestoneContribution ; rdfs:range spf:Milestone ;
     skos:definition "The milestone whose progress this contribution counts toward."@en .
 spf:contributionWeight a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:label "contribution weight"@en ;
     rdfs:domain spf:MilestoneContribution ; rdfs:range xsd:integer ;
-    skos:definition "How many of the milestone's deliverables require the activity. A higher number means more of the milestone's work depends on the activity. The number ranks importance within one milestone and is not comparable across milestones."@en .
+    skos:definition "How many of the milestone's deliverables depend on the contributing thing (its activity, or through its activities a skill or practice, or for a duty the deliverables it is responsible for). A higher number means more of the milestone's work depends on it. The number ranks importance within one milestone and is not comparable across milestones."@en .
 
 #################################################################
 #  4. PENDING — soft "varies by context" cells, not yet wired.
