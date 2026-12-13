@@ -8,22 +8,30 @@ the framework source CSV (upstream: techfleetworks/skills-and-practices-framewor
 References the schema (ontology/spf-ontology.ttl) by namespace (read_namespace).
 
 Single-source discipline, enforced here:
-  * OWNED links written once from the job-function side (inverses free via owl:inverseOf):
-      - "Associated Duties"   -> spf:jobFunctionComprisesDuty   (a job function is made
+  * The ONE OWNED link, written once from the job-function side (inverse free via
+    owl:inverseOf):
+      - "Associated Duties" -> spf:jobFunctionComprisesDuty (a job function is made
         up of the duties it owns; reuses the composition family)
-      - "Required Activities" -> spf:jobFunctionRequiresActivity (a hand-picked list that
-        is NOT a rollup of the duties' activities, so it is stored)
-  * Four more source columns are exact ROLLUPS of facts owned elsewhere, so they are
-    NOT written here. They are DERIVED by property chain in the schema, as
-    spf:jobFunctionRequiresSkill, spf:jobFunctionFoundationalSkill,
-    spf:jobFunctionProducesDeliverable, and spf:jobFunctionInvolvesPractice.
-    The chains are NOT restated in this file: the generator reads each derived
-    property's owl:propertyChainAxiom from the schema, so the schema is their single
-    owner and the proof below is a proof about the published axioms. Before dropping
-    the stored "Skills Required for the Role", "Foundational Skills", "Responsible
-    Deliverables", and "Practices" columns, the generator PROVES each chain
-    reproduces its column exactly (gate 5), so nothing is lost. (This is the
-    Deliverable 0.10.0 faithfulness pattern.)
+  * Everything else about a job function is DERIVED by property chain in the schema,
+    not stored, and all of it flows from those duties:
+      - spf:jobFunctionRequiresActivity (0.36.0): the duties' Responsible and
+        Accountable activities. The framework's "Required Activities" is itself a
+        lookup through the duties, so storing it would store a rollup that can drift;
+        it is derived instead and that source column is left unconsumed.
+      - spf:jobFunctionInvolvesPractice: the practices involved in those required
+        activities, derived straight from the duty data; its "Practices" source
+        column is likewise left unconsumed.
+      - spf:jobFunctionRequiresSkill, spf:jobFunctionFoundationalSkill, and
+        spf:jobFunctionProducesDeliverable: exact ROLLUPS of facts owned elsewhere.
+        Their source columns ("Skills Required for the Role", "Foundational Skills",
+        "Responsible Deliverables") are exact, so before dropping each the generator
+        PROVES the chain reproduces it (gate 5), then it is not written. (This is the
+        Deliverable 0.10.0 faithfulness pattern.)
+    The chains are NOT restated in this file: the generator reads each column-backed
+    derived property's owl:propertyChainAxiom from the schema, so the schema is their
+    single owner. The activity and practice derivations are not column-backed (there
+    is no faithful source column to prove against, since the definition is the duty
+    R+A set), so they are owned entirely by the schema chains and not handled here.
 
 Fail-closed checks run before anything is written (exit non-zero, write nothing):
   1. required prose: name, description, and the "enjoy it if" field non-empty, and
@@ -31,15 +39,15 @@ Fail-closed checks run before anything is written (exit non-zero, write nothing)
   2. source shape: every consumed column is present in the CSV header, no row with
      data has a blank name, no name gives an empty slug, and no two rows share a slug.
   3. referential integrity: every owned-link value resolves to an individual of the
-     right class (Duty / Activity) in the built A-Box; an unresolvable value stops
+     right class (Duty) in the built A-Box; an unresolvable value stops
      the build, it is never silently dropped.
-  4. every job function has >=1 duty and >=1 required activity.
-  5. derivation faithfulness, for each of the four derived columns: the schema
-     declares exactly one two-link property chain for the derived property, and
-     its first link is one of the owned links written here (a missing, repointed,
-     or extra chain stops the build); every stored value resolves to an individual
-     of the right class; and the stored set equals the set that chain derives. A
-     mismatch names the differing values.
+  4. every job function has >=1 duty.
+  5. derivation faithfulness, for each of the three column-backed derived columns:
+     the schema declares exactly one two-link property chain for the derived
+     property, and its first link is the owned link written here (a missing,
+     repointed, or extra chain stops the build); every stored value resolves to an
+     individual of the right class; and the stored set equals the set that chain
+     derives. A mismatch names the differing values.
 
 Known limit: list cells are split on commas, so an alternate job title that itself
 contains a comma would be split in two. No title or label in the source does today.
@@ -78,20 +86,28 @@ PROSE = [
 ]
 ALT_TITLE_COL = "Other Job Titles You May See in the World"
 
-# (csv column, predicate, target-kind) for the owned object links.
+# (csv column, predicate, target-kind) for the owned object links. Just one: the
+# duties a job function comprises. Its activities, skills, deliverables, and
+# practices are all DERIVED from those duties in the schema (see DERIVED and the
+# module docstring), so none is stored here.
 LINKS = [
     ("Associated Duties", "spf:jobFunctionComprisesDuty", "duty"),
-    ("Required Activities", "spf:jobFunctionRequiresActivity", "activity"),
 ]
 
-# Columns verified (gate 5) but NOT emitted, because a property chain derives them:
-# (stored column, target kind, derived property). The chain itself is read from
-# the schema (read_chains), never restated here.
+# Columns verified (gate 5) but NOT emitted, because a single two-link property
+# chain from spf:jobFunctionComprisesDuty derives them exactly: (stored column,
+# target kind, derived property). The chain itself is read from the schema
+# (read_chains), never restated here.
+# NOT listed here, and so left as unconsumed source columns:
+#   * "Required Activities" -> spf:jobFunctionRequiresActivity, and "Practices" ->
+#     spf:jobFunctionInvolvesPractice. Both are derived in the schema from the
+#     duties' Responsible+Accountable activities (two chains each, and for practice
+#     a three-link chain), not from a faithful source column, so there is nothing to
+#     prove-and-drop here; the schema owns them outright.
 DERIVED = [
     ("Skills Required for the Role", "skill", "jobFunctionRequiresSkill"),
     ("Foundational Skills", "skill", "jobFunctionFoundationalSkill"),
     ("Responsible Deliverables", "deliverable", "jobFunctionProducesDeliverable"),
-    ("Practices", "practice", "jobFunctionInvolvesPractice"),
 ]
 
 KINDS = {"skill": "Skill", "practice": "Practice", "activity": "Activity",
@@ -304,12 +320,14 @@ def main():
     w("#   python tools/build_jobfunction_instances.py")
     w("# Source: job_functions.csv (framework data). References the schema by namespace.")
     w("#")
-    w("# Single source: the owned links (duties and required activities) are written")
-    w("# once from the job-function side; inverses are free via owl:inverseOf. A job")
-    w("# function's required SKILLS, foundational SKILLS, DELIVERABLES, and PRACTICES are")
-    w("# NOT stored: they are derived by property chain (the first three from its duties,")
-    w("# practices from its required activities) and were proven at build time to equal")
-    w("# the source columns before those columns were dropped. Cross-class links (tools,")
+    w("# Single source: the one owned link (the duties a job function comprises) is")
+    w("# written once from the job-function side; the inverse is free via owl:inverseOf.")
+    w("# A job function's required ACTIVITIES (its duties' Responsible+Accountable),")
+    w("# required SKILLS, foundational SKILLS, DELIVERABLES, and PRACTICES are NOT stored:")
+    w("# all are derived by property chain from those duties. The skill/deliverable")
+    w("# rollups were proven at build time to equal their source columns before those")
+    w("# columns were dropped; activities and practices are owned by the schema chains.")
+    w("# Cross-class links (tools,")
     w("# specializations, project types, milestones, workshops, methodologies, company")
     w("# types, job industries, peer job functions) are DEFERRED to those classes.")
     w("")

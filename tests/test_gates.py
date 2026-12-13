@@ -156,6 +156,14 @@ with tempfile.TemporaryDirectory() as tmp:
               *gate(tmp, plant="spf:job-function-engineer spf:jobFunctionRequiresSkill spf:skill-planted .\n"
                                "spf:skill-planted a spf:Skill .\n"),
               "is derived by property chain and must not be stored")
+    # 0.36.0: jobFunctionRequiresActivity became DERIVED (duties' Responsible+Accountable).
+    # It can never be stored again -- not from job_functions."Required Activities", not from
+    # the agile per-role columns -- because the gate rejects any stored occurrence. This
+    # killing test is the structural guarantee that replaces ADR-0004's drift allowlist.
+    must_fail("derived jobFunctionRequiresActivity stored",
+              *gate(tmp, plant="spf:job-function-engineer spf:jobFunctionRequiresActivity spf:activity-planted .\n"
+                               "spf:activity-planted a spf:Activity .\n"),
+              "is derived by property chain and must not be stored")
     must_fail("both directions of an inverse stored",
               *gate(tmp, plant="spf:skill-planted a spf:Skill ; spf:coreSkillOfDuty spf:duty-planted .\n"
                                "spf:duty-planted a spf:Duty .\n"),
@@ -383,11 +391,15 @@ with tempfile.TemporaryDirectory() as tmp:
         ("duplicate name", {"rows": [dict(JF_BASE), dict(JF_BASE)]}, "duplicate job function"),
         ("name slugs to empty", {"Job Function": "!!!"}, "empty slug"),
         ("unknown duty", {"Associated Duties": "Nope"}, "unknown duty"),
-        ("empty owned link", {"Required Activities": ""}, "missing a required owned link"),
+        # The one owned link is now the duties; emptying it trips gate 4.
+        ("empty owned link", {"Associated Duties": ""}, "missing a required owned link"),
         ("required skills unfaithful", {"Skills Required for the Role": "One,Two"}, "derivation NOT faithful"),
         ("foundational unfaithful", {"Foundational Skills": ""}, "derivation NOT faithful"),
         ("deliverables unfaithful", {"Responsible Deliverables": "X,Y"}, "derivation NOT faithful"),
-        ("practices unfaithful", {"Practices": ""}, "derivation NOT faithful"),
+        # ("Required Activities" and "Practices" are no longer consumed: jobFunctionRequiresActivity
+        # and jobFunctionInvolvesPractice are derived purely in the schema from the duties' R+A
+        # activities, so there is no column for the generator to prove-and-drop. The gate's
+        # per-chain ">=1 link" check and the derived-must-not-be-stored killing test cover them.)
         ("unknown stored skill", {"Skills Required for the Role": "Zed"}, "unknown skill"),
         # The proof must be about the schema's own chains, not a private copy.
         ("schema chain removed",
