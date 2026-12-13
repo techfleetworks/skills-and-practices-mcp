@@ -59,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 441  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 455  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -102,7 +102,7 @@ def swap(text, old, new):
 print("check_ontology.py")
 
 
-def gate(tmp, schema_text=SCHEMA_TEXT, plant=None, empty=False, mutate=None):
+def gate(tmp, schema_text=SCHEMA_TEXT, plant=None, empty=False, mutate=None, registry_text=None):
     d = Path(tmp) / "data"
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir()
@@ -115,7 +115,12 @@ def gate(tmp, schema_text=SCHEMA_TEXT, plant=None, empty=False, mutate=None):
         mutate(d)
     schema = Path(tmp) / "schema.ttl"
     schema.write_text(schema_text, encoding="utf-8")
-    return run([CHECK, "--schema", schema, "--data-dir", d])
+    cmd = [CHECK, "--schema", schema, "--data-dir", d]
+    if registry_text is not None:
+        reg = Path(tmp) / "registry.json"
+        reg.write_text(registry_text, encoding="utf-8")
+        cmd += ["--registry", reg]
+    return run(cmd)
 
 
 def strip_predicate(file_name, predicate):
@@ -2582,6 +2587,124 @@ with tempfile.TemporaryDirectory() as tmp:
     ]:
         rc, msg, wrote = mc(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  17. the source-of-truth registry (ADR-0004)
+#      The structural anti-drift keystone. check_ontology.py (CI, repo files
+#      only) proves every stored entity-link predicate is registered with one
+#      owner and that owner and duplicate columns are disjoint, so a known
+#      duplicate column can never be registered as an owner. check_source_fidelity.py
+#      (build-time, needs the CSVs) cross-checks each declared duplicate against its
+#      owner and fails closed on undeclared drift.
+# =====================================================================
+print("source-of-truth registry")
+
+import json as _json           # noqa: E402  (used only in this section)
+import copy as _copy           # noqa: E402
+
+REG = REPO / "ontology" / "source-of-truth.json"
+REG_OBJ = _json.loads(REG.read_text(encoding="utf-8"))
+CHECK_FID = REPO / "tools" / "check_source_fidelity.py"
+
+
+def reg_mut(fn):
+    o = _copy.deepcopy(REG_OBJ)
+    fn(o)
+    return _json.dumps(o)
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg = gate(tmp, registry_text=_json.dumps(REG_OBJ))
+    check(rc == 0 and "source-of-truth:" in msg,
+          "SOT CONTROL real registry -> exit 0 + reported", msg)
+
+    # a stored entity-link predicate absent from the registry (default real registry)
+    must_fail("SOT unregistered stored link",
+              *gate(tmp, plant="spf:job-function-engineer spf:worksAlongside spf:job-function-planted .\n"
+                               "spf:job-function-planted a spf:JobFunction .\n"),
+              "registry does not register")
+
+    def add_self_duplicate(o):
+        for f in o["facts"]:
+            if f["predicate"] == "activityInvolvesPractice":
+                f.setdefault("duplicates", []).append(
+                    {"file": "activities.csv", "columns": ["Practices"], "check": "documented"})
+    must_fail("SOT a column is both owner and duplicate",
+              *gate(tmp, registry_text=reg_mut(add_self_duplicate)),
+              "both an owner and a declared duplicate")
+
+    def register_twice(o):
+        o["facts"].append(_copy.deepcopy(o["facts"][0]))
+    must_fail("SOT predicate registered twice",
+              *gate(tmp, registry_text=reg_mut(register_twice)),
+              "more than once")
+
+    def register_unstored(o):
+        o["facts"].append({"predicate": "worksAlongside", "role": "source",
+                           "owner": {"file": "x.csv", "column": "y"}, "duplicates": []})
+    must_fail("SOT registers a predicate nothing stores",
+              *gate(tmp, registry_text=reg_mut(register_unstored)),
+              "no data file stores it")
+
+    def unregister_one(o):
+        o["facts"] = [f for f in o["facts"] if f["predicate"] != "skillType"]
+    must_fail("SOT drops a fact that data still stores",
+              *gate(tmp, registry_text=reg_mut(unregister_one)),
+              "registry does not register")
+
+    must_fail("SOT registry with no facts",
+              *gate(tmp, registry_text='{"facts": []}'),
+              "declares no facts")
+    must_fail("SOT registry file missing",
+              *run([CHECK, "--schema", SCHEMA, "--data-dir", REPO / "data",
+                    "--registry", Path(tmp) / "nope.json"]),
+              "registry not found")
+
+    # --- build-time fidelity check against synthetic CSV fixtures ---
+    def fid(owner_csv, dup_csv, fact_dup, src=None):
+        d = Path(tmp) / "fid"
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+        (d / "own.csv").write_text(owner_csv, encoding="utf-8")
+        (d / "dup.csv").write_text(dup_csv, encoding="utf-8")
+        reg = {"facts": [{"id": "t", "predicate": "p",
+                          "owner": {"file": "own.csv", "column": "Required Activities"},
+                          "duplicates": [fact_dup]}]}
+        rp = d / "reg.json"
+        rp.write_text(_json.dumps(reg), encoding="utf-8")
+        return run([CHECK_FID, "--registry", rp, "--src-dir", src or d])
+
+    OWN = "Job Function,Required Activities\nRoleX,\"A1, A2\"\n"
+    base_dup = {"file": "dup.csv", "columns": ["RoleX Tasks"], "check": "owner-superset",
+                "owner_key_column": "Job Function", "role_map": {"RoleX Tasks": "RoleX"},
+                "allowlist": []}
+
+    rc, msg = fid(OWN, "RoleX Tasks\n\"A1, A2\"\n\"A1, A2\"\n", base_dup)
+    check(rc == 0 and "source fidelity passed" in msg,
+          "FID CONTROL duplicate within owner -> exit 0", msg)
+
+    must_fail("FID new undeclared drift edge",
+              *fid(OWN, "RoleX Tasks\n\"A1, A2, A3\"\n\"A1, A2, A3\"\n", base_dup),
+              "NEW drift")
+
+    allow_dup = dict(base_dup, allowlist=[{"role": "RoleX", "activity": "A3"}])
+    rc, msg = fid(OWN, "RoleX Tasks\n\"A1, A2, A3\"\n\"A1, A2, A3\"\n", allow_dup)
+    check(rc == 0 and "source fidelity passed" in msg,
+          "FID allowlisted drift -> exit 0", msg)
+
+    must_fail("FID duplicate column not generic across rows",
+              *fid(OWN, "RoleX Tasks\n\"A1, A2\"\n\"A1\"\n", base_dup),
+              "declared generic")
+
+    must_fail("FID owner missing the key column",
+              *fid("Required Activities\n\"A1, A2\"\n", "RoleX Tasks\n\"A1\"\n", base_dup),
+              "missing column 'Job Function'")
+
+    must_fail("FID role not a value of the owner key column",
+              *fid("Job Function,Required Activities\nOther,\"A1\"\n",
+                   "RoleX Tasks\n\"A1\"\n", base_dup),
+              "is not a value of")
 
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
