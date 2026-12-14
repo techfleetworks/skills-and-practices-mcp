@@ -2,6 +2,50 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.37.0] — DRAFT (unreleased)
+
+The duty→deliverable duplicate's cross-check is implemented, closing the last
+`documented` gap in the source-of-truth registry. See
+[ADR-0006](docs/adr/0006-duty-deliverable-reverse-fidelity-check.md).
+
+`spf:dutyResponsibleForDeliverable` is owned by `duties.csv` "Responsible Deliverables"
+(133 edges). ADR-0004 registered a known duplicate — `deliverables.csv` "Duty Who Owns
+the Deliverable", a per-row reverse pointer naming each deliverable's owning duty — but
+left its cross-check `documented` (unimplemented). Measured drift: the duplicate asserts
+7 edges the owner lacks and the owner asserts 14 the duplicate lacks (21 of 140 union
+edges, the documented ~15%). The duty side is sole owner.
+
+This is governance/check-only: **no T-Box term and no A-Box data change.** All gated
+content is byte-identical except the version string.
+
+- **New `owner-superset-reverse` cross-check** (`tools/check_source_fidelity.py`). It
+  normalizes both the owner list column and the reverse per-row pointer to
+  `(duty, deliverable)` edges, requires the owner to be a superset of the duplicate except
+  an explicit 7-edge allowlist, fails on any new drift, fails if a pointer names a
+  non-existent duty (referential integrity), reports a reconciled allowlist edge so the
+  list can shrink, and reports the 14 owner-only edges as acceptable (the owner is
+  authoritative). Generalizes the retired role→activity `owner-superset` gate to the
+  common "child names its parent" reverse shape.
+- **Registry** (`ontology/source-of-truth.json`): the `duty-responsible-for-deliverable`
+  fact's duplicate moves from `check: "documented"` to `owner-superset-reverse`, carrying
+  `owner_key_column`, `dup_subject_column`, `dup_pointer_column`, and the 7-edge allowlist
+  (one Project Management edge, six UX Design edges). The registry's `documented`-duplicate
+  count is now 0.
+- **Schema** (`ontology/spf-ontology.ttl`): version markers bumped 0.36.0 → 0.37.0. No
+  other change.
+- **Tests** (`tests/test_gates.py`): section 17 gains 7 discriminating cases for the
+  reverse check (control within owner; owner holds edges the duplicate omits passes and is
+  reported — the owner-superset asymmetry; new un-allowlisted drift fails; allowlisted drift
+  passes; pointer to a non-existent owner fails; missing owner key column and missing
+  duplicate pointer column each fail closed). FLOOR 455 → 462.
+- **ADR-0006** records the decision, the owner-superset (not `must-agree`) asymmetry, and
+  the honest limits (runs at build time not CI; freezes drift, does not resolve it;
+  upstream reconciliation remains the deepest fix).
+
+Verified (observed): `python tools/check_source_fidelity.py` exits 0 with the 7-edge
+allowlist and reports the 14 owner-only edges; dropping any one allowlist edge produces a
+NEW-drift failure. `python tools/check_ontology.py` and `python tests/test_gates.py` pass.
+
 ## [0.36.0] — DRAFT (unreleased)
 
 A job function's required activities become DERIVED, not stored. See

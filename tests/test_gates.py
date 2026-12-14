@@ -59,7 +59,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 455  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 462  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -2717,6 +2717,58 @@ with tempfile.TemporaryDirectory() as tmp:
               *fid("Job Function,Required Activities\nOther,\"A1\"\n",
                    "RoleX Tasks\n\"A1\"\n", base_dup),
               "is not a value of")
+
+    # --- owner-superset-reverse: a per-row reverse pointer (the F4 duty->deliverable shape) ---
+    def fid_rev(owner_csv, dup_csv, fact_dup):
+        d = Path(tmp) / "fidrev"
+        shutil.rmtree(d, ignore_errors=True)
+        d.mkdir()
+        (d / "own.csv").write_text(owner_csv, encoding="utf-8")
+        (d / "dup.csv").write_text(dup_csv, encoding="utf-8")
+        reg = {"facts": [{"id": "t", "predicate": "p",
+                          "owner": {"file": "own.csv", "column": "Objects"},
+                          "duplicates": [fact_dup]}]}
+        rp = d / "reg.json"
+        rp.write_text(_json.dumps(reg), encoding="utf-8")
+        return run([CHECK_FID, "--registry", rp, "--src-dir", d])
+
+    OWN_REV = "Owner,Objects\nD1,\"X, Y\"\nD2,\"Z\"\n"
+    base_rev = {"file": "dup.csv", "columns": ["Owner Of It"], "check": "owner-superset-reverse",
+                "owner_key_column": "Owner", "dup_subject_column": "Object",
+                "dup_pointer_column": "Owner Of It", "allowlist": []}
+
+    rc, msg = fid_rev(OWN_REV, "Object,Owner Of It\nX,D1\nY,D1\nZ,D2\n", base_rev)
+    check(rc == 0 and "source fidelity passed" in msg,
+          "FID-REV CONTROL reverse pointer within owner -> exit 0", msg)
+
+    # the owner-superset ASYMMETRY: the owner may hold edges the duplicate omits (the 14
+    # real owner-only edges). This must PASS and be reported, never fail -- it is the whole
+    # point of owner-superset vs must-agree. Without this case a mutation to must-agree
+    # (also failing on owner - dup) would pass every other committed test.
+    rc, msg = fid_rev("Owner,Objects\nD1,\"X, Y, Z\"\n", "Object,Owner Of It\nX,D1\nY,D1\n", base_rev)
+    check(rc == 0 and "source fidelity passed" in msg and "absent from the duplicate" in msg,
+          "FID-REV owner holds edges the duplicate omits -> exit 0 + reported", msg)
+
+    must_fail("FID-REV new undeclared reverse drift",
+              *fid_rev(OWN_REV, "Object,Owner Of It\nX,D1\nW,D1\n", base_rev),
+              "NEW drift")
+
+    allow_rev = dict(base_rev, allowlist=[{"owner_key": "D1", "dup_subject": "W"}])
+    rc, msg = fid_rev(OWN_REV, "Object,Owner Of It\nX,D1\nW,D1\n", allow_rev)
+    check(rc == 0 and "source fidelity passed" in msg,
+          "FID-REV allowlisted reverse drift -> exit 0", msg)
+
+    must_fail("FID-REV pointer names a non-existent owner",
+              *fid_rev(OWN_REV, "Object,Owner Of It\nX,D9\n", base_rev),
+              "is not a value of")
+
+    must_fail("FID-REV owner missing its key column",
+              *fid_rev("Objects\n\"X\"\n", "Object,Owner Of It\nX,D1\n", base_rev),
+              "missing column 'Owner'")
+
+    must_fail("FID-REV duplicate missing its pointer column",
+              *fid_rev(OWN_REV, "Object\nX\n", base_rev),
+              "missing duplicate column 'Owner Of It'")
 
 
 print(f"\nRESULT: {ran} cases,", "ALL PASS" if not fails else f"{len(fails)} FAILURE(S)")
