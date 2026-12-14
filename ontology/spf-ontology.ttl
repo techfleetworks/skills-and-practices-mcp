@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.35.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.36.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.35.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.36.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -680,30 +680,37 @@ spf:dutyEnjoyIf a owl:DatatypeProperty ; rdfs:label "duty enjoy if"@en ;
 #  JOB FUNCTION ATTRIBUTES & LINKS                   (added 0.12.0)
 #
 #  A job function carries a description, an "enjoy it if" explainer, and the
-#  other job titles it goes by. Its OWNED links are the duties it comprises
-#  (spf:jobFunctionComprisesDuty, above) and the activities it requires
-#  (spf:jobFunctionRequiresActivity). Everything else is DERIVED, not stored.
-#  Through its duties: its required skills (spf:jobFunctionRequiresSkill, above,
-#  from each duty's core skills), its foundational skills
-#  (spf:jobFunctionFoundationalSkill, from each duty's foundational skills), and
-#  its deliverables (spf:jobFunctionProducesDeliverable, above, from each duty's
-#  responsible deliverables). Through its required activities: its practices
-#  (spf:jobFunctionInvolvesPractice). The source columns for all four are exact
-#  rollups, proven at build time before they are dropped. Links to tools, specializations, project types, milestones,
+#  other job titles it goes by. Its ONE OWNED link is the duties it comprises
+#  (spf:jobFunctionComprisesDuty, above). Everything else is DERIVED, not stored,
+#  and all of it flows from those duties. Through its duties: its required
+#  activities (spf:jobFunctionRequiresActivity, 0.36.0, from each duty's
+#  Responsible and Accountable activities), its required skills
+#  (spf:jobFunctionRequiresSkill, above, from each duty's core skills), its
+#  foundational skills (spf:jobFunctionFoundationalSkill, from each duty's
+#  foundational skills), and its deliverables (spf:jobFunctionProducesDeliverable,
+#  above, from each duty's responsible deliverables). Through those required
+#  activities: its practices (spf:jobFunctionInvolvesPractice). The source columns
+#  for the three skill/deliverable rollups are exact, proven at build time before
+#  they are dropped; the activity and practice derivations are computed straight
+#  from the duty data. Links to tools, specializations, project types, milestones,
 #  workshops, methodologies, company types, job industries, and peer job
 #  functions wait for those classes or a source column. Instances live in
 #  data/job-functions.ttl.
 #################################################################
 
-# OWNED link: the activities a job function requires. A hand-picked list that
-# is not a rollup of its duties: it mostly falls within the activities its duties
-# are Responsible for, but not always, and rarely equals them. So it is stored,
-# not derived. Written once from the job-function side; the reverse is free via
-# owl:inverseOf.
+# DERIVED, never stored: the activities a job function requires are the activities
+# its duties are Responsible or Accountable for (the R and A of RACI), taken over the
+# duties it comprises. In the framework's Baserow this is a lookup through the job
+# function's duties, not a hand-kept list, so storing it would store a rollup that can
+# drift. Two property chains let a reasoner compute the union (one for Responsible, one
+# for Accountable); Consulted and Informed activities are excluded. The reverse is free
+# via owl:inverseOf. (0.36.0 — was stored through 0.35.0.)
 spf:jobFunctionRequiresActivity a owl:ObjectProperty ; rdfs:label "job function requires activity"@en ;
-    skos:definition "An activity the framework lists as required for the job function. Hand-picked, and not the same as the activities its duties are Responsible for."@en ;
+    skos:definition "An activity a job function requires: one its duties are Responsible or Accountable for. Derived (0.36.0) as the union over the duties the job function comprises of their Responsible (spf:dutyComprisesActivity) and Accountable (spf:dutyAccountableForActivity) activities, not stored, so it cannot drift from the duty data. Consulted and Informed activities are not included."@en ;
     rdfs:domain spf:JobFunction ; rdfs:range spf:Activity ;
-    owl:inverseOf spf:activityRequiredByJobFunction .
+    owl:inverseOf spf:activityRequiredByJobFunction ;
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyComprisesActivity ) ;
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyAccountableForActivity ) .
 spf:activityRequiredByJobFunction a owl:ObjectProperty ; rdfs:label "activity required by job function"@en .
 
 # DERIVED, never stored: a job function's foundational skills are the
@@ -718,13 +725,17 @@ spf:jobFunctionFoundationalSkill a owl:ObjectProperty ; rdfs:label "job function
 spf:foundationalSkillOfJobFunction a owl:ObjectProperty ; rdfs:label "foundational skill of job function"@en .
 
 # DERIVED, never stored: the practices a job function involves are the practices
-# involved in the activities it requires. The property chain lets a reasoner
-# compute them, so there is no second copy to drift.
+# involved in the activities it requires (its duties' Responsible and Accountable
+# activities). Two property chains let a reasoner compute them straight from the
+# stored duty data, so there is no second copy to drift. The chains go through the
+# duties rather than through spf:jobFunctionRequiresActivity (itself derived) so
+# every link bottoms out in a stored property.
 spf:jobFunctionInvolvesPractice a owl:ObjectProperty ; rdfs:label "job function involves practice"@en ;
-    skos:definition "A practice that shapes how a job function is carried out. Derived from the activities the job function requires, as the union of their involved practices, not stored."@en ;
+    skos:definition "A practice that shapes how a job function is carried out. Derived from the activities the job function requires (its duties' Responsible and Accountable activities), as the union of their involved practices, not stored."@en ;
     rdfs:domain spf:JobFunction ; rdfs:range spf:Practice ;
     owl:inverseOf spf:practiceInvolvedInJobFunction ;
-    owl:propertyChainAxiom ( spf:jobFunctionRequiresActivity spf:activityInvolvesPractice ) .
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyComprisesActivity spf:activityInvolvesPractice ) ;
+    owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyAccountableForActivity spf:activityInvolvesPractice ) .
 spf:practiceInvolvedInJobFunction a owl:ObjectProperty ; rdfs:label "practice involved in job function"@en .
 
 spf:jobFunctionEnjoyIf a owl:DatatypeProperty ; rdfs:label "job function enjoy if"@en ;

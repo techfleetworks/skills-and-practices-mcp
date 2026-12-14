@@ -2,6 +2,48 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.36.0] — DRAFT (unreleased)
+
+A job function's required activities become DERIVED, not stored. See
+[ADR-0005](docs/adr/0005-jobfunction-requires-activity-derived-from-duties.md).
+
+In the framework's Baserow, `job_functions."Required Activities"` is a **Lookup**
+rolled up through the row's duties, not a hand-kept list — so storing it stored a
+rollup free to drift from the duty data. By the maintainer's definition, a job
+function's required activities are the activities its duties are **Responsible or
+Accountable** for (the R and A of the duties' RACI; Consulted and Informed excluded),
+which the ontology already stores per duty. So the link is now derived and never stored.
+
+- **`spf:jobFunctionRequiresActivity` is now DERIVED** (`ontology/spf-ontology.ttl`),
+  via two `owl:propertyChainAxiom`s — `( jobFunctionComprisesDuty dutyComprisesActivity )`
+  (Responsible) and `( jobFunctionComprisesDuty dutyAccountableForActivity )`
+  (Accountable) — mirroring the `spf:dutyRequiresSkill` multi-chain pattern. The free
+  inverse is kept. It was stored (242 edges) through 0.35.0.
+- **`spf:jobFunctionInvolvesPractice` rechained** to two three-link chains through the
+  same duty relations (`… dutyComprisesActivity activityInvolvesPractice` and
+  `… dutyAccountableForActivity activityInvolvesPractice`), so every chain still bottoms
+  out in stored properties for the gate's per-chain ≥1 check.
+- **`tools/build_jobfunction_instances.py`**: `jobFunctionComprisesDuty` is now the job
+  function's one owned link; "Required Activities" and "Practices" are left as unconsumed
+  source columns. `data/job-functions.ttl` regenerated (no stored
+  `jobFunctionRequiresActivity`).
+- **`ontology/source-of-truth.json`**: the `jobfunction-requires-activity` entry is
+  removed (a derived predicate stores nothing), which also removes the 21-edge allowlist
+  and the `agile_methodologies` duplicate record. The registry now holds 44 stored links
+  (was 45). The role→activity drift ADR-0004 allow-listed is now **structurally
+  impossible**: because the predicate carries a property chain, the gate rejects any
+  stored occurrence, so no future agent can build it from the `agile_methodologies`
+  columns.
+- **Data effect**: required activities go from 242 stored to **313** derived edges (+76,
+  −5). Superset of the old set for every role except UI Designer, which sheds 5 hand-list
+  activities its duties are not Responsible or Accountable for.
+- `tests/test_gates.py`: a killing test added — a planted stored
+  `spf:jobFunctionRequiresActivity` triple must fail the gate as derived-must-not-be-
+  stored; the job-function generator's "empty owned link" case now empties the duties
+  (its one owned link), and its "practices unfaithful" case is dropped (practices is no
+  longer a column the generator proves-and-drops). `FLOOR` stays 455.
+- New ADR-0005 (accepted). Schema version 0.35.0 → 0.36.0.
+
 ## [0.35.0] — DRAFT (unreleased)
 
 Source-of-truth governance layer. No T-Box terms and no A-Box data change; this
