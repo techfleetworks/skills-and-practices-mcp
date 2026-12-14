@@ -1,0 +1,159 @@
+# Skills and Practices Framework — Tool-class instance data (A-Box)
+#
+# GENERATED FILE. Do not edit by hand. Rebuild with:
+#   python tools/build_tool_instances.py
+# Source: tools.csv (framework data). References the schema by namespace.
+#
+# This pass stores each tool's OWN written facts only: its name (rdfs:label),
+# description (rdfs:comment), category (spf:toolCategory), features
+# (spf:toolFeatures), direct competitors (spf:toolDirectCompetitors), and its
+# homepage and docs as rdfs:seeAlso web resources. The logo image and every
+# CROSS-CLASS link (activities, roles, deliverables, and the reverse
+# duties."Unique Required Tools") are DEFERRED; see the schema's TOOL
+# ATTRIBUTES note.
+
+@prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+#################################################################
+#  Tools (17)
+#################################################################
+spf:tool-figma a spf:Tool ;
+    rdfs:label "Figma"@en ;
+    rdfs:comment "Figma is a design tool where teams build the actual screens of a product, from rough wireframes to polished, clickable prototypes. Because it runs in the browser and lets people work together in real time, it is often where design and development meet, with designers laying out interfaces and handing off clear specs for engineers to build."@en ;
+    spf:toolCategory "User Experience"@en ;
+    spf:toolFeatures "1. Build low fidelity interfaces\n1. Build high fidelity interfaces\n1. Create animations\n1. Create design components\n1. Define the UI styles\n1. Define the specifications for development"@en ;
+    spf:toolDirectCompetitors "1. [Sketch](https://www.sketch.com/)\n1. [InVision](https://www.invisionapp.com/)\n1. [Balsamiq](https://balsamiq.com/)\n1. [Axure](https://www.axure.com/)\n1. [Framer](https://www.framer.com/)"@en ;
+    rdfs:seeAlso <https://figma.com> ;
+    rdfs:seeAlso <https://help.figma.com/> .
+
+spf:tool-notion a spf:Tool ;
+    rdfs:label "Notion"@en ;
+    rdfs:comment "Notion is an all-in-one workspace for notes, documents, wikis, and simple databases. Teams use it to keep everything in one place, meeting notes, project plans, and shared knowledge that would otherwise get scattered, so anyone can find what they need without digging through a dozen tools."@en ;
+    spf:toolCategory "Operations, User Experience, Product Management"@en ;
+    spf:toolFeatures "1. Create docs and wikis\n2. Build databases and boards\n3. Organize a team knowledge base\n4. Track tasks and backlogs\n5. Collaborate in real time"@en ;
+    spf:toolDirectCompetitors "1. [Confluence](https://www.atlassian.com/software/confluence)\n1. [Gitbook](http://gitbook.com)"@en ;
+    rdfs:seeAlso <https://notion.so> ;
+    rdfs:seeAlso <https://www.notion.so/help> .
+
+spf:tool-figjam a spf:Tool ;
+    rdfs:label "Figjam"@en ;
+    rdfs:comment "FigJam is an online whiteboard made by Figma, built for the messy, collaborative early stages of work. Teams use it to brainstorm, map ideas on sticky notes, run workshops, and sketch flows together, making it a natural home for group thinking before designs get polished."@en ;
+    spf:toolCategory "User Experience, Product Management"@en ;
+    spf:toolFeatures "1. Run sticky-note workshops\n2. Draw diagrams and flows\n3. Brainstorm as a group\n4. Vote and react in real time\n5. Start from templates"@en ;
+    spf:toolDirectCompetitors "1. [Miro](https://miro.com/)\n1. [Lucidspark](https://lucidspark.com/)"@en ;
+    rdfs:seeAlso <https://www.figma.com/figjam/> ;
+    rdfs:seeAlso <https://help.figma.com/hc/en-us/categories/1500002092581> .
+
+spf:tool-zoom a spf:Tool ;
+    rdfs:label "Zoom"@en ;
+    rdfs:comment "Zoom is a video conferencing tool teams use to meet, run workshops, and talk face to face when they are not in the same room. For teams spread across places, it is often where daily standups, client calls, and working sessions happen."@en ;
+    spf:toolCategory "Operations"@en ;
+    spf:toolFeatures "1. Host video meetings\n2. Record sessions\n3. Share your screen\n4. Use breakout rooms\n5. Run remote interviews and workshops"@en ;
+    spf:toolDirectCompetitors "1. [Google Meet](http://meet.google.com)\n1. [Around.co](http://Around.co)\n1. [Whereby](http://whereby.com)\n1. [Jitsi](http://jitsi.org)"@en ;
+    rdfs:seeAlso <https://zoom.us> ;
+    rdfs:seeAlso <https://support.zoom.com/> .
+
+spf:tool-dovetail a spf:Tool ;
+    rdfs:label "Dovetail"@en ;
+    rdfs:comment "Dovetail is a research tool for storing and making sense of what users say. Researchers use it to keep interviews and notes in one place, tag patterns across them, and turn raw feedback into clear insights the whole team can search and revisit."@en ;
+    spf:toolCategory "User Experience"@en ;
+    spf:toolFeatures "1. Store research data\n2. Tag and code notes\n3. Find themes across studies\n4. Build insight repositories\n5. Share findings with the team"@en ;
+    spf:toolDirectCompetitors "1. [Notion](http://notion.so)\n1. [Condens](http://condens.io)\n1. [Looppanel](https://www.looppanel.com/)"@en ;
+    rdfs:seeAlso <https://dovetail.com/> ;
+    rdfs:seeAlso <https://dovetail.com/help/> .
+
+spf:tool-trello a spf:Tool ;
+    rdfs:label "Trello"@en ;
+    rdfs:comment "Trello is a simple visual board that tracks work as cards moving across columns like To Do, Doing, and Done. Teams use it to see at a glance who is working on what and what is coming next, which fits the steady, visible flow of agile work."@en ;
+    spf:toolCategory "Operations, Product Management"@en ;
+    spf:toolFeatures "1. Create boards, lists, and cards\n2. Track task status\n3. Assign work to people\n4. Add checklists and due dates\n5. Automate simple workflows"@en ;
+    spf:toolDirectCompetitors "1. [JIRA](https://www.atlassian.com/software/jira)\n1. [Notion](http://notion.so)\n1. [Monday.com](https://monday.com/)\n1. [ClickUp](https://clickup.com/)"@en ;
+    rdfs:seeAlso <https://trello.com> ;
+    rdfs:seeAlso <https://support.atlassian.com/trello/> .
+
+spf:tool-chatgpt a spf:Tool ;
+    rdfs:label "ChatGPT"@en ;
+    rdfs:comment "ChatGPT is an AI assistant that can draft text, brainstorm ideas, summarize notes, and answer questions in plain language. Teams use it as a thinking partner to speed up early drafts and explore options, though the output always needs a human to check and refine it."@en ;
+    spf:toolCategory "User Experience, Product Management, Operations, Development"@en ;
+    spf:toolFeatures "1. Draft and edit text\n2. Brainstorm ideas\n3. Summarize documents\n4. Help with analysis and code\n5. Answer questions conversationally"@en ;
+    spf:toolDirectCompetitors "1. [Google LaMDA](https://blog.google/technology/ai/lamda/)\n1. [Microsoft Copilot](https://www.bing.com/chat?toWww=1&redig=4AE5DF4EB59F439F8CF189FE63F6D433)\n1. [Google Gemini](https://gemini.google.com/?hl=en)"@en ;
+    rdfs:seeAlso <https://openai.com/index/chatgpt/> ;
+    rdfs:seeAlso <https://help.openai.com/> .
+
+spf:tool-maze-co a spf:Tool ;
+    rdfs:label "Maze.co"@en ;
+    rdfs:comment "Maze is a tool for running quick, remote tests on designs and prototypes. Teams use it to get fast feedback from real people, measuring how they move through a design so problems show up early and the team can keep improving."@en ;
+    spf:toolCategory "User Experience"@en ;
+    spf:toolFeatures "1. Test prototypes with users\n2. Run unmoderated usability tests\n3. Create surveys\n4. Measure task success\n5. Generate reports automatically"@en ;
+    spf:toolDirectCompetitors "1. [Usertesting.com](http://Usertesting.com)\n1. [Optimal Workshop](https://www.optimalworkshop.com/)\n1. [UXtweak](https://www.uxtweak.com/)"@en ;
+    rdfs:seeAlso <https://maze.co> ;
+    rdfs:seeAlso <https://help.maze.co/> .
+
+spf:tool-optimal-workshop a spf:Tool ;
+    rdfs:label "Optimal Workshop"@en ;
+    rdfs:comment "Optimal Workshop is a set of research tools for understanding how people organize and find information. Teams use it for things like card sorting and tree testing to shape a product's structure so it matches the way users actually think."@en ;
+    spf:toolCategory "User Experience"@en ;
+    spf:toolFeatures "1. Card sorting\n2. Tree testing\n3. First-click testing\n4. Surveys\n5. Qualitative insights"@en ;
+    spf:toolDirectCompetitors "1. [Usertesting.com](http://Usertesting.com)\n1. [Maze.co](http://maze.co)\n1. [UXtweak](https://www.uxtweak.com/)"@en ;
+    rdfs:seeAlso <https://optimalworkshop.com> ;
+    rdfs:seeAlso <https://www.optimalworkshop.com/101/> .
+
+spf:tool-lettucemeet a spf:Tool ;
+    rdfs:label "Lettucemeet"@en ;
+    rdfs:comment "LettuceMeet is a lightweight scheduling tool that finds a time that works for a whole group. Teams use it to line up meetings and workshops without the endless back-and-forth of comparing calendars."@en ;
+    spf:toolCategory "Operations"@en ;
+    spf:toolFeatures "1. Share your availability\n2. Find overlapping free times\n3. Coordinate group meetings\n4. Use it without an account\n5. Simple grid interface"@en ;
+    spf:toolDirectCompetitors "1. [Crab Fit](https://crab.fit/)\n1. [Calendly](https://calendly.com/)"@en ;
+    rdfs:seeAlso <https://lettucemeet.com> ;
+    rdfs:seeAlso <https://lettucemeet.com> .
+
+spf:tool-spreadsheet-tools a spf:Tool ;
+    rdfs:label "Spreadsheet Tools"@en ;
+    rdfs:comment "Spreadsheet tools, like Google Sheets or Excel, are flexible grids for organizing data, running calculations, and tracking information. Teams reach for them constantly, from planning and budgeting to analyzing research numbers, because almost anything can start life in a spreadsheet."@en ;
+    spf:toolCategory "Operations"@en ;
+    spf:toolFeatures "1. Organize data in tables\n2. Run formulas and calculations\n3. Make charts\n4. Sort and filter data\n5. Share and collaborate"@en .
+
+spf:tool-presentation-tools a spf:Tool ;
+    rdfs:label "Presentation Tools"@en ;
+    rdfs:comment "Presentation tools, like Google Slides, PowerPoint, or Keynote, help teams turn ideas into clear slides for sharing. They show up whenever a team needs to walk others through their thinking, from sprint demos to client updates."@en ;
+    spf:toolCategory "Operations"@en ;
+    spf:toolFeatures "1. Build slide decks\n2. Add visuals and charts\n3. Present to stakeholders\n4. Collaborate on slides\n5. Export and share"@en .
+
+spf:tool-integrated-development-environment-ide-tools a spf:Tool ;
+    rdfs:label "Integrated Development Environment (IDE) Tools"@en ;
+    rdfs:comment "An IDE, short for integrated development environment, is the software developers write code in, with helpful features like error-checking and shortcuts built in. It is a developer's main workspace, the place where designs and requirements actually turn into working software."@en ;
+    spf:toolCategory "Development"@en ;
+    spf:toolFeatures "1. Write and edit code\n2. Debug programs\n3. Run and test code\n4. Manage version control\n5. Extend with plugins"@en .
+
+spf:tool-github a spf:Tool ;
+    rdfs:label "GitHub"@en ;
+    rdfs:comment "GitHub is where developers store, share, and manage code together. It tracks every change, lets people review each other's work, and keeps a full history, which makes it possible for a whole team to build the same software without overwriting each other."@en ;
+    spf:toolCategory "Development"@en ;
+    spf:toolFeatures "1. Host Git repositories\n2. Review code with pull requests\n3. Track issues\n4. Automate with Actions\n5. Collaborate on code"@en ;
+    spf:toolDirectCompetitors "1. [GitLab](https://about.gitlab.com/)\n2. [Bitbucket](https://bitbucket.org/)\n3. [Azure DevOps](https://azure.microsoft.com/en-us/products/devops)"@en ;
+    rdfs:seeAlso <https://github.com> ;
+    rdfs:seeAlso <https://docs.github.com/> .
+
+spf:tool-ux-tweak a spf:Tool ;
+    rdfs:label "UX Tweak"@en ;
+    rdfs:comment "UXtweak is a research platform for testing usability and studying how people interact with a product. Teams use it to run studies like usability tests and card sorts, gathering real evidence about what works and what confuses users."@en ;
+    spf:toolCategory "User Experience"@en ;
+    spf:toolFeatures "1. Usability testing\n2. Card sorting and tree testing\n3. Session recordings\n4. Surveys\n5. Recruit participants"@en ;
+    spf:toolDirectCompetitors "1. [Maze](https://maze.co/)\n2. [Optimal Workshop](https://www.optimalworkshop.com/)\n3. [Lyssna](https://www.lyssna.com/)"@en ;
+    rdfs:seeAlso <https://www.uxtweak.com> ;
+    rdfs:seeAlso <https://www.uxtweak.com/> .
+
+spf:tool-statistics-tools a spf:Tool ;
+    rdfs:label "Statistics Tools"@en ;
+    rdfs:comment "Statistics tools help teams make sense of numbers, spotting patterns and checking whether a result is actually meaningful. Researchers and analysts use them to turn raw data into findings they can trust rather than guesses."@en ;
+    spf:toolCategory "Operations"@en ;
+    spf:toolFeatures "1. Analyze quantitative data\n2. Run statistical tests\n3. Summarize survey results\n4. Measure significance\n5. Visualize data"@en .
+
+spf:tool-ai-model a spf:Tool ;
+    rdfs:label "AI Model"@en ;
+    rdfs:comment "An AI model is the engine behind smart tools that can generate text, images, or predictions from data. Teams use AI models to speed up tasks like drafting, summarizing, and analyzing, treating them as powerful assistants that still need human judgment to guide and check them."@en ;
+    spf:toolCategory "Operations"@en ;
+    spf:toolFeatures "1. Generate text or images\n2. Summarize and analyze\n3. Answer questions\n4. Assist with drafts\n5. Support decision-making"@en .
+

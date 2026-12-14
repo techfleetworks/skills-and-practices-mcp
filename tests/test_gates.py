@@ -28,6 +28,8 @@ Covers:
     Data Type column -> description column is the file-identity guard; owned
     deliverable link reusing the serves family and owned workshop link, the latter
     mirror-gated against workshops."Who Takes Part")
+  * tools/build_tool_instances.py (self-owned Tool class: required label/comment/
+    category/features, optional competitors + homepage/docs seeAlso, fail-closed gates)
 
 It needs only this repo (no framework source CSVs), so it runs in CI.
 
@@ -59,7 +61,7 @@ CORE_CHAIN = "owl:propertyChainAxiom ( spf:jobFunctionComprisesDuty spf:dutyCore
 
 fails = []
 ran = 0
-FLOOR = 462  # the number of cases below; a run that executes fewer is not a pass
+FLOOR = 480  # the number of cases below; a run that executes fewer is not a pass
 
 
 def check(cond, label, detail=""):
@@ -2598,6 +2600,114 @@ with tempfile.TemporaryDirectory() as tmp:
         ("MC duties.ttl types no Duty", {"duty": P}, "no spf:Duty individuals"),
     ]:
         rc, msg, wrote = mc(tmp, **kw)
+        must_fail(label, rc, msg, needle, wrote)
+
+
+# =====================================================================
+#  16b. tools/build_tool_instances.py
+#       Self-owned Tool class: required label/comment/category/features, optional
+#       direct-competitors and the homepage/docs seeAlso URLs. Fail-closed gates.
+# =====================================================================
+print("build_tool_instances.py")
+
+TOOL_GEN = REPO / "tools" / "build_tool_instances.py"
+TOOL_COLS = ["Tool Name", "Data Type", "Tool Description", "Category", "Tool Features",
+             "Tool Direct Competitors", "Tool URL", "Where Can I Learn More?"]
+TOOL_PROSE_DECL = 'spf:toolCategory a owl:DatatypeProperty ; rdfs:label "tool category"'
+TOOL_DOMAIN = ('skos:definition "The category of work the tool serves, as a prose list."@en ;\n'
+               '    rdfs:domain spf:Tool .')
+
+
+def tool_row(name="Figma", dtype="Tool", desc="A design tool.", cat="User Experience",
+             feat="1. Design screens", comp="1. [Sketch](https://sketch.com/)",
+             url="https://figma.com", learn="https://help.figma.com/"):
+    return {"Tool Name": name, "Data Type": dtype, "Tool Description": desc,
+            "Category": cat, "Tool Features": feat, "Tool Direct Competitors": comp,
+            "Tool URL": url, "Where Can I Learn More?": learn}
+
+
+def tool_base():
+    return [tool_row("Figma"),
+            tool_row("Trello", url="https://trello.com", learn="https://trello.com/guide")]
+
+
+def tgen(tmp, rows=None, schema_text=None, drop=None, remove=None, raw=None):
+    src = Path(tmp) / "src"
+    shutil.rmtree(src, ignore_errors=True)
+    src.mkdir()
+    write_csv(src / "tools.csv", [c for c in TOOL_COLS if c != drop],
+              tool_base() if rows is None else rows)
+    if raw is not None:
+        (src / "tools.csv").write_bytes(raw)
+    if remove:
+        (src / remove).unlink()
+    schema = SCHEMA
+    if schema_text is not None:
+        schema = Path(tmp) / "schema.ttl"
+        schema.write_text(schema_text, encoding="utf-8")
+    out = Path(tmp) / "out.ttl"
+    out.unlink(missing_ok=True)
+    rc, msg = run([TOOL_GEN, "--src-dir", src, "--schema", schema, "--out", out])
+    return rc, msg, out.exists()
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    rc, msg, wrote = tgen(tmp)
+    check(rc == 0 and wrote, "TOOL CONTROL valid tools -> exit 0 + file", msg)
+    ctrl_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check("spf:tool-figma a spf:Tool" in ctrl_out and "spf:toolCategory" in ctrl_out
+          and "spf:toolFeatures" in ctrl_out and "rdfs:seeAlso <https://figma.com>" in ctrl_out,
+          "TOOL CONTROL emits a Tool individual with category, features, seeAlso", ctrl_out[-500:])
+
+    # optional fields blank (competitors, url, learn-more) must STILL pass -- they are
+    # optional, not required. If a mutation made any required, this goes red.
+    rc, msg, wrote = tgen(tmp, rows=[dict(tool_row("Figma"), **{"Tool Direct Competitors": "",
+                          "Tool URL": "", "Where Can I Learn More?": ""}), tool_row("Trello")])
+    opt_out = (Path(tmp) / "out.ttl").read_text(encoding="utf-8") if wrote else ""
+    check(rc == 0 and wrote and "spf:tool-figma a spf:Tool" in opt_out,
+          "TOOL optional fields blank -> still exit 0 + file", msg)
+
+    for label, kw, needle in [
+        ("TOOL source csv missing", {"remove": "tools.csv"}, "input not found"),
+        ("TOOL schema lacks the class",
+         {"schema_text": swap(SCHEMA_TEXT, "spf:Tool a owl:Class", "spf:Tool a owl:Thing")},
+         "as an owl:Class"),
+        ("TOOL schema prose field not a DatatypeProperty",
+         {"schema_text": swap(SCHEMA_TEXT, TOOL_PROSE_DECL,
+                              TOOL_PROSE_DECL.replace("owl:DatatypeProperty", "owl:ObjectProperty"))},
+         "spf:toolCategory as an owl:DatatypeProperty"),
+        ("TOOL schema prose field domain not the class",
+         {"schema_text": swap(SCHEMA_TEXT, TOOL_DOMAIN,
+                              TOOL_DOMAIN.replace(" ;\n    rdfs:domain spf:Tool", ""))},
+         "must have rdfs:domain spf:Tool"),
+        ("TOOL schema with no spf prefix",
+         {"schema_text": SCHEMA_TEXT.replace("@prefix spf:", "@prefix zzz:", 1)},
+         "no '@prefix spf:' line found"),
+        ("TOOL unparsable schema",
+         {"schema_text": "@prefix spf: <https://x/ns#> .\nthis is not turtle\n"},
+         "could not parse schema"),
+        ("TOOL header-only file", {"rows": []}, "has no rows"),
+        ("TOOL consumed column removed", {"drop": "Category"}, "is missing consumed column"),
+        ("TOOL Data Type not Tool",
+         {"rows": [dict(tool_row("Figma"), **{"Data Type": "Workshop"}), tool_row("Trello")]},
+         "expected 'Tool'"),
+        ("TOOL blank required field",
+         {"rows": [dict(tool_row("Figma"), **{"Category": ""}), tool_row("Trello")]},
+         "a required written field"),
+        ("TOOL name slugs to empty", {"rows": [tool_row("!!!"), tool_row("Trello")]},
+         "produces an empty slug"),
+        ("TOOL two names collide to one slug",
+         {"rows": [tool_row("Figma!"), tool_row("Figma?")]}, "collide to one slug"),
+        ("TOOL row with data but a blank name",
+         {"rows": [dict(tool_row("Figma"), **{"Tool Name": ""}), tool_row("Trello")]},
+         "row has data but a blank"),
+        ("TOOL undecodable file",
+         {"raw": b"Tool Name\n\x81\x81 bad bytes\n"}, "could not decode"),
+        ("TOOL url column non-blank but no http",
+         {"rows": [dict(tool_row("Figma"), **{"Tool URL": "figma dot com"}), tool_row("Trello")]},
+         "holds no http(s) URL"),
+    ]:
+        rc, msg, wrote = tgen(tmp, **kw)
         must_fail(label, rc, msg, needle, wrote)
 
 

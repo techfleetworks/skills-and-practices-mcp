@@ -7,7 +7,7 @@
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 #################################################################
-#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.37.0
+#  SPF curated ontology — T-Box (schema layer)        DRAFT 0.38.0
 #
 #  This is the SCHEMA ONLY: the Data Type classes and the curated
 #  relationship vocabulary. The instance data (the records
@@ -36,7 +36,7 @@
 
 <https://techfleetworks.github.io/skills-and-practices-mcp/ns>
     a owl:Ontology ;
-    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.37.0> ;
+    owl:versionIRI <https://techfleetworks.github.io/skills-and-practices-mcp/ns/0.38.0> ;
     dct:title "Skills and Practices Framework — curated ontology (T-Box)"@en ;
     rdfs:comment "Draft schema layer: Data Type classes and the curated relationship vocabulary with inverses. Instance data lives separately and references this by namespace."@en .
 
@@ -1156,6 +1156,36 @@ spf:stakeholderRelevantToCompanyType a owl:ObjectProperty ; rdfs:label "relevant
 spf:industryCommonJobTitles a owl:DatatypeProperty ; rdfs:label "industry common job titles"@en ;
     skos:definition "The job titles commonly found in this industry, as a prose list."@en ;
     rdfs:domain spf:JobIndustry .
+
+#################################################################
+#  TOOL ATTRIBUTES (added 0.38.0)
+#  A tool is an object (physical or digital) used to complete work; spf:Tool is
+#  already declared above. This pass models each tool's OWN written facts only: its
+#  name (rdfs:label), what it is (rdfs:comment, from "Tool Description"), the
+#  category it sits in (spf:toolCategory), what it can do (spf:toolFeatures), the
+#  tools it competes with as a prose list (spf:toolDirectCompetitors, present for
+#  12 of the 17 rows), and its homepage and docs as rdfs:seeAlso web resources
+#  (from "Tool URL" and "Where Can I Learn More?", each present for 12 rows).
+#  Instances live in data/tools.ttl.
+#
+#  DEFERRED, by decision: the tool's logo image ("Tool Logo", a messy filename +
+#  S3 URL) and every CROSS-CLASS link — the activities it is used for ("Common
+#  Tasks Using the Tool" -> spf:activityUsesTool / spf:toolUsedBy, already declared),
+#  the roles that use it ("Roles" -> JobFunction), the deliverables it helps make
+#  ("Deliverables"), and the reverse duties."Unique Required Tools" -> Tool. Each
+#  link is its own later pass with its own single-source analysis (for example
+#  tools."Roles" vs duties."Unique Required Tools" may be a duplicate needing a
+#  drift gate), so none is stored here.
+#################################################################
+spf:toolCategory a owl:DatatypeProperty ; rdfs:label "tool category"@en ;
+    skos:definition "The category of work the tool serves, as a prose list."@en ;
+    rdfs:domain spf:Tool .
+spf:toolFeatures a owl:DatatypeProperty ; rdfs:label "tool features"@en ;
+    skos:definition "What the tool can do, as a prose list of features."@en ;
+    rdfs:domain spf:Tool .
+spf:toolDirectCompetitors a owl:DatatypeProperty ; rdfs:label "tool direct competitors"@en ;
+    skos:definition "The tools this one competes with, as a prose list."@en ;
+    rdfs:domain spf:Tool .
 
 #################################################################
 #  JOB SPECIALIZATION ATTRIBUTES (added 0.26.0)

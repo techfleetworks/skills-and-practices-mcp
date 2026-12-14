@@ -2,6 +2,58 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.38.0] — DRAFT (unreleased)
+
+The **Tool class gets its instance data** (`data/tools.ttl`). `spf:Tool` was already
+declared in the schema but had no individuals; this pass brings in the 17 tools from
+`tools.csv` with their self-owned facts.
+
+This follows the established one-class-at-a-time, self-owned-first pattern (as used for
+JobIndustry 0.21.0, JobSpecialization 0.26.0, Stakeholder 0.28.0): each tool's own
+written facts only, every cross-class link deferred to its own later pass with its own
+single-source analysis.
+
+Each tool carries:
+- `rdfs:label` ← "Tool Name" (required, 17/17)
+- `rdfs:comment` ← "Tool Description" (required, 17/17)
+- `spf:toolCategory` ← "Category" (required, 17/17) — **new** datatype property
+- `spf:toolFeatures` ← "Tool Features" (required, 17/17) — **new** datatype property
+- `spf:toolDirectCompetitors` ← "Tool Direct Competitors" (optional, 12/17) — **new**
+  datatype property
+- `rdfs:seeAlso` ← "Tool URL" (homepage) and "Where Can I Learn More?" (docs), each
+  optional (12/17), emitted as labelled URI-node web resources (the learn-more pattern)
+
+- **Schema** (`ontology/spf-ontology.ttl`): 3 new `owl:DatatypeProperty` declarations
+  (`toolCategory`, `toolFeatures`, `toolDirectCompetitors`), each `rdfs:domain spf:Tool`,
+  under a new TOOL ATTRIBUTES note; version 0.37.0 → 0.38.0.
+- **Data** (`data/tools.ttl`, new): 17 tools, 63 written fields, 24 `rdfs:seeAlso` web
+  resources (23 distinct URLs). Byte-reproducible (recompute → no diff).
+- **Generator** (`tools/build_tool_instances.py`, new): fail-closed on a missing input,
+  schema drift (missing class or a prose property of the wrong shape/domain), a
+  header-only file, a missing column, a non-`Tool` `Data Type`, a blank required field, a
+  slug collision, a blank name with other data, an undecodable file, or a non-blank URL
+  cell with no http(s) URL.
+- **Tests** (`tests/test_gates.py`): a new generator section (18 cases — control, an
+  optional-fields-blank control that discriminates required from optional, and 15
+  fail-closed planted violations incl. a URL-without-http case). FLOOR 462 → 480.
+- **Registry unchanged**: the Tool facts are all literal or `rdfs:seeAlso` to external
+  URIs — **no stored entity→entity spf: link** — so the source-of-truth registry needs no
+  new entry and the keystone is unaffected. `spf` classes in data: 25 → **26**.
+
+**Deferred** (each its own later pass): the tool's logo image ("Tool Logo", a messy
+filename + S3 URL), and every cross-class link — the activities it is used for ("Common
+Tasks Using the Tool" → `spf:activityUsesTool`/`toolUsedBy`, already declared in the
+schema), the roles that use it ("Roles" → JobFunction), the deliverables it helps make
+("Deliverables"), and the reverse `duties."Unique Required Tools"` → Tool (which may be a
+duplicate of the forward link and need a drift gate). Until those links land, Tool is a
+self-owned (unconnected) class, like JobIndustry.
+
+No ADR: this is a faithful application of the settled self-owned-class pattern, not a new
+architectural decision (consistent with the prior ADR-less class builds).
+
+Verified: `check_ontology.py`, `check_source_fidelity.py`, `tests/test_gates.py`
+(480/480), and a fresh-context judge-arch review all pass.
+
 ## [0.37.0] — DRAFT (unreleased)
 
 The duty→deliverable duplicate's cross-check is implemented, closing the last
