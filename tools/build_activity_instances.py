@@ -20,7 +20,12 @@ Single-source discipline is enforced here, not trusted:
     on ANY disagreement between them, so they cannot silently diverge again. The
     "UNIQUE ..." columns are Baserow rollups of the
     owner, not independent, so they are not used as a check.
-  * Remaining cross-class links to classes/links wired elsewhere (deliverable, tool,
+  * The activity -> tool link ("uses") is OWNED from the activity's "Possible Tech Fleet
+    Tools to Perform the Activity" column (inverse spf:toolUsedBy free via owl:inverseOf).
+    The tool side keeps a second manual copy ("Common Tasks Using the Tool" in tools.csv);
+    the two agree exactly (231 == 231 edges) and a drift gate fails the build on ANY
+    disagreement. Needs data/tools.ttl (the built Tool individuals) to resolve names.
+  * Remaining cross-class links to classes/links wired elsewhere (deliverable,
     duty/RACI, job specialization, methodology, workshop) are DEFERRED.
 
 Fail-closed checks run before anything is written (exit non-zero, write nothing):
@@ -28,8 +33,9 @@ Fail-closed checks run before anything is written (exit non-zero, write nothing)
   2. a learn-more URL is present for every activity.
   3. slug uniqueness: no two activity names collapse to the same slug.
   4. referential integrity: every "Required Hard Skills" value resolves to a Skill
-     in data/skills.ttl, and every "Practices" value resolves to a Practice in
-     data/practices.ttl.
+     in data/skills.ttl, every "Practices" value resolves to a Practice in
+     data/practices.ttl, and every "Possible Tech Fleet Tools" value resolves to a
+     Tool in data/tools.ttl.
   5. self-consistency: each emitted prose field's long words come from its source
      cell (guards against a code bug swapping fields).
 
@@ -48,6 +54,8 @@ DEFAULT_SKILLS_TTL = REPO_ROOT / "data" / "skills.ttl"
 DEFAULT_PRACTICES_TTL = REPO_ROOT / "data" / "practices.ttl"
 DEFAULT_MILESTONES_TTL = REPO_ROOT / "data" / "milestones.ttl"
 DEFAULT_MILESTONES_CSV = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework/milestones.csv")
+DEFAULT_TOOLS_TTL = REPO_ROOT / "data" / "tools.ttl"
+DEFAULT_TOOLS_CSV = Path(r"C:/Users/morga/OneDrive/Documents/Skills and Practices Framework/tools.csv")
 DEFAULT_SCHEMA = REPO_ROOT / "ontology" / "spf-ontology.ttl"
 DEFAULT_OUT = REPO_ROOT / "data" / "activities.ttl"
 
@@ -80,6 +88,18 @@ PROSE = [
 MILE_COL = "Milestones"        # activity-side owner of activity -> milestone
 MILE_NAMECOL = "Milestone Name"
 MILE_REV_COL = "Activities"    # milestone-side independent copy (drift check only)
+
+# Cross-class link activity -> tool (spf:activityUsesTool). The ACTIVITY side OWNS the
+# fact (its own "Possible Tech Fleet Tools to Perform the Activity" column); the reverse
+# (spf:toolUsedBy) is free via owl:inverseOf and is NOT stored. A blank cell is
+# legitimate (an activity may name no tool), so there is only referential integrity, not
+# a non-empty requirement. The tool side keeps a second manual copy ("Common Tasks Using
+# the Tool" in tools.csv, one list per tool of the activities that use it); the two were
+# measured to agree EXACTLY (231 == 231 edges, 2026-12-13), so the drift gate below fails
+# the build on ANY disagreement, the same contract as the activity<->milestone gate.
+TOOL_COL = "Possible Tech Fleet Tools to Perform the Activity"  # activity-side owner
+TOOL_NAMECOL = "Tool Name"
+TOOL_REV_COL = "Common Tasks Using the Tool"  # tool-side independent copy (drift check only)
 
 
 def die(msg):
@@ -169,12 +189,15 @@ def main():
     ap.add_argument("--practices-ttl", type=Path, default=DEFAULT_PRACTICES_TTL)
     ap.add_argument("--milestones-ttl", type=Path, default=DEFAULT_MILESTONES_TTL)
     ap.add_argument("--milestones-csv", type=Path, default=DEFAULT_MILESTONES_CSV)
+    ap.add_argument("--tools-ttl", type=Path, default=DEFAULT_TOOLS_TTL)
+    ap.add_argument("--tools-csv", type=Path, default=DEFAULT_TOOLS_CSV)
     ap.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args()
 
     for p in (args.activities_csv, args.skills_ttl, args.practices_ttl,
-              args.milestones_ttl, args.milestones_csv, args.schema):
+              args.milestones_ttl, args.milestones_csv, args.tools_ttl,
+              args.tools_csv, args.schema):
         if not p.exists():
             die(f"input not found: {p}")
 
@@ -184,6 +207,11 @@ def main():
         die("no activities found in source")
     milestone_slugs = load_milestone_slugs(args.milestones_ttl)
     milestones_csv, _ = read_csv_rows(args.milestones_csv, MILE_NAMECOL)
+    tool_slugs = set(re.findall(r"spf:tool-([a-z0-9-]+)\s+a\s+spf:Tool",
+                                args.tools_ttl.read_text(encoding="utf-8")))
+    if not tool_slugs:
+        die(f"no spf:Tool individuals found in {args.tools_ttl}")
+    tools_csv, _ = read_csv_rows(args.tools_csv, TOOL_NAMECOL)
 
     skill_slugs = set(re.findall(r"spf:skill-([a-z0-9-]+)\s+a\s+spf:Skill",
                                  args.skills_ttl.read_text(encoding="utf-8")))
@@ -196,7 +224,7 @@ def main():
 
     violations, missing_prose, missing_url = [], [], []
     seen_slug = {}
-    req_total, inv_total, mile_total = 0, 0, 0
+    req_total, inv_total, mile_total, tool_total = 0, 0, 0, 0
 
     # --- validate every row before emitting anything ---
     for a in activities:
@@ -224,6 +252,11 @@ def main():
             if slug(ws(mn)) not in milestone_slugs:
                 die(f"activity '{name}' reaches unknown milestone '{ws(mn)}'")
             mile_total += 1
+        # activity -> tool (owned). A blank cell is legitimate; only resolve what is there.
+        for tn in split_list(a.get(TOOL_COL)):
+            if slug(ws(tn)) not in tool_slugs:
+                die(f"activity '{name}' uses unknown tool '{ws(tn)}'")
+            tool_total += 1
         for col, _prop in PROSE:
             check_faithful(ws(a.get(col)), a.get(col), f"{name} {col}", violations)
 
@@ -253,6 +286,23 @@ def main():
             + ", ".join(f"{a}->{m}" for a, m in sorted(drift))
             + ". Reconcile the two columns in Baserow so they match exactly.")
 
+    # --- drift gate: the owned activity -> tool link vs the tool side's independent copy ---
+    # activity."Possible Tech Fleet Tools" (owned) and tool."Common Tasks Using the Tool" (a
+    # second manual copy, one list per tool of the activities that use it) agree exactly
+    # (231 == 231, measured 2026-12-13). Fail closed on ANY disagreement so a future
+    # divergence cannot slip in silently.
+    tool_owner_pairs = {(slug(ws(a["Activity Name"])), slug(ws(t)))
+                        for a in activities for t in split_list(a.get(TOOL_COL))}
+    tool_rev_pairs = {(slug(ws(an)), slug(ws(t[TOOL_NAMECOL])))
+                      for t in tools_csv for an in split_list(t.get(TOOL_REV_COL))}
+    tool_drift = tool_owner_pairs ^ tool_rev_pairs
+    if tool_drift:
+        die("activity<->tool DRIFT: "
+            f"{len(tool_drift)} edge(s) where activity.{TOOL_COL!r} and "
+            f"tool.{TOOL_REV_COL!r} disagree: "
+            + ", ".join(f"{a}->{t}" for a, t in sorted(tool_drift))
+            + ". Reconcile the two columns in Baserow so they match exactly.")
+
     # --- learn-more sources (one label per URL) ---
     url_label = {}
     for a in activities:
@@ -270,11 +320,13 @@ def main():
     w("# Source: activities.csv (framework data). References the schema by namespace.")
     w("#")
     w("# Single source: activity -> skill ('requires'), activity -> practice")
-    w("# ('involves'), and activity -> milestone ('reaches') links are written once here;")
-    w("# the inverses (skillRequiredBy, practiceInvolvedInActivity, milestoneReachedThrough)")
-    w("# are free via owl:inverseOf. The activity -> milestone link is OWNED from the")
-    w("# activity's 'Milestones' column; a drift gate checks it against the milestone side.")
-    w("# Remaining cross-class links (activity -> deliverable / tool / duty / job")
+    w("# ('involves'), activity -> milestone ('reaches'), and activity -> tool ('uses')")
+    w("# links are written once here; the inverses (skillRequiredBy,")
+    w("# practiceInvolvedInActivity, milestoneReachedThrough, toolUsedBy) are free via")
+    w("# owl:inverseOf. The activity -> milestone and activity -> tool links are OWNED from")
+    w("# the activity's 'Milestones' and 'Possible Tech Fleet Tools' columns; a drift gate")
+    w("# checks each against its reverse copy (milestone side / tool side).")
+    w("# Remaining cross-class links (activity -> deliverable / duty / job")
     w("# specialization / methodology / workshop) are DEFERRED and wired from those classes.")
     w("")
     w(f"@prefix spf:  <{ns}> .")
@@ -301,6 +353,8 @@ def main():
         inv = [f"spf:practice-{slug(ws(pn))}" for pn in split_list(a.get("Practices"))]
         mil = sorted(dict.fromkeys(f"spf:milestone-{slug(ws(m))}"
                                    for m in split_list(a.get(MILE_COL))))
+        tls = sorted(dict.fromkeys(f"spf:tool-{slug(ws(t))}"
+                                   for t in split_list(a.get(TOOL_COL))))
 
         lines = [f"{iri} a spf:Activity ;",
                  f'    rdfs:label "{ttl_str(name)}"@en ;']
@@ -312,6 +366,8 @@ def main():
             lines.append(f"    spf:activityInvolvesPractice {' , '.join(inv)} ;")
         if mil:
             lines.append(f"    spf:activityReachesMilestone {' , '.join(mil)} ;")
+        if tls:
+            lines.append(f"    spf:activityUsesTool {' , '.join(tls)} ;")
         lines.append(f"    rdfs:seeAlso <{url}> .")
         out.extend(lines)
         w("")
@@ -325,6 +381,8 @@ def main():
     print(f"  involves-practice:    {inv_total} (activity -> practice, all resolve)")
     print(f"  reaches-milestone:    {mile_total} (activity -> milestone, all resolve)")
     print("  milestone drift:      0 (activity.Milestones == milestone.Activities exactly)")
+    print(f"  uses-tool links:      {tool_total} (activity -> tool, all resolve)")
+    print("  tool drift:           0 (activity.'Possible Tech Fleet Tools' == tool.'Common Tasks' exactly)")
     print(f"  learn-more sources:   {len(url_label)}")
     print(f"  prose fields:         {len(activities) * len(PROSE)} non-empty, self-consistent")
 

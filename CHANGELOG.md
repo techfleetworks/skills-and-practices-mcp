@@ -2,6 +2,43 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.39.0] — DRAFT (unreleased)
+
+**Activity → Tool cross-class link** — the first link into the Tool class (built in
+0.38.0), connecting what was a self-owned island. Populates the already-declared
+`spf:activityUsesTool` (inverse `spf:toolUsedBy` declared but **not stored** —
+free via `owl:inverseOf`).
+
+- **Data** (`data/activities.ttl`): **231** `spf:activityUsesTool` edges across 99 of
+  100 activities, from `activities.csv` → "Possible Tech Fleet Tools to Perform the
+  Activity". Every tool name resolves to one of the 17 Tool individuals (0 unresolved).
+  Byte-reproducible.
+- **Owner + drift gate**: the activity side owns the fact. The tool side keeps a second
+  manual copy (`tools.csv` → "Common Tasks Using the Tool", one activity list per tool);
+  the two **agree exactly (231 == 231 edges)**, and the generator fails closed on ANY
+  disagreement — the same contract as the existing activity↔milestone gate.
+- **Generator** (`tools/build_activity_instances.py`): loads `data/tools.ttl`, resolves
+  and fails closed on an unknown tool, a missing tools input, or any activity↔tool drift.
+- **Registry** (`ontology/source-of-truth.json`): new fact `activity-uses-tool`
+  (`activityUsesTool`), owner column disjoint from the declared duplicate; stored links
+  44 → **45**.
+- **Tests** (`tests/test_gates.py`): activity→tool cases added to the activity section
+  (control emits the link + inverse-not-stored, blank-tools-allowed, unknown-tool,
+  activity↔tool drift, missing tools.ttl/tools.csv, tools.ttl-types-no-Tool). FLOOR 480 → 487.
+- **Source reconciliation (flagged)**: the build surfaced a **pre-existing** 5-edge
+  activity↔milestone drift that had reappeared in the source since the 0.27.0
+  reconciliation (`card-sorting` / `prototype-concept-testing` → acceptance-testing &
+  continuous-discovery on the milestone side only; `rapid-ideation` → implement on the
+  activity side only). Per the standing rule that the **activity** side is authoritative,
+  the milestone-side copy (`milestones.csv` "Activities", a non-authoritative mirror used
+  only for the drift gate) was reconciled to match (4 removals + 1 addition). **The same
+  fix is owed upstream in Baserow** so a re-export does not regress it.
+
+Verified: `check_ontology.py` (45 facts, 98 predicates, 26 classes),
+`check_source_fidelity.py` (12 must-agree), `tests/test_gates.py` (487/487),
+byte-reproducibility, and a fresh-context judge-arch review — all pass. No ADR (a
+cross-class link pass applying the settled owner-plus-drift-gate pattern).
+
 ## [0.38.0] — DRAFT (unreleased)
 
 The **Tool class gets its instance data** (`data/tools.ttl`). `spf:Tool` was already

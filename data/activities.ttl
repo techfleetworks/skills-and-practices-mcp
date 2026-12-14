@@ -5,11 +5,13 @@
 # Source: activities.csv (framework data). References the schema by namespace.
 #
 # Single source: activity -> skill ('requires'), activity -> practice
-# ('involves'), and activity -> milestone ('reaches') links are written once here;
-# the inverses (skillRequiredBy, practiceInvolvedInActivity, milestoneReachedThrough)
-# are free via owl:inverseOf. The activity -> milestone link is OWNED from the
-# activity's 'Milestones' column; a drift gate checks it against the milestone side.
-# Remaining cross-class links (activity -> deliverable / tool / duty / job
+# ('involves'), activity -> milestone ('reaches'), and activity -> tool ('uses')
+# links are written once here; the inverses (skillRequiredBy,
+# practiceInvolvedInActivity, milestoneReachedThrough, toolUsedBy) are free via
+# owl:inverseOf. The activity -> milestone and activity -> tool links are OWNED from
+# the activity's 'Milestones' and 'Possible Tech Fleet Tools' columns; a drift gate
+# checks each against its reverse copy (milestone side / tool side).
+# Remaining cross-class links (activity -> deliverable / duty / job
 # specialization / methodology / workshop) are DEFERRED and wired from those classes.
 
 @prefix spf:  <https://techfleetworks.github.io/skills-and-practices-mcp/ns#> .
@@ -38,6 +40,7 @@ spf:activity-wireframing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-interaction-design , spf:skill-information-architecture , spf:skill-motor-based-accessibility , spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-prototyping , spf:skill-information-hierarchy , spf:skill-typography , spf:skill-information-visualization , spf:skill-mental-models , spf:skill-visual-signifiers , spf:skill-ai-prompting , spf:skill-user-interface-design , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-signifiers , spf:skill-making-wireframes , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-release-scope-definition a spf:Activity ;
@@ -49,6 +52,7 @@ spf:activity-release-scope-definition a spf:Activity ;
     spf:activityRequiresSkill spf:skill-epic-and-feature-management , spf:skill-release-management , spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-launch , spf:milestone-requirements , spf:milestone-scope ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-requirements-gathering a spf:Activity ;
@@ -60,6 +64,7 @@ spf:activity-requirements-gathering a spf:Activity ;
     spf:activityRequiresSkill spf:skill-interviewing , spf:skill-requirements-management , spf:skill-negotiation , spf:skill-meeting-facilitation , spf:skill-acceptance-criteria-creation , spf:skill-use-case-scenarios , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-requirements-refinement a spf:Activity ;
@@ -71,6 +76,7 @@ spf:activity-requirements-refinement a spf:Activity ;
     spf:activityRequiresSkill spf:skill-requirements-management , spf:skill-user-stories , spf:skill-negotiation , spf:skill-meeting-facilitation , spf:skill-acceptance-criteria-creation , spf:skill-use-case-scenarios , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-design-component-creation a spf:Activity ;
@@ -82,6 +88,7 @@ spf:activity-design-component-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-typography , spf:skill-visual-signifiers , spf:skill-design-systems-management , spf:skill-user-interface-design , spf:skill-signifiers , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-brand-identity-formation a spf:Activity ;
@@ -93,6 +100,7 @@ spf:activity-brand-identity-formation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-branding , spf:skill-typography , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-writing-requirements a spf:Activity ;
@@ -104,6 +112,7 @@ spf:activity-writing-requirements a spf:Activity ;
     spf:activityRequiresSkill spf:skill-requirements-management , spf:skill-user-stories , spf:skill-behavior-driven-development-bdd-scenarios , spf:skill-ai-prompting , spf:skill-acceptance-criteria-creation , spf:skill-use-case-scenarios , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-launch , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-icon-and-logo-creation a spf:Activity ;
@@ -115,6 +124,7 @@ spf:activity-icon-and-logo-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-branding , spf:skill-graphic-design , spf:skill-icon-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-feature-vision-definition a spf:Activity ;
@@ -126,6 +136,7 @@ spf:activity-feature-vision-definition a spf:Activity ;
     spf:activityRequiresSkill spf:skill-vision-formation , spf:skill-epic-and-feature-management , spf:skill-release-management , spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-feature-scope-definition a spf:Activity ;
@@ -137,6 +148,7 @@ spf:activity-feature-scope-definition a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-generating-problem-statements a spf:Activity ;
@@ -148,6 +160,7 @@ spf:activity-generating-problem-statements a spf:Activity ;
     spf:activityRequiresSkill spf:skill-problem-statements , spf:skill-ai-prompting , spf:skill-assumption-formation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-analyzing-research-findings a spf:Activity ;
@@ -159,6 +172,7 @@ spf:activity-analyzing-research-findings a spf:Activity ;
     spf:activityRequiresSkill spf:skill-research-analysis , spf:skill-affinity-mapping , spf:skill-ethnography , spf:skill-ai-prompting , spf:skill-data-analysis , spf:skill-agile-ux , spf:skill-statistics , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-dovetail , spf:tool-figjam , spf:tool-maze-co , spf:tool-optimal-workshop , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-strategy-definition a spf:Activity ;
@@ -170,6 +184,7 @@ spf:activity-strategy-definition a spf:Activity ;
     spf:activityRequiresSkill spf:skill-vision-formation , spf:skill-negotiation , spf:skill-design-thinking , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-sprint-planning a spf:Activity ;
@@ -181,6 +196,7 @@ spf:activity-sprint-planning a spf:Activity ;
     spf:activityRequiresSkill spf:skill-prioritization , spf:skill-negotiation , spf:skill-project-management , spf:skill-meeting-facilitation , spf:skill-scrum-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-level-of-effort-estimation a spf:Activity ;
@@ -192,6 +208,7 @@ spf:activity-level-of-effort-estimation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-velocity-measurement , spf:skill-scrum-management , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-continuous-discovery , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-velocity-calculation a spf:Activity ;
@@ -203,6 +220,7 @@ spf:activity-velocity-calculation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-identifying-priorities a spf:Activity ;
@@ -214,6 +232,7 @@ spf:activity-identifying-priorities a spf:Activity ;
     spf:activityRequiresSkill spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-presenting-research-results a spf:Activity ;
@@ -225,6 +244,7 @@ spf:activity-presenting-research-results a spf:Activity ;
     spf:activityRequiresSkill spf:skill-storytelling , spf:skill-public-speaking , spf:skill-meeting-facilitation , spf:skill-presentation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-presentation-tools , spf:tool-trello ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-kickoff-intake a spf:Activity ;
@@ -236,6 +256,7 @@ spf:activity-kickoff-intake a spf:Activity ;
     spf:activityRequiresSkill spf:skill-interviewing , spf:skill-public-speaking , spf:skill-negotiation , spf:skill-project-management , spf:skill-meeting-facilitation , spf:skill-executive-summaries , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-intake , spf:milestone-launch ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-defining-team-working-agreements a spf:Activity ;
@@ -247,6 +268,7 @@ spf:activity-defining-team-working-agreements a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:activity-team-role-and-responsibility-definition a spf:Activity ;
@@ -258,6 +280,7 @@ spf:activity-team-role-and-responsibility-definition a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-working-agreements , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:activity-moderating-ux-research a spf:Activity ;
@@ -269,6 +292,7 @@ spf:activity-moderating-ux-research a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-secondary-research a spf:Activity ;
@@ -280,6 +304,7 @@ spf:activity-secondary-research a spf:Activity ;
     spf:activityRequiresSkill spf:skill-agile-ux , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-card-sorting a spf:Activity ;
@@ -289,6 +314,7 @@ spf:activity-card-sorting a spf:Activity ;
     spf:activityRelationToWork "It feeds research plans and analysis and shapes information architecture like sitemaps. It can run as a group activity or a remote study."@en ;
     spf:activityHowTo "Give participants items to sort into groups they name. Run it in Optimal Workshop or UXtweak, then look for common patterns."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-maze-co , spf:tool-optimal-workshop , spf:tool-spreadsheet-tools , spf:tool-ux-tweak , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-interviewing a spf:Activity ;
@@ -300,6 +326,7 @@ spf:activity-interviewing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-maze-co , spf:tool-optimal-workshop , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-surveys a spf:Activity ;
@@ -311,6 +338,7 @@ spf:activity-surveys a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-maze-co , spf:tool-optimal-workshop , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-storyboarding a spf:Activity ;
@@ -322,6 +350,7 @@ spf:activity-storyboarding a spf:Activity ;
     spf:activityRequiresSkill spf:skill-storytelling , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-product-positioning a spf:Activity ;
@@ -333,6 +362,7 @@ spf:activity-product-positioning a spf:Activity ;
     spf:activityRequiresSkill spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-continuous-discovery , spf:milestone-launch , spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-diary-studies a spf:Activity ;
@@ -344,6 +374,7 @@ spf:activity-diary-studies a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-contextual-inquiries a spf:Activity ;
@@ -355,6 +386,7 @@ spf:activity-contextual-inquiries a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-observing-ethnography a spf:Activity ;
@@ -366,6 +398,7 @@ spf:activity-observing-ethnography a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-usability-testing a spf:Activity ;
@@ -377,6 +410,7 @@ spf:activity-usability-testing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-dovetail , spf:tool-figjam , spf:tool-maze-co , spf:tool-notion , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-prototype-concept-testing a spf:Activity ;
@@ -386,6 +420,7 @@ spf:activity-prototype-concept-testing a spf:Activity ;
     spf:activityRelationToWork "It feeds research reports, plans, and analysis and loops back into design. It is a core agile habit of learning before committing."@en ;
     spf:activityHowTo "Show the prototype, give a task, and watch the reaction. Use Maze or Zoom, then feed what you learn back into the design."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityUsesTool spf:tool-dovetail , spf:tool-figjam , spf:tool-maze-co , spf:tool-notion , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-a-b-prototype-test-creation a spf:Activity ;
@@ -397,6 +432,7 @@ spf:activity-a-b-prototype-test-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-contextual-inquiries , spf:skill-ai-prompting , spf:skill-a-b-prototype-testing , spf:skill-concept-testing , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-dovetail , spf:tool-figjam , spf:tool-maze-co , spf:tool-notion , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-ui-kit-creation a spf:Activity ;
@@ -408,6 +444,7 @@ spf:activity-ui-kit-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-typography , spf:skill-visual-signifiers , spf:skill-design-systems-management , spf:skill-user-interface-design , spf:skill-signifiers , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-developing-information-architecture a spf:Activity ;
@@ -419,6 +456,7 @@ spf:activity-developing-information-architecture a spf:Activity ;
     spf:activityRequiresSkill spf:skill-information-architecture , spf:skill-motor-based-accessibility , spf:skill-information-hierarchy , spf:skill-network-architecture , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-making-wireframes , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-figma , spf:tool-notion , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-prototype-creation a spf:Activity ;
@@ -430,6 +468,7 @@ spf:activity-prototype-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-interaction-design , spf:skill-information-architecture , spf:skill-motor-based-accessibility , spf:skill-gestalt-principles , spf:skill-design-patterns , spf:skill-prototyping , spf:skill-information-hierarchy , spf:skill-typography , spf:skill-information-visualization , spf:skill-mental-models , spf:skill-visual-signifiers , spf:skill-ai-prompting , spf:skill-user-interface-design , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-signifiers , spf:skill-making-wireframes , spf:skill-responsive-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-tracking-milestone-progress a spf:Activity ;
@@ -441,6 +480,7 @@ spf:activity-tracking-milestone-progress a spf:Activity ;
     spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-project-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-tracking-epic-progress a spf:Activity ;
@@ -452,6 +492,7 @@ spf:activity-tracking-epic-progress a spf:Activity ;
     spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-project-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-ux-heuristics-analysis a spf:Activity ;
@@ -463,6 +504,7 @@ spf:activity-ux-heuristics-analysis a spf:Activity ;
     spf:activityRequiresSkill spf:skill-motor-based-accessibility , spf:skill-heuristics , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-accessibility , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-product-roadmap-maintenance a spf:Activity ;
@@ -474,6 +516,7 @@ spf:activity-product-roadmap-maintenance a spf:Activity ;
     spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-epic-and-feature-management , spf:skill-release-management , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-relationship-building , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-market-research a spf:Activity ;
@@ -485,6 +528,7 @@ spf:activity-market-research a spf:Activity ;
     spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-data-analysis , spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-continuous-discovery , spf:milestone-launch , spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-scheduling-meetings a spf:Activity ;
@@ -496,6 +540,7 @@ spf:activity-scheduling-meetings a spf:Activity ;
     spf:activityRequiresSkill spf:skill-meeting-facilitation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones ;
+    spf:activityUsesTool spf:tool-notion , spf:tool-zoom ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-qa-testing a spf:Activity ;
@@ -507,6 +552,7 @@ spf:activity-qa-testing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-behavior-driven-development-bdd-scenarios , spf:skill-use-case-scenarios , spf:skill-qa-test-plan-creation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-launch ;
+    spf:activityUsesTool spf:tool-notion , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-autotest-creation a spf:Activity ;
@@ -518,6 +564,7 @@ spf:activity-autotest-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-use-case-scenarios , spf:skill-qa-test-plan-creation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-launch ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-tracking-sprint-progress a spf:Activity ;
@@ -529,6 +576,7 @@ spf:activity-tracking-sprint-progress a spf:Activity ;
     spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-project-management , spf:skill-scrum-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-continuous-discovery , spf:milestone-intake , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-user-acceptance-testing a spf:Activity ;
@@ -540,6 +588,7 @@ spf:activity-user-acceptance-testing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-behavior-driven-development-bdd-scenarios , spf:skill-use-case-scenarios , spf:skill-qa-test-plan-creation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery , spf:milestone-implement , spf:milestone-launch ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-facilitating-agile-workshops a spf:Activity ;
@@ -551,6 +600,7 @@ spf:activity-facilitating-agile-workshops a spf:Activity ;
     spf:activityRequiresSkill spf:skill-meeting-facilitation , spf:skill-design-thinking , spf:skill-workshop-facilitation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-zoom ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-clickable-prototype-creation a spf:Activity ;
@@ -562,6 +612,7 @@ spf:activity-clickable-prototype-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-coaching-team-mates a spf:Activity ;
@@ -573,6 +624,7 @@ spf:activity-coaching-team-mates a spf:Activity ;
     spf:activityRequiresSkill spf:skill-agile-coaching , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-coaching , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-zoom ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-threat-modeling a spf:Activity ;
@@ -583,6 +635,7 @@ spf:activity-threat-modeling a spf:Activity ;
     spf:activityHowTo "Map the system, list how it could be attacked, and rank the risks. Capture the model in Notion."@en ;
     spf:activityRequiresSkill spf:skill-information-security , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://owasp.org/> .
 
 spf:activity-penetration-testing a spf:Activity ;
@@ -593,6 +646,7 @@ spf:activity-penetration-testing a spf:Activity ;
     spf:activityHowTo "With permission, probe the system for vulnerabilities and document each one. Record findings in Notion."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://owasp.org/> .
 
 spf:activity-firewall-configuration a spf:Activity ;
@@ -603,6 +657,7 @@ spf:activity-firewall-configuration a spf:Activity ;
     spf:activityHowTo "Define which traffic is allowed and block the rest, then test the rules. Document the setup in Notion."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://owasp.org/> .
 
 spf:activity-security-protocol-definition a spf:Activity ;
@@ -613,6 +668,7 @@ spf:activity-security-protocol-definition a spf:Activity ;
     spf:activityHowTo "Define the rules for access, data handling, and response, and write them clearly. Keep them in Notion for the team."@en ;
     spf:activityRequiresSkill spf:skill-information-security , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://owasp.org/> .
 
 spf:activity-information-security-audit a spf:Activity ;
@@ -623,6 +679,7 @@ spf:activity-information-security-audit a spf:Activity ;
     spf:activityHowTo "Review the system against security standards and note gaps. Record findings in Notion or a spreadsheet."@en ;
     spf:activityRequiresSkill spf:skill-information-security , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://owasp.org/> .
 
 spf:activity-sprint-retrospective-facilitation a spf:Activity ;
@@ -634,6 +691,7 @@ spf:activity-sprint-retrospective-facilitation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-public-speaking , spf:skill-meeting-facilitation , spf:skill-scrum-management , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-sprint-demo-facilitation a spf:Activity ;
@@ -645,6 +703,7 @@ spf:activity-sprint-demo-facilitation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-public-speaking , spf:skill-meeting-facilitation , spf:skill-agile-ux , spf:skill-presentation , spf:skill-scrum-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-stakeholder-management , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-presentation-tools ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-identifying-research-patterns a spf:Activity ;
@@ -656,6 +715,7 @@ spf:activity-identifying-research-patterns a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-experiment-design a spf:Activity ;
@@ -667,6 +727,7 @@ spf:activity-experiment-design a spf:Activity ;
     spf:activityRequiresSkill spf:skill-tree-testing , spf:skill-meeting-facilitation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-ux-tweak ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-technical-architecture-creation a spf:Activity ;
@@ -678,6 +739,7 @@ spf:activity-technical-architecture-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-inventorying-content a spf:Activity ;
@@ -689,6 +751,7 @@ spf:activity-inventorying-content a spf:Activity ;
     spf:activityRequiresSkill spf:skill-information-architecture , spf:skill-information-hierarchy , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-developing-go-to-market-strategy a spf:Activity ;
@@ -700,6 +763,7 @@ spf:activity-developing-go-to-market-strategy a spf:Activity ;
     spf:activityRequiresSkill spf:skill-go-to-market-strategy , spf:skill-data-analysis , spf:skill-negotiation , spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-continuous-discovery , spf:milestone-launch , spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-customer-segmentation a spf:Activity ;
@@ -711,6 +775,7 @@ spf:activity-customer-segmentation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-continuous-discovery , spf:milestone-launch , spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-price-testing a spf:Activity ;
@@ -722,6 +787,7 @@ spf:activity-price-testing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-documenting-code a spf:Activity ;
@@ -732,6 +798,7 @@ spf:activity-documenting-code a spf:Activity ;
     spf:activityHowTo "Write clear notes on what the code does and how to use it, right alongside it. Manage it in GitHub."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-github , spf:tool-notion ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-deploying-code a spf:Activity ;
@@ -742,6 +809,7 @@ spf:activity-deploying-code a spf:Activity ;
     spf:activityHowTo "Package the code and release it through your pipeline, then confirm it runs. Manage releases in GitHub."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-github ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-defining-team-process a spf:Activity ;
@@ -753,6 +821,7 @@ spf:activity-defining-team-process a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-meeting-facilitation , spf:skill-process-management , spf:skill-scrum-management , spf:skill-working-agreements , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:activity-customer-experience-mapping a spf:Activity ;
@@ -764,6 +833,7 @@ spf:activity-customer-experience-mapping a spf:Activity ;
     spf:activityRequiresSkill spf:skill-customer-experience-strategy , spf:skill-service-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-creativity , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-systems-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-creating-presentations a spf:Activity ;
@@ -774,6 +844,7 @@ spf:activity-creating-presentations a spf:Activity ;
     spf:activityHowTo "Outline the key points, then build simple, focused slides. Use presentation tools and keep the story clear."@en ;
     spf:activityRequiresSkill spf:skill-storytelling , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityReachesMilestone spf:milestone-all-milestones ;
+    spf:activityUsesTool spf:tool-presentation-tools ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-entity-relationship-creation a spf:Activity ;
@@ -784,6 +855,7 @@ spf:activity-entity-relationship-creation a spf:Activity ;
     spf:activityHowTo "Identify the data items and how they relate, then diagram them. Draw it in FigJam and document in Notion."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-creating-ai-prompts a spf:Activity ;
@@ -794,6 +866,7 @@ spf:activity-creating-ai-prompts a spf:Activity ;
     spf:activityHowTo "State clearly what you want, give context, and refine based on what you get back. Use your AI model of choice and iterate."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityReachesMilestone spf:milestone-all-milestones ;
+    spf:activityUsesTool spf:tool-ai-model ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-creating-rest-apis a spf:Activity ;
@@ -804,6 +877,7 @@ spf:activity-creating-rest-apis a spf:Activity ;
     spf:activityHowTo "Design clear endpoints, build them, and test each one. Develop and manage them in your IDE and GitHub."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-github , spf:tool-notion ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-search-engine-optimization-seo-design a spf:Activity ;
@@ -815,6 +889,7 @@ spf:activity-search-engine-optimization-seo-design a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-creating-research-plans a spf:Activity ;
@@ -826,6 +901,7 @@ spf:activity-creating-research-plans a spf:Activity ;
     spf:activityRequiresSkill spf:skill-survey-design , spf:skill-usability-testing , spf:skill-experiment-design , spf:skill-contextual-inquiries , spf:skill-ethnography , spf:skill-click-testing , spf:skill-ai-prompting , spf:skill-assumption-formation , spf:skill-ux-research-method-selection , spf:skill-agile-ux , spf:skill-a-b-prototype-testing , spf:skill-concept-testing , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-receiving-feedback , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-rapid-ideation a spf:Activity ;
@@ -837,6 +913,7 @@ spf:activity-rapid-ideation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-meeting-facilitation , spf:skill-design-thinking , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-user-story-generation a spf:Activity ;
@@ -848,6 +925,7 @@ spf:activity-user-story-generation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-calculating-statistics a spf:Activity ;
@@ -859,6 +937,7 @@ spf:activity-calculating-statistics a spf:Activity ;
     spf:activityRequiresSkill spf:skill-data-analysis , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-statistics-tools ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-measuring-accessibility a spf:Activity ;
@@ -870,6 +949,7 @@ spf:activity-measuring-accessibility a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-implement , spf:milestone-launch ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-site-map-testing a spf:Activity ;
@@ -881,6 +961,7 @@ spf:activity-site-map-testing a spf:Activity ;
     spf:activityRequiresSkill spf:skill-information-architecture , spf:skill-information-hierarchy , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery , spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-copywriting a spf:Activity ;
@@ -892,6 +973,7 @@ spf:activity-copywriting a spf:Activity ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-figma , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-server-side-coding a spf:Activity ;
@@ -902,6 +984,7 @@ spf:activity-server-side-coding a spf:Activity ;
     spf:activityHowTo "Build the logic and data handling for each feature, then test it. Work in your IDE."@en ;
     spf:activityRequiresSkill spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-command-line-scripting-languages , spf:skill-api-s , spf:skill-server-side-scripting-languages , spf:skill-database-queries , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-integrated-development-environment-ide-tools ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-front-end-coding a spf:Activity ;
@@ -912,6 +995,7 @@ spf:activity-front-end-coding a spf:Activity ;
     spf:activityHowTo "Turn the designs and specs into working, responsive screens. Build and test in your IDE."@en ;
     spf:activityRequiresSkill spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-api-s , spf:skill-web-scripting-languages , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-integrated-development-environment-ide-tools ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-database-creation a spf:Activity ;
@@ -923,6 +1007,7 @@ spf:activity-database-creation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-data-analysis , spf:skill-database-architecture , spf:skill-database-management , spf:skill-database-queries , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-integrated-development-environment-ide-tools ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-creating-illustrations a spf:Activity ;
@@ -934,6 +1019,7 @@ spf:activity-creating-illustrations a spf:Activity ;
     spf:activityRequiresSkill spf:skill-branding , spf:skill-graphic-design , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-blockchain-coding a spf:Activity ;
@@ -944,6 +1030,7 @@ spf:activity-blockchain-coding a spf:Activity ;
     spf:activityHowTo "Write and carefully test the contract logic, since it is hard to change once live. Work in your IDE."@en ;
     spf:activityRequiresSkill spf:skill-object-oriented-programming-languages , spf:skill-algorithm-design , spf:skill-command-line-scripting-languages , spf:skill-api-s , spf:skill-blockchain-programming-languages , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
+    spf:activityUsesTool spf:tool-integrated-development-environment-ide-tools ;
     rdfs:seeAlso <https://developer.mozilla.org/en-US/docs/Learn> .
 
 spf:activity-collecting-analytics a spf:Activity ;
@@ -955,6 +1042,7 @@ spf:activity-collecting-analytics a spf:Activity ;
     spf:activityRequiresSkill spf:skill-motor-based-accessibility , spf:skill-data-analysis , spf:skill-perceptual-based-accessibility , spf:skill-cognitive-based-accessibility , spf:skill-statistics , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery , spf:milestone-implement , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-analyzing-project-risk a spf:Activity ;
@@ -966,6 +1054,7 @@ spf:activity-analyzing-project-risk a spf:Activity ;
     spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-project-management , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-all-milestones , spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-primary-research a spf:Activity ;
@@ -977,6 +1066,7 @@ spf:activity-primary-research a spf:Activity ;
     spf:activityRequiresSkill spf:skill-interviewing , spf:skill-usability-testing , spf:skill-research-facilitation , spf:skill-mental-models , spf:skill-ethnography , spf:skill-tree-testing , spf:skill-agile-ux , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figma , spf:tool-notion , spf:tool-ux-tweak ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-choosing-research-methods a spf:Activity ;
@@ -988,6 +1078,7 @@ spf:activity-choosing-research-methods a spf:Activity ;
     spf:activityRequiresSkill spf:skill-click-testing , spf:skill-agile-ux , spf:skill-a-b-prototype-testing , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-figma , spf:tool-ux-tweak ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-product-backlog-maintenance a spf:Activity ;
@@ -999,6 +1090,7 @@ spf:activity-product-backlog-maintenance a spf:Activity ;
     spf:activityRequiresSkill spf:skill-backlog-management , spf:skill-kanban-board-management , spf:skill-requirements-management , spf:skill-epic-and-feature-management , spf:skill-prioritization , spf:skill-scrum-management , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-notion ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-release-vision-definition a spf:Activity ;
@@ -1010,6 +1102,7 @@ spf:activity-release-vision-definition a spf:Activity ;
     spf:activityRequiresSkill spf:skill-vision-formation , spf:skill-release-management , spf:skill-receiving-feedback , spf:skill-strategic-thinking ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery , spf:milestone-launch , spf:milestone-vision ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-optimizing-seo a spf:Activity ;
@@ -1021,6 +1114,7 @@ spf:activity-optimizing-seo a spf:Activity ;
     spf:activityRequiresSkill spf:skill-storytelling , spf:skill-negotiation , spf:skill-executive-summaries , spf:skill-accessibility , spf:skill-responsive-design , spf:skill-advocacy , spf:skill-building-influence , spf:skill-attention-to-detail , spf:skill-delivering-feedback , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-logical-thinking , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma , spf:tool-notion ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-creating-annotations a spf:Activity ;
@@ -1032,6 +1126,7 @@ spf:activity-creating-annotations a spf:Activity ;
     spf:activityRequiresSkill spf:skill-ui-specifications-for-development ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-implement ;
+    spf:activityUsesTool spf:tool-figma ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
 spf:activity-maintaining-the-client-relationship a spf:Activity ;
@@ -1052,6 +1147,7 @@ spf:activity-creating-acceptance-criteria a spf:Activity ;
     spf:activityRequiresSkill spf:skill-problem-statements , spf:skill-ai-prompting , spf:skill-assumption-formation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-requirements ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/agile> .
 
 spf:activity-investigating-competitors a spf:Activity ;
@@ -1063,6 +1159,7 @@ spf:activity-investigating-competitors a spf:Activity ;
     spf:activityRequiresSkill spf:skill-ai-prompting , spf:skill-data-analysis , spf:skill-product-market-fit , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-strategic-thinking , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-continuous-discovery ;
+    spf:activityUsesTool spf:tool-chatgpt , spf:tool-figjam , spf:tool-notion , spf:tool-spreadsheet-tools ;
     rdfs:seeAlso <https://www.atlassian.com/agile/product-management> .
 
 spf:activity-choosing-an-agile-method a spf:Activity ;
@@ -1074,6 +1171,7 @@ spf:activity-choosing-an-agile-method a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:activity-leading-agile-transformation a spf:Activity ;
@@ -1085,6 +1183,7 @@ spf:activity-leading-agile-transformation a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-conflict-resolution , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:activity-defining-research-operations a spf:Activity ;
@@ -1096,6 +1195,7 @@ spf:activity-defining-research-operations a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-meeting-facilitation , spf:skill-process-management , spf:skill-scrum-management , spf:skill-working-agreements , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
 spf:activity-defining-ux-design-operations a spf:Activity ;
@@ -1107,5 +1207,6 @@ spf:activity-defining-ux-design-operations a spf:Activity ;
     spf:activityRequiresSkill spf:skill-negotiation , spf:skill-agile-method-selection , spf:skill-meeting-facilitation , spf:skill-process-management , spf:skill-scrum-management , spf:skill-working-agreements , spf:skill-advocacy , spf:skill-building-influence , spf:skill-business-acumen , spf:skill-buy-in-generation , spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-expectation-setting , spf:skill-commitment , spf:skill-decision-making ;
     spf:activityInvolvesPractice spf:practice-shared-ownership , spf:practice-empowerment , spf:practice-shared-leadership , spf:practice-psychological-safety , spf:practice-agility , spf:practice-collective-decision-making , spf:practice-continuous-improvement ;
     spf:activityReachesMilestone spf:milestone-intake ;
+    spf:activityUsesTool spf:tool-figjam , spf:tool-notion , spf:tool-trello ;
     rdfs:seeAlso <https://www.atlassian.com/team-playbook> .
 
