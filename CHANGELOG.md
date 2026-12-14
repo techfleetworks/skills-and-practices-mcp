@@ -2,6 +2,33 @@
 
 All notable changes to the SPF ontology are recorded here.
 
+## [0.40.0] — DRAFT (unreleased)
+
+**Milestone-edge correction** — restores 4 `spf:activityReachesMilestone` edges that
+0.39.0 dropped by reconciling a drift the wrong way. Data-only; no T-Box or generator
+change (`spf:activityReachesMilestone` was already declared).
+
+- **What was wrong**: during 0.39.0 a pre-existing 5-edge activity↔milestone drift was
+  reconciled on a blanket "activity side is authoritative" rule. But the activity-side
+  owner cells for `card-sorting` and `prototype-concept-testing` were **blank**, so that
+  rule stripped 4 genuine edges instead of adding them. A blank owner cell is incomplete,
+  not authoritative.
+- **The correction**: reviewed per-edge with the data owner. All 5 edges are genuine, so
+  both sides were completed to agree. `activities.csv` "Milestones" was filled in for
+  `card-sorting` and `prototype-concept-testing` with Continuous Discovery + Acceptance
+  Testing (the 4 missing edges); `milestones.csv` "Activities" for Implement gained
+  `Rapid Ideation` (the 5th edge, already stored on the activity side).
+- **Data** (`data/activities.ttl`): `spf:activityReachesMilestone` **142 → 146**, drift 0.
+  Regenerated from corrected source, byte-reproducible. The diff is exactly the 2 new
+  subject lines (4 edges); nothing else changed.
+- **Owed upstream**: the same 5 links must be set in Baserow so a CSV re-export does not
+  regress them.
+
+Verified: `check_ontology.py` (45 facts, 98 predicates, 26 classes),
+`check_source_fidelity.py` (12 must-agree, drift 0), `tests/test_gates.py` (487/487),
+byte-reproducibility, and a fresh-context judge-arch review — all pass. No ADR (a data
+correction restoring the owner-plus-drift-gate invariant, not a new decision).
+
 ## [0.39.0] — DRAFT (unreleased)
 
 **Activity → Tool cross-class link** — the first link into the Tool class (built in
@@ -25,14 +52,15 @@ free via `owl:inverseOf`).
 - **Tests** (`tests/test_gates.py`): activity→tool cases added to the activity section
   (control emits the link + inverse-not-stored, blank-tools-allowed, unknown-tool,
   activity↔tool drift, missing tools.ttl/tools.csv, tools.ttl-types-no-Tool). FLOOR 480 → 487.
-- **Source reconciliation (flagged)**: the build surfaced a **pre-existing** 5-edge
-  activity↔milestone drift that had reappeared in the source since the 0.27.0
-  reconciliation (`card-sorting` / `prototype-concept-testing` → acceptance-testing &
+- **Source reconciliation (flagged; corrected in [0.40.0])**: the build surfaced a
+  **pre-existing** 5-edge activity↔milestone drift that had reappeared in the source since
+  the 0.27.0 reconciliation (`card-sorting` / `prototype-concept-testing` → acceptance-testing &
   continuous-discovery on the milestone side only; `rapid-ideation` → implement on the
-  activity side only). Per the standing rule that the **activity** side is authoritative,
-  the milestone-side copy (`milestones.csv` "Activities", a non-authoritative mirror used
-  only for the drift gate) was reconciled to match (4 removals + 1 addition). **The same
-  fix is owed upstream in Baserow** so a re-export does not regress it.
+  activity side only). It was first reconciled on a blanket "activity side is authoritative"
+  rule (4 removals + 1 addition). **That direction was wrong**: the activity-side owner cells
+  were blank, so the rule dropped 4 genuine edges. See [0.40.0], which completes both sides
+  to agree (4 edges added, not removed). **The same fix is owed upstream in Baserow** so a
+  re-export does not regress it.
 
 Verified: `check_ontology.py` (45 facts, 98 predicates, 26 classes),
 `check_source_fidelity.py` (12 must-agree), `tests/test_gates.py` (487/487),
