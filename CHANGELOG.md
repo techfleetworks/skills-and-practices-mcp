@@ -27,12 +27,15 @@ free via `owl:inverseOf`).
   activity↔tool drift, missing tools.ttl/tools.csv, tools.ttl-types-no-Tool). FLOOR 480 → 487.
 - **Source reconciliation (flagged)**: the build surfaced a **pre-existing** 5-edge
   activity↔milestone drift that had reappeared in the source since the 0.27.0
-  reconciliation (`card-sorting` / `prototype-concept-testing` → acceptance-testing &
-  continuous-discovery on the milestone side only; `rapid-ideation` → implement on the
-  activity side only). Per the standing rule that the **activity** side is authoritative,
-  the milestone-side copy (`milestones.csv` "Activities", a non-authoritative mirror used
-  only for the drift gate) was reconciled to match (4 removals + 1 addition). **The same
-  fix is owed upstream in Baserow** so a re-export does not regress it.
+  reconciliation. Reviewed per-edge with the data owner (not defaulted to one side): all
+  five are genuine, so **both sides were completed to agree with every edge present**
+  (`reaches-milestone` 142 → **146**). On the activity side, `activities.csv` "Milestones"
+  was filled in for `card-sorting` and `prototype-concept-testing` (both were **blank**)
+  with Continuous Discovery + Acceptance Testing — 4 edges the stored graph was missing.
+  On the milestone side, `milestones.csv` "Activities" for Implement gained `Rapid
+  Ideation`. **The same links are owed upstream in Baserow** so a re-export does not
+  regress them. Those CSVs live in the framework source folder, not this repo, so the edits
+  are not in this diff; the new activity→milestone edges are visible in `data/activities.ttl`.
 
 Verified: `check_ontology.py` (45 facts, 98 predicates, 26 classes),
 `check_source_fidelity.py` (12 must-agree), `tests/test_gates.py` (487/487),

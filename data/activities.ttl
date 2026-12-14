@@ -314,6 +314,7 @@ spf:activity-card-sorting a spf:Activity ;
     spf:activityRelationToWork "It feeds research plans and analysis and shapes information architecture like sitemaps. It can run as a group activity or a remote study."@en ;
     spf:activityHowTo "Give participants items to sort into groups they name. Run it in Optimal Workshop or UXtweak, then look for common patterns."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
     spf:activityUsesTool spf:tool-figjam , spf:tool-maze-co , spf:tool-optimal-workshop , spf:tool-spreadsheet-tools , spf:tool-ux-tweak , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
@@ -420,6 +421,7 @@ spf:activity-prototype-concept-testing a spf:Activity ;
     spf:activityRelationToWork "It feeds research reports, plans, and analysis and loops back into design. It is a core agile habit of learning before committing."@en ;
     spf:activityHowTo "Show the prototype, give a task, and watch the reaction. Use Maze or Zoom, then feed what you learn back into the design."@en ;
     spf:activityRequiresSkill spf:skill-attention-to-detail , spf:skill-collaboration , spf:skill-critical-thinking , spf:skill-initiative , spf:skill-logical-thinking , spf:skill-written-communication , spf:skill-organization , spf:skill-perserverence , spf:skill-problem-solving , spf:skill-time-management , spf:skill-verbal-communication , spf:skill-teamwork , spf:skill-commitment , spf:skill-decision-making ;
+    spf:activityReachesMilestone spf:milestone-acceptance-testing , spf:milestone-continuous-discovery ;
     spf:activityUsesTool spf:tool-dovetail , spf:tool-figjam , spf:tool-maze-co , spf:tool-notion , spf:tool-spreadsheet-tools , spf:tool-zoom ;
     rdfs:seeAlso <https://www.nngroup.com/> .
 
